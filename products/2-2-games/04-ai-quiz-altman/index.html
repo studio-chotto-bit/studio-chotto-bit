@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>CHOTTO BITのAIクイズ アルトマン編</title>
+<style>
+  :root{
+    --bg:#FAF6EF; --ink:#2B2825; --mute:#8A7E6F; --line:#E3D9C8;
+    --accent:#F09660; --accent-deep:#D97B3F; --good:#3E9B6A; --bad:#D96A5A;
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{background:var(--bg); color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;}
+  .wrap{max-width:480px; margin:0 auto; padding:28px 20px 40px; min-height:100vh;
+    display:flex; flex-direction:column;}
+  h1{font-size:30px; letter-spacing:.12em; text-align:center; font-weight:800;}
+  .sub{text-align:center; color:var(--mute); font-size:14px; margin-top:8px; letter-spacing:.06em;}
+  .hosts{display:flex; justify-content:center; gap:10px; margin:26px 0 6px;}
+  .host{width:31%; text-align:center;}
+  .host .frame{position:relative; border-radius:16px; overflow:hidden; background:#fff;
+    border:1px solid var(--line); aspect-ratio:2/3;}
+  .host img,.host video{width:100%; height:100%; object-fit:cover; display:block;}
+  .host video{position:absolute; inset:0; opacity:0; transition:opacity .4s;}
+  .host video.on{opacity:1;}
+  .host .name{margin-top:6px; font-size:14px; font-weight:700;}
+  .speech{background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:16px 18px; font-size:16px; line-height:1.7; margin:18px 0;}
+  .speech .who{font-size:12px; color:var(--accent-deep); font-weight:700; letter-spacing:.08em;
+    display:block; margin-bottom:6px;}
+  .btn{display:block; width:100%; padding:16px; border:none; border-radius:999px;
+    background:var(--accent); color:#fff; font-size:17px; font-weight:800; letter-spacing:.08em;
+    cursor:pointer; margin-top:14px;}
+  .btn:active{background:var(--accent-deep);}
+  .btn.ghost{background:#fff; color:var(--ink); border:1px solid var(--line);}
+  .progress{font-size:13px; color:var(--mute); letter-spacing:.1em; text-align:center; margin-bottom:4px;}
+  .qtext{font-size:19px; font-weight:700; line-height:1.65; margin:14px 0 18px;}
+  .choices{display:flex; flex-direction:column; gap:10px;}
+  .choice{padding:15px 16px; background:var(--card); border:1.5px solid var(--line);
+    border-radius:12px; font-size:16px; text-align:left; cursor:pointer; width:100%;}
+  .choice.correct{border-color:var(--good); background:#EFF8F2; font-weight:700;}
+  .choice.wrong{border-color:var(--bad); background:#FBF0EE;}
+  .choice:disabled{cursor:default; opacity:.92;}
+  .explain{display:none; background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:16px 18px; margin-top:16px; font-size:15px; line-height:1.75;}
+  .explain.show{display:block;}
+  .explain .verdict{font-weight:800; font-size:16px; margin-bottom:6px;}
+  .explain .verdict.ok{color:var(--good);} .explain .verdict.ng{color:var(--bad);}
+  .explain a{color:var(--accent-deep); font-weight:700;}
+  .single-host{display:flex; gap:14px; align-items:flex-start; margin-top:6px;}
+  .single-host .frame{position:relative; width:118px; flex:none; border-radius:14px; overflow:hidden;
+    background:#fff; border:1px solid var(--line); aspect-ratio:2/3;}
+  .single-host img,.single-host video{width:100%; height:100%; object-fit:cover; display:block;}
+  .single-host video{position:absolute; inset:0; opacity:0; transition:opacity .4s;}
+  .single-host video.on{opacity:1;}
+  .single-host .talk{flex:1;}
+  .result-score{text-align:center; font-size:20px; margin-top:10px;}
+  .result-score .big{font-size:44px; font-weight:800;}
+  .result-title{text-align:center; font-size:24px; font-weight:800; letter-spacing:.06em; margin-top:6px;}
+  .review{margin-top:22px;}
+  .review h2{font-size:16px; margin-bottom:10px; letter-spacing:.05em;}
+  .review li{list-style:none; padding:10px 0; border-top:1px solid var(--line); font-size:14px; line-height:1.6;}
+  .review a{color:var(--accent-deep); font-weight:700;}
+  footer{margin-top:auto; padding-top:28px; text-align:center; font-size:13px; color:var(--mute);}
+  footer a{color:var(--accent-deep); font-weight:700;}
+  .hidden{display:none !important;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- スタート画面 -->
+  <section id="screen-start">
+    <h1>CHOTTO BITのAIクイズ</h1>
+    <p class="sub">連載『アルトマン解任は、なぜ5日で覆ったのか』から、全5問</p>
+    <div class="hosts" id="start-hosts"></div>
+    <div class="speech"><span class="who">るい</span>ようこそ、CHOTTO BITのAIクイズへ。わたし るい と、結、創の3人で出題します。OpenAI解任劇の5日間、どれくらい知ってる？</div>
+    <button class="btn" id="btn-start">クイズをはじめる</button>
+  </section>
+
+  <!-- 出題画面 -->
+  <section id="screen-quiz" class="hidden">
+    <p class="progress" id="progress"></p>
+    <div class="single-host">
+      <div class="frame">
+        <img id="q-still" alt="">
+        <video id="q-video" muted loop playsinline preload="none"></video>
+      </div>
+      <div class="talk">
+        <p class="qtext" id="q-text"></p>
+      </div>
+    </div>
+    <div class="choices" id="choices" style="margin-top:16px;"></div>
+    <div class="explain" id="explain">
+      <p class="verdict" id="verdict"></p>
+      <p id="explain-text"></p>
+      <p style="margin-top:8px;">→ 元記事：<a id="explain-link" href="#" target="_blank" rel="noopener"></a></p>
+    </div>
+    <button class="btn hidden" id="btn-next">次の問題へ</button>
+  </section>
+
+  <!-- 結果画面 -->
+  <section id="screen-result" class="hidden">
+    <p class="sub">結果発表</p>
+    <div class="hosts" id="result-hosts"></div>
+    <p class="result-score"><span class="big" id="score-num"></span> / 5 問正解</p>
+    <p class="result-title" id="rank-title"></p>
+    <div class="speech"><span class="who">結</span><span id="result-comment"></span></div>
+    <a class="btn" id="btn-share" href="#" target="_blank" rel="noopener" style="text-align:center; text-decoration:none;">Xで結果をシェアする</a>
+    <button class="btn ghost" id="btn-replay">もう一度遊ぶ</button>
+    <div class="review">
+      <h2>全問ふりかえり（元記事つき）</h2>
+      <ul id="review-list"></ul>
+    </div>
+  </section>
+
+  <footer>CHOTTO BIT の note はこちら：<a href="https://note.com/chotto_bit" target="_blank" rel="noopener">note.com/chotto_bit</a></footer>
+</div>
+
+<script>
+const HOSTS = {
+  yui:    { name:"結",   still:"assets/mini-yui.jpg" },
+  rui:    { name:"るい", still:"assets/mini-rui.jpg" },
+  hajime: { name:"創",   still:"assets/mini-hajime.jpg" }
+};
+const QUESTIONS = [
+  { host:"yui",
+    q:"サム・アルトマンがOpenAIのCEOを解任されたのは何年？",
+    choices:["2023年","2022年","2024年"], answer:0,
+    explain:"2023年11月17日、取締役会がアルトマンの解任を発表しました。",
+    link:"https://note.com/chotto_bit/n/nad1141937fed", linkLabel:"無料部" },
+  { host:"yui",
+    q:"解任の直後、暫定CEOに就いたのは誰？",
+    choices:["ミラ・ムラティ","エメット・シア","グレッグ・ブロックマン"], answer:0,
+    explain:"まずCTOのミラ・ムラティが暫定CEOに。その後、協議が決裂してエメット・シアが2人目の暫定CEOになりました。",
+    link:"https://note.com/chotto_bit/n/nad1141937fed", linkLabel:"無料部" },
+  { host:"rui",
+    q:"解任から、アルトマンがCEOに復帰するまで何日かかった？",
+    choices:["5日","1日","1か月"], answer:0,
+    explain:"解任から5日で復帰が決まりました。取締役会の顔ぶれも入れ替わりました。",
+    link:"https://note.com/chotto_bit/n/nad1141937fed", linkLabel:"無料部" },
+  { host:"rui",
+    q:"取締役会に抗議する書簡に署名した従業員は、何人だった？",
+    choices:["745人","75人","全員（約770人）"], answer:0,
+    explain:"約770人の従業員のうち745人が署名しました。取締役会の辞任がなければMicrosoftへ移る、という内容でした。",
+    link:"https://note.com/chotto_bit/n/nad1141937fed", linkLabel:"無料部" },
+  { host:"hajime",
+    q:"解任の声明で、取締役会が理由として挙げたのは？",
+    choices:["「コミュニケーションにおいて一貫して率直ではなかった」","資金の不正使用","製品の安全性の問題"], answer:0,
+    explain:"声明は「率直ではなかった」とだけ述べ、具体的な中身は説明されませんでした。その曖昧さが、騒動を大きくした一因です。",
+    link:"https://note.com/chotto_bit/n/nad1141937fed", linkLabel:"無料部" }
+];
+const RANKS = [
+  { min:5, title:"AI史の目撃者", comment:"全問正解！ すごい、最近のAIの流れを全部つかんでますね。この調子で次のニュースも追いかけましょう。" },
+  { min:4, title:"テック通",       comment:"あと一歩で全問正解。気になった記事は、ふりかえりのリンクから読んでみてください。" },
+  { min:3, title:"未来の読者",     comment:"半分以上正解です。解説の先にある元記事で、ニュースの裏側までどうぞ。" },
+  { min:0, title:"ちょっとずつ組", comment:"大丈夫、知るのはここから。ふりかえりのリンクから、ちょっとずつ追いつきましょう。" }
+];
+
+let idx = 0, score = 0;
+const $ = id => document.getElementById(id);
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function setVideo(videoEl, src){
+  if (reduceMotion || !src) return;
+  videoEl.src = src;
+  videoEl.oncanplay = () => videoEl.classList.add("on");
+  videoEl.onerror = () => videoEl.classList.remove("on");
+  const p = videoEl.play();
+  if (p) p.catch(() => videoEl.classList.remove("on"));
+}
+function hostHTML(key, motion){
+  const h = HOSTS[key];
+  return `<div class="host"><div class="frame">
+    <img src="${h.still}" alt="${h.name}">
+    <video muted loop playsinline preload="none" data-motion="assets/mini-${key}-motion-${motion}.mp4"></video>
+    </div><p class="name">${h.name}</p></div>`;
+}
+function initHostVideos(container){
+  container.querySelectorAll("video[data-motion]").forEach(v => setVideo(v, v.dataset.motion));
+}
+function renderQuestion(){
+  const item = QUESTIONS[idx], h = HOSTS[item.host];
+  $("progress").textContent = `第${idx+1}問 / 全${QUESTIONS.length}問　出題：${h.name}`;
+  $("q-text").textContent = item.q;
+  $("q-still").src = h.still; $("q-still").alt = h.name;
+  const v = $("q-video"); v.classList.remove("on"); v.removeAttribute("src"); v.load();
+  setVideo(v, `assets/mini-${item.host}-motion-present.mp4`);
+  const box = $("choices"); box.innerHTML = "";
+  // 選択肢はシャッフルして表示（正解位置を固定しない）
+  const order = item.choices.map((c,i)=>i).sort(()=>Math.random()-0.5);
+  order.forEach(ci => {
+    const b = document.createElement("button");
+    b.className = "choice"; b.textContent = item.choices[ci];
+    b.onclick = () => answer(ci, b);
+    box.appendChild(b);
+  });
+  $("explain").classList.remove("show");
+  $("btn-next").classList.add("hidden");
+  $("btn-next").textContent = idx === QUESTIONS.length-1 ? "結果を見る" : "次の問題へ";
+}
+function answer(ci, btn){
+  const item = QUESTIONS[idx];
+  const correct = ci === item.answer;
+  if (correct) score++;
+  document.querySelectorAll(".choice").forEach((b,i) => {
+    b.disabled = true;
+  });
+  // 正解ボタンを緑に、押した不正解を赤に
+  document.querySelectorAll(".choice").forEach(b => {
+    if (b.textContent === item.choices[item.answer]) b.classList.add("correct");
+    else if (b === btn) b.classList.add("wrong");
+  });
+  $("verdict").textContent = correct ? "正解！" : `残念、正解は「${item.choices[item.answer]}」`;
+  $("verdict").className = "verdict " + (correct ? "ok" : "ng");
+  $("explain-text").textContent = item.explain;
+  const link = $("explain-link");
+  link.href = item.link; link.textContent = item.linkLabel;
+  $("explain").classList.add("show");
+  setVideo($("q-video"), `assets/mini-${item.host}-motion-${correct ? "joy" : "surprise"}.mp4`);
+  $("btn-next").classList.remove("hidden");
+}
+function showResult(){
+  $("screen-quiz").classList.add("hidden");
+  $("screen-result").classList.remove("hidden");
+  const rank = RANKS.find(r => score >= r.min);
+  $("score-num").textContent = score;
+  $("rank-title").textContent = `称号『${rank.title}』`;
+  $("result-comment").textContent = rank.comment;
+  const rh = $("result-hosts");
+  rh.innerHTML = ["rui","yui","hajime"].map(k => hostHTML(k, "joy")).join("");
+  initHostVideos(rh);
+  const text = `CHOTTO BITのAIクイズで${score}問正解！称号は『${rank.title}』でした。 https://note.com/chotto_bit`;
+  $("btn-share").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text);
+  const ul = $("review-list"); ul.innerHTML = "";
+  QUESTIONS.forEach((item,i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `第${i+1}問：${item.q}<br>正解：${item.choices[item.answer]}　→ <a href="${item.link}" target="_blank" rel="noopener">${item.linkLabel}</a>`;
+    ul.appendChild(li);
+  });
+}
+
+$("start-hosts").innerHTML = ["rui","yui","hajime"].map(k => hostHTML(k, "greeting")).join("");
+initHostVideos($("start-hosts"));
+$("btn-start").onclick = () => {
+  $("screen-start").classList.add("hidden");
+  $("screen-quiz").classList.remove("hidden");
+  idx = 0; score = 0; renderQuestion();
+};
+$("btn-next").onclick = () => {
+  idx++;
+  if (idx < QUESTIONS.length) renderQuestion(); else showResult();
+};
+$("btn-replay").onclick = () => {
+  $("screen-result").classList.add("hidden");
+  $("screen-quiz").classList.remove("hidden");
+  idx = 0; score = 0; renderQuestion();
+};
+</script>
+</body>
+</html>
