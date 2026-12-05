@@ -53,6 +53,6 @@ CHOTTO BIT の活動体系と、製品番号の新旧対応を記録する台帳
 ## 2-2 の記録
 
 - 第1弾『CHOTTO BITのAIクイズ』: products/2-2-games/01-ai-news-quiz/（2026-12-05 itch.io で公開。結・るい・創の3人が出題する全5問クイズ、各問に元記事リンク）
-- 第2弾『CHOTTO BITのAIクイズ AlphaGo編』: products/2-2-games/02-ai-quiz-alphago/（題材は P31。2026-12-05 に itch.io へ Draft 登録、公開待ち）
-- 第3弾『CHOTTO BITのAIクイズ Attention編』: products/2-2-games/03-ai-quiz-attention/（題材は P30。2026-12-05 に itch.io へ Draft 登録、公開待ち）
-- 第4弾『CHOTTO BITのAIクイズ アルトマン編』: products/2-2-games/04-ai-quiz-altman/（題材は P33。2026-12-05 に itch.io へ Draft 登録、公開待ち）
+- 第2弾『CHOTTO BITのAIクイズ AlphaGo編』: products/2-2-games/02-ai-quiz-alphago/（題材は P31。2026-12-05 に itch.io で公開）
+- 第3弾『CHOTTO BITのAIクイズ Attention編』: products/2-2-games/03-ai-quiz-attention/（題材は P30。2026-12-05 に itch.io で公開）
+- 第4弾『CHOTTO BITのAIクイズ アルトマン編』: products/2-2-games/04-ai-quiz-altman/（題材は P33。2026-12-05 に itch.io で公開）
