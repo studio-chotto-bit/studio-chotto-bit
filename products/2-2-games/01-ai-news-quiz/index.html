@@ -48,6 +48,10 @@
   .explain .verdict{font-weight:800; font-size:16px; margin-bottom:6px;}
   .explain .verdict.ok{color:var(--good);} .explain .verdict.ng{color:var(--bad);}
   .explain a{color:var(--accent-deep); font-weight:700;}
+  #screen-quiz.answered .single-host .frame{width:60px;}
+  #screen-quiz.answered .qtext{font-size:15px; line-height:1.55;}
+  .explain{max-height:196px; overflow-y:auto; -webkit-overflow-scrolling:touch;}
+  .review ul{max-height:230px; overflow-y:auto; -webkit-overflow-scrolling:touch;}
   .single-host{display:flex; gap:14px; align-items:flex-start; margin-top:6px;}
   .single-host .frame{position:relative; width:92px; flex:none; border-radius:14px; overflow:hidden;
     background:#fff; border:1px solid var(--line); aspect-ratio:2/3;}
@@ -198,6 +202,7 @@ function renderQuestion(){
     box.appendChild(b);
   });
   $("explain").classList.remove("show");
+  $("screen-quiz").classList.remove("answered");
   $("btn-next").classList.add("hidden");
   $("btn-next").textContent = idx === QUESTIONS.length-1 ? "結果を見る" : "次の問題へ";
 }
@@ -215,6 +220,7 @@ function answer(ci, btn){
   });
   $("verdict").textContent = correct ? "正解！" : `残念、正解は「${item.choices[item.answer]}」`;
   $("verdict").className = "verdict " + (correct ? "ok" : "ng");
+  $("screen-quiz").classList.add("answered");
   $("explain-text").textContent = item.explain;
   const link = $("explain-link");
   link.href = item.link; link.textContent = item.linkLabel;
