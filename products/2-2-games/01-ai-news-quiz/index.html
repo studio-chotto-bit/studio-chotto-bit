@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>AIニュースクイズ | CHOTTO BIT</title>
+<title>CHOTTO BITのAIクイズ</title>
 <style>
   :root{
     --bg:#FAF6EF; --ink:#2B2825; --mute:#8A7E6F; --line:#E3D9C8;
@@ -72,10 +72,10 @@
 
   <!-- スタート画面 -->
   <section id="screen-start">
-    <h1>AIニュースクイズ</h1>
+    <h1>CHOTTO BITのAIクイズ</h1>
     <p class="sub">CHOTTO BIT の連載から、全5問</p>
     <div class="hosts" id="start-hosts"></div>
-    <div class="speech"><span class="who">るい</span>ようこそ、AIニュースクイズへ。わたし るい と、結、創の3人で出題します。最近のAIニュース、どれくらい知ってる？</div>
+    <div class="speech"><span class="who">るい</span>ようこそ、CHOTTO BITのAIクイズへ。わたし るい と、結、創の3人で出題します。最近のAIの話題、どれくらい知ってる？</div>
     <button class="btn" id="btn-start">クイズをはじめる</button>
   </section>
 
@@ -231,7 +231,7 @@ function showResult(){
   const rh = $("result-hosts");
   rh.innerHTML = ["rui","yui","hajime"].map(k => hostHTML(k, "joy")).join("");
   initHostVideos(rh);
-  const text = `AIニュースクイズで${score}問正解！称号は『${rank.title}』でした。 https://note.com/chotto_bit`;
+  const text = `CHOTTO BITのAIクイズで${score}問正解！称号は『${rank.title}』でした。 https://note.com/chotto_bit`;
   $("btn-share").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text);
   const ul = $("review-list"); ul.innerHTML = "";
   QUESTIONS.forEach((item,i) => {
