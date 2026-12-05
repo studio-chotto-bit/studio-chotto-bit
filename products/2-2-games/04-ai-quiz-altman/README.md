@@ -2,7 +2,7 @@
 
 - 分類：2-2（ゲーム）第04弾
 - 題材：連載『アルトマン解任は、なぜ5日で覆ったのか』（P33）
-- 公開：itch.io に **Draft で登録済み**（2026-12-05、公開は未実施）
+- 公開：**2026-12-05 に itch.io で公開済み**
   - ページ：https://chotto-bit.itch.io/chotto-bitai-altman
   - 編集：https://itch.io/game/edit/5522895
 - 形式：ブラウザゲーム（HTML、埋め込み 390×650、Mobile friendly 有効）
