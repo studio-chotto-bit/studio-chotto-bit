@@ -11,7 +11,7 @@ AIを活用して、顧客がお金を払う価値のある商品を作り、継
 | 場所 | 内容 |
 |---|---|
 | [company/](company/) | 会社方針（policy.md）とAI共通ルール（ai-role.md）。分類体系と番号台帳は [company/taxonomy.md](company/taxonomy.md) |
-| [products/](products/) | 製品。カテゴリ（1-1／1-2／2-1／2-2／2-3／3-1）ごとにフォルダを分け、各カテゴリの README に製品一覧を置く |
+| [products/](products/) | 製品。カテゴリ（1-1／1-2／2-1／2-2／2-3／3-1／4-1／4-2）ごとにフォルダを分け、各カテゴリの README に製品一覧を置く |
 | [assets/](assets/) | 共通素材（キャラクター「まる」など） |
 | [templates/](templates/) | 新製品のひな形 |
 
@@ -42,6 +42,14 @@ AI業界の主要発表を企業別×時間で一望する無料ニュースシ�
 ### 3-1 スタンドアロン — [products/3-1-standalone/](products/3-1-standalone/)
 
 連載・企画に属さない単独の製品（旧「Sシリーズ」）。各製品のフォルダに原稿の正本と状態記録を置く。製品一覧は [products/3-1-standalone/README.md](products/3-1-standalone/README.md)。
+
+### 4-1 SNS台本 — [products/4-1-sns-scripts/](products/4-1-sns-scripts/)
+
+SNS 投稿文案の保存場所（台本カテゴリ）。媒体（X／Threads／Instagram）と公開日・枠（朝／昼／夕方／再宣伝／夜）が分かる形で、月フォルダに整理する。索引は [products/4-1-sns-scripts/README.md](products/4-1-sns-scripts/README.md)。
+
+### 4-2 YouTube台本 — [products/4-2-youtube-scripts/](products/4-2-youtube-scripts/)
+
+YouTube 動画台本の保存場所（台本カテゴリ）。Shorts／長尺の区別と、公開日（予約公開日を含む）と対象製品が分かる形で、製品ごとに整理する。索引は [products/4-2-youtube-scripts/README.md](products/4-2-youtube-scripts/README.md)。
 
 ## 運営方針の要点
 
@@ -76,4 +84,4 @@ AI業界の主要発表を企業別×時間で一望する無料ニュースシ�
 - 2026-12-03：**新シリーズ 2-1-news『AI発表タイムライン』を開始**（第1号を公開、マガジン作成）。**1-2 第3回「願いごとをした日」が完結**（第1位 Qwen『煙の宛先』）。CHOTTO BIT ロゴの本命候補を V1 横組み＋Archivo Black に決定（assets/logo/）。
 - 2026-12-04：**P37『「コード・レッド」』が完結**（第3部＋有料部を同時公開）。2-1-news 第2号を公開。
 - 2026-12-05：P37 全話リンク集を公開し **P37 が完全完結**。**新シリーズ 2-2（ゲーム）を開始**（第1弾『CHOTTO BITのAIクイズ』を itch.io で公開）。
-- 2026-12-07：**新シリーズ 2-3（ミニゲーム）を開始**（第1弾『まるキャッチ』を itch.io で公開）。あわせて README 構成を変更：ルート README はカテゴリ説明とし、製品一覧は各カテゴリの README へ移した。単発記事（旧 Sシリーズ）は products/3-1-standalone/ へ移設し、カテゴリ 3-1 とした。
+- 2026-12-07：**新シリーズ 2-3（ミニゲーム）を開始**（第1弾『まるキャッチ』を itch.io で公開）。あわせて README 構成を変更：ルート README はカテゴリ説明とし、製品一覧は各カテゴリの README へ移した。単発記事（旧 Sシリーズ）は products/3-1-standalone/ へ移設し、カテゴリ 3-1 とした。あわせて SNS 文案と YouTube 台本を新カテゴリ 4-1／4-2 へ集約した。
