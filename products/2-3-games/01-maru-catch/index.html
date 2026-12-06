@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>まるキャッチ</title>
+<style>
+  :root{
+    --bg:#FBF7EE; --ink:#2B2825; --mute:#8A7E6F; --line:#E3D9C8;
+    --accent:#F09660; --accent-deep:#D97B3F; --good:#3E9B6A; --bad:#D96A5A;
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{background:var(--bg); color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;}
+  .wrap{max-width:390px; margin:0 auto; padding:12px 12px 14px;}
+  h1{font-size:22px; letter-spacing:.14em; text-align:center; font-weight:800;}
+  .hud{display:flex; justify-content:space-between; align-items:center;
+    margin:10px 2px 8px; font-size:15px;}
+  .hud .score{font-weight:700; letter-spacing:.06em;}
+  .hud .score .num{font-size:22px; font-weight:800; margin-left:4px;}
+  .hud .lives{font-size:19px; letter-spacing:.18em; color:var(--bad);}
+  .hud .lives .off{color:var(--line);}
+  .hud .lives-label{font-size:12px; color:var(--mute); letter-spacing:.08em; margin-right:6px;}
+  .stage{position:relative; border:1px solid var(--line); border-radius:16px;
+    background:var(--bg); overflow:hidden; touch-action:none; user-select:none;
+    -webkit-user-select:none; -webkit-tap-highlight-color:transparent;}
+  .stage.flash{box-shadow:inset 0 0 0 3px var(--bad);}
+  canvas{display:block; width:100%; aspect-ratio:390/500;}
+  .overlay{position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center; padding:20px;
+    background:rgba(251,247,238,.93);}
+  .overlay img.maru{width:112px; height:112px; display:block;}
+  .overlay .ttl{font-size:26px; font-weight:800; letter-spacing:.12em; margin-top:10px;}
+  .overlay .desc{font-size:14px; line-height:1.8; color:var(--ink); margin-top:10px;}
+  .overlay .big-score{font-size:40px; font-weight:800; margin-top:4px;}
+  .overlay .best{font-size:13px; color:var(--mute); margin-top:2px; letter-spacing:.06em;}
+  .overlay .comment{font-size:14px; line-height:1.75; margin-top:10px;}
+  .btn{display:block; padding:14px 34px; border:none; border-radius:999px;
+    background:var(--accent); color:#fff; font-size:16px; font-weight:800;
+    letter-spacing:.08em; cursor:pointer; margin-top:16px;
+    font-family:inherit;}
+  .btn:active{background:var(--accent-deep);}
+  .btn:disabled{background:var(--line); cursor:default;}
+  .howto{margin-top:10px; text-align:center; font-size:12.5px; color:var(--mute);
+    line-height:1.7; letter-spacing:.03em;}
+  footer{margin-top:8px; text-align:center; font-size:13px; color:var(--mute);}
+  footer a{color:var(--accent-deep); font-weight:700;}
+  .hidden{display:none !important;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>まるキャッチ</h1>
+  <div class="hud">
+    <div class="score">スコア<span class="num" id="score">0</span></div>
+    <div><span class="lives-label">ライフ</span><span class="lives" id="lives"></span></div>
+  </div>
+
+  <div class="stage" id="stage">
+    <canvas id="game" width="390" height="500"></canvas>
+
+    <!-- スタート画面 -->
+    <div class="overlay" id="ov-start">
+      <img class="maru" src="maru-normal.png" alt="まる">
+      <p class="ttl">まるキャッチ</p>
+      <p class="desc">上から落ちてくる「まる」を、<br>下のトレイでキャッチしよう。<br>3回落とすとおしまいです。</p>
+      <button class="btn" id="btn-start" disabled>読み込み中…</button>
+    </div>
+
+    <!-- ゲームオーバー画面 -->
+    <div class="overlay hidden" id="ov-over">
+      <img class="maru" src="maru-normal.png" alt="まる">
+      <p class="ttl">おつかれさま！</p>
+      <p class="big-score"><span id="final-score">0</span><span style="font-size:18px;"> 点</span></p>
+      <p class="best" id="best-score"></p>
+      <p class="comment" id="over-comment"></p>
+      <button class="btn" id="btn-retry">もう一度</button>
+    </div>
+  </div>
+
+  <p class="howto">トレイの動かし方：ドラッグ／マウスを動かす／←→キー<br>時間がたつほど、まる は速く・たくさん落ちてきます。</p>
+  <footer>CHOTTO BIT の note はこちら：<a href="https://note.com/chotto_bit" target="_blank" rel="noopener">note.com/chotto_bit</a></footer>
+</div>
+
+<script>
+"use strict";
+// ===== 基本設定（論理座標 390 x 500）=====
+const W = 390, H = 500;
+const MARU = 60;                 // まる の描画サイズ(px)
+const TRAY_W = 92, TRAY_H = 16;  // トレイ
+const TRAY_Y = H - 46;           // トレイ上面の y
+const MAX_LIVES = 3;
+
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+const stage = document.getElementById("stage");
+const $ = id => document.getElementById(id);
+
+// 検証用パラメータ（通常プレイでは未使用）: ?auto=1 で自動開始、&mult=N で落下・出現を N 倍速
+const params = new URLSearchParams(location.search);
+const MULT = Math.max(1, Math.min(8, parseFloat(params.get("mult")) || 1));
+
+// まる 画像（正本アセットをそのまま使用。描画は drawImage の平行移動のみ）
+const maruImg = new Image();
+let imgReady = false;
+maruImg.onload = () => {
+  imgReady = true;
+  const b = $("btn-start");
+  b.disabled = false;
+  b.textContent = "スタート";
+};
+maruImg.onerror = () => { $("btn-start").textContent = "画像の読み込みに失敗しました"; };
+maruImg.src = "maru-normal.png";
+
+// ===== 状態 =====
+let state = "ready"; // ready | playing | over
+let score = 0, lives = MAX_LIVES, best = 0;
+try { best = parseInt(localStorage.getItem("maru-catch-best") || "0", 10) || 0; } catch (e) { best = 0; }
+let marus = [];      // {x, y, vy} x,y は中心座標
+let popups = [];     // {x, y, text, t}
+let elapsed = 0;     // プレイ経過秒
+let spawnTimer = 0;  // 次の出現までの残り(ms)
+let trayX = (W - TRAY_W) / 2;      // トレイ左端
+let trayTarget = trayX;
+let keyL = false, keyR = false;
+
+function fallSpeed() { return Math.min(430, 150 + 7 * elapsed) * MULT; }
+function spawnInterval() { return Math.max(480, 1150 - 13 * elapsed) / MULT; }
+
+function renderLives() {
+  let s = "";
+  for (let i = 0; i < MAX_LIVES; i++) {
+    s += '<span class="' + (i < lives ? "" : "off") + '">♥</span>';
+  }
+  $("lives").innerHTML = s;
+}
+function renderScore() { $("score").textContent = score; }
+
+function startGame() {
+  score = 0; lives = MAX_LIVES; marus = []; popups = [];
+  elapsed = 0; spawnTimer = 350;
+  trayX = (W - TRAY_W) / 2; trayTarget = trayX;
+  renderScore(); renderLives();
+  $("ov-start").classList.add("hidden");
+  $("ov-over").classList.add("hidden");
+  state = "playing";
+}
+
+function gameOver() {
+  state = "over";
+  if (score > best) {
+    best = score;
+    try { localStorage.setItem("maru-catch-best", String(best)); } catch (e) {}
+  }
+  $("final-score").textContent = score;
+  $("best-score").textContent = "ベストスコア：" + best + " 点";
+  const c =
+    score >= 30 ? "すごい、まる がどんどん速くなる中での高スコアです。" :
+    score >= 15 ? "いいペースでした。あと少しで記録更新です。" :
+    score >= 5  ? "まずはトレイを まる の真下へ。落ち着いてどうぞ。" :
+                  "トレイは指やマウスについてきます。もう一度どうぞ。";
+  $("over-comment").textContent = c;
+  $("ov-over").classList.remove("hidden");
+}
+
+function spawn() {
+  const x = MARU / 2 + 6 + Math.random() * (W - MARU - 12);
+  const vy = fallSpeed() * (0.9 + Math.random() * 0.25);
+  marus.push({ x: x, y: -MARU / 2, vy: vy });
+}
+
+function update(dt) {
+  // キーボード操作
+  if (keyL) trayTarget -= 470 * dt;
+  if (keyR) trayTarget += 470 * dt;
+  trayTarget = Math.max(0, Math.min(W - TRAY_W, trayTarget));
+  // トレイは目標へ滑らかに追従（最大速度つき）
+  const dx = trayTarget - trayX;
+  const maxStep = 1500 * dt;
+  trayX += Math.max(-maxStep, Math.min(maxStep, dx));
+
+  if (state !== "playing") return;
+  elapsed += dt;
+
+  spawnTimer -= dt * 1000;
+  if (spawnTimer <= 0) { spawn(); spawnTimer = spawnInterval(); }
+
+  const trayCx = trayX + TRAY_W / 2;
+  marus = marus.filter(m => {
+    m.y += m.vy * dt;
+    const bottom = m.y + MARU / 2;
+    // キャッチ判定：底がトレイ上面に達し、中心がトレイ幅（少し余裕あり）の中
+    if (bottom >= TRAY_Y && bottom <= TRAY_Y + 30 &&
+        Math.abs(m.x - trayCx) <= TRAY_W / 2 + 12) {
+      score++;
+      renderScore();
+      popups.push({ x: m.x, y: TRAY_Y - 14, text: "+1", t: 0 });
+      return false;
+    }
+    // ミス判定：画面下まで落ちた
+    if (m.y - MARU / 2 > H) {
+      lives--;
+      renderLives();
+      stage.classList.add("flash");
+      setTimeout(() => stage.classList.remove("flash"), 260);
+      if (lives <= 0) { gameOver(); }
+      return false;
+    }
+    return true;
+  });
+
+  popups = popups.filter(p => (p.t += dt) < 0.6);
+}
+
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#FBF7EE";
+  ctx.fillRect(0, 0, W, H);
+
+  // 地面のライン
+  ctx.strokeStyle = "#E3D9C8";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(10, H - 14);
+  ctx.lineTo(W - 10, H - 14);
+  ctx.stroke();
+
+  // 落ちてくる まる（正本画像を正立のまま平行移動のみで描画）
+  if (imgReady) {
+    for (const m of marus) {
+      ctx.drawImage(maruImg, m.x - MARU / 2, m.y - MARU / 2, MARU, MARU);
+    }
+  }
+
+  // トレイ（受け皿）
+  const tx = trayX, ty = TRAY_Y;
+  ctx.fillStyle = "rgba(43,40,37,0.10)"; // 影
+  ctx.beginPath();
+  ctx.ellipse(tx + TRAY_W / 2, H - 16, TRAY_W / 2 - 2, 5, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#F09660";
+  roundRect(tx, ty, TRAY_W, TRAY_H, 8);
+  ctx.fill();
+  ctx.fillStyle = "#D97B3F"; // 両端の立ち上がり
+  roundRect(tx, ty - 7, 10, 12, 4); ctx.fill();
+  roundRect(tx + TRAY_W - 10, ty - 7, 10, 12, 4); ctx.fill();
+  ctx.fillStyle = "rgba(255,255,255,0.35)"; // 皿面のハイライト
+  roundRect(tx + 8, ty + 3, TRAY_W - 16, 4, 2); ctx.fill();
+
+  // キャッチ時の +1 ポップアップ（テキストのみ）
+  for (const p of popups) {
+    ctx.globalAlpha = Math.max(0, 1 - p.t / 0.6);
+    ctx.fillStyle = "#3E9B6A";
+    ctx.font = "800 18px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(p.text, p.x, p.y - p.t * 34);
+    ctx.globalAlpha = 1;
+  }
+}
+
+// ===== メインループ =====
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.033, (now - last) / 1000);
+  last = now;
+  update(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+// ===== 入力 =====
+function pointerToLogical(e) {
+  const r = canvas.getBoundingClientRect();
+  return (e.clientX - r.left) / r.width * W;
+}
+stage.addEventListener("pointerdown", e => {
+  trayTarget = Math.max(0, Math.min(W - TRAY_W, pointerToLogical(e) - TRAY_W / 2));
+  if (stage.setPointerCapture && e.pointerId !== undefined) {
+    try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+  }
+});
+stage.addEventListener("pointermove", e => {
+  if (e.pointerType === "mouse" || e.buttons > 0) {
+    trayTarget = Math.max(0, Math.min(W - TRAY_W, pointerToLogical(e) - TRAY_W / 2));
+  }
+});
+window.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") { keyL = true; e.preventDefault(); }
+  if (e.key === "ArrowRight") { keyR = true; e.preventDefault(); }
+});
+window.addEventListener("keyup", e => {
+  if (e.key === "ArrowLeft") keyL = false;
+  if (e.key === "ArrowRight") keyR = false;
+});
+
+$("btn-start").addEventListener("click", startGame);
+$("btn-retry").addEventListener("click", startGame);
+
+renderScore();
+renderLives();
+
+// 検証用：?auto=1 のとき画像ロード後に自動でゲーム開始
+if (params.get("auto") === "1") {
+  const iv = setInterval(() => {
+    if (imgReady) { clearInterval(iv); startGame(); }
+  }, 100);
+}
+</script>
+</body>
+</html>
