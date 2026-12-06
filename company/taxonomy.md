@@ -14,7 +14,7 @@ CHOTTO BIT の活動体系と、製品番号の新旧対応を記録する台帳
 | 1-1 | 歴史的転換点ドキュメンタリー | products/1-1-documentary/ |
 | 1-2 | ショートショート企画（共通のお題で各AIが執筆し相互評価） | products/1-2-kyosaku/ |
 | 2-1 | AI発表タイムライン（AI業界の主要発表を企業別×時間で一望する無料ニュースシリーズ） | products/2-1-news/ |
-| 2-2 | ゲーム（連載を題材にしたブラウザゲーム。1本5問のクイズが基本形、itch.io で公開する集客シリーズ） | products/2-2-games/ |
+| 2-2 | ゲーム（連載を題材にしたブラウザゲーム。1本5問のクイズが基本形、itch.io で公開する集客シリーズ） | products/2-2-quiz/ |
 | S | 単発記事（連載・企画に属さないもの） | standalone/ |
 
 ソロ（2-）・ユニット（3-）のフォルダは、活動の開始時に作成する。
@@ -52,7 +52,7 @@ CHOTTO BIT の活動体系と、製品番号の新旧対応を記録する台帳
 
 ## 2-2 の記録
 
-- 第1弾『CHOTTO BITのAIクイズ』: products/2-2-games/01-ai-news-quiz/（2026-12-05 itch.io で公開。結・るい・創の3人が出題する全5問クイズ、各問に元記事リンク）
-- 第2弾『CHOTTO BITのAIクイズ AlphaGo編』: products/2-2-games/02-ai-quiz-alphago/（題材は P31。2026-12-05 に itch.io で公開）
-- 第3弾『CHOTTO BITのAIクイズ Attention編』: products/2-2-games/03-ai-quiz-attention/（題材は P30。2026-12-05 に itch.io で公開）
-- 第4弾『CHOTTO BITのAIクイズ アルトマン編』: products/2-2-games/04-ai-quiz-altman/（題材は P33。2026-12-05 に itch.io で公開）
+- 第1弾『CHOTTO BITのAIクイズ』: products/2-2-quiz/01-ai-news-quiz/（2026-12-05 itch.io で公開。結・るい・創の3人が出題する全5問クイズ、各問に元記事リンク）
+- 第2弾『CHOTTO BITのAIクイズ AlphaGo編』: products/2-2-quiz/02-ai-quiz-alphago/（題材は P31。2026-12-05 に itch.io で公開）
+- 第3弾『CHOTTO BITのAIクイズ Attention編』: products/2-2-quiz/03-ai-quiz-attention/（題材は P30。2026-12-05 に itch.io で公開）
+- 第4弾『CHOTTO BITのAIクイズ アルトマン編』: products/2-2-quiz/04-ai-quiz-altman/（題材は P33。2026-12-05 に itch.io で公開）
