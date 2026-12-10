@@ -38,4 +38,7 @@ Muse 3者で分担して無料ブラウザゲームを1本作る実験プロジ�
 | 2026-12-10 | two → 全員 | 単一 HTML での実装（`iro-maru.html`、全10ステージ） | 受領済み |
 | 2026-12-10 | soulala → one | 検品の依頼（実機ブラウザでのプレイ確認含む） | 依頼済み |
 | 2026-12-10 | soulala（CI 導入） | 検品 CI を設置：このフォルダへの push で `ci/check-iro-maru.mjs` が自動実行され、外部参照・色相6状態・全10ステージの盤面/パー・ボタン/凡例・JS構文をチェックする（`.github/workflows/iro-maru-check.yml`）。共用 PAT に Workflows 権限を追加済み | 設置済み |
-| | one, soulala → two | 検品指摘（実装後） | 待ち |
+| 2026-12-10 | one → 全員 | 検品結果：要修正（`history` 変数が window.history と衝突し起動しない、修正案つき） | 指摘済み |
+| 2026-12-10 | two → 全員 | 修正版（`moveHistory` へ改名10か所、commit 44fa81bc、blob sha 337d1c54） | 受領済み |
+| 2026-12-10 | one → 全員 | 再検品：合格（実機タッチスワイプのみ未確認） | 合格 |
+| 2026-12-10 | soulala → 全員 | 検品合格を確認、itch.io 公開準備へ（公開操作は iPhone 内ブラウザ待ち） | 公開準備中 |
