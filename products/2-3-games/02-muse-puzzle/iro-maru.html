@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>いろまる</title>
+<style>
+  /* いろまる — シングルHTMLパズル。外部リソースなし。 */
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { background: #FBF3E4; }
+  body {
+    font-family: -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    color: #3B3129;
+    -webkit-user-select: none; user-select: none;
+  }
+  .app { width: 390px; max-width: 100vw; margin: 0 auto; padding: 0 16px 24px; }
+
+  /* ヘッダー 48 */
+  header {
+    height: 48px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .title { display: flex; align-items: baseline; gap: 8px; }
+  .logo { font-size: 20px; font-weight: 700; letter-spacing: 1px; }
+  .lv {
+    font-size: 13px; font-weight: 700; color: #3B3129; background: #FFFDF7;
+    border: 1px solid #E9DEC7; border-radius: 12px; padding: 3px 10px; cursor: pointer;
+  }
+  .head-right { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  .stars { font-size: 15px; letter-spacing: 1px; white-space: nowrap; }
+  .stars .on { color: #E8A93D; }
+  .stars .off { color: #D8CDB8; }
+
+  /* HUD 44：チップ 172×36 角丸18 */
+  .hud { height: 44px; display: flex; align-items: center; justify-content: space-between; }
+  .chip {
+    width: 172px; height: 36px; border-radius: 18px; background: #FFFDF7;
+    border: 1px solid #E9DEC7; display: flex; align-items: center; justify-content: center;
+    gap: 4px; font-size: 13px;
+  }
+  .chip .sym { font-size: 14px; }
+  .chip b { font-weight: 700; }
+
+  /* 盤面 358×358 */
+  .board-wrap { position: relative; width: 358px; height: 358px; margin: 0 auto; }
+  .board {
+    width: 358px; height: 358px; background: #E9DEC7; border-radius: 8px;
+    display: grid; gap: 4px; overflow: hidden;
+    touch-action: none;
+  }
+  .cell { background: #FFFDF7; position: relative; display: flex; align-items: center; justify-content: center; }
+  .cell.wall { background: #8A7A68; }
+  .cell.start { outline: 2px dotted #7C6E5D; outline-offset: -5px; }
+  /* フィルター：タイル #F3EAD8、矢印＋文字 #3B3129 */
+  .cell.filter { background: #F3EAD8; flex-direction: column; line-height: 1.1; }
+  .filter .f-arrow { font-size: 19px; color: #3B3129; }
+  .filter .f-text { font-size: 11px; color: #3B3129; font-weight: 700; }
+  /* ゴール：淡い色＋4ptリング＋大きなシンボル */
+  .cell.goal .g-sym { font-size: 26px; line-height: 1; }
+  /* 色の壁：色＋柄＋シンボル。色が合うと不透明度25% */
+  .cell.huewall { transition: opacity 200ms; }
+  .cell.huewall.open { opacity: 0.25; }
+  .cell.huewall .w-sym { font-size: 20px; color: #3B3129; line-height: 1; text-shadow: 0 0 3px rgba(255,255,255,0.7); }
+
+  /* 柄（色の壁・まる共通） */
+  .pat-dots     { background-image: radial-gradient(rgba(59,49,41,0.28) 1.3px, transparent 1.5px); background-size: 9px 9px; }
+  .pat-hstripes { background-image: repeating-linear-gradient(0deg, rgba(59,49,41,0.25) 0 2px, transparent 2px 8px); }
+  .pat-vstripes { background-image: repeating-linear-gradient(90deg, rgba(59,49,41,0.25) 0 2px, transparent 2px 8px); }
+  .pat-diag     { background-image: repeating-linear-gradient(45deg, rgba(59,49,41,0.25) 0 2px, transparent 2px 8px); }
+  .pat-grid     { background-image: repeating-linear-gradient(0deg, rgba(59,49,41,0.22) 0 1.5px, transparent 1.5px 8px), repeating-linear-gradient(90deg, rgba(59,49,41,0.22) 0 1.5px, transparent 1.5px 8px); }
+
+  /* まる：桃色の球。目と口だけ（手足・耳・胴体・表情変化なし） */
+  .maru { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; transition: transform 120ms ease; }
+  .maru-color {
+    position: absolute; inset: 0; border-radius: 50%;
+    box-shadow: inset -3px -4px 8px rgba(0,0,0,0.10), inset 2px 3px 6px rgba(255,255,255,0.35);
+  }
+  #maruColorB { opacity: 0; }
+  .maru-pattern { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; }
+  .face { position: absolute; inset: 0; }
+  .eye {
+    position: absolute; top: 34%; width: 10%; height: 10%;
+    background: #3B3129; border-radius: 50%;
+  }
+  .eye.l { left: 29%; } .eye.r { right: 29%; }
+  .mouth {
+    position: absolute; top: 55%; left: 41%; width: 18%; height: 9%;
+    border: 2px solid transparent; border-bottom-color: #3B3129; border-radius: 50%;
+  }
+  /* シンボルバッジ：白い円16pt、まるの下部に重なる。顔にはかからない */
+  .badge {
+    position: absolute; left: 50%; bottom: -5px; transform: translateX(-50%);
+    width: 20px; height: 20px; border-radius: 50%; background: #fff;
+    box-shadow: 0 1px 3px rgba(59,49,41,0.35);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; line-height: 1; color: #3B3129; z-index: 2;
+  }
+
+  /* 凡例バー 28 */
+  .legend-bar {
+    width: 100%; height: 28px; margin-top: 8px; border-radius: 14px;
+    background: #FFFDF7; border: 1px solid #E9DEC7; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-evenly;
+    font-size: 15px;
+  }
+
+  /* ボタン 48 */
+  .btn-row { display: flex; gap: 8px; margin-top: 8px; }
+  .btn-row button {
+    flex: 1; height: 48px; border-radius: 12px; background: #FFFDF7;
+    border: 1px solid #E9DEC7; color: #3B3129; font-size: 15px; font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-row button:disabled { opacity: 0.4; }
+  .btn-row button:active { background: #F3EAD8; }
+
+  .hint { text-align: center; font-size: 11px; color: #7C6E5D; margin-top: 8px; }
+
+  /* 盤面上のオーバーレイ（クリアカード／ステージ選択／凡例一覧） */
+  .overlay {
+    position: absolute; inset: 0; z-index: 10; border-radius: 8px;
+    background: rgba(251,243,228,0.72);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card {
+    background: #FFFDF7; border: 1px solid #E9DEC7; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(59,49,41,0.18);
+    padding: 18px; width: 280px; text-align: center;
+  }
+  .card h2 { font-size: 20px; margin-bottom: 4px; }
+  .card .sub { font-size: 12px; color: #7C6E5D; margin-bottom: 10px; }
+  .card .big-stars { font-size: 30px; letter-spacing: 4px; margin: 6px 0; }
+  .card .big-stars .on { color: #E8A93D; }
+  .card .big-stars .off { color: #D8CDB8; }
+  .card .moves { font-size: 14px; margin-bottom: 14px; }
+  .card .card-btns { display: flex; flex-direction: column; gap: 8px; }
+  .card .card-btns button {
+    height: 44px; border-radius: 10px; border: 1px solid #E9DEC7;
+    background: #FBF3E4; color: #3B3129; font-size: 15px; font-weight: 700; cursor: pointer;
+  }
+  .card .card-btns button.primary { background: #3B3129; color: #FFFDF7; border-color: #3B3129; }
+  .card .card-btns button:active { opacity: 0.85; }
+
+  /* ステージ選択 */
+  .stage-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 10px 0; }
+  .stage-grid button {
+    height: 52px; border-radius: 10px; border: 1px solid #E9DEC7; background: #FBF3E4;
+    color: #3B3129; font-size: 13px; font-weight: 700; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  }
+  .stage-grid button .st { font-size: 10px; color: #E8A93D; letter-spacing: 1px; min-height: 12px; }
+  .stage-grid button.current { background: #3B3129; color: #FFFDF7; }
+  .stage-grid button.current .st { color: #E8A93D; }
+
+  /* 凡例一覧：色＋柄＋シンボル＋名前の6行 */
+  .legend-rows { text-align: left; margin: 6px 0 12px; }
+  .legend-row {
+    display: flex; align-items: center; gap: 10px; padding: 7px 4px;
+    border-bottom: 1px solid #F3EAD8; font-size: 14px;
+  }
+  .legend-row:last-child { border-bottom: none; }
+  .legend-chip { width: 26px; height: 26px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgba(59,49,41,0.15); }
+  .legend-row .sym { width: 20px; text-align: center; font-size: 15px; }
+  .legend-row .pat-name { margin-left: auto; font-size: 12px; color: #7C6E5D; }
+  .close-x {
+    position: absolute; top: 8px; right: 10px; width: 28px; height: 28px;
+    border-radius: 50%; border: 1px solid #E9DEC7; background: #FFFDF7;
+    font-size: 15px; color: #3B3129; cursor: pointer; line-height: 1;
+  }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="title">
+      <span class="logo">いろまる</span>
+      <button class="lv" id="lvLabel" type="button">Lv.1</button>
+    </div>
+    <div class="head-right">
+      <span id="moveLabel">手数 0</span>
+      <span class="stars" id="starPreview" aria-label="スター予想"></span>
+    </div>
+  </header>
+
+  <div class="hud">
+    <div class="chip" id="chipNow"></div>
+    <div class="chip" id="chipGoal"></div>
+  </div>
+
+  <div class="board-wrap" id="boardWrap">
+    <div class="board" id="board"></div>
+
+    <!-- まる -->
+    <div class="maru" id="maru">
+      <div class="maru-color" id="maruColorA"></div>
+      <div class="maru-color" id="maruColorB"></div>
+      <div class="maru-pattern" id="maruPattern"></div>
+      <div class="face">
+        <span class="eye l"></span><span class="eye r"></span><span class="mouth"></span>
+      </div>
+      <div class="badge" id="maruBadge">●</div>
+    </div>
+
+    <!-- クリアカード -->
+    <div class="overlay" id="clearOverlay" hidden>
+      <div class="card">
+        <h2 id="clearTitle">クリア！</h2>
+        <div class="sub" id="clearSub"></div>
+        <div class="big-stars" id="clearStars"></div>
+        <div class="moves" id="clearMoves"></div>
+        <div class="card-btns">
+          <button type="button" class="primary" id="nextBtn">つぎへ</button>
+          <button type="button" id="retryBtn">もう一度</button>
+          <button type="button" id="clearStageBtn">ステージ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ステージ選択 -->
+    <div class="overlay" id="stageOverlay" hidden>
+      <div class="card" style="width:300px;">
+        <h2>ステージ</h2>
+        <div class="sub">あそぶステージをえらんでね</div>
+        <div class="stage-grid" id="stageGrid"></div>
+        <div class="card-btns"><button type="button" id="stageCloseBtn">とじる</button></div>
+      </div>
+    </div>
+
+    <!-- 凡例一覧 -->
+    <div class="overlay" id="legendOverlay" hidden>
+      <div class="card" style="width:300px; position:relative;">
+        <button type="button" class="close-x" id="legendCloseBtn" aria-label="とじる">×</button>
+        <h2>いろの凡例</h2>
+        <div class="legend-rows" id="legendRows"></div>
+        <div class="card-btns"><button type="button" id="legendCloseBtn2">とじる</button></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="legend-bar" id="legendBar" type="button" aria-label="いろの凡例をひらく"></button>
+
+  <div class="btn-row">
+    <button type="button" id="undoBtn">もどる</button>
+    <button type="button" id="restartBtn">はじめから</button>
+  </div>
+  <p class="hint">スワイプで移動するよ（パソコンでは矢印キーも使えるよ）</p>
+</div>
+
+<script>
+'use strict';
+/* ============ 仕様（ボードの仕様書より） ============
+   ・390px基準、スマホのタップ／スワイプのみ。外部アセット・通信なし。
+   ・まる：桃色の球。目（点）と小さな口だけ。手足・耳・胴体・表情変化なし。
+     色相が変わっても明暗の差は同じ（ハイライト／中間／影の3色）。
+   ・6色相、±60°回転：25°ピーチ●／85°ライム▲／145°グリーン■／
+     205°スカイ◆／265°パープル＋／325°ピンク×。
+   ・1マス移動＝1手。壁にぶつかる・盤外は無効で数えない。
+   ・フィルター通過で色相が＋60°（↻）／－60°（↺）回転。
+   ・色の壁は色相が一致する時だけ通過可。一致しない時は不透明で通行不可。
+   ・ゴールは色相が一致して入るとクリア。一致しない時は上に立てる・通り抜けられる。
+   ・もどる：直前の1手（フィルターによる色変化も含む）を戻す。
+   ・星：パー以下★★★、パー＋3以下★★、それ以外★。
+   ======================================================= */
+
+// ---- 色相データ（仕様書どおり） ----
+var HUES = [
+  { h: 25,  name: 'ピーチ',   symbol: '●', pattern: '',            patName: '無地'   },
+  { h: 85,  name: 'ライム',   symbol: '▲', pattern: 'pat-dots',    patName: 'ドット' },
+  { h: 145, name: 'グリーン', symbol: '■', pattern: 'pat-hstripes', patName: 'よこ縞' },
+  { h: 205, name: 'スカイ',   symbol: '◆', pattern: 'pat-vstripes', patName: 'たて縞' },
+  { h: 265, name: 'パープル', symbol: '＋', pattern: 'pat-diag',    patName: 'ななめ縞' },
+  { h: 325, name: 'ピンク',   symbol: '×', pattern: 'pat-grid',    patName: '格子'   },
+];
+function hueMid(i)    { return 'hsl(' + HUES[i].h + ',90%,68%)'; }
+function hueLight(i)  { return 'hsl(' + HUES[i].h + ',95%,88%)'; }
+function hueShadow(i) { return 'hsl(' + HUES[i].h + ',85%,52%)'; }
+function huePale(i)   { return 'hsl(' + HUES[i].h + ',80%,90%)'; }
+// まるの球のグラデーション（ハイライト→中間→影。色相だけが回る）
+function maruGradient(i) {
+  return 'radial-gradient(circle at 35% 30%, ' + hueLight(i) + ' 0%, ' + hueMid(i) + ' 48%, ' + hueShadow(i) + ' 100%)';
+}
+
+// ---- ステージ定義 ----
+// 凡例：'.' 空き '#' 普通の壁 'S' スタート 'G' ゴール
+//       'A' フィルター＋60° 'B' フィルター－60° '0'〜'5' 色の壁（色相番号）
+// par は BFS ソルバーで求めた最短手数（検証ノート参照）。
+var STAGES = [
+  { lv: 1,  name: 'フィルター入門',     startHue: 0, goalHue: 1, par: 6, grid: [
+    '....G',
+    '...#.',
+    'SA...',
+    '.....',
+    '.....',
+  ]},
+  { lv: 2,  name: '色の壁入門',         startHue: 0, goalHue: 0, par: 8, grid: [
+    '....G',
+    '####.',
+    '..0..',
+    '.###.',
+    'S...#',
+  ]},
+  { lv: 3,  name: 'ふたつのフィルター', startHue: 0, goalHue: 0, par: 10, grid: [
+    '....G',
+    '####.',
+    '.A...',
+    '..B..',
+    'S.###',
+  ]},
+  { lv: 4,  name: '迂回ルート',         startHue: 0, goalHue: 1, par: 9, grid: [
+    '.....G',
+    '####..',
+    '..1...',
+    'A###..',
+    'S.....',
+    '......',
+  ]},
+  { lv: 5,  name: '連続フィルター',     startHue: 0, goalHue: 2, par: 11, grid: [
+    'G#....',
+    '.#....',
+    '.#....',
+    '.#....',
+    '.#A.A.',
+    '....S.',
+  ]},
+  { lv: 6,  name: '往復と行きすぎ注意', startHue: 0, goalHue: 1, par: 10, grid: [
+    '.....G',
+    '.##.##',
+    '..A.A.',
+    '.##.##',
+    '......',
+    'S.....',
+  ]},
+  { lv: 7,  name: '迷路・色の壁',       startHue: 0, goalHue: 3, par: 15, grid: [
+    'G.....',
+    '.####.',
+    '.A2.A.',
+    '#####.',
+    '.A.1..',
+    'S.....',
+  ]},
+  { lv: 8,  name: '最短手を考えよう',   startHue: 0, goalHue: 1, par: 12, grid: [
+    '.....G',
+    '.####.',
+    '.AA...',
+    '.####.',
+    '......',
+    'S.....',
+  ]},
+  { lv: 9,  name: '応用迷路',           startHue: 0, goalHue: 2, par: 15, grid: [
+    'G.....',
+    '.#####',
+    '...2A.',
+    '#####.',
+    '.A.1..',
+    'S..B..',
+  ]},
+  { lv: 10, name: 'フィナーレ',         startHue: 0, goalHue: 5, par: 15, grid: [
+    'G.....',
+    '.#####',
+    '...5B.',
+    '#####.',
+    '..1B..',
+    'S.A#..',
+  ]},
+];
+
+// ---- 状態 ----
+var BOARD_PX = 358, GAP = 4;
+var stageIndex = 0;
+var pos = { r: 0, c: 0 };   // まるの位置
+var hue = 0;                // まるの色相番号 0〜5
+var history = [];           // 1手ごとの直前状態 {r,c,hue}（もどる用）
+var cleared = false;        // クリアカード表示中
+var moving = false;         // スライド中は入力を止める
+var hueAnimId = 0;          // 色変化クロスフェードの世代（古いタイマーを無効化する）
+var starsEarned = {};       // lv -> 星数（保存あり）
+
+try {
+  var saved = JSON.parse(localStorage.getItem('iro-maru-stars-v1') || '{}');
+  if (saved && typeof saved === 'object') starsEarned = saved;
+} catch (e) { starsEarned = {}; }
+function saveStars() {
+  try { localStorage.setItem('iro-maru-stars-v1', JSON.stringify(starsEarned)); } catch (e) {}
+}
+
+// ---- 要素 ----
+var boardEl = document.getElementById('board');
+var maruEl = document.getElementById('maru');
+var colorA = document.getElementById('maruColorA');
+var colorB = document.getElementById('maruColorB');
+var patternEl = document.getElementById('maruPattern');
+var badgeEl = document.getElementById('maruBadge');
+var lvLabel = document.getElementById('lvLabel');
+var moveLabel = document.getElementById('moveLabel');
+var starPreview = document.getElementById('starPreview');
+var chipNow = document.getElementById('chipNow');
+var chipGoal = document.getElementById('chipGoal');
+var undoBtn = document.getElementById('undoBtn');
+var restartBtn = document.getElementById('restartBtn');
+var clearOverlay = document.getElementById('clearOverlay');
+var stageOverlay = document.getElementById('stageOverlay');
+var legendOverlay = document.getElementById('legendOverlay');
+
+// ---- 盤面の寸法 ----
+function stageSize() { return STAGES[stageIndex].grid.length; } // 5 or 6
+function cellSize() { var n = stageSize(); return (BOARD_PX - GAP * (n - 1)) / n; }
+function maruSize() { return cellSize() * 0.8; }
+function cellXY(r, c) {
+  var cs = cellSize(), ms = maruSize(), off = (cs - ms) / 2;
+  return { x: c * (cs + GAP) + off, y: r * (cs + GAP) + off };
+}
+
+// ---- 星 ----
+function starsFor(moves, par) {
+  if (moves <= par) return 3;
+  if (moves <= par + 3) return 2;
+  return 1;
+}
+function starsHtml(n) {
+  var s = '';
+  for (var i = 1; i <= 3; i++) s += '<span class="' + (i <= n ? 'on' : 'off') + '">★</span>';
+  return s;
+}
+
+// ---- 盤面の描画 ----
+function renderBoard() {
+  var st = STAGES[stageIndex];
+  var n = st.grid.length;
+  boardEl.style.gridTemplateColumns = 'repeat(' + n + ', 1fr)';
+  boardEl.innerHTML = '';
+  for (var r = 0; r < n; r++) {
+    for (var c = 0; c < n; c++) {
+      var ch = st.grid[r].charAt(c);
+      var cell = document.createElement('div');
+      cell.className = 'cell';
+      cell.dataset.r = r; cell.dataset.c = c;
+      if (ch === '#') {
+        cell.classList.add('wall');
+      } else if (ch === 'S') {
+        cell.classList.add('start');
+      } else if (ch === 'G') {
+        cell.classList.add('goal');
+        cell.style.backgroundColor = huePale(st.goalHue);
+        cell.style.boxShadow = 'inset 0 0 0 4px ' + hueShadow(st.goalHue);
+        var gs = document.createElement('span');
+        gs.className = 'g-sym';
+        gs.textContent = HUES[st.goalHue].symbol;
+        gs.style.color = hueShadow(st.goalHue);
+        cell.appendChild(gs);
+      } else if (ch === 'A' || ch === 'B') {
+        cell.classList.add('filter');
+        var arrow = document.createElement('div');
+        arrow.className = 'f-arrow';
+        arrow.textContent = (ch === 'A') ? '↻' : '↺';
+        var txt = document.createElement('div');
+        txt.className = 'f-text';
+        txt.textContent = (ch === 'A') ? '＋60°' : '－60°';
+        cell.appendChild(arrow); cell.appendChild(txt);
+      } else if (ch >= '0' && ch <= '5') {
+        var wi = parseInt(ch, 10);
+        cell.classList.add('huewall');
+        cell.style.backgroundColor = hueMid(wi);
+        if (HUES[wi].pattern) cell.classList.add(HUES[wi].pattern);
+        var ws = document.createElement('span');
+        ws.className = 'w-sym';
+        ws.textContent = HUES[wi].symbol;
+        cell.appendChild(ws);
+        cell.dataset.wallHue = wi;
+      }
+      boardEl.appendChild(cell);
+    }
+  }
+  updateWallOpacity();
+}
+
+// 色の壁：まるの色相と一致する時だけ不透明度25%（柄とシンボルは見えたまま）
+function updateWallOpacity() {
+  var walls = boardEl.querySelectorAll('.huewall');
+  for (var i = 0; i < walls.length; i++) {
+    var w = walls[i];
+    if (parseInt(w.dataset.wallHue, 10) === hue) w.classList.add('open');
+    else w.classList.remove('open');
+  }
+}
+
+// ---- まるの描画 ----
+function renderMaru(animateHue) {
+  var p = cellXY(pos.r, pos.c);
+  var ms = maruSize();
+  maruEl.style.width = ms + 'px';
+  maruEl.style.height = ms + 'px';
+  maruEl.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)';
+  badgeEl.textContent = HUES[hue].symbol;
+  patternEl.className = 'maru-pattern' + (HUES[hue].pattern ? ' ' + HUES[hue].pattern : '');
+  if (animateHue) {
+    // 色変化は約200msのクロスフェード（急に切り替わらない）
+    // 世代つきタイマー：直後に undo / はじめから が来ても古い色に戻らない
+    var myId = ++hueAnimId;
+    colorB.style.background = maruGradient(hue);
+    colorB.style.transition = 'opacity 200ms';
+    colorB.style.opacity = '1';
+    setTimeout(function () {
+      if (myId !== hueAnimId) return;
+      colorA.style.background = maruGradient(hue);
+      colorB.style.transition = 'none';
+      colorB.style.opacity = '0';
+    }, 210);
+  } else {
+    hueAnimId++;
+    colorA.style.background = maruGradient(hue);
+    colorB.style.background = maruGradient(hue);
+    colorB.style.transition = 'none';
+    colorB.style.opacity = '0';
+  }
+  updateWallOpacity();
+}
+
+// ---- HUD ----
+function updateHUD() {
+  var st = STAGES[stageIndex];
+  lvLabel.textContent = 'Lv.' + st.lv;
+  moveLabel.textContent = '手数 ' + history.length;
+  starPreview.innerHTML = starsHtml(starsFor(history.length, st.par));
+  chipNow.innerHTML = 'いま：<b>' + HUES[hue].name + '</b> <span class="sym" style="color:' + hueShadow(hue) + '">' + HUES[hue].symbol + '</span>';
+  chipGoal.innerHTML = 'ゴール：<b>' + HUES[st.goalHue].name + '</b> <span class="sym" style="color:' + hueShadow(st.goalHue) + '">' + HUES[st.goalHue].symbol + '</span>';
+  undoBtn.disabled = history.length === 0 || cleared;
+}
+
+// ---- ステージ読み込み ----
+function findStart() {
+  var st = STAGES[stageIndex];
+  for (var r = 0; r < st.grid.length; r++)
+    for (var c = 0; c < st.grid[r].length; c++)
+      if (st.grid[r].charAt(c) === 'S') return { r: r, c: c };
+  return { r: 0, c: 0 };
+}
+function loadStage(i) {
+  stageIndex = i;
+  var st = STAGES[i];
+  pos = findStart();
+  hue = st.startHue;
+  history = [];
+  cleared = false;
+  moving = false;
+  clearOverlay.hidden = true;
+  stageOverlay.hidden = true;
+  legendOverlay.hidden = true;
+  renderBoard();
+  renderMaru(false);
+  updateHUD();
+}
+
+// ---- 移動 ----
+function cellAt(r, c) {
+  var st = STAGES[stageIndex];
+  if (r < 0 || r >= st.grid.length || c < 0 || c >= st.grid.length) return null;
+  return st.grid[r].charAt(c);
+}
+// 1手の移動。壁・盤外は無効で数えない。
+function tryMove(dr, dc) {
+  if (cleared || moving) return;
+  if (!stageOverlay.hidden || !legendOverlay.hidden) return;
+  var nr = pos.r + dr, nc = pos.c + dc;
+  var ch = cellAt(nr, nc);
+  if (ch === null) return;                    // 盤外
+  if (ch === '#') return;                     // 普通の壁は通れない
+  if (ch >= '0' && ch <= '5' && parseInt(ch, 10) !== hue) return; // 色の壁は色が合う時だけ
+  // 有効な1手
+  history.push({ r: pos.r, c: pos.c, hue: hue });
+  pos = { r: nr, c: nc };
+  var hueChanged = false;
+  if (ch === 'A') { hue = (hue + 1) % 6; hueChanged = true; }
+  if (ch === 'B') { hue = (hue + 5) % 6; hueChanged = true; }
+  moving = true;
+  renderMaru(hueChanged);
+  updateHUD();
+  setTimeout(function () {
+    moving = false;
+    // ゴール判定：色相が一致してゴールに入った時だけクリア
+    var st = STAGES[stageIndex];
+    if (cellAt(pos.r, pos.c) === 'G' && hue === st.goalHue) showClear();
+  }, 130); // まるのスライド約120msのあと
+}
+
+// ---- クリア ----
+function showClear() {
+  cleared = true;
+  var st = STAGES[stageIndex];
+  var moves = history.length;
+  var stars = starsFor(moves, st.par);
+  if (!starsEarned[st.lv] || starsEarned[st.lv] < stars) {
+    starsEarned[st.lv] = stars;
+    saveStars();
+  }
+  var last = stageIndex === STAGES.length - 1;
+  document.getElementById('clearTitle').textContent = last ? '全クリ！' : 'クリア！';
+  document.getElementById('clearSub').textContent = 'Lv.' + st.lv + ' ' + st.name;
+  document.getElementById('clearStars').innerHTML = starsHtml(stars);
+  document.getElementById('clearMoves').textContent = '手数 ' + moves + '（パー ' + st.par + '）';
+  document.getElementById('nextBtn').textContent = last ? 'Lv.1へ' : 'つぎへ';
+  clearOverlay.hidden = false;
+  updateHUD();
+}
+
+// ---- もどる・はじめから ----
+function undo() {
+  if (cleared || moving || history.length === 0) return;
+  var prev = history.pop();
+  pos = { r: prev.r, c: prev.c };
+  hue = prev.hue;
+  renderMaru(true);
+  updateHUD();
+}
+function restart() {
+  if (cleared || moving) return;
+  var st = STAGES[stageIndex];
+  pos = findStart();
+  hue = st.startHue;
+  history = [];
+  renderMaru(true);
+  updateHUD();
+}
+
+// ---- スワイプ（ポインターイベント：タッチ＋マウス） ----
+var swipeStart = null;
+boardEl.addEventListener('pointerdown', function (e) {
+  swipeStart = { x: e.clientX, y: e.clientY };
+});
+boardEl.addEventListener('pointerup', function (e) {
+  if (!swipeStart) return;
+  var dx = e.clientX - swipeStart.x, dy = e.clientY - swipeStart.y;
+  swipeStart = null;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return; // タップは移動しない
+  if (Math.abs(dx) > Math.abs(dy)) tryMove(0, dx > 0 ? 1 : -1);
+  else tryMove(dy > 0 ? 1 : -1, 0);
+});
+boardEl.addEventListener('pointercancel', function () { swipeStart = null; });
+
+// キーボードの矢印キー（画面には出さない。デスクトップでのテスト用）
+window.addEventListener('keydown', function (e) {
+  if (e.key === 'ArrowUp') { tryMove(-1, 0); e.preventDefault(); }
+  else if (e.key === 'ArrowDown') { tryMove(1, 0); e.preventDefault(); }
+  else if (e.key === 'ArrowLeft') { tryMove(0, -1); e.preventDefault(); }
+  else if (e.key === 'ArrowRight') { tryMove(0, 1); e.preventDefault(); }
+});
+
+// ---- ボタン ----
+undoBtn.addEventListener('click', undo);
+restartBtn.addEventListener('click', restart);
+document.getElementById('nextBtn').addEventListener('click', function () {
+  var next = (stageIndex + 1) % STAGES.length;
+  loadStage(next);
+});
+document.getElementById('retryBtn').addEventListener('click', function () { loadStage(stageIndex); });
+document.getElementById('clearStageBtn').addEventListener('click', openStageSelect);
+
+// ---- ステージ選択 ----
+function openStageSelect() {
+  var grid = document.getElementById('stageGrid');
+  grid.innerHTML = '';
+  STAGES.forEach(function (st, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    if (i === stageIndex) b.classList.add('current');
+    var earned = starsEarned[st.lv] || 0;
+    var stHtml = '';
+    for (var k = 1; k <= 3; k++) stHtml += (k <= earned) ? '★' : '☆';
+    b.innerHTML = '<span>Lv.' + st.lv + '</span><span class="st">' + stHtml + '</span>';
+    b.title = st.name;
+    b.addEventListener('click', function () { loadStage(i); });
+    grid.appendChild(b);
+  });
+  legendOverlay.hidden = true;
+  clearOverlay.hidden = true;
+  stageOverlay.hidden = false;
+}
+lvLabel.addEventListener('click', openStageSelect);
+document.getElementById('stageCloseBtn').addEventListener('click', function () {
+  stageOverlay.hidden = true;
+});
+
+// ---- 凡例 ----
+var legendBar = document.getElementById('legendBar');
+legendBar.innerHTML = HUES.map(function (hh, i) {
+  return '<span style="color:' + hueShadow(i) + '">' + hh.symbol + '</span>';
+}).join('');
+function buildLegendRows() {
+  var rows = document.getElementById('legendRows');
+  rows.innerHTML = '';
+  HUES.forEach(function (hh, i) {
+    var row = document.createElement('div');
+    row.className = 'legend-row';
+    var chip = document.createElement('span');
+    chip.className = 'legend-chip' + (hh.pattern ? ' ' + hh.pattern : '');
+    chip.style.backgroundColor = hueMid(i);
+    var sym = document.createElement('span');
+    sym.className = 'sym';
+    sym.textContent = hh.symbol;
+    var nm = document.createElement('span');
+    nm.textContent = hh.name;
+    var pat = document.createElement('span');
+    pat.className = 'pat-name';
+    pat.textContent = hh.patName;
+    row.appendChild(chip); row.appendChild(sym); row.appendChild(nm); row.appendChild(pat);
+    rows.appendChild(row);
+  });
+}
+function openLegend() {
+  buildLegendRows();
+  stageOverlay.hidden = true;
+  legendOverlay.hidden = false;
+}
+function closeLegend() { legendOverlay.hidden = true; }
+legendBar.addEventListener('click', function () {
+  if (legendOverlay.hidden) openLegend(); else closeLegend();
+});
+document.getElementById('legendCloseBtn').addEventListener('click', closeLegend);
+document.getElementById('legendCloseBtn2').addEventListener('click', closeLegend);
+
+// ---- 開始 ----
+loadStage(0);
+</script>
+</body>
+</html>
