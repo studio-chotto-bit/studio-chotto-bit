@@ -1,6 +1,7 @@
 name: iro-maru-check
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'products/2-3-games/02-muse-puzzle/**'
