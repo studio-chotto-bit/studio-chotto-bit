@@ -369,7 +369,7 @@ var BOARD_PX = 358, GAP = 4;
 var stageIndex = 0;
 var pos = { r: 0, c: 0 };   // まるの位置
 var hue = 0;                // まるの色相番号 0〜5
-var history = [];           // 1手ごとの直前状態 {r,c,hue}（もどる用）
+var moveHistory = [];           // 1手ごとの直前状態 {r,c,hue}（もどる用）
 var cleared = false;        // クリアカード表示中
 var moving = false;         // スライド中は入力を止める
 var hueAnimId = 0;          // 色変化クロスフェードの世代（古いタイマーを無効化する）
@@ -519,11 +519,11 @@ function renderMaru(animateHue) {
 function updateHUD() {
   var st = STAGES[stageIndex];
   lvLabel.textContent = 'Lv.' + st.lv;
-  moveLabel.textContent = '手数 ' + history.length;
-  starPreview.innerHTML = starsHtml(starsFor(history.length, st.par));
+  moveLabel.textContent = '手数 ' + moveHistory.length;
+  starPreview.innerHTML = starsHtml(starsFor(moveHistory.length, st.par));
   chipNow.innerHTML = 'いま：<b>' + HUES[hue].name + '</b> <span class="sym" style="color:' + hueShadow(hue) + '">' + HUES[hue].symbol + '</span>';
   chipGoal.innerHTML = 'ゴール：<b>' + HUES[st.goalHue].name + '</b> <span class="sym" style="color:' + hueShadow(st.goalHue) + '">' + HUES[st.goalHue].symbol + '</span>';
-  undoBtn.disabled = history.length === 0 || cleared;
+  undoBtn.disabled = moveHistory.length === 0 || cleared;
 }
 
 // ---- ステージ読み込み ----
@@ -539,7 +539,7 @@ function loadStage(i) {
   var st = STAGES[i];
   pos = findStart();
   hue = st.startHue;
-  history = [];
+  moveHistory = [];
   cleared = false;
   moving = false;
   clearOverlay.hidden = true;
@@ -566,7 +566,7 @@ function tryMove(dr, dc) {
   if (ch === '#') return;                     // 普通の壁は通れない
   if (ch >= '0' && ch <= '5' && parseInt(ch, 10) !== hue) return; // 色の壁は色が合う時だけ
   // 有効な1手
-  history.push({ r: pos.r, c: pos.c, hue: hue });
+  moveHistory.push({ r: pos.r, c: pos.c, hue: hue });
   pos = { r: nr, c: nc };
   var hueChanged = false;
   if (ch === 'A') { hue = (hue + 1) % 6; hueChanged = true; }
@@ -586,7 +586,7 @@ function tryMove(dr, dc) {
 function showClear() {
   cleared = true;
   var st = STAGES[stageIndex];
-  var moves = history.length;
+  var moves = moveHistory.length;
   var stars = starsFor(moves, st.par);
   if (!starsEarned[st.lv] || starsEarned[st.lv] < stars) {
     starsEarned[st.lv] = stars;
@@ -604,8 +604,8 @@ function showClear() {
 
 // ---- もどる・はじめから ----
 function undo() {
-  if (cleared || moving || history.length === 0) return;
-  var prev = history.pop();
+  if (cleared || moving || moveHistory.length === 0) return;
+  var prev = moveHistory.pop();
   pos = { r: prev.r, c: prev.c };
   hue = prev.hue;
   renderMaru(true);
@@ -616,7 +616,7 @@ function restart() {
   var st = STAGES[stageIndex];
   pos = findStart();
   hue = st.startHue;
-  history = [];
+  moveHistory = [];
   renderMaru(true);
   updateHUD();
 }
