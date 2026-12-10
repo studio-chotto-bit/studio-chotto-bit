@@ -43,23 +43,59 @@
   /* 盤面 358×358 */
   .board-wrap { position: relative; width: 358px; height: 358px; margin: 0 auto; }
   .board {
-    width: 358px; height: 358px; background: #E9DEC7; border-radius: 8px;
+    width: 358px; height: 358px; border-radius: 14px;
+    background: linear-gradient(145deg, #EFE3CB, #E4D5B8);
+    box-shadow: inset 0 2px 6px rgba(122,102,74,0.25), 0 3px 10px rgba(122,102,74,0.18);
     display: grid; gap: 4px; overflow: hidden;
     touch-action: none;
   }
-  .cell { background: #FFFDF7; position: relative; display: flex; align-items: center; justify-content: center; }
-  .cell.wall { background: #8A7A68; }
-  .cell.start { outline: 2px dotted #7C6E5D; outline-offset: -5px; }
-  /* フィルター：タイル #F3EAD8、矢印＋文字 #3B3129 */
-  .cell.filter { background: #F3EAD8; flex-direction: column; line-height: 1.1; }
-  .filter .f-arrow { font-size: 19px; color: #3B3129; }
-  .filter .f-text { font-size: 11px; color: #3B3129; font-weight: 700; }
-  /* ゴール：淡い色＋4ptリング＋大きなシンボル */
-  .cell.goal .g-sym { font-size: 26px; line-height: 1; }
+  /* 各マスは角丸タイル：柔らかい影と上辺のハイライトで質感を出す */
+  .cell {
+    background: linear-gradient(160deg, #FFFDF7, #FBF0DC);
+    border-radius: 10px; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -3px 0 rgba(160,134,96,0.14),
+      0 1px 2px rgba(122,102,74,0.18);
+  }
+  .cell.wall {
+    background-color: #8A7A68;
+    background-image: radial-gradient(rgba(255,253,247,0.16) 1.2px, transparent 1.6px),
+      linear-gradient(160deg, #9A8872, #7C6B58);
+    background-size: 10px 10px, 100% 100%;
+    box-shadow: inset 0 2px 0 rgba(255,253,247,0.28), inset 0 -4px 0 rgba(59,49,41,0.22),
+      0 1px 2px rgba(122,102,74,0.25);
+  }
+  .cell.start::after {
+    content: ''; position: absolute; inset: 5px; border-radius: 8px;
+    border: 2px dashed rgba(124,110,93,0.75); pointer-events: none;
+  }
+  /* フィルター：淡いパステルのタイル＋白い円バッジに大きな回転矢印。
+     タイルと矢印の色は「踏んだあとの色相」に合わせて JS が更新する */
+  .cell.filter { background: #F3EAD8; flex-direction: column; gap: 2px; line-height: 1.1;
+    transition: background-color 200ms; }
+  .filter .f-badge {
+    width: 34px; height: 34px; border-radius: 50%; background: #FFFDF7;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 5px rgba(122,102,74,0.28), inset 0 -2px 0 rgba(160,134,96,0.18);
+  }
+  .filter .f-arrow { font-size: 25px; font-weight: 700; color: #3B3129; line-height: 1; transition: color 200ms; }
+  .filter .f-text { font-size: 10px; color: #3B3129; font-weight: 700; letter-spacing: 0.5px;
+    background: rgba(255,253,247,0.75); border-radius: 7px; padding: 0 5px; }
+  /* ゴール：淡い色＋リング（JSで発光つき）＋大きなシンボル */
+  .cell.goal .g-sym { font-size: 26px; line-height: 1;
+    text-shadow: 0 0 6px rgba(255,255,255,0.95), 0 1px 2px rgba(59,49,41,0.25);
+    animation: goalPulse 1.8s ease-in-out infinite; }
+  @keyframes goalPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+  @media (prefers-reduced-motion: reduce) { .cell.goal .g-sym { animation: none; } }
   /* 色の壁：色＋柄＋シンボル。色が合うと不透明度25% */
-  .cell.huewall { transition: opacity 200ms; }
+  .cell.huewall { transition: opacity 200ms;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), inset 0 0 0 2px rgba(255,255,255,0.35),
+      inset 0 -4px 0 rgba(59,49,41,0.16), 0 1px 2px rgba(122,102,74,0.22); }
   .cell.huewall.open { opacity: 0.25; }
-  .cell.huewall .w-sym { font-size: 20px; color: #3B3129; line-height: 1; text-shadow: 0 0 3px rgba(255,255,255,0.7); }
+  .cell.huewall .w-sym { font-size: 17px; color: #3B3129; line-height: 1;
+    width: 27px; height: 27px; border-radius: 50%; background: rgba(255,253,247,0.88);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 1px 3px rgba(59,49,41,0.28); }
 
   /* 柄（色の壁・まる共通） */
   .pat-dots     { background-image: radial-gradient(rgba(59,49,41,0.28) 1.3px, transparent 1.5px); background-size: 9px 9px; }
@@ -86,9 +122,10 @@
   }
   .eye.l { left: 29.65%; } .eye.r { left: 63.75%; top: 43.05%; }
   .mouth {
-    /* 楕円の下半分の弧が y58.2〜62.0% になるよう top/height を設定 */
-    position: absolute; top: 54.4%; left: 43.6%; width: 13.4%; height: 7.6%;
-    border: 2px solid transparent; border-bottom-color: #3B3129; border-radius: 50%;
+    /* SVGの笑顔の曲線。線の中心が外接 x43.6〜57.0% / y58.2〜62.0% に
+       収まるよう、線幅ぶん広げた箱（left42.6%・top57.2%・15.4%×5.8%）に描く */
+    position: absolute; top: 57.2%; left: 42.6%; width: 15.4%; height: 5.8%;
+    overflow: visible; pointer-events: none;
   }
   /* シンボルバッジ：白い円16pt、まるの下部に重なる。顔にはかからない */
   .badge {
@@ -200,7 +237,7 @@
       <div class="maru-color" id="maruColorB"></div>
       <div class="maru-pattern" id="maruPattern"></div>
       <div class="face">
-        <span class="eye l"></span><span class="eye r"></span><span class="mouth"></span>
+        <span class="eye l"></span><span class="eye r"></span><svg class="mouth" viewBox="0 0 154 58" aria-hidden="true"><path d="M14 14 Q77 74 140 14" fill="none" stroke="#3B3129" stroke-width="40" stroke-linecap="round"/></svg>
       </div>
       <div class="badge" id="maruBadge">●</div>
     </div>
@@ -445,7 +482,8 @@ function renderBoard() {
       } else if (ch === 'G') {
         cell.classList.add('goal');
         cell.style.backgroundColor = huePale(st.goalHue);
-        cell.style.boxShadow = 'inset 0 0 0 4px ' + hueShadow(st.goalHue);
+        cell.style.boxShadow = 'inset 0 0 0 4px ' + hueShadow(st.goalHue) +
+          ', inset 0 0 16px ' + hueLight(st.goalHue) + ', 0 0 9px ' + hueMid(st.goalHue);
         var gs = document.createElement('span');
         gs.className = 'g-sym';
         gs.textContent = HUES[st.goalHue].symbol;
@@ -453,13 +491,17 @@ function renderBoard() {
         cell.appendChild(gs);
       } else if (ch === 'A' || ch === 'B') {
         cell.classList.add('filter');
+        cell.dataset.dir = (ch === 'A') ? '1' : '-1';
+        var badge = document.createElement('div');
+        badge.className = 'f-badge';
         var arrow = document.createElement('div');
         arrow.className = 'f-arrow';
         arrow.textContent = (ch === 'A') ? '↻' : '↺';
+        badge.appendChild(arrow);
         var txt = document.createElement('div');
         txt.className = 'f-text';
         txt.textContent = (ch === 'A') ? '＋60°' : '－60°';
-        cell.appendChild(arrow); cell.appendChild(txt);
+        cell.appendChild(badge); cell.appendChild(txt);
       } else if (ch >= '0' && ch <= '5') {
         var wi = parseInt(ch, 10);
         cell.classList.add('huewall');
@@ -479,6 +521,13 @@ function renderBoard() {
 
 // 色の壁：まるの色相と一致する時だけ不透明度25%（柄とシンボルは見えたまま）
 function updateWallOpacity() {
+  // フィルターは「踏んだあとの色相」のパステル＋矢印色で予感できるようにする
+  var filters = boardEl.querySelectorAll('.filter');
+  for (var f = 0; f < filters.length; f++) {
+    var next = (hue + parseInt(filters[f].dataset.dir, 10) + 6) % 6;
+    filters[f].style.backgroundColor = huePale(next);
+    filters[f].querySelector('.f-arrow').style.color = hueShadow(next);
+  }
   var walls = boardEl.querySelectorAll('.huewall');
   for (var i = 0; i < walls.length; i++) {
     var w = walls[i];
