@@ -77,13 +77,17 @@
   #maruColorB { opacity: 0; }
   .maru-pattern { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; }
   .face { position: absolute; inset: 0; }
+  /* 顔の比率は正本 maru-normal.png 実測（球の直径=100%）：
+     左目 中心(33.3%,46.8%)・右目 中心(67.4%,46.7%)・直径7.3%、
+     口の弧 外接 x43.6〜57.0% / y58.2〜62.0% */
   .eye {
-    position: absolute; top: 34%; width: 10%; height: 10%;
+    position: absolute; top: 43.15%; width: 7.3%; height: 7.3%;
     background: #3B3129; border-radius: 50%;
   }
-  .eye.l { left: 29%; } .eye.r { right: 29%; }
+  .eye.l { left: 29.65%; } .eye.r { left: 63.75%; top: 43.05%; }
   .mouth {
-    position: absolute; top: 55%; left: 41%; width: 18%; height: 9%;
+    /* 楕円の下半分の弧が y58.2〜62.0% になるよう top/height を設定 */
+    position: absolute; top: 54.4%; left: 43.6%; width: 13.4%; height: 7.6%;
     border: 2px solid transparent; border-bottom-color: #3B3129; border-radius: 50%;
   }
   /* シンボルバッジ：白い円16pt、まるの下部に重なる。顔にはかからない */
@@ -243,13 +247,13 @@
     <button type="button" id="undoBtn">もどる</button>
     <button type="button" id="restartBtn">はじめから</button>
   </div>
-  <p class="hint">スワイプで移動するよ（パソコンでは矢印キーも使えるよ）</p>
+  <p class="hint">ドラッグ／スワイプで移動するよ（パソコンでは矢印キーも使えるよ）</p>
 </div>
 
 <script>
 'use strict';
 /* ============ 仕様（ボードの仕様書より） ============
-   ・390px基準、スマホのタップ／スワイプのみ。外部アセット・通信なし。
+   ・390px基準、スマホのドラッグ／スワイプのみ。外部アセット・通信なし。
    ・まる：桃色の球。目（点）と小さな口だけ。手足・耳・胴体・表情変化なし。
      色相が変わっても明暗の差は同じ（ハイライト／中間／影の3色）。
    ・6色相、±60°回転：25°ピーチ●／85°ライム▲／145°グリーン■／
@@ -621,20 +625,50 @@ function restart() {
   updateHUD();
 }
 
-// ---- スワイプ（ポインターイベント：タッチ＋マウス） ----
-var swipeStart = null;
-boardEl.addEventListener('pointerdown', function (e) {
-  swipeStart = { x: e.clientX, y: e.clientY };
-});
-boardEl.addEventListener('pointerup', function (e) {
-  if (!swipeStart) return;
-  var dx = e.clientX - swipeStart.x, dy = e.clientY - swipeStart.y;
-  swipeStart = null;
-  if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return; // タップは移動しない
+// ---- ドラッグ連続移動＋フリック・スワイプ（ポインターイベント：タッチ＋マウス） ----
+// ドラッグ中は、アンカー点からの移動量がマス幅の40%を超えるたびに
+// 優勢な軸方向へ1マス移動し、アンカーを現在位置に付け替える（なぞって連続移動）。
+// スライド中（moving）はアンカーを付け替えず、移動量を溜めて次の pointermove で判定する。
+// ドラッグで1マスも動かなかった場合のみ、従来の pointerup フリック判定を行う。
+var dragAnchor = null;
+var dragStepped = false;
+function dragStep(e) {
+  if (!dragAnchor || cleared || moving) return false;
+  if (!stageOverlay.hidden || !legendOverlay.hidden) return false;
+  var dx = e.clientX - dragAnchor.x, dy = e.clientY - dragAnchor.y;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < cellSize() * 0.4) return false;
   if (Math.abs(dx) > Math.abs(dy)) tryMove(0, dx > 0 ? 1 : -1);
   else tryMove(dy > 0 ? 1 : -1, 0);
+  dragAnchor = { x: e.clientX, y: e.clientY };
+  dragStepped = true;
+  return true;
+}
+boardEl.addEventListener('pointerdown', function (e) {
+  dragAnchor = { x: e.clientX, y: e.clientY };
+  dragStepped = false;
+  if (boardEl.setPointerCapture) {
+    try { boardEl.setPointerCapture(e.pointerId); } catch (err) {}
+  }
 });
-boardEl.addEventListener('pointercancel', function () { swipeStart = null; });
+boardEl.addEventListener('pointermove', function (e) { dragStep(e); });
+boardEl.addEventListener('pointerup', function (e) {
+  if (!dragAnchor) return;
+  if (dragStepped) {
+    dragStep(e); // 最後のアンカーからしきい値を超えていれば1マス進める
+  } else {
+    var dx = e.clientX - dragAnchor.x, dy = e.clientY - dragAnchor.y;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) >= 24) { // タップは移動しない
+      if (Math.abs(dx) > Math.abs(dy)) tryMove(0, dx > 0 ? 1 : -1);
+      else tryMove(dy > 0 ? 1 : -1, 0);
+    }
+  }
+  dragAnchor = null;
+  dragStepped = false;
+});
+boardEl.addEventListener('pointercancel', function () {
+  dragAnchor = null;
+  dragStepped = false;
+});
 
 // キーボードの矢印キー（画面には出さない。デスクトップでのテスト用）
 window.addEventListener('keydown', function (e) {
