@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ひだまり郵便局 — エンジン試作</title>
+<style>
+  :root{
+    --ink:#4a3a32; --paper:#fffaf0; --accent:#e07856; --accent2:#4f8f8b;
+    --textbox:rgba(255,250,240,.94); --fs:17px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{
+    font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    background:linear-gradient(160deg,#f7e3c3,#cfe4dd 60%,#a8c8d8);
+    color:var(--ink); display:flex; justify-content:center;
+  }
+  body.serif{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+  #app{
+    position:relative; width:min(430px,100vw); height:100dvh; max-height:932px;
+    overflow:hidden; background:#fdeed3; box-shadow:0 0 40px rgba(74,58,50,.25);
+    display:flex; flex-direction:column;
+  }
+  /* ---------- stage ---------- */
+  #stage{position:relative; flex:0 0 58%; overflow:hidden}
+  #bg{position:absolute; inset:0; transition:opacity .6s}
+  #bg svg{width:100%;height:100%;display:block}
+  #bg.fading{opacity:0}
+  #tint{position:absolute;inset:0;pointer-events:none;transition:background .8s}
+  #tint.morning{background:linear-gradient(rgba(255,214,150,.10),transparent 55%)}
+  #tint.evening{background:linear-gradient(rgba(255,140,80,.22),rgba(120,60,90,.18))}
+  #tint.night{background:linear-gradient(rgba(30,45,90,.34),rgba(20,30,70,.42))}
+  #chars{position:absolute; inset:0; pointer-events:none}
+  .char{position:absolute; bottom:-4%; width:46%; transition:all .55s ease; filter:brightness(.82) saturate(.85)}
+  .char svg{width:100%;display:block}
+  .char.active{filter:none; transform:translateY(-1.2%)}
+  .char.left{left:1%} .char.center{left:27%} .char.right{right:1%}
+  .char.enter{animation:rise .55s ease both}
+  @keyframes rise{from{opacity:0; transform:translateY(6%)} to{opacity:1}}
+  #chapter{
+    position:absolute; top:14px; left:50%; transform:translateX(-50%);
+    background:rgba(255,250,240,.88); border:1.5px solid #e5c9a8; border-radius:999px;
+    padding:5px 16px; font-size:13px; letter-spacing:.14em; white-space:nowrap; z-index:5;
+  }
+  /* ---------- textbox ---------- */
+  #textbox{
+    position:relative; flex:1; background:var(--textbox);
+    border-top:3px solid #e8cfa9; padding:26px 22px 14px; cursor:pointer; user-select:none;
+  }
+  #textbox::before{content:""; position:absolute; inset:7px; border:1.5px dashed #e3c39a; border-radius:14px; pointer-events:none}
+  #speaker{
+    position:absolute; top:-15px; left:20px; background:var(--accent); color:#fff;
+    padding:4px 18px; border-radius:999px; font-size:14px; font-weight:700; letter-spacing:.1em;
+    box-shadow:0 2px 6px rgba(224,120,86,.4); min-width:72px; text-align:center;
+  }
+  #speaker:empty{display:none}
+  #text{font-size:var(--fs); line-height:1.85; min-height:calc(var(--fs)*1.85*3); white-space:pre-wrap; position:relative}
+  #nextMark{position:absolute; right:22px; bottom:10px; color:var(--accent); font-size:15px; animation:bob 1.1s ease-in-out infinite; display:none}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+  #toolbar{position:absolute; right:14px; bottom:8px; display:flex; gap:6px; z-index:6}
+  #toolbar button, .pillbtn{
+    font:inherit; font-size:12.5px; padding:6px 12px; border-radius:999px; cursor:pointer;
+    border:1.5px solid #dfc09a; background:rgba(255,250,240,.92); color:var(--ink);
+  }
+  #toolbar button.on{background:var(--accent2); color:#fff; border-color:var(--accent2)}
+  /* ---------- choices ---------- */
+  #choices{
+    position:absolute; inset:0; z-index:20; display:none; flex-direction:column;
+    align-items:center; justify-content:center; gap:14px; padding:24px;
+    background:rgba(74,58,50,.28); backdrop-filter:blur(2px);
+  }
+  #choices.show{display:flex}
+  #choices button{
+    font:inherit; font-size:16px; width:min(330px,88%); min-height:54px; padding:12px 18px;
+    border-radius:16px; border:2px solid #e8cfa9; background:var(--paper); color:var(--ink);
+    cursor:pointer; box-shadow:0 4px 14px rgba(74,58,50,.25); line-height:1.5;
+  }
+  #choices button:active{transform:scale(.98); background:#ffeedd}
+  /* ---------- letter ---------- */
+  #letterWrap{
+    position:absolute; inset:0; z-index:30; display:none; flex-direction:column;
+    align-items:center; justify-content:center; gap:20px; padding:26px;
+    background:rgba(90,64,48,.45); backdrop-filter:blur(3px);
+  }
+  #letterWrap.show{display:flex}
+  #envelope{position:relative; width:min(320px,86%); aspect-ratio:1.55; cursor:pointer; transition:transform .4s}
+  #envelope .body{position:absolute; inset:0; background:linear-gradient(160deg,#fff6e3,#f3dfba); border-radius:10px; box-shadow:0 14px 34px rgba(0,0,0,.35)}
+  #envelope .flap{
+    position:absolute; left:0; right:0; top:0; height:52%; z-index:3;
+    background:linear-gradient(180deg,#f7e5c4,#ecd3a6);
+    clip-path:polygon(0 0,100% 0,50% 100%); transform-origin:top; transition:transform .7s ease;
+    border-radius:10px 10px 0 0;
+  }
+  #envelope .seal{
+    position:absolute; left:50%; top:44%; transform:translate(-50%,-50%); z-index:4;
+    width:46px; height:46px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#f09a7d,#d95f3d);
+    color:#fff; display:flex; align-items:center; justify-content:center; font-size:19px;
+    box-shadow:0 3px 8px rgba(0,0,0,.3); transition:opacity .3s;
+  }
+  #envelope .addr{position:absolute; left:0; right:0; bottom:16%; text-align:center; font-size:15px; letter-spacing:.18em; color:#7a5c42; z-index:2}
+  #envelope.open .flap{transform:rotateX(180deg); z-index:1}
+  #envelope.open .seal{opacity:0}
+  #letterPaper{
+    display:none; width:min(340px,90%); max-height:62%; overflow:auto; background:#fffdf6;
+    border-radius:6px; padding:26px 24px; box-shadow:0 14px 34px rgba(0,0,0,.35);
+    font-size:15.5px; line-height:2; white-space:pre-wrap;
+    background-image:repeating-linear-gradient(transparent,transparent 30px,#f0e2c8 31px);
+  }
+  #letterWrap.opened #letterPaper{display:block; animation:rise .6s ease both}
+  #letterWrap.opened #envelope{display:none}
+  #letterHint{color:#fff8ec; font-size:14px; letter-spacing:.12em; text-shadow:0 1px 4px rgba(0,0,0,.5)}
+  /* ---------- overlays / menus ---------- */
+  .overlay{
+    position:absolute; inset:0; z-index:40; display:none; flex-direction:column;
+    background:rgba(255,248,236,.97); padding:22px 20px calc(18px + env(safe-area-inset-bottom));
+  }
+  .overlay.show{display:flex}
+  .overlay h2{margin:4px 0 16px; font-size:19px; letter-spacing:.16em; text-align:center}
+  .overlay .scroll{flex:1; overflow:auto; -webkit-overflow-scrolling:touch}
+  .overlay .closeRow{text-align:center; padding-top:14px}
+  .bigbtn{
+    font:inherit; font-size:16px; padding:13px 34px; border-radius:999px; cursor:pointer;
+    border:2px solid var(--accent); background:var(--accent); color:#fff; letter-spacing:.1em;
+  }
+  .slot{
+    display:flex; align-items:center; gap:12px; width:100%; text-align:left; font:inherit;
+    background:#fff; border:1.5px solid #e8cfa9; border-radius:14px; padding:12px 14px;
+    margin-bottom:10px; cursor:pointer; color:var(--ink);
+  }
+  .slot b{color:var(--accent); white-space:nowrap}
+  .slot small{display:block; color:#9a7f68; margin-top:2px; line-height:1.5}
+  .slot:disabled{opacity:.55; cursor:default}
+  .logline{margin:0 0 14px; font-size:15px; line-height:1.8}
+  .logline b{color:var(--accent); margin-right:8px}
+  .logline.choice{color:var(--accent2)}
+  .setrow{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:13px 2px; border-bottom:1px dashed #e8cfa9; font-size:15px}
+  .setrow input[type=range]{flex:1; accent-color:var(--accent)}
+  textarea{width:100%; height:74px; font:12px monospace; border:1.5px solid #e8cfa9; border-radius:10px; padding:8px; background:#fff; color:var(--ink)}
+  /* ---------- title ---------- */
+  #title{
+    position:absolute; inset:0; z-index:50; display:flex; flex-direction:column; align-items:center;
+    background:linear-gradient(180deg,#bfe0ea 0%,#fdeed3 55%,#f9dfba 100%); overflow:hidden;
+  }
+  #title .art{position:absolute; inset:0}
+  #title .art svg{width:100%;height:100%}
+  #title .inner{position:relative; z-index:2; margin-top:16%; text-align:center; padding:0 24px}
+  #title h1{margin:0; font-size:40px; letter-spacing:.22em; color:#5a4234; text-shadow:0 2px 0 rgba(255,255,255,.7)}
+  #title .sub{margin:12px 0 0; font-size:14px; letter-spacing:.3em; color:#8a6a50}
+  #title .menu{position:relative; z-index:2; margin-top:auto; margin-bottom:12%; display:flex; flex-direction:column; gap:13px; width:min(280px,78%)}
+  #title .menu button{
+    font:inherit; font-size:16.5px; letter-spacing:.18em; padding:14px; border-radius:999px; cursor:pointer;
+    border:2px solid #e0b98c; background:rgba(255,250,240,.94); color:var(--ink);
+    box-shadow:0 4px 12px rgba(120,85,50,.22);
+  }
+  #title .menu button:disabled{opacity:.45; cursor:default}
+  #title .note{position:relative; z-index:2; margin-bottom:18px; font-size:11.5px; color:#9a7f68; letter-spacing:.08em}
+  #toast{
+    position:absolute; left:50%; bottom:110px; transform:translateX(-50%) translateY(8px); z-index:60;
+    background:rgba(74,58,50,.92); color:#fff8ec; padding:9px 20px; border-radius:999px; font-size:13.5px;
+    opacity:0; pointer-events:none; transition:all .3s; white-space:nowrap;
+  }
+  #toast.show{opacity:1; transform:translateX(-50%)}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important; transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <div id="bg"></div>
+    <div id="tint" class="morning"></div>
+    <div id="chars"></div>
+    <div id="chapter" hidden></div>
+  </div>
+  <div id="textbox">
+    <div id="speaker"></div>
+    <div id="text"></div>
+    <div id="nextMark">▼</div>
+  </div>
+  <div id="toolbar">
+    <button id="btnAuto" type="button">オート</button>
+    <button id="btnSkip" type="button">スキップ</button>
+    <button id="btnLog" type="button">履歴</button>
+    <button id="btnMenu" type="button">メニュー</button>
+  </div>
+
+  <div id="choices"></div>
+
+  <div id="letterWrap">
+    <div id="envelope" role="button" aria-label="封筒を開く">
+      <div class="body"></div><div class="flap"></div>
+      <div class="seal">✉</div><div class="addr" id="letterAddr"></div>
+    </div>
+    <div id="letterPaper"></div>
+    <div id="letterHint">封筒をタップして開く</div>
+    <button class="bigbtn" id="letterClose" type="button" hidden>読み終えた</button>
+  </div>
+
+  <div class="overlay" id="menuOverlay">
+    <h2>メニュー</h2>
+    <div class="scroll" id="menuBody"></div>
+    <div class="closeRow"><button class="bigbtn" data-close type="button">とじる</button></div>
+  </div>
+
+  <div id="title">
+    <div class="art" id="titleArt"></div>
+    <div class="inner">
+      <h1>ひだまり<br>郵便局</h1>
+      <p class="sub">― 言えなかった気持ちを、手紙で届ける ―</p>
+    </div>
+    <div class="menu">
+      <button id="btnStart" type="button">はじめから</button>
+      <button id="btnContinue" type="button">つづきから</button>
+      <button id="btnTitleLoad" type="button">ロード</button>
+      <button id="btnTitleSettings" type="button">せってい</button>
+    </div>
+    <div class="note">エンジン試作（ダミーシナリオ）／ 音が出ます</div>
+  </div>
+
+  <div id="toast"></div>
+</div>
+
+<script>
+"use strict";
+/* ================================================================
+   ひだまり郵便局 エンジン試作
+   シナリオは SCENARIO（ノードの集まり）としてエンジンから分離。
+   ノード: { id, chapter, bg, time, chars:[{id,expr,pos}], speaker,
+             text, next } / { choices:[{label,next,set}] }
+           / { letter:{addr,body}, next } / { ending:"…" }
+   ================================================================ */
+
+const CHARACTERS = {
+  yuki:{name:"ユキ", skin:"#ffd9bd", hair:"#6b4a3a", hairStyle:"bob",  cloth:"#e07856", accent:"#fff3e0"},
+  sora:{name:"ソラ", skin:"#ffcf9f", hair:"#3d4a63", hairStyle:"short",cloth:"#4f8f8b", accent:"#eaf4f2"},
+  mio: {name:"ミオ", skin:"#ffe3c4", hair:"#8a5a34", hairStyle:"twin", cloth:"#e8a13c", accent:"#fff6e0"},
+};
+const BACKGROUNDS = ["postoffice","slope","port","bakery","hill"];
+
+const SCENARIO = [
+  {id:"start", chapter:"一日目 ― 宛先不明", bg:"postoffice", time:"morning", chars:[{id:"yuki",expr:"normal",pos:"center"}],
+   speaker:"", text:"海の見える丘の町、汐見町。祖母の郵便局を一週間だけ預かることになった初日の朝、配達かばんは思ったより重かった。", next:"s02"},
+  {id:"s02", bg:"postoffice", time:"morning", chars:[{id:"yuki",expr:"worry",pos:"center"}],
+   speaker:"ユキ", text:"（宛先不明の手紙が、五通。……おばあちゃん、これはどうしたらいいの）", next:"s03"},
+  {id:"s03", bg:"postoffice", time:"morning", chars:[{id:"yuki",expr:"normal",pos:"left"},{id:"sora",expr:"smile",pos:"right"}],
+   speaker:"ソラ", text:"おはよう。……あ、その封筒。まだ、ここにあったんだ。", next:"s04"},
+  {id:"s04", bg:"postoffice", time:"morning", chars:[{id:"yuki",expr:"surprise",pos:"left"},{id:"sora",expr:"shy",pos:"right"}],
+   speaker:"ユキ", text:"ソラくん、知ってるの？　この手紙のこと。", next:"c01"},
+  {id:"c01", bg:"postoffice", time:"morning", chars:[{id:"yuki",expr:"normal",pos:"left"},{id:"sora",expr:"shy",pos:"right"}],
+   choices:[
+     {label:"「一緒に届け先を探してくれる？」", next:"a01", set:{warmth:1, sora:1}},
+     {label:"「無理に聞かないよ。パンを買いに行こう」", next:"b01", set:{warmth:1}},
+   ]},
+  {id:"a01", bg:"slope", time:"morning", chars:[{id:"yuki",expr:"smile",pos:"left"},{id:"sora",expr:"shy",pos:"right"}],
+   speaker:"ソラ", text:"……うん。実は、その一通は俺が出したやつで。宛先の名前、書き間違えたんだ。", next:"join01"},
+  {id:"b01", bg:"bakery", time:"morning", chars:[{id:"yuki",expr:"smile",pos:"left"},{id:"sora",expr:"smile",pos:"right"}],
+   speaker:"ソラ", text:"焼きたてのメロンパン、持ってきた。……手紙のこと、少し話してもいい？", next:"join01"},
+  {id:"join01", bg:"port", time:"evening", chars:[{id:"yuki",expr:"normal",pos:"left"},{id:"mio",expr:"smile",pos:"right"}],
+   speaker:"ミオ", text:"ユキおねえちゃん！　あたしのお手紙、今年もおばあちゃんに届く？", next:"letter01"},
+  {id:"letter01", bg:"port", time:"evening", chars:[{id:"yuki",expr:"smile",pos:"left"},{id:"mio",expr:"smile",pos:"right"}],
+   letter:{addr:"おばあちゃんへ", body:"おばあちゃん、げんきですか。\nあたしは四年生になりました。\n\nさか道のさくらが、今年もきれいです。\nまたいっしょに見たいな。\n\n　　　　　　ミオより"},
+   speaker:"", text:"封筒の中には、少し曲がった文字で、まっすぐな気持ちが書かれていた。", next:"c02"},
+  {id:"c02", bg:"hill", time:"evening", chars:[{id:"yuki",expr:"normal",pos:"center"}],
+   choices:[
+     {label:"手紙をそのまま、ミオのお母さんへ渡す", next:"end_check", set:{warmth:1, mio:1}},
+     {label:"一言添えて、桜の木の下で渡す", next:"end_check", set:{warmth:2, mio:1}},
+   ]},
+  {id:"end_check", bg:"hill", time:"night", chars:[{id:"yuki",expr:"smile",pos:"center"}],
+   speaker:"", text:"夕日が沈んで、町の灯りがひとつ、またひとつと増えていく。――ここから先は、試作の分岐確認です。", next:"ending"},
+  {id:"ending", bg:"hill", time:"night", chars:[{id:"yuki",expr:"smile",pos:"center"}],
+   ending:true, speaker:"", text:"（ダミーシナリオはここまで。集まった「町のあたたかさ」で結末が変わる想定です）"},
+];
+const NODE = Object.fromEntries(SCENARIO.map(n=>[n.id,n]));
+
+/* ---------- シナリオ検証（台本流し込み時の機械チェック） ---------- */
+function validateScenario(scenario=SCENARIO){
+  const errors=[], ids=new Set();
+  for(const n of scenario){
+    if(ids.has(n.id)) errors.push(`重複ID: ${n.id}`);
+    ids.add(n.id);
+    if(n.bg && !BACKGROUNDS.includes(n.bg)) errors.push(`${n.id}: 未定義の背景 ${n.bg}`);
+    for(const c of n.chars||[]) if(!CHARACTERS[c.id]) errors.push(`${n.id}: 未定義キャラ ${c.id}`);
+  }
+  const targets=n=>[n.next, ...(n.choices||[]).map(c=>c.next)].filter(Boolean);
+  for(const n of scenario) for(const t of targets(n))
+    if(!ids.has(t)) errors.push(`${n.id}: 未定義の遷移先 ${t}`);
+  const seen=new Set(), queue=["start"];
+  while(queue.length){ const id=queue.pop(); if(seen.has(id)||!NODE[id]) continue;
+    seen.add(id); queue.push(...targets(NODE[id])); }
+  for(const n of scenario) if(!seen.has(n.id)) errors.push(`到達不能ノード: ${n.id}`);
+  if(!scenario.some(n=>n.ending && seen.has(n.id))) errors.push("到達可能なエンディングがありません");
+  return errors;
+}
+
+/* ---------- SVG: 背景（フラット） ---------- */
+function bgSVG(kind){
+  const sky=`<rect width="430" height="560" fill="#bfe0ea"/><circle cx="356" cy="86" r="38" fill="#ffd98a"/><circle cx="356" cy="86" r="52" fill="#ffd98a" opacity=".3"/>`;
+  const sea=`<rect y="300" width="430" height="120" fill="#7fb8c9"/><path d="M0 330 Q60 318 120 330 T240 330 T360 330 T480 330" stroke="#a8d4de" stroke-width="5" fill="none"/>`;
+  const ground=(c="#e8cf9f")=>`<rect y="410" width="430" height="150" fill="${c}"/>`;
+  const house=(x,y,w,h,wall,roof)=>`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${wall}"/><path d="M${x-10} ${y} L${x+w/2} ${y-44} L${x+w+10} ${y} Z" fill="${roof}"/><rect x="${x+w/2-17}" y="${y+h-58}" width="34" height="58" rx="4" fill="#8a5a3c"/><rect x="${x+16}" y="${y+26}" width="30" height="30" rx="4" fill="#fff3d6"/><rect x="${x+w-46}" y="${y+26}" width="30" height="30" rx="4" fill="#fff3d6"/></g>`;
+  const tree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-6" y="0" width="12" height="70" fill="#8a5a3c"/><circle cx="0" cy="-34" r="46" fill="#a8c686"/><circle cx="-34" cy="-8" r="32" fill="#bcd69a"/><circle cx="34" cy="-8" r="32" fill="#97b874"/></g>`;
+  const scenes={
+    postoffice:`${sky}${sea}${ground()}${house(96,238,238,182,"#fff6e3","#d95f3d")}
+      <rect x="150" y="196" width="130" height="34" rx="8" fill="#fffaf0" stroke="#d95f3d" stroke-width="3"/>
+      <text x="215" y="220" text-anchor="middle" font-size="19" fill="#c44f30" letter-spacing="4">郵便局</text>
+      <rect x="306" y="330" width="40" height="66" rx="8" fill="#d95f3d"/><rect x="314" y="344" width="24" height="6" rx="3" fill="#5a2c1c"/>
+      ${tree(52,392,.9)}${tree(386,398,.75)}`,
+    slope:`${sky}${sea}<path d="M0 560 L150 360 L430 300 L430 560 Z" fill="#dcc49a"/>
+      <path d="M60 560 L210 368 L300 352 L190 560 Z" fill="#c9b088"/>
+      ${house(20,300,110,96,"#fdeeda","#7a9e7e")}${house(292,196,112,92,"#fff6e3","#d95f3d")}${tree(368,330,.8)}`,
+    port:`${sky}<rect y="290" width="430" height="180" fill="#6faec2"/>
+      <path d="M0 330 Q60 318 120 330 T240 330 T360 330 T480 330 M0 390 Q60 378 120 390 T240 390 T360 390 T480 390" stroke="#a8d4de" stroke-width="5" fill="none"/>
+      <g><path d="M120 356 L300 356 L272 398 L150 398 Z" fill="#c4553b"/><rect x="202" y="262" width="8" height="96" fill="#8a5a3c"/><path d="M214 268 L214 348 L272 348 Z" fill="#fffaf0"/><path d="M198 282 L198 348 L152 348 Z" fill="#f3dfba"/></g>
+      <rect y="452" width="430" height="108" fill="#c9b088"/><rect y="452" width="430" height="14" fill="#b39a72"/>`,
+    bakery:`${sky}${ground("#e3cda6")}${house(76,226,278,194,"#fdf0da","#a9744f")}
+      <path d="M86 300 h258 l-14 34 H100 Z" fill="#e07856"/>
+      <path d="M118 300 l10 34 M166 300 l6 34 M215 300 v34 M264 300 l-6 34 M312 300 l-10 34" stroke="#fff3e0" stroke-width="9"/>
+      <rect x="140" y="206" width="150" height="32" rx="8" fill="#fffaf0" stroke="#a9744f" stroke-width="3"/>
+      <text x="215" y="229" text-anchor="middle" font-size="17" fill="#8a5a34" letter-spacing="3">パン屋</text>${tree(388,396,.8)}`,
+    hill:`<rect width="430" height="560" fill="#f6c99b"/><circle cx="215" cy="330" r="56" fill="#ffb26b"/><circle cx="215" cy="330" r="82" fill="#ffb26b" opacity=".3"/>
+      ${sea.replace('y="300"','y="330"')}<path d="M0 560 L0 452 Q215 392 430 452 L430 560 Z" fill="#9db87e"/>
+      ${tree(88,438,1.15)}${tree(352,448,.9)}
+      <g fill="#fff3d6"><circle cx="150" cy="500" r="4"/><circle cx="262" cy="516" r="4"/><circle cx="318" cy="492" r="4"/></g>`,
+  };
+  return `<svg viewBox="0 0 430 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${scenes[kind]||scenes.postoffice}</svg>`;
+}
+
+/* ---------- SVG: 立ち絵（パーツ差し替えで表情差分） ---------- */
+function charSVG(id, expr="normal"){
+  const c=CHARACTERS[id]; if(!c) return "";
+  const mouth={smile:'<path d="M92 118 Q100 126 108 118" stroke="#a85b3f" stroke-width="3" fill="none" stroke-linecap="round"/>',
+    shy:'<path d="M94 120 Q100 124 106 120" stroke="#a85b3f" stroke-width="3" fill="none" stroke-linecap="round"/>',
+    worry:'<path d="M93 122 Q100 117 107 122" stroke="#a85b3f" stroke-width="3" fill="none" stroke-linecap="round"/>',
+    surprise:'<ellipse cx="100" cy="120" rx="5" ry="7" fill="#a85b3f"/>',
+    normal:'<path d="M94 119 Q100 123 106 119" stroke="#a85b3f" stroke-width="3" fill="none" stroke-linecap="round"/>'}[expr]||"";
+  const brows=expr==="worry"
+    ? '<path d="M72 82 L88 88 M128 82 L112 88" stroke="#5a4234" stroke-width="3.5" stroke-linecap="round"/>'
+    : expr==="surprise"
+    ? '<path d="M72 78 Q80 73 88 78 M112 78 Q120 73 128 78" stroke="#5a4234" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+    : '<path d="M72 83 Q80 79 88 83 M112 83 Q120 79 128 83" stroke="#5a4234" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
+  const blush=(expr==="shy"||expr==="smile")?'<ellipse cx="66" cy="108" rx="11" ry="6" fill="#f5a58c" opacity=".75"/><ellipse cx="134" cy="108" rx="11" ry="6" fill="#f5a58c" opacity=".75"/>':"";
+  const hairBack=c.hairStyle==="bob"
+    ? `<path d="M42 150 Q34 40 100 34 Q166 40 158 150 L140 150 Q148 70 100 62 Q52 70 60 150 Z" fill="${c.hair}"/>`
+    : c.hairStyle==="twin"
+    ? `<circle cx="40" cy="86" r="24" fill="${c.hair}"/><circle cx="160" cy="86" r="24" fill="${c.hair}"/><circle cx="52" cy="62" r="9" fill="#e07856"/><circle cx="148" cy="62" r="9" fill="#e07856"/>`:"";
+  const fringe=c.hairStyle==="short"
+    ? `<path d="M52 92 Q48 36 100 34 Q152 36 148 92 Q136 58 112 62 Q122 74 118 80 Q100 60 74 66 Q58 72 52 92Z" fill="${c.hair}"/>`
+    : `<path d="M50 96 Q46 34 100 32 Q154 34 150 96 Q140 60 118 58 Q126 70 120 76 Q104 56 78 62 Q58 68 50 96Z" fill="${c.hair}"/>`;
+  const small=id==="mio"?' transform="translate(14 46) scale(.86)"':"";
+  return `<svg viewBox="0 0 200 300" aria-hidden="true"><g${small}>
+    ${hairBack}
+    <path d="M38 300 Q44 196 100 188 Q156 196 162 300 Z" fill="${c.cloth}"/>
+    <path d="M78 192 L100 222 L122 192 L112 186 L100 202 L88 186 Z" fill="${c.accent}"/>
+    <rect x="90" y="150" width="20" height="42" rx="9" fill="${c.skin}"/>
+    <ellipse cx="100" cy="102" rx="50" ry="54" fill="${c.skin}"/>
+    ${fringe}${brows}
+    <ellipse cx="80" cy="98" rx="4.6" ry="7" fill="#3d2c24"/><ellipse cx="120" cy="98" rx="4.6" ry="7" fill="#3d2c24"/>
+    <circle cx="81.6" cy="95" r="1.7" fill="#fff"/><circle cx="121.6" cy="95" r="1.7" fill="#fff"/>
+    ${blush}${mouth}
+  </g></svg>`;
+}
+
+/* ---------- 状態・設定・セーブ ---------- */
+const $=id=>document.getElementById(id);
+const SAVE_KEY="hidamari-save-v1", SET_KEY="hidamari-settings-v1";
+const settings=Object.assign({speed:34, volume:.7, muted:false, fontSize:17, serif:false},
+  JSON.parse(localStorage.getItem(SET_KEY)||"{}"));
+let state=null;           // {nodeId, flags, backlog:[], read:[]}
+let typing=null, autoTimer=null, auto=false, skip=false, fullText="", shown=0;
+
+function persistSettings(){ localStorage.setItem(SET_KEY, JSON.stringify(settings)); applySettings(); }
+function applySettings(){
+  document.documentElement.style.setProperty("--fs", settings.fontSize+"px");
+  document.body.classList.toggle("serif", settings.serif);
+  if(audio.gain) audio.gain.gain.value=settings.muted?0:settings.volume*.5;
+}
+function loadSlots(){ try{ return JSON.parse(localStorage.getItem(SAVE_KEY)||"{}"); }catch{ return {}; } }
+function writeSlot(slot){
+  const slots=loadSlots();
+  slots[slot]={savedAt:new Date().toISOString(), state:JSON.parse(JSON.stringify(state))};
+  localStorage.setItem(SAVE_KEY, JSON.stringify(slots)); refreshTitle();
+}
+function snapshotLabel(s){
+  const n=NODE[s.state.nodeId];
+  const d=new Date(s.savedAt);
+  const when=`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+  const preview=(n?.text||"選択肢").slice(0,26);
+  return `${when}　${preview}…`;
+}
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2200); }
+
+/* ---------- WebAudio: ピアノ風アルペジオ＋波の環境音 ---------- */
+const audio={ctx:null, gain:null, timer:null, step:0};
+function startAudio(){
+  if(audio.ctx){ audio.ctx.resume(); return; }
+  const ctx=new (window.AudioContext||window.webkitAudioContext)();
+  audio.ctx=ctx; audio.gain=ctx.createGain(); audio.gain.connect(ctx.destination);
+  applySettings();
+  // 波: フィルタを通したノイズをゆっくり上下させる
+  const len=ctx.sampleRate*2, buf=ctx.createBuffer(1,len,ctx.sampleRate), d=buf.getChannelData(0);
+  for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
+  const noise=ctx.createBufferSource(); noise.buffer=buf; noise.loop=true;
+  const nf=ctx.createBiquadFilter(); nf.type="lowpass"; nf.frequency.value=420;
+  const ng=ctx.createGain(); ng.gain.value=.028;
+  const lfo=ctx.createOscillator(), lg=ctx.createGain();
+  lfo.frequency.value=.09; lg.gain.value=.018; lfo.connect(lg); lg.connect(ng.gain);
+  noise.connect(nf); nf.connect(ng); ng.connect(audio.gain); noise.start(); lfo.start();
+  // アルペジオ: C–Am–F–G
+  const chords=[[261.6,329.6,392,523.3],[220,261.6,329.6,440],[174.6,220,261.6,349.2],[196,246.9,293.7,392]];
+  const pluck=f=>{
+    const o=ctx.createOscillator(), g=ctx.createGain(), t=ctx.currentTime;
+    o.type="triangle"; o.frequency.value=f;
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.16,t+.015);
+    g.gain.exponentialRampToValueAtTime(.0001,t+1.6);
+    o.connect(g); g.connect(audio.gain); o.start(t); o.stop(t+1.7);
+  };
+  const pattern=[0,1,2,3,2,1,2,3];
+  audio.timer=setInterval(()=>{
+    const chord=chords[Math.floor(audio.step/8)%4];
+    pluck(chord[pattern[audio.step%8]]);
+    if(audio.step%8===0) pluck(chord[0]/2);
+    audio.step++;
+  },460);
+}
+
+/* ---------- エンジン本体 ---------- */
+function newGame(){
+  state={nodeId:"start", flags:{warmth:0}, backlog:[], read:[]};
+  $("title").style.display="none"; startAudio(); showNode("start");
+}
+function restore(saved){
+  state=JSON.parse(JSON.stringify(saved));
+  $("title").style.display="none"; startAudio();
+  showNode(state.nodeId, {restore:true});
+}
+function showNode(id, opts={}){
+  const node=NODE[id]; if(!node){ toast("遷移先が見つかりません: "+id); return; }
+  state.nodeId=id;
+  clearTimeout(autoTimer);
+  // 背景・時間帯・立ち絵
+  const bg=$("bg");
+  if(bg.dataset.kind!==node.bg){
+    bg.classList.add("fading");
+    setTimeout(()=>{ bg.innerHTML=bgSVG(node.bg); bg.dataset.kind=node.bg; bg.classList.remove("fading"); },180);
+  }
+  $("tint").className=node.time||"morning";
+  const prev=[...$("chars").children].map(el=>el.dataset.id).join();
+  const next=(node.chars||[]).map(c=>c.id).join();
+  $("chars").innerHTML=(node.chars||[]).map(c=>
+    `<div class="char ${c.pos||"center"} ${prev!==next?"enter":""} ${isActive(node,c)?"active":""}" data-id="${c.id}">${charSVG(c.id,c.expr)}</div>`).join("");
+  const ch=$("chapter");
+  if(node.chapter){ ch.textContent=node.chapter; ch.hidden=false; } else ch.hidden=true;
+  $("choices").classList.remove("show");
+  if(!opts.restore) writeSlot("auto");
+
+  if(node.letter && !opts.restore){ openLetter(node); return; }
+  if(node.choices){ presentChoices(node); return; }
+  presentText(node, opts);
+}
+function isActive(node,c){
+  if(!node.speaker) return true;
+  return CHARACTERS[c.id]?.name===node.speaker;
+}
+function presentText(node, opts={}){
+  $("speaker").textContent=node.speaker||"";
+  fullText=node.text||""; shown=0;
+  $("nextMark").style.display="none";
+  if(!opts.restore){
+    state.backlog.push({speaker:node.speaker||"", text:fullText});
+    if(!state.read.includes(node.id)) state.read.push(node.id);
+  }
+  clearInterval(typing);
+  if(skip && state.read.includes(node.id)){ finishTyping(); return; }
+  const tick=()=>{
+    shown=Math.min(fullText.length, shown+1);
+    $("text").textContent=fullText.slice(0,shown);
+    if(shown>=fullText.length) finishTyping();
+  };
+  $("text").textContent="";
+  typing=setInterval(tick, Math.max(4, 90-settings.speed*1.6));
+}
+function finishTyping(){
+  clearInterval(typing); typing=null;
+  $("text").textContent=fullText; shown=fullText.length;
+  $("nextMark").style.display="block";
+  const node=NODE[state.nodeId];
+  if(auto && node?.next) autoTimer=setTimeout(advance, 900+fullText.length*55);
+  if(skip && node?.next && state.read.includes(node.next)) autoTimer=setTimeout(advance, 60);
+  else if(skip) setSkip(false);
+}
+function advance(){
+  const node=NODE[state.nodeId];
+  if(!node) return;
+  if(typing){ finishTyping(); return; }
+  if(node.ending){ toast(`おわり（町のあたたかさ：${state.flags.warmth||0}）`); showTitle(); return; }
+  if(node.next) showNode(node.next);
+}
+function presentChoices(node){
+  setAuto(false); setSkip(false);
+  $("speaker").textContent=""; $("text").textContent="……どうしよう。";
+  $("nextMark").style.display="none";
+  const box=$("choices"); box.innerHTML="";
+  for(const choice of node.choices){
+    const b=document.createElement("button"); b.type="button"; b.textContent=choice.label;
+    b.onclick=()=>{
+      for(const [k,v] of Object.entries(choice.set||{}))
+        state.flags[k]=(state.flags[k]||0)+v;
+      state.backlog.push({speaker:"選択", text:choice.label, choice:true});
+      box.classList.remove("show");
+      showNode(choice.next);
+    };
+    box.appendChild(b);
+  }
+  box.classList.add("show");
+}
+/* 封筒を開く演出 */
+function openLetter(node){
+  const wrap=$("letterWrap"), env=$("envelope");
+  wrap.classList.add("show"); wrap.classList.remove("opened"); env.classList.remove("open");
+  $("letterAddr").textContent=node.letter.addr;
+  $("letterPaper").textContent=node.letter.body;
+  $("letterHint").textContent="封筒をタップして開く";
+  $("letterClose").hidden=true;
+  state.backlog.push({speaker:"手紙", text:node.letter.body});
+  env.onclick=()=>{
+    env.classList.add("open");
+    setTimeout(()=>{
+      wrap.classList.add("opened");
+      $("letterHint").textContent="";
+      $("letterClose").hidden=false;
+    },720);
+  };
+  $("letterClose").onclick=()=>{
+    wrap.classList.remove("show");
+    presentText(node);
+  };
+}
+
+/* ---------- オート／スキップ ---------- */
+function setAuto(v){ auto=v; $("btnAuto").classList.toggle("on",v);
+  if(v && !typing) finishTyping(); if(!v) clearTimeout(autoTimer); }
+function setSkip(v){ skip=v; $("btnSkip").classList.toggle("on",v);
+  if(v) advance(); else clearTimeout(autoTimer); }
+
+/* ---------- メニュー（セーブ／ロード／履歴／設定） ---------- */
+function openOverlay(html){ $("menuBody").innerHTML=html; $("menuOverlay").classList.add("show"); }
+function closeOverlay(){ $("menuOverlay").classList.remove("show"); }
+function slotButtons(mode){
+  const slots=loadSlots();
+  let html="";
+  for(let i=1;i<=6;i++){
+    const s=slots["slot"+i];
+    html+=`<button class="slot" data-slot="${i}" ${mode==="load"&&!s?"disabled":""}>
+      <b>スロット ${i}</b><span>${s?snapshotLabel(s):"（空き）"}</span></button>`;
+  }
+  return html;
+}
+function menuHome(){
+  document.querySelector("#menuOverlay h2").textContent="メニュー";
+  openOverlay(`
+    <button class="slot" data-act="save"><b>セーブ</b><span>スロットに保存する</span></button>
+    <button class="slot" data-act="load"><b>ロード</b><span>スロットから読み込む</span></button>
+    <button class="slot" data-act="log"><b>バックログ</b><span>これまでの文章を読み返す</span></button>
+    <button class="slot" data-act="settings"><b>せってい</b><span>文字速度・音量・文字サイズ</span></button>
+    <button class="slot" data-act="code"><b>セーブコード</b><span>文字列で書き出し／読み込み</span></button>
+    <button class="slot" data-act="title"><b>タイトルへ</b><span>タイトル画面に戻る</span></button>`);
+  $("menuBody").querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>menuAction(b.dataset.act));
+}
+function menuAction(act){
+  const title=document.querySelector("#menuOverlay h2");
+  if(act==="save"||act==="load"){
+    title.textContent=act==="save"?"セーブ":"ロード";
+    openOverlay(slotButtons(act));
+    $("menuBody").querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>{
+      const key="slot"+b.dataset.slot;
+      if(act==="save"){ writeSlot(key); toast("セーブしました"); closeOverlay(); }
+      else { const s=loadSlots()[key]; if(s){ closeOverlay(); restore(s.state); } }
+    });
+  }else if(act==="log"){
+    title.textContent="バックログ";
+    const lines=(state?.backlog||[]).map(l=>
+      `<p class="logline ${l.choice?"choice":""}">${l.speaker?`<b>${l.speaker}</b>`:""}${escapeHtml(l.text)}</p>`).join("");
+    openOverlay(lines||"<p class='logline'>まだ何もありません。</p>");
+    const sc=document.querySelector("#menuOverlay .scroll"); sc.scrollTop=sc.scrollHeight;
+  }else if(act==="settings"){
+    title.textContent="せってい";
+    openOverlay(`
+      <div class="setrow"><span>文字速度</span><input type="range" id="setSpeed" min="5" max="50" value="${settings.speed}"></div>
+      <div class="setrow"><span>文字サイズ</span><input type="range" id="setFont" min="14" max="21" value="${settings.fontSize}"></div>
+      <div class="setrow"><span>音量</span><input type="range" id="setVol" min="0" max="100" value="${settings.volume*100}"></div>
+      <div class="setrow"><span>ミュート</span><input type="checkbox" id="setMute" ${settings.muted?"checked":""}></div>
+      <div class="setrow"><span>明朝体</span><input type="checkbox" id="setSerif" ${settings.serif?"checked":""}></div>`);
+    $("setSpeed").oninput=e=>{settings.speed=+e.target.value; persistSettings();};
+    $("setFont").oninput=e=>{settings.fontSize=+e.target.value; persistSettings();};
+    $("setVol").oninput=e=>{settings.volume=e.target.value/100; persistSettings();};
+    $("setMute").onchange=e=>{settings.muted=e.target.checked; persistSettings();};
+    $("setSerif").onchange=e=>{settings.serif=e.target.checked; persistSettings();};
+  }else if(act==="code"){
+    title.textContent="セーブコード";
+    openOverlay(`
+      <p class="logline">いまの状態を文字列で書き出せます。別の端末では、下の欄に貼って読み込んでください。</p>
+      <textarea id="codeOut" readonly></textarea>
+      <div class="setrow"><button class="pillbtn" id="codeCopy" type="button">コピー</button></div>
+      <textarea id="codeIn" placeholder="セーブコードを貼り付け"></textarea>
+      <div class="setrow"><button class="pillbtn" id="codeLoad" type="button">読み込む</button></div>`);
+    $("codeOut").value=state?btoa(unescape(encodeURIComponent(JSON.stringify(state)))):"";
+    $("codeCopy").onclick=async()=>{ try{ await navigator.clipboard.writeText($("codeOut").value); toast("コピーしました"); }
+      catch{ $("codeOut").select(); toast("長押しでコピーしてください"); } };
+    $("codeLoad").onclick=()=>{
+      try{ const s=JSON.parse(decodeURIComponent(escape(atob($("codeIn").value.trim()))));
+        if(!NODE[s.nodeId]) throw 0; closeOverlay(); restore(s); toast("読み込みました");
+      }catch{ toast("セーブコードが読めませんでした"); }
+    };
+  }else if(act==="title"){ closeOverlay(); showTitle(); }
+}
+function escapeHtml(s){ return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+/* ---------- タイトル・配線 ---------- */
+function showTitle(){ setAuto(false); setSkip(false); $("title").style.display="flex"; refreshTitle(); }
+function refreshTitle(){
+  const slots=loadSlots();
+  $("btnContinue").disabled=!slots.auto;
+  $("btnTitleLoad").disabled=!Object.keys(slots).some(k=>k.startsWith("slot"));
+}
+$("btnStart").onclick=()=>{ startAudio(); newGame(); };
+$("btnContinue").onclick=()=>{ const s=loadSlots().auto; if(s) restore(s.state); };
+$("btnTitleLoad").onclick=()=>{ startAudio(); menuAction("load"); };
+$("btnTitleSettings").onclick=()=>{ startAudio(); menuAction("settings"); };
+$("btnMenu").onclick=menuHome;
+$("btnLog").onclick=()=>menuAction("log");
+$("btnAuto").onclick=()=>setAuto(!auto);
+$("btnSkip").onclick=()=>setSkip(!skip);
+document.querySelector("[data-close]").onclick=closeOverlay;
+$("textbox").addEventListener("click",()=>{ startAudio(); if(!NODE[state?.nodeId]?.choices) advance(); });
+document.addEventListener("keydown",e=>{
+  if([" ","Enter"].includes(e.key) && $("title").style.display==="none"
+     && !$("menuOverlay").classList.contains("show")
+     && !$("choices").classList.contains("show")
+     && !$("letterWrap").classList.contains("show")){ e.preventDefault(); advance(); }
+});
+
+/* ---------- 起動 ---------- */
+$("titleArt").innerHTML=bgSVG("postoffice");
+$("bg").innerHTML=bgSVG("postoffice"); $("bg").dataset.kind="postoffice";
+applySettings(); refreshTitle();
+const problems=validateScenario();
+if(problems.length) console.warn("[シナリオ検証]", problems);
+else console.info("[シナリオ検証] OK:", SCENARIO.length, "ノード");
+</script>
+</body>
+</html>
