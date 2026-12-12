@@ -231,7 +231,8 @@
    台本の [条件: …] は cond:{flag}、選択肢のフラグは warmth/kizuna/kakugo。
    ノード: { id, chapter, bg, time, chars:[{id,expr,pos}], speaker,
              text, next } / { choices:[{label,next,set}] }
-           / { letter:{addr,body}, next } / { ending:"…" }
+           / { letter:{addr,body}, next }（便箋表示）
+   / { letter:{addr,mode:"openOnly"}, next }（開封演出のみ・本文なし） / { ending:"…" }
    ================================================================ */
 
 const CHARACTERS = {
@@ -1127,7 +1128,11 @@ const SCENARIO = [
    }
   ],
   "speaker": "",
-  "text": "封筒を開く。便箋がゆっくり開く。",
+  "text": "封筒を開く。",
+  "letter": {
+   "addr": "パン屋のソラくんへ",
+   "mode": "openOnly"
+  },
   "next": "ep1_040_04"
  },
  {
@@ -1686,6 +1691,11 @@ function validateScenario(scenario=SCENARIO){
     if(n.cond && !/_route_/.test(n.cond.flag||"")) errors.push(`${n.id}: 条件フラグが不正 ${n.cond.flag}`);
     if(!n.choices && !n.ending && !n.next) errors.push(`${n.id}: 遷移先がありません`);
     if(!n.choices && !n.text) errors.push(`${n.id}: 本文がありません`);
+    if(n.letter){
+      if(!n.letter.addr) errors.push(`${n.id}: 封筒の宛名がありません`);
+      if(n.letter.mode==="openOnly" && n.letter.body) errors.push(`${n.id}: 開封演出のみの手紙に本文があります`);
+      if(n.letter.mode!=="openOnly" && !n.letter.body) errors.push(`${n.id}: 便箋表示の手紙に本文がありません`);
+    }
   }
   const targets=n=>[n.next, ...(n.choices||[]).map(c=>c.next)].filter(Boolean);
   for(const n of scenario) for(const t of targets(n))
@@ -1924,22 +1934,35 @@ function presentChoices(node){
   }
   box.classList.add("show");
 }
-/* 封筒を開く演出 */
+/* 封筒を開く演出。
+   mode:"openOnly" は本人が音読する手紙用：宛名だけ見せ、タップでフラップが
+   開いたら便箋を出さず場面へ戻る（本文は次の台詞で読まれる）。
+   mode 指定なしはユキが黙読する手紙用：開封後に便箋本文を表示する。 */
 function openLetter(node){
   const wrap=$("letterWrap"), env=$("envelope");
+  const openOnly=node.letter.mode==="openOnly";
+  setAuto(false); setSkip(false);
   wrap.classList.add("show"); wrap.classList.remove("opened"); env.classList.remove("open");
   $("letterAddr").textContent=node.letter.addr;
-  $("letterPaper").textContent=node.letter.body;
+  $("letterPaper").textContent=openOnly ? "" : node.letter.body;
   $("letterHint").textContent="封筒をタップして開く";
   $("letterClose").hidden=true;
-  state.backlog.push({speaker:"手紙", text:node.letter.body});
+  if(!state.read.includes(node.id)) state.read.push(node.id);
+  state.backlog.push({speaker:"手紙", text:openOnly ? `封筒を開いた（${node.letter.addr}）` : node.letter.body});
+  let tapped=false;
   env.onclick=()=>{
+    if(tapped) return; tapped=true;
     env.classList.add("open");
+    $("letterHint").textContent="";
     setTimeout(()=>{
-      wrap.classList.add("opened");
-      $("letterHint").textContent="";
-      $("letterClose").hidden=false;
-    },720);
+      if(openOnly){
+        wrap.classList.remove("show");
+        if(node.next) showNode(node.next); else presentText(node);
+      }else{
+        wrap.classList.add("opened");
+        $("letterClose").hidden=false;
+      }
+    },openOnly ? 950 : 720);
   };
   $("letterClose").onclick=()=>{
     wrap.classList.remove("show");
