@@ -217,7 +217,7 @@
       <button id="btnTitleLoad" type="button">ロード</button>
       <button id="btnTitleSettings" type="button">せってい</button>
     </div>
-    <div class="note">エンジン試作（第1話サンプル流し込み版）／ 音が出ます</div>
+    <div class="note">エンジン試作（第1〜2話流し込み版）／ 音が出ます</div>
   </div>
 
   <div id="toast"></div>
@@ -226,7 +226,7 @@
 <script>
 "use strict";
 /* ================================================================
-   ひだまり郵便局 エンジン試作（第1話「朝のパンの宛先」サンプル流し込み版）
+   ひだまり郵便局 エンジン試作（第1話「朝のパンの宛先」・第2話「おばあちゃんの家」流し込み版）
    シナリオは SCENARIO（ノードの集まり）としてエンジンから分離。
    台本の [条件: …] は cond:{flag}、選択肢のフラグは warmth/kizuna/kakugo。
    ノード: { id, chapter, bg, time, chars:[{id,expr,pos}], speaker,
@@ -1667,9 +1667,1967 @@ const SCENARIO = [
     "pos": "center"
    }
   ],
+  "speaker": "",
+  "text": "第1話「朝のパンの宛先」おわり。（第2話へつづく）",
+  "next": "ep2_start"
+ },
+ {
+  "id": "ep2_start",
+  "chapter": "第2話「おばあちゃんの家」",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [],
+  "speaker": "",
+  "text": "第2話「おばあちゃんの家」",
+  "next": "ep2_001"
+ },
+ {
+  "id": "ep2_001",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "2日目の朝。ソラの新しいパンは、今日から店頭に並ぶらしい",
+  "next": "ep2_001_02"
+ },
+ {
+  "id": "ep2_001_02",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "ひだまり箱の2通目は……あれ、今日は箱じゃなくて",
+  "next": "ep2_001_03"
+ },
+ {
+  "id": "ep2_001_03",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "",
+  "text": "局のドアが開く音。",
+  "next": "ep2_001_04"
+ },
+ {
+  "id": "ep2_001_04",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "おはよう、ユキさん！　今日が、あたしの手紙の日",
+  "next": "ep2_001_05"
+ },
+ {
+  "id": "ep2_001_05",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "ミオちゃん、おはよう。切手は昨日買ったよね",
+  "next": "ep2_001_06"
+ },
+ {
+  "id": "ep2_001_06",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "うん。宛名は『おばあちゃんへ』。住所は、丘の上のおうち",
+  "next": "ep2_001_07"
+ },
+ {
+  "id": "ep2_001_07",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "丘の上の空き家。ミオちゃんのおばあちゃん、サチさんが住んでいた家だ",
+  "next": "ep2_001_08"
+ },
+ {
+  "id": "ep2_001_08",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "……配達、受け付けるよ。でも、その前に聞いていい？",
+  "next": "ep2_001_09"
+ },
+ {
+  "id": "ep2_001_09",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "なあに？",
+  "next": "ep2_010"
+ },
+ {
+  "id": "ep2_010",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "worry",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "おばあちゃんは、去年……その、もういないって、聞いてるけど",
+  "next": "ep2_010_02"
+ },
+ {
+  "id": "ep2_010_02",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "worry",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "知ってるよ。あたしが一番、知ってる",
+  "next": "ep2_010_03"
+ },
+ {
+  "id": "ep2_010_03",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "worry",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "あっさり言われて、言葉に詰まった",
+  "next": "ep2_010_04"
+ },
+ {
+  "id": "ep2_010_04",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "worry",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "誕生日にお手紙書くのは、おばあちゃんとお話しする日なの",
+  "next": "ep2_010_05"
+ },
+ {
+  "id": "ep2_010_05",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "worry",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "書いてる間は、今日あったこと、ぜんぶ思い出せるから",
+  "next": "ep2_010_06"
+ },
+ {
+  "id": "ep2_010_06",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "worry",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "そっか。じゃあ、これは『届かない手紙』じゃないんだね",
+  "next": "ep2_010_07"
+ },
+ {
+  "id": "ep2_010_07",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "worry",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "ううん、届けるの。丘のおうちの、郵便受けまで",
+  "next": "ep2_010_08"
+ },
+ {
+  "id": "ep2_010_08",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "worry",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "局の電話が鳴る。",
+  "next": "ep2_010_09"
+ },
+ {
+  "id": "ep2_010_09",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "worry",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "はい、ひだまり郵便局です",
+  "next": "ep2_010_10"
+ },
+ {
+  "id": "ep2_010_10",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "worry",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユリ（電話）",
+  "text": "あの、浜田です。ミオの母です。娘、そちらに行ってますか",
+  "next": "ep2_010_11"
+ },
+ {
+  "id": "ep2_010_11",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "worry",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "はい、ミオちゃんなら今ここに",
+  "next": "ep2_010_12"
+ },
+ {
+  "id": "ep2_010_12",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "worry",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユリ（電話）",
+  "text": "……また手紙を持っていったんですね。すみません、ご迷惑を",
+  "next": "ep2_010_13"
+ },
+ {
+  "id": "ep2_010_13",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "worry",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "worry",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "お母さん、平気だよ。あたし、平気だから",
+  "next": "ep2_010_14"
+ },
+ {
+  "id": "ep2_010_14",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "worry",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "worry",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユリ（電話）",
+  "text": "ミオ……。ユキさん、どうか、無理に止めないでやってください",
+  "next": "ep2_010_15"
+ },
+ {
+  "id": "ep2_010_15",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "worry",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "worry",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "電話が切れる。",
+  "next": "ep2_010_16"
+ },
+ {
+  "id": "ep2_010_16",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "worry",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "worry",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "心配するお母さんと、平気な顔のミオちゃん。どっちも、本当なんだろう",
+  "next": "ep2_020"
+ },
+ {
+  "id": "ep2_020",
+  "bg": "slope",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "じゃあ、配達に行こう。丘の上まで、一緒に",
+  "next": "ep2_020_02"
+ },
+ {
+  "id": "ep2_020_02",
+  "bg": "slope",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "やった！　ユキさん、坂道、速い？",
+  "next": "ep2_020_03"
+ },
+ {
+  "id": "ep2_020_03",
+  "bg": "slope",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "郵便局の人は、坂道に強いの。……たぶん",
+  "next": "ep2_020_04"
+ },
+ {
+  "id": "ep2_020_04",
+  "bg": "slope",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "おばあちゃんちの紫陽花、今年も咲いてるかな",
+  "next": "ep2_020_05"
+ },
+ {
+  "id": "ep2_020_05",
+  "bg": "slope",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "サチさん、紫陽花が好きだったの？",
+  "next": "ep2_020_06"
+ },
+ {
+  "id": "ep2_020_06",
+  "bg": "slope",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "うん。雨の日は、紫陽花の色が濃くなるって言ってた",
+  "next": "ep2_020_07"
+ },
+ {
+  "id": "ep2_020_07",
+  "bg": "slope",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "お母さんはね、お手紙の話をすると、ちょっと困った顔するの",
+  "next": "ep2_020_08"
+ },
+ {
+  "id": "ep2_020_08",
+  "bg": "slope",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "だから家では、あんまり言わないことにしてる",
+  "next": "ep2_020_09"
+ },
+ {
+  "id": "ep2_020_09",
+  "bg": "slope",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "平気な顔は、お母さんを心配させないためでもあるんだ",
+  "next": "ep2_020_10"
+ },
+ {
+  "id": "ep2_020_10",
+  "bg": "slope",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "今日は、言いたいこと、ぜんぶ手紙に書いた？",
+  "next": "ep2_020_11"
+ },
+ {
+  "id": "ep2_020_11",
+  "bg": "slope",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "書いた！　読むところ、聞いてくれる？",
+  "next": "ep2_020_12"
+ },
+ {
+  "id": "ep2_020_12",
+  "bg": "slope",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "もちろん。開けるのも、読むのも、ミオちゃんだよ",
+  "next": "ep2_030"
+ },
+ {
+  "id": "ep2_030",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "空き家と郵便受け。紫陽花が咲いている。",
+  "next": "ep2_030_02"
+ },
+ {
+  "id": "ep2_030_02",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "着いた。……おばあちゃん、ただいま",
+  "next": "ep2_030_03"
+ },
+ {
+  "id": "ep2_030_03",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "誰もいない家に、ミオちゃんはまっすぐ声をかけた",
+  "next": "ep2_030_04"
+ },
+ {
+  "id": "ep2_030_04",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "じゃあ、開けるね。ユキさん、そばにいて",
+  "next": "ep2_030_05"
+ },
+ {
+  "id": "ep2_030_05",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "封筒を開く。",
+  "letter": {
+   "addr": "おばあちゃんへ",
+   "mode": "openOnly"
+  },
+  "next": "ep2_030_06"
+ },
+ {
+  "id": "ep2_030_06",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "『おばあちゃんへ。お誕生日、おめでとうございます』",
+  "next": "ep2_030_07"
+ },
+ {
+  "id": "ep2_030_07",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "『あたしは4年生になりました。泳げるようになりました』",
+  "next": "ep2_030_08"
+ },
+ {
+  "id": "ep2_030_08",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "『お母さんは、港の売店でがんばっています。時々、疲れた顔をします』",
+  "next": "ep2_030_09"
+ },
+ {
+  "id": "ep2_030_09",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "『だから、あたしが元気でいることが、お母さんへのお手紙だと思います』",
+  "next": "ep2_030_10"
+ },
+ {
+  "id": "ep2_030_10",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "……",
+  "next": "ep2_030_11"
+ },
+ {
+  "id": "ep2_030_11",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "……最後は、秘密。おばあちゃんと、あたしだけ",
+  "next": "ep2_030_12"
+ },
+ {
+  "id": "ep2_030_12",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "うん。それでいいと思う",
+  "next": "ep2_030_13"
+ },
+ {
+  "id": "ep2_030_13",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "届けるって、相手に渡すことだけじゃないんだな",
+  "next": "ep2_040"
+ },
+ {
+  "id": "ep2_040",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "ねえ、ユキさん。このお手紙、どうしたらいいと思う？",
+  "next": "ep2_040_02"
+ },
+ {
+  "id": "ep2_040_02",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "配達員として、3つ提案するね。決めるのはミオちゃん",
+  "next": "ep2_040_03"
+ },
+ {
+  "id": "ep2_040_03",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "prompt": "ミオちゃんの手紙、どうする？",
+  "choices": [
+   {
+    "label": "空き家の郵便受けに入れる",
+    "next": "ep2_050a",
+    "set": {
+     "warmth": 1,
+     "ep2_route_a": 1
+    }
+   },
+   {
+    "label": "ひだまり箱で預かる",
+    "next": "ep2_050b",
+    "set": {
+     "kakugo": 1,
+     "ep2_route_b": 1
+    }
+   },
+   {
+    "label": "お母さんに渡す",
+    "next": "ep2_050c",
+    "set": {
+     "kizuna": 1,
+     "ep2_route_c": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "ep2_050a",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "郵便受けに入れる。おばあちゃんちに、届いたことになるもんね",
+  "next": "ep2_050a_02"
+ },
+ {
+  "id": "ep2_050a_02",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "封筒を郵便受けに入れる。金属の蓋が小さく鳴る。",
+  "next": "ep2_050a_03"
+ },
+ {
+  "id": "ep2_050a_03",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "配達、完了しました",
+  "next": "ep2_050a_04"
+ },
+ {
+  "id": "ep2_050a_04",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "ありがとう、ユキさん。来年も、ここに届けてね",
+  "next": "ep2_060"
+ },
+ {
+  "id": "ep2_050b",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "ひだまり箱って、届かなかった手紙の箱だよね",
+  "next": "ep2_050b_02"
+ },
+ {
+  "id": "ep2_050b_02",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "うん。でも、預かる手紙の箱でもあると思う",
+  "next": "ep2_050b_03"
+ },
+ {
+  "id": "ep2_050b_03",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "じゃあ、お願い。おばあちゃんへの手紙、大事に預かって",
+  "next": "ep2_050b_04"
+ },
+ {
+  "id": "ep2_050b_04",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "承りました。来年の誕生日まで、局で預かるね",
+  "next": "ep2_060"
+ },
+ {
+  "id": "ep2_050c",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "worry",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "お母さんに……？　困った顔、しないかな",
+  "next": "ep2_050c_02"
+ },
+ {
+  "id": "ep2_050c_02",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "worry",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "するかもしれない。でも、読んでほしい気持ちは、伝わると思う",
+  "next": "ep2_050c_03"
+ },
+ {
+  "id": "ep2_050c_03",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "……うん。あたしから渡す。ユキさん、ついてきて",
+  "next": "ep2_050c_04"
+ },
+ {
+  "id": "ep2_050c_04",
+  "bg": "hill",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "もちろん",
+  "next": "ep2_060"
+ },
+ {
+  "id": "ep2_060",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "坂道の下から、ユリが上がってくる。",
+  "next": "ep2_060_02"
+ },
+ {
+  "id": "ep2_060_02",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユリ",
+  "text": "ミオ。……ここにいたのね",
+  "next": "ep2_060_03"
+ },
+ {
+  "id": "ep2_060_03",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "worry",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "お母さん。お仕事は？",
+  "next": "ep2_060_04"
+ },
+ {
+  "id": "ep2_060_04",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "worry",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユリ",
+  "text": "早上がりさせてもらったの。……お手紙、もう出した？",
+  "next": "ep2_060_05"
+ },
+ {
+  "id": "ep2_060_05",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "worry",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "郵便受けに入れたよ。おばあちゃんちに、届いたの",
+  "cond": {
+   "flag": "ep2_route_a"
+  },
+  "next": "ep2_060_06"
+ },
+ {
+  "id": "ep2_060_06",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "worry",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "ユキさんに預けたよ。ひだまり箱で、大事にしてくれるって",
+  "cond": {
+   "flag": "ep2_route_b"
+  },
+  "next": "ep2_060_07"
+ },
+ {
+  "id": "ep2_060_07",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "worry",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "……お母さんに、渡そうと思ってた。読んで、くれる？",
+  "cond": {
+   "flag": "ep2_route_c"
+  },
+  "next": "ep2_060_08"
+ },
+ {
+  "id": "ep2_060_08",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "worry",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユリ",
+  "text": "そう。……ミオ、ごめんね。お母さん、どうしたらいいか分からなくて",
+  "next": "ep2_060_09"
+ },
+ {
+  "id": "ep2_060_09",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "worry",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユリ",
+  "text": "あなたが平気な顔をするたびに、聞いちゃいけない気がしてた",
+  "next": "ep2_060_10"
+ },
+ {
+  "id": "ep2_060_10",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "あたしも、お母さんが困るから、言わなかったの",
+  "next": "ep2_060_11"
+ },
+ {
+  "id": "ep2_060_11",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "でもね、お手紙は悲しいから書いてるんじゃないよ。お話ししたいからだよ",
+  "next": "ep2_060_12"
+ },
+ {
+  "id": "ep2_060_12",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユリ",
+  "text": "……うん。来年は、お母さんも一緒に書いていい？",
+  "next": "ep2_060_13"
+ },
+ {
+  "id": "ep2_060_13",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "いいよ！　お母さんの分も、切手買おうね",
+  "next": "ep2_060_14"
+ },
+ {
+  "id": "ep2_060_14",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "すれ違っていたのは、気持ちじゃなくて、言い方だったんだ",
+  "next": "ep2_070"
+ },
+ {
+  "id": "ep2_070",
+  "bg": "slope",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "2通目、届け終わり。夕方まで、少し時間がある",
+  "next": "ep2_070_02"
+ },
+ {
+  "id": "ep2_070_02",
+  "bg": "slope",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "prompt": "夕方まで、どうしよう。",
+  "choices": [
+   {
+    "label": "ミオとパン屋へ、新しいパンの味見に行く",
+    "next": "ep2_080a",
+    "set": {
+     "kizuna": 1
+    }
+   },
+   {
+    "label": "港の売店で、ユリさんと話す",
+    "next": "ep2_080b",
+    "set": {
+     "warmth": 1
+    }
+   },
+   {
+    "label": "郵便局で、明日の手紙を確認する",
+    "next": "ep2_080c",
+    "set": {
+     "kakugo": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "ep2_080a",
+  "bg": "bakery",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "shy",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ソラ",
+  "text": "いらっしゃい。……ミオ、今日は手紙の日だったんだってな",
+  "next": "ep2_080a_02"
+ },
+ {
+  "id": "ep2_080a_02",
+  "bg": "bakery",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "shy",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "うん！　届いたよ。ねえ、ソラにいちゃん、新しいパン、ちょうだい",
+  "next": "ep2_080a_03"
+ },
+ {
+  "id": "ep2_080a_03",
+  "bg": "bakery",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "smile",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ソラ",
+  "text": "今日から店頭だ。味見係が2人もいると、心強いな",
+  "next": "ep2_080a_04"
+ },
+ {
+  "id": "ep2_080a_04",
+  "bg": "bakery",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "smile",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "ミオちゃんの笑い声と、焼きたての匂い。いい夕方だ",
+  "next": "ep2_090"
+ },
+ {
+  "id": "ep2_080b",
+  "bg": "port",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユリ",
+  "text": "ユキさん、今日はありがとうございました",
+  "next": "ep2_080b_02"
+ },
+ {
+  "id": "ep2_080b_02",
+  "bg": "port",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "こちらこそ。ミオちゃん、しっかりしてますね",
+  "next": "ep2_080b_03"
+ },
+ {
+  "id": "ep2_080b_03",
+  "bg": "port",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユリ",
+  "text": "ええ。……私のほうが、娘に手紙をもらった気分です",
+  "next": "ep2_080b_04"
+ },
+ {
+  "id": "ep2_080b_04",
+  "bg": "port",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "港の夕日が、売店の窓を金色にしていた",
+  "next": "ep2_090"
+ },
+ {
+  "id": "ep2_080c",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "ひだまり箱、残り3通。次は……フミおばあちゃん宛て？",
+  "next": "ep2_080c_02"
+ },
+ {
+  "id": "ep2_080c_02",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "差出人は、セツさん。旧友、だっけ",
+  "next": "ep2_080c_03"
+ },
+ {
+  "id": "ep2_080c_03",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "局長への手紙。届ける相手が入院中って、どう届ければいいんだろう",
+  "next": "ep2_090"
+ },
+ {
+  "id": "ep2_090",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "",
+  "text": "配達マップに、小さな明かりが1つ灯る。",
+  "next": "ep2_090_02"
+ },
+ {
+  "id": "ep2_090_02",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "今日、届けられたのは1通だけ",
+  "next": "ep2_090_03"
+ },
+ {
+  "id": "ep2_090_03",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "でも、丘の上の家にも、明かりがついた気がする",
+  "next": "ep2_090_04"
+ },
+ {
+  "id": "ep2_090_04",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "明日は、局長への手紙か",
+  "next": "ep2_090_05"
+ },
+ {
+  "id": "ep2_090_05",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "",
+  "text": "画面がゆっくり暗転していく。",
+  "next": "ep2_end"
+ },
+ {
+  "id": "ep2_end",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
   "ending": true,
   "speaker": "",
-  "text": "第1話「朝のパンの宛先」おわり。（第2話へつづく）"
+  "text": "第2話「おばあちゃんの家」おわり。（第3話へつづく）"
  }
 ];
 const NODE = Object.fromEntries(SCENARIO.map(n=>[n.id,n]));
