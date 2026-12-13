@@ -217,7 +217,7 @@
       <button id="btnTitleLoad" type="button">ロード</button>
       <button id="btnTitleSettings" type="button">せってい</button>
     </div>
-    <div class="note">エンジン試作（第1〜2話流し込み版）／ 音が出ます</div>
+    <div class="note">エンジン試作（第1〜3話流し込み版）／ 音が出ます</div>
   </div>
 
   <div id="toast"></div>
@@ -226,7 +226,7 @@
 <script>
 "use strict";
 /* ================================================================
-   ひだまり郵便局 エンジン試作（第1話「朝のパンの宛先」・第2話「おばあちゃんの家」流し込み版）
+   ひだまり郵便局 エンジン試作（第1話「朝のパンの宛先」・第2話「おばあちゃんの家」・第3話「局長への手紙」流し込み版）
    シナリオは SCENARIO（ノードの集まり）としてエンジンから分離。
    台本の [条件: …] は cond:{flag}、選択肢のフラグは warmth/kizuna/kakugo。
    ノード: { id, chapter, bg, time, chars:[{id,expr,pos}], speaker,
@@ -3625,9 +3625,1071 @@ const SCENARIO = [
     "pos": "center"
    }
   ],
+  "speaker": "",
+  "text": "第2話「おばあちゃんの家」おわり。（第3話へつづく）",
+  "next": "ep3_start"
+ },
+ {
+  "id": "ep3_start",
+  "chapter": "第3話「局長への手紙」",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [],
+  "speaker": "",
+  "text": "第3話「局長への手紙」",
+  "next": "ep3_001"
+ },
+ {
+  "id": "ep3_001",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "3日目の朝。ひだまり箱の3通目は、宛名が『フミへ』",
+  "next": "ep3_001_02"
+ },
+ {
+  "id": "ep3_001_02",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "差出人はセツさん。おばあちゃんの旧友で、若い頃、一緒に局で働いていた人",
+  "next": "ep3_001_03"
+ },
+ {
+  "id": "ep3_001_03",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "でも、届ける相手は入院中。……勝手に開けるわけにはいかないし",
+  "next": "ep3_001_04"
+ },
+ {
+  "id": "ep3_001_04",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "",
+  "text": "局の電話が鳴る。",
+  "next": "ep3_001_05"
+ },
+ {
+  "id": "ep3_001_05",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "フミ（電話）",
+  "text": "ユキちゃん、おはよう。今日の1通は、決まったかい",
+  "next": "ep3_001_06"
+ },
+ {
+  "id": "ep3_001_06",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "うん。……おばあちゃん宛てだった。セツさんから",
+  "next": "ep3_001_07"
+ },
+ {
+  "id": "ep3_001_07",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "フミ（電話）",
+  "text": "……セツから、か。あの手紙、まだ箱にあったんだね",
+  "next": "ep3_001_08"
+ },
+ {
+  "id": "ep3_001_08",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "知ってたの？",
+  "next": "ep3_001_09"
+ },
+ {
+  "id": "ep3_001_09",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "フミ（電話）",
+  "text": "セツが町を出る前に書いて、出せなかった手紙だよ。私が預かって、開ける勇気がなくて、箱に入れたままだった",
+  "next": "ep3_001_10"
+ },
+ {
+  "id": "ep3_001_10",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "おばあちゃんにも、開けられない手紙があったんだ",
+  "next": "ep3_001_11"
+ },
+ {
+  "id": "ep3_001_11",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "フミ（電話）",
+  "text": "今夜、電話で読んでちょうだい。ユキちゃんの声で聞きたいんだ",
+  "next": "ep3_001_12"
+ },
+ {
+  "id": "ep3_001_12",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "……分かった。夜、局から電話するね",
+  "next": "ep3_001_13"
+ },
+ {
+  "id": "ep3_001_13",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "",
+  "text": "電話が切れる。",
+  "next": "ep3_001_14"
+ },
+ {
+  "id": "ep3_001_14",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "夜まで、少し時間がある。今日はどう過ごそう",
+  "next": "ep3_001_15"
+ },
+ {
+  "id": "ep3_001_15",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "prompt": "夜まで、どう過ごそう。",
+  "choices": [
+   {
+    "label": "ソラのパン屋で、配達の合間に話す",
+    "next": "ep3_010a",
+    "set": {
+     "kizuna": 1
+    }
+   },
+   {
+    "label": "坂道を回って、町の人の話を聞く",
+    "next": "ep3_010b",
+    "set": {
+     "warmth": 1
+    }
+   },
+   {
+    "label": "郵便局で、配達マップと古い写真を整理する",
+    "next": "ep3_010c",
+    "set": {
+     "kakugo": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "ep3_010a",
+  "bg": "bakery",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ソラ",
+  "text": "いらっしゃい。……なんだか、考えごと顔だな",
+  "next": "ep3_010a_02"
+ },
+ {
+  "id": "ep3_010a_02",
+  "bg": "bakery",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "今日の手紙、おばあちゃん宛てなんだ。夜、電話で読み上げることになって",
+  "next": "ep3_010a_03"
+ },
+ {
+  "id": "ep3_010a_03",
+  "bg": "bakery",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ソラ",
+  "text": "局長にも、開けられない手紙があったのか。……人の手紙って、重いよな",
+  "next": "ep3_010a_04"
+ },
+ {
+  "id": "ep3_010a_04",
+  "bg": "bakery",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "ソラにも、あるの？　出せなかった手紙",
+  "next": "ep3_010a_05"
+ },
+ {
+  "id": "ep3_010a_05",
+  "bg": "bakery",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "worry",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ソラ",
+  "text": "……さあな。ほら、焼きたて。考えごとは、食べてからだ",
+  "next": "ep3_010a_06"
+ },
+ {
+  "id": "ep3_010a_06",
+  "bg": "bakery",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "worry",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "誤魔化し方が、下手なんだよなあ",
+  "next": "ep3_020"
+ },
+ {
+  "id": "ep3_010b",
+  "bg": "slope",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "配達のついでに、坂道の家々へ。みんな、フミおばあちゃんの話をしてくれる",
+  "next": "ep3_010b_02"
+ },
+ {
+  "id": "ep3_010b_02",
+  "bg": "slope",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "『若い頃のフミさんは、町一番の配達員だった』『セツさんと二人で、嵐の日も回ってた』",
+  "next": "ep3_010b_03"
+ },
+ {
+  "id": "ep3_010b_03",
+  "bg": "slope",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "……おばあちゃんにも、若い頃があったんだ。当たり前だけど",
+  "next": "ep3_010b_04"
+ },
+ {
+  "id": "ep3_010b_04",
+  "bg": "slope",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "いつも穏やかな人、としか思ってなかった",
+  "next": "ep3_020"
+ },
+ {
+  "id": "ep3_010c",
+  "bg": "postoffice",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "配達マップの整理。引き出しの奥に、古い写真があった",
+  "next": "ep3_010c_02"
+ },
+ {
+  "id": "ep3_010c_02",
+  "bg": "postoffice",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "若いおばあちゃんと……隣の人が、セツさんかな",
+  "next": "ep3_010c_03"
+ },
+ {
+  "id": "ep3_010c_03",
+  "bg": "postoffice",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "二人とも、郵便局の帽子をかぶって、笑ってる",
+  "next": "ep3_010c_04"
+ },
+ {
+  "id": "ep3_010c_04",
+  "bg": "postoffice",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "この局を、ずっと守ってきたんだね",
+  "next": "ep3_020"
+ },
+ {
+  "id": "ep3_020",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "",
+  "text": "局の明かりは机の上だけ。受話器を取る。",
+  "next": "ep3_020_02"
+ },
+ {
+  "id": "ep3_020_02",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "おばあちゃん、ユキだよ。……開けるね",
+  "next": "ep3_020_03"
+ },
+ {
+  "id": "ep3_020_03",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "フミ（電話）",
+  "text": "ああ、お願い。……セツの字は、相変わらず丸いかい",
+  "next": "ep3_020_04"
+ },
+ {
+  "id": "ep3_020_04",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "うん。宛名は『フミへ』、それだけ",
+  "next": "ep3_020_05"
+ },
+ {
+  "id": "ep3_020_05",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "読み方は――",
+  "next": "ep3_020_06"
+ },
+ {
+  "id": "ep3_020_06",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "prompt": "読み方は――",
+  "choices": [
+   {
+    "label": "最初から最後まで、一気に読み上げる",
+    "next": "ep3_030a",
+    "set": {
+     "kakugo": 1,
+     "ep3_route_a": 1
+    }
+   },
+   {
+    "label": "一段落ごとに止めて、おばあちゃんの声を聞きながら読む",
+    "next": "ep3_030b",
+    "set": {
+     "warmth": 1,
+     "ep3_route_b": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "ep3_030a",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "じゃあ、止まらずに読むね。……聞いてて",
+  "next": "ep3_030a_02"
+ },
+ {
+  "id": "ep3_030a_02",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "フミ（電話）",
+  "text": "ああ。途中で止めたら、勇気が逃げちまうからね",
+  "next": "ep3_040"
+ },
+ {
+  "id": "ep3_030b",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "一段落ごとに止めるね。思い出したら、話して",
+  "next": "ep3_030b_02"
+ },
+ {
+  "id": "ep3_030b_02",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "フミ（電話）",
+  "text": "ありがとう。……セツと話してるみたいに、聞きたいんだ",
+  "next": "ep3_040"
+ },
+ {
+  "id": "ep3_040",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "",
+  "text": "封筒を開く。",
+  "letter": {
+   "addr": "フミへ",
+   "mode": "openOnly"
+  },
+  "next": "ep3_040_02"
+ },
+ {
+  "id": "ep3_040_02",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "息を吸って、一気に読み始めた",
+  "cond": {
+   "flag": "ep3_route_a"
+  },
+  "next": "ep3_040_03"
+ },
+ {
+  "id": "ep3_040_03",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "一段落読んで、受話器の向こうの気配を確かめた",
+  "cond": {
+   "flag": "ep3_route_b"
+  },
+  "next": "ep3_040_04"
+ },
+ {
+  "id": "ep3_040_04",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "『フミへ。町を出る前に、これだけは書いておきます』",
+  "next": "ep3_040_05"
+ },
+ {
+  "id": "ep3_040_05",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "『あの春、あなたは局を閉めて、町を出ようとしていたね』",
+  "next": "ep3_040_06"
+ },
+ {
+  "id": "ep3_040_06",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "『私と、坂道のみんなで引き止めた。あれでよかったのか、今も時々考えます』",
+  "next": "ep3_040_07"
+ },
+ {
+  "id": "ep3_040_07",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "フミ（電話）",
+  "text": "……セツは、ずっと気にしてたんだね",
+  "next": "ep3_040_08"
+ },
+ {
+  "id": "ep3_040_08",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "『残ることを選んだのは、あなた自身だと言ってくれたら、それでいい』",
+  "next": "ep3_040_09"
+ },
+ {
+  "id": "ep3_040_09",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "『返事は急ぎません。届けるのにも、ちょうどいい朝があるから。セツ』",
+  "next": "ep3_040_10"
+ },
+ {
+  "id": "ep3_040_10",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "",
+  "text": "……",
+  "next": "ep3_040_11"
+ },
+ {
+  "id": "ep3_040_11",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "おばあちゃんの口癖は、セツさんの言葉だったんだ",
+  "next": "ep3_050"
+ },
+ {
+  "id": "ep3_050",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "sad",
+    "pos": "left"
+   }
+  ],
+  "speaker": "フミ（電話）",
+  "text": "……ありがとう、ユキちゃん。やっと、開けられたよ",
+  "next": "ep3_050_02"
+ },
+ {
+  "id": "ep3_050_02",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "sad",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "おばあちゃん、町を出ようとしてたの？",
+  "next": "ep3_050_03"
+ },
+ {
+  "id": "ep3_050_03",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "sad",
+    "pos": "left"
+   }
+  ],
+  "speaker": "フミ（電話）",
+  "text": "ああ。若い頃はね、この坂道が、狭くて仕方なかった",
+  "next": "ep3_050_04"
+ },
+ {
+  "id": "ep3_050_04",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "sad",
+    "pos": "left"
+   }
+  ],
+  "speaker": "フミ（電話）",
+  "text": "でも残って、町の人の手紙を届けるうちに、ここが私の場所になった",
+  "next": "ep3_050_05"
+ },
+ {
+  "id": "ep3_050_05",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "sad",
+    "pos": "left"
+   }
+  ],
+  "speaker": "フミ（電話）",
+  "text": "迷ったことがあるから、今の穏やかさがあるんだよ",
+  "next": "ep3_050_06"
+ },
+ {
+  "id": "ep3_050_06",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "sad",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "いつも穏やかな祖母にも、迷った時期があった",
+  "next": "ep3_050_07"
+ },
+ {
+  "id": "ep3_050_07",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "sad",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "……私も、迷ってる。都会の仕事、続けていいのか、分からなくて",
+  "next": "ep3_050_08"
+ },
+ {
+  "id": "ep3_050_08",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "sad",
+    "pos": "left"
+   }
+  ],
+  "speaker": "フミ（電話）",
+  "text": "そうかい。……ユキ、急いで決めなくていいんだよ",
+  "next": "ep3_050_09"
+ },
+ {
+  "id": "ep3_050_09",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "sad",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "初めて、口に出せた。受話器の向こうで、おばあちゃんが笑った気がした",
+  "next": "ep3_060"
+ },
+ {
+  "id": "ep3_060",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "",
+  "text": "配達マップに、小さな明かりが1つ灯る。",
+  "next": "ep3_060_02"
+ },
+ {
+  "id": "ep3_060_02",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "3通目、届け終わり。届け先は、病院のベッドの上だったけど",
+  "next": "ep3_060_03"
+ },
+ {
+  "id": "ep3_060_03",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "ひだまり箱、残り2通。次は……差出人が、ソラ？",
+  "next": "ep3_060_04"
+ },
+ {
+  "id": "ep3_060_04",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "ソラの、出せなかった手紙か",
+  "next": "ep3_060_05"
+ },
+ {
+  "id": "ep3_060_05",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "",
+  "text": "画面がゆっくり暗転していく。",
+  "next": "ep3_end"
+ },
+ {
+  "id": "ep3_end",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
   "ending": true,
   "speaker": "",
-  "text": "第2話「おばあちゃんの家」おわり。（第3話へつづく）"
+  "text": "第3話「局長への手紙」おわり。（第4話へつづく）"
  }
 ];
 const NODE = Object.fromEntries(SCENARIO.map(n=>[n.id,n]));
