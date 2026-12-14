@@ -217,7 +217,7 @@
       <button id="btnTitleLoad" type="button">ロード</button>
       <button id="btnTitleSettings" type="button">せってい</button>
     </div>
-    <div class="note">エンジン試作（第1〜5話流し込み版）／ 音が出ます</div>
+    <div class="note">エンジン試作（第1〜5話＋最終日流し込み版）／ 音が出ます</div>
   </div>
 
   <div id="toast"></div>
@@ -226,7 +226,7 @@
 <script>
 "use strict";
 /* ================================================================
-   ひだまり郵便局 エンジン試作（第1話「朝のパンの宛先」・第2話「おばあちゃんの家」・第3話「局長への手紙」・第4話「出せなかった返事」・第5話「ユキへ」流し込み版）
+   ひだまり郵便局 エンジン試作（第1話「朝のパンの宛先」・第2話「おばあちゃんの家」・第3話「局長への手紙」・第4話「出せなかった返事」・第5話「ユキへ」・最終日「返事を書く日」流し込み版）
    シナリオは SCENARIO（ノードの集まり）としてエンジンから分離。
    台本の [条件: …] は cond:{flag}、選択肢のフラグは warmth/kizuna/kakugo。
    ノード: { id, chapter, bg, time, chars:[{id,expr,pos}], speaker,
@@ -234,6 +234,8 @@
            / { letter:{addr,body}, next }（便箋表示）
    / { letter:{addr,mode:"openOnly"}, next }（開封演出のみ・本文なし） / { ending:"…" }
    合流場面は stageByFlag:{ルートフラグ:{bg,time,chars}} で舞台を出し分ける（第5話 ep5_030）。
+   条件付き台詞は cond:{flag}（ルート／下書き）か cond:{axisMax}（3軸最大・同点は かくご→きずな→あたたかさ）。
+   条件付き選択肢は choices:[{label,next,require:{warmth:2,…}}]、舞台引き継ぎは keepStage:true（最終日エピローグ）。
    ================================================================ */
 
 const CHARACTERS = {
@@ -7495,9 +7497,1152 @@ const SCENARIO = [
     "pos": "center"
    }
   ],
-  "ending": true,
   "speaker": "",
-  "text": "第5話「ユキへ」おわり。（最終日へつづく）"
+  "text": "第5話「ユキへ」おわり。（最終日へつづく）",
+  "next": "final_start"
+ },
+ {
+  "id": "final_start",
+  "chapter": "最終日「返事を書く日」",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [],
+  "speaker": "",
+  "text": "最終日「返事を書く日」",
+  "next": "final_001"
+ },
+ {
+  "id": "final_001",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "6日目の朝。ひだまり箱は空っぽで、配達マップには明かりが5つ",
+  "next": "final_001_02"
+ },
+ {
+  "id": "final_001_02",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "",
+  "text": "局の扉が開く音。帽子をかぶり直す手と、写真の横に並ぶ影だけが見える。",
+  "next": "final_001_03"
+ },
+ {
+  "id": "final_001_03",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "フミ（声）",
+  "text": "ただいま、ユキちゃん。局の朝の匂いは、やっぱりいいね",
+  "next": "final_001_04"
+ },
+ {
+  "id": "final_001_04",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "おばあちゃん、おかえり。……これ、返事。10年遅れの、手紙への",
+  "next": "final_001_05"
+ },
+ {
+  "id": "final_001_05",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "『おばあちゃんへ。都会の仕事、正直、迷っています』……から始まる返事",
+  "cond": {
+   "flag": "ep5_draft_a"
+  },
+  "next": "final_001_06"
+ },
+ {
+  "id": "final_001_06",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "『おばあちゃんへ。ソラのパンと、ミオちゃんの手紙と、坂道の明かりの話をします』……から始まる返事",
+  "cond": {
+   "flag": "ep5_draft_b"
+  },
+  "next": "final_001_07"
+ },
+ {
+  "id": "final_001_07",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "『おばあちゃんへ。手紙、届きました。明日、直接話そう』……って書いた。だから、直接話すね",
+  "cond": {
+   "flag": "ep5_draft_c"
+  },
+  "next": "final_001_08"
+ },
+ {
+  "id": "final_001_08",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "フミ（声）",
+  "text": "受け取ったよ。届けるのにも、ちょうどいい朝があったね",
+  "next": "final_001_09"
+ },
+ {
+  "id": "final_001_09",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "14歳の私への手紙に、24歳の私が返事を渡した",
+  "next": "final_010"
+ },
+ {
+  "id": "final_010",
+  "bg": "postoffice",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "normal",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "昼前、届いたものが2つあった",
+  "next": "final_010_02"
+ },
+ {
+  "id": "final_010_02",
+  "bg": "postoffice",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "normal",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ソラ",
+  "text": "……アカリから、葉書だ",
+  "next": "final_010_03"
+ },
+ {
+  "id": "final_010_03",
+  "bg": "postoffice",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "normal",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "",
+  "text": "葉書の裏面は表示せず、ソラが声に出して読む。",
+  "next": "final_010_04"
+ },
+ {
+  "id": "final_010_04",
+  "bg": "postoffice",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "normal",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ソラ",
+  "text": "『ソラへ。5年前の手紙、届いたよ。あの頃のあんたの字、懐かしかった。店は任せた。私も都会でがんばる。たまには帰って、あんたのパン、食べるね。アカリ』",
+  "cond": {
+   "flag": "ep4_route_a"
+  },
+  "next": "final_010_05"
+ },
+ {
+  "id": "final_010_05",
+  "bg": "postoffice",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "normal",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ソラ",
+  "text": "『ソラへ。手紙、届いたよ。「店、継いだよ。パンは、まだ修行中」って、今のあんたの字で読めて嬉しかった。修行中のパン、食べに帰るね。アカリ』",
+  "cond": {
+   "flag": "ep4_route_b"
+  },
+  "next": "final_010_06"
+ },
+ {
+  "id": "final_010_06",
+  "bg": "postoffice",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "shy",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ソラ",
+  "text": "……返事、書くか。今の字で",
+  "next": "final_010_07"
+ },
+ {
+  "id": "final_010_07",
+  "bg": "postoffice",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "shy",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "もう1つは、あたし！　『ユキさんへ』",
+  "next": "final_010_08"
+ },
+ {
+  "id": "final_010_08",
+  "bg": "postoffice",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "shy",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "",
+  "text": "ミオの手紙は表示せず、ミオ本人がその場で読む。",
+  "next": "final_010_09"
+ },
+ {
+  "id": "final_010_09",
+  "bg": "postoffice",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "shy",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "『ユキさんへ。手紙を届けてくれて、ありがとう。あたしも大きくなったら、話すために書く人になる。ミオ』",
+  "next": "final_010_10"
+ },
+ {
+  "id": "final_010_10",
+  "bg": "postoffice",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "shy",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "ミオちゃん、ありがとう。大事にするね",
+  "next": "final_010_11"
+ },
+ {
+  "id": "final_010_11",
+  "bg": "postoffice",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "shy",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "届けた手紙から、返事が集まってくる。私も、決めなくちゃ",
+  "next": "final_020"
+ },
+ {
+  "id": "final_020",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "夕方、坂道から配達マップの明かりが見えた",
+  "next": "final_020_02"
+ },
+ {
+  "id": "final_020_02",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "フミ（声）",
+  "text": "ユキちゃん。これから、どう過ごすかは、ユキが決めていいんだよ",
+  "next": "final_020_03"
+ },
+ {
+  "id": "final_020_03",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "うん。急いで決めなくていいって、手紙にあった。でも今日は、決めたい",
+  "next": "final_020_04"
+ },
+ {
+  "id": "final_020_04",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "どこで生きてもいい。帰る場所は、ここにもある",
+  "next": "final_020_05"
+ },
+ {
+  "id": "final_020_05",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "prompt": "これから、どう過ごそう。",
+  "choices": [
+   {
+    "label": "町に残る",
+    "next": "final_030a"
+   },
+   {
+    "label": "都会へ戻る",
+    "next": "final_030b"
+   },
+   {
+    "label": "郵便局を継ぐ決意をする",
+    "next": "final_030c"
+   },
+   {
+    "label": "祖母と二人で局を続ける",
+    "next": "final_030d",
+    "require": {
+     "warmth": 2,
+     "kizuna": 2,
+     "kakugo": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "final_030a",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "center"
+   },
+   {
+    "id": "sora",
+    "expr": "smile",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "私は、町に残ることにした。仕事はこれから探しながら、まず汐見町で暮らす",
+  "next": "final_030a_02"
+ },
+ {
+  "id": "final_030a_02",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "center"
+   },
+   {
+    "id": "sora",
+    "expr": "smile",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ソラ",
+  "text": "ひだまりパン、毎朝焼くから。局の手伝いの合間に食べて",
+  "next": "final_030a_03"
+ },
+ {
+  "id": "final_030a_03",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "center"
+   },
+   {
+    "id": "sora",
+    "expr": "smile",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "あたし、配達マップの明かり、数える係になる！",
+  "next": "final_030a_04"
+ },
+ {
+  "id": "final_030a_04",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "center"
+   },
+   {
+    "id": "sora",
+    "expr": "smile",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "left"
+   }
+  ],
+  "speaker": "フミ（声）",
+  "text": "ユキちゃんがいる朝は、局が明るいね",
+  "next": "final_030a_05"
+ },
+ {
+  "id": "final_030a_05",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "center"
+   },
+   {
+    "id": "sora",
+    "expr": "smile",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "おばあちゃん、今日の配達、一緒に確認しよう",
+  "next": "final_040"
+ },
+ {
+  "id": "final_030b",
+  "bg": "port",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   },
+   {
+    "id": "sora",
+    "expr": "normal",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "私は、都会へ戻ることにした。仕事に戻る。でも、文通が始まる",
+  "next": "final_030b_02"
+ },
+ {
+  "id": "final_030b_02",
+  "bg": "port",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   },
+   {
+    "id": "sora",
+    "expr": "normal",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ソラ",
+  "text": "手紙、書く。パンの新作ができたら、まず知らせる",
+  "next": "final_030b_03"
+ },
+ {
+  "id": "final_030b_03",
+  "bg": "port",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   },
+   {
+    "id": "sora",
+    "expr": "normal",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "あたしも書く！　話すために書く手紙、ユキさん宛て",
+  "next": "final_030b_04"
+ },
+ {
+  "id": "final_030b_04",
+  "bg": "port",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   },
+   {
+    "id": "sora",
+    "expr": "normal",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "フミ（声）",
+  "text": "帰る場所は、ここにもあるからね",
+  "next": "final_030b_05"
+ },
+ {
+  "id": "final_030b_05",
+  "bg": "port",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   },
+   {
+    "id": "sora",
+    "expr": "normal",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "次の夏休み、必ず帰ってくる。約束だよ",
+  "next": "final_040"
+ },
+ {
+  "id": "final_030c",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "おばあちゃん。私、郵便局を継ぎたい。そのための一歩を、教えて",
+  "next": "final_030c_02"
+ },
+ {
+  "id": "final_030c_02",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "フミ（声）",
+  "text": "……いいよ。研修や資格の相談から、一緒に始めようか",
+  "next": "final_030c_03"
+ },
+ {
+  "id": "final_030c_03",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "フミは引退の準備を始める。私は、局長の帽子をかぶる日を目指す",
+  "next": "final_030c_04"
+ },
+ {
+  "id": "final_030c_04",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "",
+  "text": "配達マップの横に、ユキの名前の小さな札が並ぶ。",
+  "next": "final_030c_05"
+ },
+ {
+  "id": "final_030c_05",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "届けるのにも、ちょうどいい朝がある。私が、その朝を作る人になる",
+  "next": "final_040"
+ },
+ {
+  "id": "final_030d",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "center"
+   },
+   {
+    "id": "sora",
+    "expr": "smile",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "おばあちゃん。私と二人で、局を続けよう",
+  "next": "final_030d_02"
+ },
+ {
+  "id": "final_030d_02",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "center"
+   },
+   {
+    "id": "sora",
+    "expr": "smile",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "left"
+   }
+  ],
+  "speaker": "フミ（声）",
+  "text": "二人局長だね。ユキちゃん、頼りにしてるよ",
+  "next": "final_030d_03"
+ },
+ {
+  "id": "final_030d_03",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "center"
+   },
+   {
+    "id": "sora",
+    "expr": "smile",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ソラ",
+  "text": "ひだまりパンは、局の朝の定番にしよう",
+  "next": "final_030d_04"
+ },
+ {
+  "id": "final_030d_04",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "center"
+   },
+   {
+    "id": "sora",
+    "expr": "smile",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "配達マップ、明かりがもっと増えるね！",
+  "next": "final_030d_05"
+ },
+ {
+  "id": "final_030d_05",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "center"
+   },
+   {
+    "id": "sora",
+    "expr": "smile",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "配達マップに、新しい明かりが増えていく",
+  "next": "final_040"
+ },
+ {
+  "id": "final_040",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "center"
+   },
+   {
+    "id": "sora",
+    "expr": "smile",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "left"
+   }
+  ],
+  "keepStage": true,
+  "speaker": "ユキ（独白）",
+  "text": "配達マップに、自分の名前で書き込んだ。ここから先は、私の字で進む",
+  "cond": {
+   "axisMax": "kakugo"
+  },
+  "next": "final_040_02"
+ },
+ {
+  "id": "final_040_02",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "center"
+   },
+   {
+    "id": "sora",
+    "expr": "smile",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "left"
+   }
+  ],
+  "keepStage": true,
+  "speaker": "ユキ（独白）",
+  "text": "ソラとミオちゃんと笑う夕方。手紙でつながる人が、こんなに増えた",
+  "cond": {
+   "axisMax": "kizuna"
+  },
+  "next": "final_040_03"
+ },
+ {
+  "id": "final_040_03",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "center"
+   },
+   {
+    "id": "sora",
+    "expr": "smile",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "left"
+   }
+  ],
+  "keepStage": true,
+  "speaker": "ユキ（独白）",
+  "text": "坂道の家々に明かりが灯る。町全体が、ひだまりみたいだ",
+  "cond": {
+   "axisMax": "warmth"
+  },
+  "next": "final_050"
+ },
+ {
+  "id": "final_050",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "",
+  "text": "配達マップに灯った明かりと、誰かへの手紙を書くユキ。",
+  "next": "final_050_02"
+ },
+ {
+  "id": "final_050_02",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "ひだまり箱は空っぽ。でも、返事はこれからも届く",
+  "next": "final_050_03"
+ },
+ {
+  "id": "final_050_03",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "さて、次は誰に書こうか",
+  "next": "final_050_04"
+ },
+ {
+  "id": "final_050_04",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "",
+  "text": "画面がゆっくり暗転していく。",
+  "next": "final_050_05"
+ },
+ {
+  "id": "final_050_05",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "",
+  "text": "最終日「返事を書く日」おわり",
+  "ending": true
  }
 ];
 const NODE = Object.fromEntries(SCENARIO.map(n=>[n.id,n]));
@@ -7514,9 +8659,14 @@ function validateScenario(scenario=SCENARIO){
       if(!CHARACTERS[c.id]) errors.push(`${n.id}: 未定義キャラ ${c.id}`);
       if(c.expr && !EXPRESSIONS.includes(c.expr)) errors.push(`${n.id}: 未定義の表情 ${c.expr}`);
     }
-    for(const ch of n.choices||[]) for(const k of Object.keys(ch.set||{}))
-      if(!FLAGS.includes(k) && !/_(route|draft)_/.test(k)) errors.push(`${n.id}: 未定義のフラグ ${k}`);
-    if(n.cond && !/_(route|draft)_/.test(n.cond.flag||"")) errors.push(`${n.id}: 条件フラグが不正 ${n.cond.flag}`);
+    for(const ch of n.choices||[]){
+      for(const k of Object.keys(ch.set||{}))
+        if(!FLAGS.includes(k) && !/_(route|draft)_/.test(k)) errors.push(`${n.id}: 未定義のフラグ ${k}`);
+      for(const [k,v] of Object.entries(ch.require||{}))
+        if(!FLAGS.includes(k) || !(v>0)) errors.push(`${n.id}: 選択肢の条件が不正 ${k}:${v}`);
+    }
+    if(n.cond && !/_(route|draft)_/.test(n.cond.flag||"") && !FLAGS.includes(n.cond.axisMax||""))
+      errors.push(`${n.id}: 条件が不正 ${JSON.stringify(n.cond)}`);
     if(!n.choices && !n.ending && !n.next) errors.push(`${n.id}: 遷移先がありません`);
     if(!n.choices && !n.text) errors.push(`${n.id}: 本文がありません`);
     for(const [flag,st] of Object.entries(n.stageByFlag||{})){
@@ -7690,13 +8840,32 @@ function restore(saved){
   $("title").style.display="none"; startAudio();
   showNode(state.nodeId, {restore:true});
 }
+/* 条件付き台詞の判定。axisMax は3軸の最大値（同点は かくご→きずな→あたたかさ の優先順） */
+function condSatisfied(node){
+  const cond=node.cond; if(!cond) return true;
+  if(cond.flag) return !!state.flags[cond.flag];
+  if(cond.axisMax){
+    let best=null;
+    for(const axis of ["kakugo","kizuna","warmth"])
+      if(best===null || (state.flags[axis]||0)>(state.flags[best]||0)) best=axis;
+    return best===cond.axisMax;
+  }
+  return false;
+}
+/* 条件付き選択肢の判定（require の全軸が下限以上なら表示） */
+function choiceAvailable(choice){
+  return Object.entries(choice.require||{}).every(([k,v])=>(state.flags[k]||0)>=v);
+}
 function showNode(id, opts={}){
   const node=NODE[id]; if(!node){ toast("遷移先が見つかりません: "+id); return; }
-  if(node.cond && !state.flags[node.cond.flag] && node.next){ showNode(node.next, opts); return; }
+  if(node.cond && !condSatisfied(node) && node.next){ showNode(node.next, opts); return; }
   state.nodeId=id;
   clearTimeout(autoTimer);
-  // 背景・時間帯・立ち絵（stageByFlag があればルートごとの舞台を使う）
-  const stage=Object.entries(node.stageByFlag||{}).find(([flag])=>state.flags[flag])?.[1] || node;
+  // 背景・時間帯・立ち絵（stageByFlag があればルートごとの舞台を使う。
+  // keepStage のノードは直前の舞台を引き継ぐ）
+  const stage=(node.keepStage && state.stage) ? state.stage
+    : Object.entries(node.stageByFlag||{}).find(([flag])=>state.flags[flag])?.[1] || node;
+  state.stage={bg:stage.bg, time:stage.time, chars:stage.chars||[]};
   const bg=$("bg");
   if(bg.dataset.kind!==stage.bg){
     bg.classList.add("fading");
@@ -7759,7 +8928,7 @@ function presentChoices(node){
   $("speaker").textContent=""; $("text").textContent=node.prompt||"……どうしよう。";
   $("nextMark").style.display="none";
   const box=$("choices"); box.innerHTML="";
-  for(const choice of node.choices){
+  for(const choice of node.choices.filter(choiceAvailable)){
     const b=document.createElement("button"); b.type="button"; b.textContent=choice.label;
     b.onclick=()=>{
       for(const [k,v] of Object.entries(choice.set||{}))
