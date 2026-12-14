@@ -217,7 +217,7 @@
       <button id="btnTitleLoad" type="button">ロード</button>
       <button id="btnTitleSettings" type="button">せってい</button>
     </div>
-    <div class="note">エンジン試作（第1〜4話流し込み版）／ 音が出ます</div>
+    <div class="note">エンジン試作（第1〜5話流し込み版）／ 音が出ます</div>
   </div>
 
   <div id="toast"></div>
@@ -226,13 +226,14 @@
 <script>
 "use strict";
 /* ================================================================
-   ひだまり郵便局 エンジン試作（第1話「朝のパンの宛先」・第2話「おばあちゃんの家」・第3話「局長への手紙」・第4話「出せなかった返事」流し込み版）
+   ひだまり郵便局 エンジン試作（第1話「朝のパンの宛先」・第2話「おばあちゃんの家」・第3話「局長への手紙」・第4話「出せなかった返事」・第5話「ユキへ」流し込み版）
    シナリオは SCENARIO（ノードの集まり）としてエンジンから分離。
    台本の [条件: …] は cond:{flag}、選択肢のフラグは warmth/kizuna/kakugo。
    ノード: { id, chapter, bg, time, chars:[{id,expr,pos}], speaker,
              text, next } / { choices:[{label,next,set}] }
            / { letter:{addr,body}, next }（便箋表示）
    / { letter:{addr,mode:"openOnly"}, next }（開封演出のみ・本文なし） / { ending:"…" }
+   合流場面は stageByFlag:{ルートフラグ:{bg,time,chars}} で舞台を出し分ける（第5話 ep5_030）。
    ================================================================ */
 
 const CHARACTERS = {
@@ -243,7 +244,7 @@ const CHARACTERS = {
 const BACKGROUNDS = ["postoffice","slope","port","bakery","hill"];
 const EXPRESSIONS = ["normal","smile","worry","shy","sad","surprise"];
 const TIMES = ["morning","noon","evening","night"];
-const FLAGS = ["warmth","kizuna","kakugo"]; // あたたかさ／きずな／かくご（+ ルート判定 ep1_route_*）
+const FLAGS = ["warmth","kizuna","kakugo"]; // あたたかさ／きずな／かくご（+ ルート判定 *_route_*、下書き *_draft_*）
 
 const SCENARIO = [
  {
@@ -5798,9 +5799,1705 @@ const SCENARIO = [
     "pos": "center"
    }
   ],
+  "speaker": "",
+  "text": "第4話「出せなかった返事」おわり。（第5話へつづく）",
+  "next": "ep5_start"
+ },
+ {
+  "id": "ep5_start",
+  "chapter": "第5話「ユキへ」",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [],
+  "speaker": "",
+  "text": "第5話「ユキへ」",
+  "next": "ep5_001"
+ },
+ {
+  "id": "ep5_001",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "5日目の朝。ひだまり箱は、ついに最後の1通",
+  "next": "ep5_001_02"
+ },
+ {
+  "id": "ep5_001_02",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "宛名は滲んで『ユ…』。差出人は、おばあちゃん。消印は10年前",
+  "next": "ep5_001_03"
+ },
+ {
+  "id": "ep5_001_03",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "ずっと後回しにしてきたけど……今日は、私の番だ",
+  "next": "ep5_001_04"
+ },
+ {
+  "id": "ep5_001_04",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "",
+  "text": "局の電話が鳴る。",
+  "next": "ep5_001_05"
+ },
+ {
+  "id": "ep5_001_05",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "フミ（電話）",
+  "text": "ユキちゃん、おはよう。明日、退院できることになったよ",
+  "next": "ep5_001_06"
+ },
+ {
+  "id": "ep5_001_06",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "ほんと？　よかった。……ねえ、おばあちゃん。最後の1通のこと、聞いていい？",
+  "next": "ep5_001_07"
+ },
+ {
+  "id": "ep5_001_07",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "フミ（電話）",
+  "text": "……ああ。宛名の滲んだ、あれだね",
+  "next": "ep5_001_08"
+ },
+ {
+  "id": "ep5_001_08",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "フミ（電話）",
+  "text": "10年前、14歳のユキへ書いて出したんだよ。進路のことで、泣きながら電話してきた頃にね",
+  "next": "ep5_001_09"
+ },
+ {
+  "id": "ep5_001_09",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "フミ（電話）",
+  "text": "でも宛名が滲んで、局へ戻ってきてしまって。開けるのはユキだと思って、箱で預かっていたんだ",
+  "next": "ep5_001_10"
+ },
+ {
+  "id": "ep5_001_10",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "10年も、預かっててくれたの……",
+  "next": "ep5_001_11"
+ },
+ {
+  "id": "ep5_001_11",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "フミ（電話）",
+  "text": "届けるのにも、ちょうどいい朝があるからね。ユキ、今日がその日かもしれないよ",
+  "next": "ep5_001_12"
+ },
+ {
+  "id": "ep5_001_12",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "おばあちゃんが『ユキ』って呼んだ。大事な話のときの、呼び方だ",
+  "next": "ep5_001_13"
+ },
+ {
+  "id": "ep5_001_13",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "",
+  "text": "電話が切れる。",
+  "next": "ep5_001_14"
+ },
+ {
+  "id": "ep5_001_14",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "どこで、開けよう",
+  "next": "ep5_001_15"
+ },
+ {
+  "id": "ep5_001_15",
+  "bg": "postoffice",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   }
+  ],
+  "prompt": "どこで、開けよう。",
+  "choices": [
+   {
+    "label": "夕日の丘で、一人で開ける",
+    "next": "ep5_020a",
+    "set": {
+     "kakugo": 1,
+     "ep5_route_a": 1
+    }
+   },
+   {
+    "label": "港で、ソラに付き合ってもらって開ける",
+    "next": "ep5_020b",
+    "set": {
+     "kizuna": 1,
+     "ep5_route_b": 1
+    }
+   },
+   {
+    "label": "郵便局で、ミオちゃんと一緒に開ける",
+    "next": "ep5_020c",
+    "set": {
+     "warmth": 1,
+     "ep5_route_c": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "ep5_020a",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "丘の上。空き家の郵便受けと、海が見える",
+  "next": "ep5_020a_02"
+ },
+ {
+  "id": "ep5_020a_02",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "ミオちゃんが、おばあちゃんと話すために手紙を書く場所",
+  "next": "ep5_020a_03"
+ },
+ {
+  "id": "ep5_020a_03",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "14歳の私への手紙は、私一人で受け取ろう",
+  "next": "ep5_030"
+ },
+ {
+  "id": "ep5_020b",
+  "bg": "port",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ソラ",
+  "text": "ぼくが、いてもいいのか？　おばあちゃんからの手紙だろ",
+  "next": "ep5_020b_02"
+ },
+ {
+  "id": "ep5_020b_02",
+  "bg": "port",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "昨日、ソラの手紙に付き合ったから。今度は、私の番に付き合って",
+  "next": "ep5_020b_03"
+ },
+ {
+  "id": "ep5_020b_03",
+  "bg": "port",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "shy",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ソラ",
+  "text": "……分かった。聞いてる。何も言わないで、聞いてる",
+  "next": "ep5_020b_04"
+ },
+ {
+  "id": "ep5_020b_04",
+  "bg": "port",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "shy",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "言わないでいてくれるのが、ソラの優しさだ",
+  "next": "ep5_030"
+ },
+ {
+  "id": "ep5_020c",
+  "bg": "postoffice",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "ユキさん、その封筒、ずっと箱にあったやつだよね",
+  "next": "ep5_020c_02"
+ },
+ {
+  "id": "ep5_020c_02",
+  "bg": "postoffice",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "うん。私宛てだったみたい。……ミオちゃん、そばにいてくれる？",
+  "next": "ep5_020c_03"
+ },
+ {
+  "id": "ep5_020c_03",
+  "bg": "postoffice",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "いいよ。秘密のところは、耳ふさいでるから",
+  "next": "ep5_020c_04"
+ },
+ {
+  "id": "ep5_020c_04",
+  "bg": "postoffice",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "この子の『話すために書く』手紙に、私は救われたんだ",
+  "next": "ep5_030"
+ },
+ {
+  "id": "ep5_030",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "stageByFlag": {
+   "ep5_route_a": {
+    "bg": "hill",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "center"
+     }
+    ]
+   },
+   "ep5_route_b": {
+    "bg": "port",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "left"
+     },
+     {
+      "id": "sora",
+      "expr": "shy",
+      "pos": "right"
+     }
+    ]
+   },
+   "ep5_route_c": {
+    "bg": "postoffice",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "left"
+     },
+     {
+      "id": "mio",
+      "expr": "smile",
+      "pos": "right"
+     }
+    ]
+   }
+  },
+  "speaker": "ユキ（独白）",
+  "text": "夕日の中で、封筒を開けた",
+  "cond": {
+   "flag": "ep5_route_a"
+  },
+  "next": "ep5_030_02"
+ },
+ {
+  "id": "ep5_030_02",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "stageByFlag": {
+   "ep5_route_a": {
+    "bg": "hill",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "center"
+     }
+    ]
+   },
+   "ep5_route_b": {
+    "bg": "port",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "left"
+     },
+     {
+      "id": "sora",
+      "expr": "shy",
+      "pos": "right"
+     }
+    ]
+   },
+   "ep5_route_c": {
+    "bg": "postoffice",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "left"
+     },
+     {
+      "id": "mio",
+      "expr": "smile",
+      "pos": "right"
+     }
+    ]
+   }
+  },
+  "speaker": "ユキ（独白）",
+  "text": "ソラが少し離れて、港のほうを見てくれている",
+  "cond": {
+   "flag": "ep5_route_b"
+  },
+  "next": "ep5_030_03"
+ },
+ {
+  "id": "ep5_030_03",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "stageByFlag": {
+   "ep5_route_a": {
+    "bg": "hill",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "center"
+     }
+    ]
+   },
+   "ep5_route_b": {
+    "bg": "port",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "left"
+     },
+     {
+      "id": "sora",
+      "expr": "shy",
+      "pos": "right"
+     }
+    ]
+   },
+   "ep5_route_c": {
+    "bg": "postoffice",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "left"
+     },
+     {
+      "id": "mio",
+      "expr": "smile",
+      "pos": "right"
+     }
+    ]
+   }
+  },
+  "speaker": "ユキ（独白）",
+  "text": "ミオちゃんが、配達マップの明かりを数えている",
+  "cond": {
+   "flag": "ep5_route_c"
+  },
+  "next": "ep5_030_04"
+ },
+ {
+  "id": "ep5_030_04",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "stageByFlag": {
+   "ep5_route_a": {
+    "bg": "hill",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "center"
+     }
+    ]
+   },
+   "ep5_route_b": {
+    "bg": "port",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "left"
+     },
+     {
+      "id": "sora",
+      "expr": "shy",
+      "pos": "right"
+     }
+    ]
+   },
+   "ep5_route_c": {
+    "bg": "postoffice",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "left"
+     },
+     {
+      "id": "mio",
+      "expr": "smile",
+      "pos": "right"
+     }
+    ]
+   }
+  },
+  "speaker": "",
+  "text": "封筒を開く。",
+  "letter": {
+   "addr": "ユ…",
+   "mode": "openOnly"
+  },
+  "next": "ep5_030_05"
+ },
+ {
+  "id": "ep5_030_05",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "stageByFlag": {
+   "ep5_route_a": {
+    "bg": "hill",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "center"
+     }
+    ]
+   },
+   "ep5_route_b": {
+    "bg": "port",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "left"
+     },
+     {
+      "id": "sora",
+      "expr": "shy",
+      "pos": "right"
+     }
+    ]
+   },
+   "ep5_route_c": {
+    "bg": "postoffice",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "left"
+     },
+     {
+      "id": "mio",
+      "expr": "smile",
+      "pos": "right"
+     }
+    ]
+   }
+  },
+  "speaker": "ユキ",
+  "text": "『ユキへ。14歳のユキへ』",
+  "next": "ep5_030_06"
+ },
+ {
+  "id": "ep5_030_06",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "stageByFlag": {
+   "ep5_route_a": {
+    "bg": "hill",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "center"
+     }
+    ]
+   },
+   "ep5_route_b": {
+    "bg": "port",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "left"
+     },
+     {
+      "id": "sora",
+      "expr": "shy",
+      "pos": "right"
+     }
+    ]
+   },
+   "ep5_route_c": {
+    "bg": "postoffice",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "left"
+     },
+     {
+      "id": "mio",
+      "expr": "smile",
+      "pos": "right"
+     }
+    ]
+   }
+  },
+  "speaker": "ユキ",
+  "text": "『進路のことで、泣きながら電話してきたね』",
+  "next": "ep5_030_07"
+ },
+ {
+  "id": "ep5_030_07",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "stageByFlag": {
+   "ep5_route_a": {
+    "bg": "hill",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "center"
+     }
+    ]
+   },
+   "ep5_route_b": {
+    "bg": "port",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "left"
+     },
+     {
+      "id": "sora",
+      "expr": "shy",
+      "pos": "right"
+     }
+    ]
+   },
+   "ep5_route_c": {
+    "bg": "postoffice",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "left"
+     },
+     {
+      "id": "mio",
+      "expr": "smile",
+      "pos": "right"
+     }
+    ]
+   }
+  },
+  "speaker": "ユキ",
+  "text": "『大人は、決めるのが上手なふりをしているだけだよ』",
+  "next": "ep5_030_08"
+ },
+ {
+  "id": "ep5_030_08",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "stageByFlag": {
+   "ep5_route_a": {
+    "bg": "hill",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "center"
+     }
+    ]
+   },
+   "ep5_route_b": {
+    "bg": "port",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "left"
+     },
+     {
+      "id": "sora",
+      "expr": "shy",
+      "pos": "right"
+     }
+    ]
+   },
+   "ep5_route_c": {
+    "bg": "postoffice",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "left"
+     },
+     {
+      "id": "mio",
+      "expr": "smile",
+      "pos": "right"
+     }
+    ]
+   }
+  },
+  "speaker": "ユキ",
+  "text": "『どこで生きてもいい。都会でも、この坂道でも』",
+  "next": "ep5_030_09"
+ },
+ {
+  "id": "ep5_030_09",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "stageByFlag": {
+   "ep5_route_a": {
+    "bg": "hill",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "center"
+     }
+    ]
+   },
+   "ep5_route_b": {
+    "bg": "port",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "left"
+     },
+     {
+      "id": "sora",
+      "expr": "shy",
+      "pos": "right"
+     }
+    ]
+   },
+   "ep5_route_c": {
+    "bg": "postoffice",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "left"
+     },
+     {
+      "id": "mio",
+      "expr": "smile",
+      "pos": "right"
+     }
+    ]
+   }
+  },
+  "speaker": "ユキ",
+  "text": "『ただ、帰る場所はここにもあることを、忘れないで』",
+  "next": "ep5_030_10"
+ },
+ {
+  "id": "ep5_030_10",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "stageByFlag": {
+   "ep5_route_a": {
+    "bg": "hill",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "center"
+     }
+    ]
+   },
+   "ep5_route_b": {
+    "bg": "port",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "left"
+     },
+     {
+      "id": "sora",
+      "expr": "shy",
+      "pos": "right"
+     }
+    ]
+   },
+   "ep5_route_c": {
+    "bg": "postoffice",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "left"
+     },
+     {
+      "id": "mio",
+      "expr": "smile",
+      "pos": "right"
+     }
+    ]
+   }
+  },
+  "speaker": "ユキ",
+  "text": "『急いで決めなくていい。届けるのにも、ちょうどいい朝があるから。フミ』",
+  "next": "ep5_030_11"
+ },
+ {
+  "id": "ep5_030_11",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "stageByFlag": {
+   "ep5_route_a": {
+    "bg": "hill",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "center"
+     }
+    ]
+   },
+   "ep5_route_b": {
+    "bg": "port",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "left"
+     },
+     {
+      "id": "sora",
+      "expr": "shy",
+      "pos": "right"
+     }
+    ]
+   },
+   "ep5_route_c": {
+    "bg": "postoffice",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "normal",
+      "pos": "left"
+     },
+     {
+      "id": "mio",
+      "expr": "smile",
+      "pos": "right"
+     }
+    ]
+   }
+  },
+  "speaker": "",
+  "text": "……",
+  "next": "ep5_030_12"
+ },
+ {
+  "id": "ep5_030_12",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "sad",
+    "pos": "center"
+   }
+  ],
+  "stageByFlag": {
+   "ep5_route_a": {
+    "bg": "hill",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "sad",
+      "pos": "center"
+     }
+    ]
+   },
+   "ep5_route_b": {
+    "bg": "port",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "sad",
+      "pos": "left"
+     },
+     {
+      "id": "sora",
+      "expr": "shy",
+      "pos": "right"
+     }
+    ]
+   },
+   "ep5_route_c": {
+    "bg": "postoffice",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "sad",
+      "pos": "left"
+     },
+     {
+      "id": "mio",
+      "expr": "smile",
+      "pos": "right"
+     }
+    ]
+   }
+  },
+  "speaker": "ユキ",
+  "text": "……10年遅れの手紙なのに",
+  "next": "ep5_030_13"
+ },
+ {
+  "id": "ep5_030_13",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "sad",
+    "pos": "center"
+   }
+  ],
+  "stageByFlag": {
+   "ep5_route_a": {
+    "bg": "hill",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "sad",
+      "pos": "center"
+     }
+    ]
+   },
+   "ep5_route_b": {
+    "bg": "port",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "sad",
+      "pos": "left"
+     },
+     {
+      "id": "sora",
+      "expr": "shy",
+      "pos": "right"
+     }
+    ]
+   },
+   "ep5_route_c": {
+    "bg": "postoffice",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "sad",
+      "pos": "left"
+     },
+     {
+      "id": "mio",
+      "expr": "smile",
+      "pos": "right"
+     }
+    ]
+   }
+  },
+  "speaker": "ユキ（独白）",
+  "text": "14歳の私にも、24歳の私にも、ちょうどいい朝に届いた気がする",
+  "next": "ep5_030_14"
+ },
+ {
+  "id": "ep5_030_14",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "sad",
+    "pos": "center"
+   }
+  ],
+  "stageByFlag": {
+   "ep5_route_a": {
+    "bg": "hill",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "sad",
+      "pos": "center"
+     }
+    ]
+   },
+   "ep5_route_b": {
+    "bg": "port",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "sad",
+      "pos": "left"
+     },
+     {
+      "id": "sora",
+      "expr": "shy",
+      "pos": "right"
+     }
+    ]
+   },
+   "ep5_route_c": {
+    "bg": "postoffice",
+    "time": "evening",
+    "chars": [
+     {
+      "id": "yuki",
+      "expr": "sad",
+      "pos": "left"
+     },
+     {
+      "id": "mio",
+      "expr": "smile",
+      "pos": "right"
+     }
+    ]
+   }
+  },
+  "speaker": "ユキ",
+  "text": "おばあちゃん、ありがとう。返事、書くね",
+  "next": "ep5_040"
+ },
+ {
+  "id": "ep5_040",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "smile",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "局に戻ると、窓口に小さなものが集まっていた",
+  "next": "ep5_040_02"
+ },
+ {
+  "id": "ep5_040_02",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "smile",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ソラ",
+  "text": "新しいパンの試作、置いとく。名前は『ひだまりパン』。……局長にも、明日食べてもらって",
+  "next": "ep5_040_03"
+ },
+ {
+  "id": "ep5_040_03",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "smile",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ミオ",
+  "text": "あたしは絵！　郵便局と、ユキさんと、明かりのついた配達マップ",
+  "next": "ep5_040_04"
+ },
+ {
+  "id": "ep5_040_04",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "smile",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "坂道の家からは、みかんとメモ。『局長さんによろしく。ユキさんも、ありがとう』",
+  "next": "ep5_040_05"
+ },
+ {
+  "id": "ep5_040_05",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "smile",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "届け直した手紙の相手たちから、小さな返事が集まってくる",
+  "next": "ep5_040_06"
+ },
+ {
+  "id": "ep5_040_06",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "smile",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "……私も、返事を書かなくちゃ。おばあちゃんへ",
+  "next": "ep5_040_07"
+ },
+ {
+  "id": "ep5_040_07",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "sora",
+    "expr": "smile",
+    "pos": "right"
+   },
+   {
+    "id": "mio",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "prompt": "おばあちゃんへの返事に、何を書こう。",
+  "choices": [
+   {
+    "label": "都会の仕事の悩みを、正直に書く",
+    "next": "ep5_050a",
+    "set": {
+     "kakugo": 1,
+     "ep5_draft_a": 1
+    }
+   },
+   {
+    "label": "この5日間の町のことを、書く",
+    "next": "ep5_050b",
+    "set": {
+     "warmth": 1,
+     "ep5_draft_b": 1
+    }
+   },
+   {
+    "label": "『明日、直接話そう』と短く書く",
+    "next": "ep5_050c",
+    "set": {
+     "kizuna": 1,
+     "ep5_draft_c": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "ep5_050a",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "『おばあちゃんへ。都会の仕事、正直、迷っています』",
+  "next": "ep5_050a_02"
+ },
+ {
+  "id": "ep5_050a_02",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "書いてみたら、迷いが少しだけ、形になった",
+  "next": "ep5_060"
+ },
+ {
+  "id": "ep5_050b",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "『おばあちゃんへ。ソラのパンと、ミオちゃんの手紙と、坂道の明かりの話をします』",
+  "next": "ep5_050b_02"
+ },
+ {
+  "id": "ep5_050b_02",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "smile",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "5日間で、書くことがこんなに増えた",
+  "next": "ep5_060"
+ },
+ {
+  "id": "ep5_050c",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "『おばあちゃんへ。手紙、届きました。明日、直接話そう』",
+  "next": "ep5_050c_02"
+ },
+ {
+  "id": "ep5_050c_02",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "短いけど、今の私の一番正直な言葉だ",
+  "next": "ep5_060"
+ },
+ {
+  "id": "ep5_060",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "",
+  "text": "配達マップに、小さな明かりが1つ灯る。ひだまり箱は空っぽになる。",
+  "next": "ep5_060_02"
+ },
+ {
+  "id": "ep5_060_02",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "5通目、届け終わり。ひだまり箱は、空っぽになった",
+  "next": "ep5_060_03"
+ },
+ {
+  "id": "ep5_060_03",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ（独白）",
+  "text": "配達マップの明かりは、5つ。……いや、もっと増えた気がする",
+  "next": "ep5_060_04"
+ },
+ {
+  "id": "ep5_060_04",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ユキ",
+  "text": "明日は、おばあちゃんが帰ってくる日。返事は、直接渡そう",
+  "next": "ep5_060_05"
+ },
+ {
+  "id": "ep5_060_05",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "",
+  "text": "画面がゆっくり暗転していく。",
+  "next": "ep5_end"
+ },
+ {
+  "id": "ep5_end",
+  "bg": "postoffice",
+  "time": "night",
+  "chars": [
+   {
+    "id": "yuki",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
   "ending": true,
   "speaker": "",
-  "text": "第4話「出せなかった返事」おわり。（第5話へつづく）"
+  "text": "第5話「ユキへ」おわり。（最終日へつづく）"
  }
 ];
 const NODE = Object.fromEntries(SCENARIO.map(n=>[n.id,n]));
@@ -5818,10 +7515,19 @@ function validateScenario(scenario=SCENARIO){
       if(c.expr && !EXPRESSIONS.includes(c.expr)) errors.push(`${n.id}: 未定義の表情 ${c.expr}`);
     }
     for(const ch of n.choices||[]) for(const k of Object.keys(ch.set||{}))
-      if(!FLAGS.includes(k) && !/_route_/.test(k)) errors.push(`${n.id}: 未定義のフラグ ${k}`);
-    if(n.cond && !/_route_/.test(n.cond.flag||"")) errors.push(`${n.id}: 条件フラグが不正 ${n.cond.flag}`);
+      if(!FLAGS.includes(k) && !/_(route|draft)_/.test(k)) errors.push(`${n.id}: 未定義のフラグ ${k}`);
+    if(n.cond && !/_(route|draft)_/.test(n.cond.flag||"")) errors.push(`${n.id}: 条件フラグが不正 ${n.cond.flag}`);
     if(!n.choices && !n.ending && !n.next) errors.push(`${n.id}: 遷移先がありません`);
     if(!n.choices && !n.text) errors.push(`${n.id}: 本文がありません`);
+    for(const [flag,st] of Object.entries(n.stageByFlag||{})){
+      if(!/_(route|draft)_/.test(flag)) errors.push(`${n.id}: stageByFlag のフラグが不正 ${flag}`);
+      if(st.bg && !BACKGROUNDS.includes(st.bg)) errors.push(`${n.id}: stageByFlag の未定義の背景 ${st.bg}`);
+      if(st.time && !TIMES.includes(st.time)) errors.push(`${n.id}: stageByFlag の未定義の時間帯 ${st.time}`);
+      for(const c of st.chars||[]){
+        if(!CHARACTERS[c.id]) errors.push(`${n.id}: stageByFlag の未定義キャラ ${c.id}`);
+        if(c.expr && !EXPRESSIONS.includes(c.expr)) errors.push(`${n.id}: stageByFlag の未定義の表情 ${c.expr}`);
+      }
+    }
     if(n.letter){
       if(!n.letter.addr) errors.push(`${n.id}: 封筒の宛名がありません`);
       if(n.letter.mode==="openOnly" && n.letter.body) errors.push(`${n.id}: 開封演出のみの手紙に本文があります`);
@@ -5989,16 +7695,17 @@ function showNode(id, opts={}){
   if(node.cond && !state.flags[node.cond.flag] && node.next){ showNode(node.next, opts); return; }
   state.nodeId=id;
   clearTimeout(autoTimer);
-  // 背景・時間帯・立ち絵
+  // 背景・時間帯・立ち絵（stageByFlag があればルートごとの舞台を使う）
+  const stage=Object.entries(node.stageByFlag||{}).find(([flag])=>state.flags[flag])?.[1] || node;
   const bg=$("bg");
-  if(bg.dataset.kind!==node.bg){
+  if(bg.dataset.kind!==stage.bg){
     bg.classList.add("fading");
-    setTimeout(()=>{ bg.innerHTML=bgSVG(node.bg); bg.dataset.kind=node.bg; bg.classList.remove("fading"); },180);
+    setTimeout(()=>{ bg.innerHTML=bgSVG(stage.bg); bg.dataset.kind=stage.bg; bg.classList.remove("fading"); },180);
   }
-  $("tint").className=node.time||"morning";
+  $("tint").className=stage.time||"morning";
   const prev=[...$("chars").children].map(el=>el.dataset.id).join();
-  const next=(node.chars||[]).map(c=>c.id).join();
-  $("chars").innerHTML=(node.chars||[]).map(c=>
+  const next=(stage.chars||[]).map(c=>c.id).join();
+  $("chars").innerHTML=(stage.chars||[]).map(c=>
     `<div class="char ${c.pos||"center"} ${prev!==next?"enter":""} ${isActive(node,c)?"active":""}" data-id="${c.id}">${charSVG(c.id,c.expr)}</div>`).join("");
   const ch=$("chapter");
   if(node.chapter){ ch.textContent=node.chapter; ch.hidden=false; } else ch.hidden=true;
