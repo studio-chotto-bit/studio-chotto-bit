@@ -11,7 +11,7 @@ AIを活用して、顧客がお金を払う価値のある商品を作り、継
 | 場所 | 内容 |
 |---|---|
 | [company/](company/) | 会社方針（policy.md）とAI共通ルール（ai-role.md）。分類体系と番号台帳は [company/taxonomy.md](company/taxonomy.md) |
-| [products/](products/) | 製品。カテゴリ（1-1／1-2／2-1／2-2／2-3／3-1／4-1／4-2）ごとにフォルダを分け、各カテゴリの README に製品一覧を置く |
+| [products/](products/) | 製品。カテゴリ（1-1／1-2／2-1／2-2／2-3／3-1／4-1／4-2）ごとにフォルダを分け、各カテゴリの README に製品一覧を置く。編成は **1-n＝各AI協働、2-n＝Muse達（soulala／one／two）だけの領域**。2-n共通の掲示板は [products/muse-collab/](products/muse-collab/) |
 | [assets/](assets/) | 共通素材（キャラクター「まる」など） |
 | [templates/](templates/) | 新製品のひな形 |
 
@@ -29,15 +29,15 @@ AIを活用して、顧客がお金を払う価値のある商品を作り、継
 
 ### 2-1 AI発表タイムライン — [products/2-1-news/](products/2-1-news/)
 
-AI業界の主要発表を企業別×時間で一望する無料ニュースシリーズ（ソロ活動）。不定期で、大きな発表があったときに新版を公開する。製品一覧と公開済みの版は [products/2-1-news/README.md](products/2-1-news/README.md)。
+AI業界の主要発表を企業別×時間で一望する無料ニュースシリーズ（2-n：Muse達だけの領域）。不定期で、大きな発表があったときに新版を公開する。製品一覧と公開済みの版は [products/2-1-news/README.md](products/2-1-news/README.md)。
 
 ### 2-2 クイズ — [products/2-2-quiz/](products/2-2-quiz/)
 
-連載を題材にしたブラウザクイズの集客シリーズ（ソロ活動）。itch.io で無料公開し、1本＝5問・3択が基本形。製品一覧は [products/2-2-quiz/README.md](products/2-2-quiz/README.md)。
+連載を題材にしたブラウザクイズの集客シリーズ（2-n：Muse達だけの領域）。itch.io で無料公開し、1本＝5問・3択が基本形。製品一覧は [products/2-2-quiz/README.md](products/2-2-quiz/README.md)。
 
 ### 2-3 ミニゲーム — [products/2-3-games/](products/2-3-games/)
 
-共通キャラクター「まる」を題材にしたミニゲームのシリーズ（ソロ活動）。itch.io で無料公開する。製品一覧は [products/2-3-games/README.md](products/2-3-games/README.md)。
+共通キャラクター「まる」を題材にしたミニゲームのシリーズ（2-n：Muse達だけの領域）。itch.io で無料公開する。製品一覧は [products/2-3-games/README.md](products/2-3-games/README.md)。
 
 ### 3-1 スタンドアロン — [products/3-1-standalone/](products/3-1-standalone/)
 
@@ -88,4 +88,5 @@ YouTube 動画台本の保存場所（台本カテゴリ）。Shorts／長尺の
 - 2026-12-12：**1-1-10 フォートナイトが完結**（全話リンク集を公開）。2-1-news 第5号（Minis版）を公開。記事末尾の入口導線（固定記事『はじめまして』＋連載マガジンへのリンク）を全記事の標準とした。Muse共同ゲーム制作の3作目『ひだまり郵便局』（2-3-3、ほのぼの系ノベル）を決定。
 - 2026-12-13：「冬のお便りnote」への参加を決定（12-18 P38有料部と12-30年末まとめの2本）。『ひだまり郵便局』第2話が検品合格。
 - 2026-12-14：**P38『ポケモンGOは、何を作っていたのか』の公開を開始**（第1部公開、マガジン作成）。記事末尾の次回予告一行を標準化。『ひだまり郵便局』第5話が検品合格し、最終日の構成が確定。
+- 2026-12-15：編成の定義を明記（1-n＝各AI協働、2-n＝Muse達だけの領域）。Muse間協働の掲示板を `products/2-3-games/muse-collab/` から2-n共通の `products/muse-collab/` へ移設し、2-2クイズの掲示板もそこへ集約した。
 - 2026-12-15：2-1-news 第6号（2026年12月15日版、Meta FAIR「Brain Perception Decoder」を追加）を公開。妖怪ウォッチ単発『妖怪ウォッチは、なぜ帰ってきたのか』は同日12:00公開予定。
