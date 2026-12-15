@@ -137,6 +137,7 @@
   .logline.choice{color:var(--accent2)}
   .setrow{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:13px 2px; border-bottom:1px dashed #e8cfa9; font-size:15px}
   .setrow input[type=range]{flex:1; accent-color:var(--accent)}
+  .credit{font-size:11.5px; line-height:1.7; color:#9a7f68; padding:14px 2px 2px}
   textarea{width:100%; height:74px; font:12px monospace; border:1.5px solid #e8cfa9; border-radius:10px; padding:8px; background:#fff; color:var(--ink)}
   /* ---------- title ---------- */
   #title{
@@ -9295,16 +9296,18 @@ function bgSVG(kind) {
 /* ---------- 状態・設定・セーブ ---------- */
 const $=id=>document.getElementById(id);
 const SAVE_KEY="hidamari-save-v2", SET_KEY="hidamari-settings-v1";
-const settings=Object.assign({speed:34, volume:.7, muted:false, fontSize:17, serif:false},
+const settings=Object.assign({speed:34, volume:.7, muted:false, fontSize:17, serif:false, voiceOn:true, voiceVolume:.9},
   JSON.parse(localStorage.getItem(SET_KEY)||"{}"));
 let state=null;           // {nodeId, flags, backlog:[], read:[]}
-let typing=null, autoTimer=null, auto=false, skip=false, fullText="", shown=0;
+let typing=null, autoTimer=null, auto=false, skip=false, fullText="", shown=0, textDoneAt=null;
 
 function persistSettings(){ localStorage.setItem(SET_KEY, JSON.stringify(settings)); applySettings(); }
 function applySettings(){
   document.documentElement.style.setProperty("--fs", settings.fontSize+"px");
   document.body.classList.toggle("serif", settings.serif);
   if(audio.gain) audio.gain.gain.value=settings.muted?0:settings.volume*.5;
+  if(voice.el) voice.el.volume=settings.muted?0:settings.voiceVolume;
+  if(!settings.voiceOn && voice.nodeId){ stopVoice(); scheduleAuto(); }
 }
 function loadSlots(){ try{ return JSON.parse(localStorage.getItem(SAVE_KEY)||"{}"); }catch{ return {}; } }
 function writeSlot(slot){
@@ -9327,6 +9330,73 @@ function snapshotLabel(s){
 }
 function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show");
   clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2200); }
+
+
+/* ---------- VOICEVOX音声: zip内 voice/<node-id>.mp3 を遅延読み込み ----------
+   章タイトル行・選択肢・手紙ノード・「……」のみの行は再生対象外。
+   ファイルが無い／読めない場合は無音で続行する（HTML単体でも遊べる）。
+   クレジットは せってい 画面に表示する。 */
+const voice={el:null, preloadEl:null, gen:0, nodeId:null, ended:false, failed:false, endedAt:null};
+function voiceSrc(node){
+  if(!node || !node.text || node.chapter || node.letter || node.choices) return null;
+  if(/^[…\s]+$/.test(node.text)) return null;
+  return `voice/${node.id}.mp3`;
+}
+function voiceElement(){
+  if(!voice.el){
+    voice.el=new Audio();
+    voice.el.preload="auto";
+    voice.el.setAttribute("playsinline","");
+  }
+  return voice.el;
+}
+function stopVoice(){
+  voice.gen++;
+  voice.nodeId=null; voice.ended=true; voice.failed=false; voice.endedAt=null;
+  if(voice.el){ voice.el.pause(); voice.el.removeAttribute("src"); voice.el.load(); }
+}
+function playVoice(node){
+  stopVoice();
+  if(skip || !settings.voiceOn) return;
+  const src=voiceSrc(node);
+  if(!src) return;
+  const gen=++voice.gen;
+  voice.nodeId=node.id; voice.ended=false; voice.failed=false; voice.endedAt=null;
+  const el=voiceElement();
+  el.volume=settings.muted?0:settings.voiceVolume;
+  const settle=failed=>{
+    if(gen!==voice.gen) return;
+    voice.ended=true; voice.failed=!!failed; voice.endedAt=Date.now();
+    scheduleAuto();
+  };
+  el.onended=()=>settle(false);
+  el.onerror=()=>settle(true);
+  el.src=src;
+  const played=el.play();
+  if(played && played.catch) played.catch(()=>settle(true));
+  // 次ノード（条件で飛ばされる分は辿る）を先読みする。分岐先は対象外。
+  let next=node.next ? NODE[node.next] : null;
+  while(next && next.cond && !condSatisfied(next) && next.next) next=NODE[next.next];
+  const nextSrc=voiceSrc(next);
+  if(nextSrc){
+    if(!voice.preloadEl){ voice.preloadEl=new Audio(); voice.preloadEl.preload="auto"; }
+    if(voice.preloadEl.dataset?.src!==nextSrc){
+      voice.preloadEl.src=nextSrc;
+      if(voice.preloadEl.dataset) voice.preloadEl.dataset.src=nextSrc;
+      voice.preloadEl.load();
+    }
+  }
+}
+function scheduleAuto(){
+  clearTimeout(autoTimer);
+  if(!auto || skip || typing) return;
+  const node=NODE[state?.nodeId];
+  if(!node?.next) return;
+  if(voice.nodeId===node.id && !voice.ended) return; // 音声終了時に再判定
+  let target=(textDoneAt||Date.now())+900+fullText.length*55;
+  if(voice.nodeId===node.id && voice.endedAt) target=Math.max(target, voice.endedAt+400);
+  autoTimer=setTimeout(advance, Math.max(0, target-Date.now()));
+}
 
 /* ---------- WebAudio: ピアノ風アルペジオ＋波の環境音 ---------- */
 const audio={ctx:null, gain:null, timer:null, step:0};
@@ -9423,13 +9493,14 @@ function isActive(node,c){
 }
 function presentText(node, opts={}){
   $("speaker").textContent=node.speaker||"";
-  fullText=node.text||""; shown=0;
+  fullText=node.text||""; shown=0; textDoneAt=null;
   $("nextMark").style.display="none";
   if(!opts.restore){
     state.backlog.push({speaker:node.speaker||"", text:fullText});
     if(!state.read.includes(node.id)) state.read.push(node.id);
   }
   clearInterval(typing);
+  playVoice(node);
   if(skip && state.read.includes(node.id)){ finishTyping(); return; }
   const tick=()=>{
     shown=Math.min(fullText.length, shown+1);
@@ -9442,9 +9513,10 @@ function presentText(node, opts={}){
 function finishTyping(){
   clearInterval(typing); typing=null;
   $("text").textContent=fullText; shown=fullText.length;
+  if(!textDoneAt) textDoneAt=Date.now();
   $("nextMark").style.display="block";
   const node=NODE[state.nodeId];
-  if(auto && node?.next) autoTimer=setTimeout(advance, 900+fullText.length*55);
+  scheduleAuto();
   if(skip && node?.next && state.read.includes(node.next)) autoTimer=setTimeout(advance, 60);
   else if(skip) setSkip(false);
 }
@@ -9452,10 +9524,12 @@ function advance(){
   const node=NODE[state.nodeId];
   if(!node) return;
   if(typing){ finishTyping(); return; }
+  stopVoice();
   if(node.ending){ toast(`おわり（あたたかさ ${state.flags.warmth||0}／きずな ${state.flags.kizuna||0}／かくご ${state.flags.kakugo||0}）`); showTitle(); return; }
   if(node.next) showNode(node.next);
 }
 function presentChoices(node){
+  stopVoice();
   setAuto(false); setSkip(false);
   $("speaker").textContent=""; $("text").textContent=node.prompt||"……どうしよう。";
   $("nextMark").style.display="none";
@@ -9480,6 +9554,7 @@ function presentChoices(node){
 function openLetter(node){
   const wrap=$("letterWrap"), env=$("envelope");
   const openOnly=node.letter.mode==="openOnly";
+  stopVoice();
   setAuto(false); setSkip(false);
   wrap.classList.add("show"); wrap.classList.remove("opened"); env.classList.remove("open");
   $("letterAddr").textContent=node.letter.addr;
@@ -9511,9 +9586,9 @@ function openLetter(node){
 
 /* ---------- オート／スキップ ---------- */
 function setAuto(v){ auto=v; $("btnAuto").classList.toggle("on",v);
-  if(v && !typing) finishTyping(); if(!v) clearTimeout(autoTimer); }
+  if(v && !typing){ textDoneAt=Date.now(); finishTyping(); } if(!v) clearTimeout(autoTimer); }
 function setSkip(v){ skip=v; $("btnSkip").classList.toggle("on",v);
-  if(v) advance(); else clearTimeout(autoTimer); }
+  if(v){ stopVoice(); advance(); } else clearTimeout(autoTimer); }
 
 /* ---------- メニュー（セーブ／ロード／履歴／設定） ---------- */
 function openOverlay(html){ $("menuBody").innerHTML=html; $("menuOverlay").classList.add("show"); }
@@ -9560,12 +9635,17 @@ function menuAction(act){
     openOverlay(`
       <div class="setrow"><span>文字速度</span><input type="range" id="setSpeed" min="5" max="50" value="${settings.speed}"></div>
       <div class="setrow"><span>文字サイズ</span><input type="range" id="setFont" min="14" max="21" value="${settings.fontSize}"></div>
-      <div class="setrow"><span>音量</span><input type="range" id="setVol" min="0" max="100" value="${settings.volume*100}"></div>
+      <div class="setrow"><span>BGM音量</span><input type="range" id="setVol" min="0" max="100" value="${settings.volume*100}"></div>
+      <div class="setrow"><span>音声</span><input type="checkbox" id="setVoiceOn" ${settings.voiceOn?"checked":""}></div>
+      <div class="setrow"><span>音声の音量</span><input type="range" id="setVoiceVol" min="0" max="100" value="${settings.voiceVolume*100}"></div>
       <div class="setrow"><span>ミュート</span><input type="checkbox" id="setMute" ${settings.muted?"checked":""}></div>
-      <div class="setrow"><span>明朝体</span><input type="checkbox" id="setSerif" ${settings.serif?"checked":""}></div>`);
+      <div class="setrow"><span>明朝体</span><input type="checkbox" id="setSerif" ${settings.serif?"checked":""}></div>
+      <p class="credit">音声：VOICEVOX:雨晴はう / VOICEVOX:白上虎太郎 / VOICEVOX:ずんだもん / VOICEVOX:冥鳴ひまり / VOICEVOX:四国めたん / VOICEVOX:九州そら / VOICEVOX:ちび式じい</p>`);
     $("setSpeed").oninput=e=>{settings.speed=+e.target.value; persistSettings();};
     $("setFont").oninput=e=>{settings.fontSize=+e.target.value; persistSettings();};
     $("setVol").oninput=e=>{settings.volume=e.target.value/100; persistSettings();};
+    $("setVoiceOn").onchange=e=>{settings.voiceOn=e.target.checked; persistSettings();};
+    $("setVoiceVol").oninput=e=>{settings.voiceVolume=e.target.value/100; persistSettings();};
     $("setMute").onchange=e=>{settings.muted=e.target.checked; persistSettings();};
     $("setSerif").onchange=e=>{settings.serif=e.target.checked; persistSettings();};
   }else if(act==="code"){
@@ -9589,7 +9669,7 @@ function menuAction(act){
 function escapeHtml(s){ return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
 /* ---------- タイトル・配線 ---------- */
-function showTitle(){ setAuto(false); setSkip(false); $("title").style.display="flex"; refreshTitle(); }
+function showTitle(){ stopVoice(); setAuto(false); setSkip(false); $("title").style.display="flex"; refreshTitle(); }
 function refreshTitle(){
   const slots=loadSlots();
   $("btnContinue").disabled=!slots.auto;
