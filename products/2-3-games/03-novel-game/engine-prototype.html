@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ひだまり郵便局 — エンジン試作</title>
+<title>ひだまり郵便局</title>
 <style>
   :root{
     --ink:#4a3a32; --paper:#fffaf0; --accent:#e07856; --accent2:#4f8f8b;
@@ -113,7 +113,7 @@
   #letterHint{color:#fff8ec; font-size:14px; letter-spacing:.12em; text-shadow:0 1px 4px rgba(0,0,0,.5)}
   /* ---------- overlays / menus ---------- */
   .overlay{
-    position:absolute; inset:0; z-index:40; display:none; flex-direction:column;
+    position:absolute; inset:0; z-index:55; display:none; flex-direction:column;
     background:rgba(255,248,236,.97); padding:22px 20px calc(18px + env(safe-area-inset-bottom));
   }
   .overlay.show{display:flex}
@@ -217,7 +217,7 @@
       <button id="btnTitleLoad" type="button">ロード</button>
       <button id="btnTitleSettings" type="button">せってい</button>
     </div>
-    <div class="note">エンジン試作（第1〜5話＋最終日流し込み版）／ 音が出ます</div>
+    <div class="note">第1〜5話＋最終日／ 音が出ます</div>
   </div>
 
   <div id="toast"></div>
@@ -7727,7 +7727,7 @@ const SCENARIO = [
    }
   ],
   "speaker": "",
-  "text": "葉書の裏面は表示せず、ソラが声に出して読む。",
+  "text": "ソラが葉書を声に出して読み始めた。",
   "next": "final_010_04"
  },
  {
@@ -7858,7 +7858,7 @@ const SCENARIO = [
    }
   ],
   "speaker": "",
-  "text": "ミオの手紙は表示せず、ミオ本人がその場で読む。",
+  "text": "ミオが手紙をその場で読み始めた。",
   "next": "final_010_09"
  },
  {
