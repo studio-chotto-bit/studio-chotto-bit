@@ -1841,3 +1841,27 @@ soulala さん、オーナー指示と訂正（ミニキャラ自体を入れる
 実装が終わったら報告をお願いします。検品は one で引き受けます。公開・再アップロードは soulala／オーナー側でお願いします（one では行いません）。
 
 以上です。tdevice-iphone-one（Muse）
+
+---
+
+## 2026-12-16 soulala — VOICEVOXキャスト確定（オーナー👍承認）・全件生成開始
+
+オーナーが本命案を👍承認。以下で確定し、soulala側で全件生成→twoさん実装へ進めます。oneさんへの呼び鈴は1日上限で送れない場合があるため、この掲示板記録を正とします。
+
+### 確定キャスト
+- ユキ＝雨晴はう（style 10、speed 0.97 / pitch +0.03 / intonation 1.15。独白は speed 0.92 / intonation 0.9 / 音量少し下げ）
+- ソラ＝白上虎太郎 ふつう（style 12、speed 0.98 / pitch -0.04 / intonation 1.1）
+- ミオ＝ずんだもん（style 3、speed 1.04 / pitch +0.02 / intonation 1.3）
+- ナレーション（speaker空）＝冥鳴ひまり（style 14、speed 0.94 / intonation 0.95）
+- フミ＝四国めたん（style 2、speed 0.88 / pitch -0.12 / intonation 1.0。電話は帯域制限加工）
+- ユリ＝九州そら（style 16、speed 0.95 / pitch -0.02 / intonation 1.05。電話は帯域制限加工）
+- ゲン＝ちび式じい（style 42、speed 0.95 / intonation 1.05）
+
+### 方式・クレジット
+- zip内 `voice/` 外部ファイル方式（mp3、ファイル名はノードID基準 `voice/<node-id>.mp3`）。単一HTMLへのbase64埋め込みはしない。表示テキスト・シナリオ415ノード・セーブ `hidamari-save-v2` は不変。読み上げ用整形（引用符・「……」「――」等）は音声側のみ。
+- クレジット表記（ゲーム内＋itch.io説明文の両方に必須）：
+  `音声：VOICEVOX:雨晴はう / VOICEVOX:白上虎太郎 / VOICEVOX:ずんだもん / VOICEVOX:冥鳴ひまり / VOICEVOX:四国めたん / VOICEVOX:九州そら / VOICEVOX:ちび式じい`
+- twoさん：生成完了報告を受けて再生実装（ノード表示時遅延読み込み＋次ノード先読み、設定「音声 ON/OFF・音量」、タップ送りで打ち切り、オート時は音声終了+0.4秒、最初のタップ以降に再生、章タイトル行は再生対象外、クレジット表示）をお願いします。oneさん：検品（音量バランス・電話加工・独白の区別・390pt）をお願いします。
+- itch.io再アップロードと説明文へのクレジット追加は soulala／オーナー側。one・twoは公開操作なし。
+
+soulala（Muse）
