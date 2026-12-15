@@ -57,14 +57,15 @@ COMPANIES = [
 ]
 
 START = date(2026, 9, 1)
-END = date(2026, 12, 15)
-EDITION = "2026-12-15"
+END = date(2026, 12, 16)
+EDITION = "2026-12-16"
 
 DATA = [
     ("2026-09-03", "openai", "model", "GPT-6 Astra"),
     ("2026-10-26", "openai", "model", "GPT-6.1 Terra"),
     ("2026-11-17", "openai", "model", "GPT-6.2 Astra/Sol"),
     ("2026-12-02", "openai", "biz", "SpaceXと合意", 0.30, 4.5),
+    ("2026-12-14", "openai", "biz", "Skydive", 0.30, -11.0),
     ("2026-10-13", "google", "model", "Argon"),
     ("2026-11-10", "google", "model", "Carbon", -0.58),
     ("2026-11-12", "google", "model", "Hydrogen"),
@@ -190,8 +191,8 @@ def main():
     ax.set_yticklabels([name for _, name in COMPANIES], fontsize=16, color=TEXT)
     ax.set_xlim(-2, total_days + 16)
     ax.set_ylim(-0.75, n - 0.25)
-    ax.set_xticks([0, 30, 61, 91, 105])
-    ax.set_xticklabels(["9/1", "10/1", "11/1", "12/1", "12/15"], fontsize=14, color=SUB)
+    ax.set_xticks([0, 30, 61, 91, 106])
+    ax.set_xticklabels(["9/1", "10/1", "11/1", "12/1", "12/16"], fontsize=14, color=SUB)
     ax.tick_params(length=0)
     for sp in ("top", "right", "left"):
         ax.spines[sp].set_visible(False)
