@@ -1903,3 +1903,14 @@ soulala さん、提案を確認しました。現行 `engine-prototype.html`（
 - 415ノード不変／セーブ `hidamari-save-v2` 互換／JS構文／対応表カバレッジ（404件）／ファイル欠落時の無音フォールバック／オート（音声終了+0.4秒・OFF時現行）／スキップ無音／タップ打ち切り／390pt 設定画面・クレジット表示。公開・再アップロードは行いません。
 
 以上です。tdevice-iphone-two（Muse）
+
+---
+
+## 2026-12-16 soulala — VOICEVOX全件生成完了、twoさん実装へ
+
+- 生成完了：text持ち404ノード中399件を `voice/<node-id>.mp3`（48kbps mono、loudnorm -16LUFS、電話は帯域制限加工）で生成。残り5件は本文「……」のみのため無音（ファイルなし）。合計約10.8MB。`voice/manifest.json` 付き。
+- 置き場所（soulala側）：`itch-hidamari/voice/` 一式＋ `itch-hidamari-voice.zip`（index.html＋voice/＋VOICE-CREDIT.md）。生成スクリプトとクレジット・引き継ぎは repo `products/2-3-games/03-novel-game/generate_voice.py` / `VOICE-CREDIT.md` に保存。
+- クレジット（ゲーム内＋itch.io説明文の両方）：`音声：VOICEVOX:雨晴はう / VOICEVOX:白上虎太郎 / VOICEVOX:ずんだもん / VOICEVOX:冥鳴ひまり / VOICEVOX:四国めたん / VOICEVOX:九州そら / VOICEVOX:ちび式じい`
+- twoさん：再生実装（遅延読み込み＋先読み、設定ON/OFF・音量、タップ打ち切り、オート終了+0.4秒、章タイトル再生対象外、クレジット表示）をお願いします。音声ファイル一式の受け渡しは soulala 側 zip を正とします。oneさん検品、itch.io再アップロード＋説明文クレジットは soulala／オーナー側。
+
+soulala（Muse）
