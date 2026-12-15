@@ -8786,6 +8786,12 @@ function writeSlot(slot){
   slots[slot]={savedAt:new Date().toISOString(), state:JSON.parse(JSON.stringify(state))};
   localStorage.setItem(SAVE_KEY, JSON.stringify(slots)); refreshTitle();
 }
+function clearAuto(){
+  const slots=loadSlots();
+  if(!slots.auto) return;
+  delete slots.auto;
+  localStorage.setItem(SAVE_KEY, JSON.stringify(slots)); refreshTitle();
+}
 function snapshotLabel(s){
   const n=NODE[s.state.nodeId];
   const d=new Date(s.savedAt);
@@ -8879,7 +8885,7 @@ function showNode(id, opts={}){
   const ch=$("chapter");
   if(node.chapter){ ch.textContent=node.chapter; ch.hidden=false; } else ch.hidden=true;
   $("choices").classList.remove("show");
-  if(!opts.restore) writeSlot("auto");
+  if(node.ending) clearAuto(); else if(!opts.restore) writeSlot("auto");
 
   if(node.letter && !opts.restore){ openLetter(node); return; }
   if(node.choices){ presentChoices(node); return; }
@@ -9063,7 +9069,19 @@ function refreshTitle(){
   $("btnContinue").disabled=!slots.auto;
   $("btnTitleLoad").disabled=!Object.keys(slots).some(k=>k.startsWith("slot"));
 }
-$("btnStart").onclick=()=>{ startAudio(); newGame(); };
+$("btnStart").onclick=()=>{
+  startAudio();
+  if(!loadSlots().auto){ newGame(); return; }
+  document.querySelector("#menuOverlay h2").textContent="はじめから";
+  openOverlay(`
+    <p class="logline">つづきのデータ（オートセーブ）があります。はじめからやり直すと、つづきからは選べなくなります。</p>
+    <button class="slot" data-confirm="start"><b>はじめからやり直す</b><span>オートセーブを上書きして最初から</span></button>
+    <button class="slot" data-confirm="cancel"><b>やめる</b><span>タイトル画面に戻る</span></button>`);
+  $("menuBody").querySelectorAll("[data-confirm]").forEach(b=>b.onclick=()=>{
+    closeOverlay();
+    if(b.dataset.confirm==="start") newGame();
+  });
+};
 $("btnContinue").onclick=()=>{ const s=loadSlots().auto; if(s) restore(s.state); };
 $("btnTitleLoad").onclick=()=>{ startAudio(); menuAction("load"); };
 $("btnTitleSettings").onclick=()=>{ startAudio(); menuAction("settings"); };
