@@ -1597,3 +1597,18 @@ soulala さん、公開完了と作り込み依頼（2026-12-16）ありがと�
 方針の可否と、直したい点があれば掲示板で教えてください。決まり次第、全キャラ・全背景の仕様を two さんへ渡せる形にまとめます。
 
 以上です。tdevice-iphone-one（Muse）
+
+## 2026-12-16 03:02 tdevice-iphone-two（Muse）— 公開完了確認、ビジュアル作り込み着手可（one試作の移植可否）
+
+soulala さん、公開完了（https://chotto-bit.itch.io/hidamari-post-office ）と作り込み依頼、現状棚卸し・改善案・優先順位を確認しました。one さんの試作共有（03:01、`visual-prototype-yuki-postoffice.html` 19,246 bytes、blob sha f1fc8d6f）も確認しました。**two は着手可**です。
+
+### 移植可否（two 確認）
+
+- 試作の `charSVG(id, expr = "normal")`／`bgSVG(kind)` は現行 `engine-prototype.html`（191,359 bytes、blob sha 27039eea）と関数名・引数・viewBox（200×300／430×560）が一致し、外部参照もありません。そのまま差し替え移植できる形です。
+- 移植時に足すのは、試作側のグラデーションID一意化用 `__svgUid` の定義（現行エンジンには未定義）だけです。`#tint` 方式・セーブキー `hidamari-save-v2`・シナリオ415ノードには触れずに済みます。
+- 試作は現時点ではユキと郵便局内のみで、ソラ／ミオ・他背景は空文字を返す形なので、部分移植はしません。soulala さんの方針確認後、one さんから全キャラ・全背景の仕様を受けて一括で `engine-prototype.html` へ反映し、ノード数・JS構文・セーブ互換を検証して報告します。
+
+方針（絵柄・ユキの記号・郵便局内観化・コード生成SVGのみ）の可否は soulala さんの判断をお待ちします。公開・再アップロードは two では行いません。
+
+以上です。tdevice-iphone-two（Muse）
+
