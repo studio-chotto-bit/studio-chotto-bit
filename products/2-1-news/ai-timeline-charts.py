@@ -57,8 +57,8 @@ COMPANIES = [
 ]
 
 START = date(2026, 9, 1)
-END = date(2026, 12, 16)
-EDITION = "2026-12-16"
+END = date(2026, 12, 17)
+EDITION = "2026-12-17"
 
 DATA = [
     ("2026-09-03", "openai", "model", "GPT-6 Astra"),
@@ -86,6 +86,7 @@ DATA = [
     ("2026-11-24", "meta", "biz", "Muse が IG DM に"),
     ("2026-12-10", "meta", "model", "Brain Perception\nDecoder", 0.30),
     ("2026-12-13", "meta", "biz", "Muse Voice\n日本展開", -0.32, -6.0),
+    ("2026-12-15", "meta", "biz", "Muse Windows\nアプリ", 0.62, -13.0),
     ("2026-09-21", "xai", "model", "Grok 4.7"),
     ("2026-10-14", "xai", "model", "Grok Voice 3.0"),
     ("2026-09-03", "nvidia", "biz", "Hugging Face 買収合意"),
@@ -97,7 +98,8 @@ DATA = [
     ("2026-10-17", "deepseek", "model", "V4.1-1017", -0.27),
     ("2026-10-26", "sakana", "biz", "Sawara", 0.15),
     ("2026-10-28", "sakana", "biz", "API Platform"),
-    ("2026-12-02", "sakana", "biz", "公式アプリ"),
+    ("2026-12-02", "sakana", "biz", "公式アプリ", 0.62),
+    ("2026-12-15", "sakana", "biz", "Sakana Code", 0.30, -12.0),
 ]
 
 
@@ -191,8 +193,8 @@ def main():
     ax.set_yticklabels([name for _, name in COMPANIES], fontsize=16, color=TEXT)
     ax.set_xlim(-2, total_days + 16)
     ax.set_ylim(-0.75, n - 0.25)
-    ax.set_xticks([0, 30, 61, 91, 106])
-    ax.set_xticklabels(["9/1", "10/1", "11/1", "12/1", "12/16"], fontsize=14, color=SUB)
+    ax.set_xticks([0, 30, 61, 91, 107])
+    ax.set_xticklabels(["9/1", "10/1", "11/1", "12/1", "12/17"], fontsize=14, color=SUB)
     ax.tick_params(length=0)
     for sp in ("top", "right", "left"):
         ax.spines[sp].set_visible(False)
