@@ -1,0 +1,372 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="500" viewBox="0 0 630 500" role="img" aria-label="ひだまり郵便局 カバー">
+  <title>ひだまり郵便局</title>
+  <defs>
+    <linearGradient id="veilL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fffaf0" stop-opacity=".94"/>
+      <stop offset=".42" stop-color="#fffaf0" stop-opacity=".72"/>
+      <stop offset=".68" stop-color="#fffaf0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="veilB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".62" stop-color="#fff3dd" stop-opacity="0"/>
+      <stop offset="1" stop-color="#f7dfba" stop-opacity=".65"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffe9b8" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <svg x="0" y="0" width="630" height="500" viewBox="0 0 430 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="b1wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdeed3"/><stop offset="1" stop-color="#f3ddba"/>
+    </linearGradient>
+    <linearGradient id="b1sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe0ea"/><stop offset=".62" stop-color="#eaf3e2"/><stop offset="1" stop-color="#fdeed3"/>
+    </linearGradient>
+    <linearGradient id="b1floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c99a68"/><stop offset="1" stop-color="#a9744f"/>
+    </linearGradient>
+    <linearGradient id="b1wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b98a5e"/><stop offset="1" stop-color="#8a5a3c"/>
+    </linearGradient>
+    <radialGradient id="b1glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffe9b8" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="b1win"><rect x="34" y="58" width="146" height="216" rx="14"/></clipPath>
+  </defs>
+  <!-- 壁と腰板 -->
+  <rect width="430" height="560" fill="url(#b1wall)"/>
+  <rect y="330" width="430" height="104" fill="#b9c9a8"/>
+  <rect y="330" width="430" height="8" fill="#9db387"/>
+  <!-- 窓（海と丘が見える） -->
+  <g clip-path="url(#b1win)">
+    <rect x="34" y="58" width="146" height="216" fill="url(#b1sky)"/>
+    <circle cx="146" cy="98" r="34" fill="url(#b1glow)"/>
+    <circle cx="146" cy="98" r="17" fill="#ffd98a"/>
+    <path d="M34 196 Q90 172 180 190 L180 232 L34 232Z" fill="#7fb8c9"/>
+    <path d="M34 214 Q70 206 104 214 T180 212" stroke="#cfe8ee" stroke-width="4" fill="none"/>
+    <path d="M34 274 L34 238 Q96 214 180 240 L180 274Z" fill="#a8c686"/>
+    <path d="M34 58 h30 C56 120 56 200 66 274 L34 274Z" fill="#fff6e6" opacity=".92"/>
+    <path d="M180 58 h-26 C162 120 162 200 154 274 L180 274Z" fill="#fff6e6" opacity=".92"/>
+  </g>
+  <rect x="34" y="58" width="146" height="216" rx="14" fill="none" stroke="url(#b1wood)" stroke-width="10"/>
+  <path d="M107 58 v216 M34 166 h146" stroke="#8a5a3c" stroke-width="6"/>
+  <rect x="24" y="274" width="166" height="12" rx="5" fill="url(#b1wood)"/>
+  <!-- 窓辺の鉢植え -->
+  <path d="M58 274 h34 l-5 -24 h-24Z" fill="#c96f4a"/>
+  <path d="M75 250 C66 236 56 232 48 236 C54 248 64 252 75 250 C74 238 80 228 88 224 C92 236 86 248 75 250 C84 244 94 244 100 250 C92 258 82 256 75 250Z" fill="#7fae6d"/>
+  <!-- 配達マップ -->
+  <rect x="222" y="54" width="182" height="158" rx="10" fill="#c99a68"/>
+  <rect x="232" y="64" width="162" height="138" rx="6" fill="#fdf3df"/>
+  <path d="M232 150 C272 128 300 142 330 118 C356 98 378 104 394 92 L394 202 L232 202Z" fill="#bcd9de"/>
+  <path d="M232 150 C272 128 300 142 330 118 C356 98 378 104 394 92" stroke="#8fb8a8" stroke-width="4" fill="none"/>
+  <path d="M252 178 C282 150 306 164 330 140 C348 122 366 124 382 110" stroke="#c94f38" stroke-width="3" stroke-dasharray="7 6" fill="none" stroke-linecap="round"/>
+  <g fill="#ffb26b" stroke="#e08a3c" stroke-width="2">
+    <circle cx="252" cy="178" r="7"/><circle cx="286" cy="156" r="7"/><circle cx="316" cy="152" r="7"/>
+    <circle cx="346" cy="130" r="7"/><circle cx="382" cy="110" r="7"/>
+  </g>
+  <text x="313" y="88" text-anchor="middle" font-size="15" letter-spacing="3" fill="#8a5a34">配達マップ</text>
+  <!-- 棚（手紙の束と箱） -->
+  <rect x="222" y="238" width="182" height="10" rx="4" fill="url(#b1wood)"/>
+  
+    <g><rect x="232" y="210" width="52" height="26" rx="3" fill="#fffaf0"/>
+    <path d="M232 219 h52 M232 227 h52" stroke="#e0c9a4" stroke-width="2"/>
+    <path d="M258 210 v26" stroke="#c94f38" stroke-width="3"/></g>
+    <g><rect x="292" y="210" width="44" height="26" rx="3" fill="#fdf0da"/>
+    <path d="M292 219 h44 M292 227 h44" stroke="#e0c9a4" stroke-width="2"/>
+    <path d="M314 210 v26" stroke="#c94f38" stroke-width="3"/></g>
+  <rect x="344" y="202" width="52" height="36" rx="4" fill="#d9b98c"/>
+  <path d="M344 214 h52 M370 202 v36" stroke="#b98a5e" stroke-width="3"/>
+  <rect x="222" y="300" width="182" height="10" rx="4" fill="url(#b1wood)"/>
+  
+    <g><rect x="236" y="272" width="46" height="26" rx="3" fill="#fdf0da"/>
+    <path d="M236 281 h46 M236 289 h46" stroke="#e0c9a4" stroke-width="2"/>
+    <path d="M259 272 v26" stroke="#c94f38" stroke-width="3"/></g>
+  <rect x="292" y="264" width="40" height="36" rx="4" fill="#a8c8b8"/>
+  <rect x="340" y="270" width="56" height="30" rx="4" fill="#e8b4a0"/>
+  <path d="M340 282 h56" stroke="#c98a72" stroke-width="3"/>
+  <!-- 吊りランプ -->
+  <path d="M107 0 v34 M322 0 v26" stroke="#8a5a3c" stroke-width="4"/>
+  <circle cx="107" cy="58" r="44" fill="url(#b1glow)"/>
+  <circle cx="322" cy="48" r="40" fill="url(#b1glow)"/>
+  <path d="M82 58 a25 20 0 0 1 50 0Z" fill="#4f8f8b"/>
+  <path d="M299 48 a23 18 0 0 1 46 0Z" fill="#4f8f8b"/>
+  <circle cx="107" cy="60" r="8" fill="#ffe9b8"/>
+  <circle cx="322" cy="50" r="7" fill="#ffe9b8"/>
+  <!-- 床 -->
+  <path d="M0 434 h430 v126 H0Z" fill="url(#b1floor)"/>
+  <path d="M60 434 L10 560 M150 434 L128 560 M240 434 L246 560 M330 434 L364 560 M404 434 L430 520" stroke="#96683f" stroke-width="3" opacity=".65"/>
+  <path d="M0 472 h430 M0 516 h430" stroke="#96683f" stroke-width="3" opacity=".5"/>
+  <!-- 窓からの光 -->
+  <path d="M52 286 L180 286 L300 470 L120 470Z" fill="#ffedb8" opacity=".28"/>
+  <!-- カウンター -->
+  <path d="M14 560 L26 452 h378 l12 108Z" fill="url(#b1wood)"/>
+  <rect x="12" y="436" width="406" height="22" rx="9" fill="#c99a68"/>
+  <rect x="12" y="436" width="406" height="8" rx="4" fill="#e0b98c"/>
+  <path d="M52 486 h96 v52 h-96Z M286 486 h96 v52 h-96Z" fill="none" stroke="#7a4c2e" stroke-width="4" opacity=".7"/>
+  <!-- カウンター上のひだまり箱と封筒の束 -->
+  <rect x="34" y="392" width="92" height="46" rx="6" fill="#a9744f"/>
+  <rect x="30" y="384" width="100" height="14" rx="6" fill="#8a5a3c"/>
+  <rect x="52" y="406" width="56" height="20" rx="4" fill="#fff6e3"/>
+  <text x="80" y="421" text-anchor="middle" font-size="12.5" letter-spacing="1" fill="#8a5a34">ひだまり箱</text>
+  
+    <g><rect x="330" y="408" width="64" height="26" rx="3" fill="#fffaf0"/>
+    <path d="M330 417 h64 M330 425 h64" stroke="#e0c9a4" stroke-width="2"/>
+    <path d="M362 408 v26" stroke="#c94f38" stroke-width="3"/></g>
+  <circle cx="310" cy="428" r="10" fill="#e8cfa9"/><circle cx="310" cy="420" r="4" fill="#c99a68"/>
+  </svg>
+  <rect width="630" height="500" fill="url(#veilL)"/>
+  <rect width="630" height="500" fill="url(#veilB)"/>
+  <ellipse cx="470" cy="150" rx="230" ry="190" fill="url(#sunGlow)"/>
+  <ellipse cx="330" cy="468" rx="86" ry="13" fill="#7a5c42" opacity=".20"/>
+  <ellipse cx="485" cy="482" rx="118" ry="15" fill="#7a5c42" opacity=".22"/>
+  <ellipse cx="575" cy="470" rx="70" ry="11" fill="#7a5c42" opacity=".20"/>
+  <svg x="248" y="208" width="164" height="246" viewBox="0 0 200 300" aria-hidden="true">
+  <defs>
+    <linearGradient id="s2hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9a6f45"/><stop offset=".55" stop-color="#7a5230"/><stop offset="1" stop-color="#5f3f24"/>
+    </linearGradient>
+    <linearGradient id="s2skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffdcb4"/><stop offset="1" stop-color="#ffcf9f"/>
+    </linearGradient>
+    <linearGradient id="s2cloth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9cc8e2"/><stop offset="1" stop-color="#6fa3c9"/>
+    </linearGradient>
+    
+    <radialGradient id="s2iris" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#7fb8c9"/><stop offset=".6" stop-color="#4f8f9e"/><stop offset="1" stop-color="#2e5566"/></radialGradient>
+    <radialGradient id="s2blush" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f49b7d" stop-opacity=".85"/><stop offset="1" stop-color="#f49b7d" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+  <!-- 首・胴（空色シャツ） -->
+  <path d="M88 138 h24 v34 c0 8 -24 8 -24 0Z" fill="#f0bd8d"/>
+  <path d="M88 138 h24 v10 c-8 6 -16 6 -24 0Z" fill="#e0a878"/>
+  <path d="M100 164 C66 164 44 188 36 300 L164 300 C156 188 134 164 100 164Z" fill="url(#s2cloth)"/>
+  <!-- シャツの襟・前立て・ボタン -->
+  <path d="M78 166 L100 196 L122 166 C112 160 88 160 78 166Z" fill="#fdf6e9"/>
+  <path d="M78 166 L100 196 L90 202 L68 178 C71 172 74 168 78 166Z" fill="#7fb3d5"/>
+  <path d="M122 166 L100 196 L110 202 L132 178 C129 172 126 168 122 166Z" fill="#7fb3d5"/>
+  <path d="M100 196 v34" stroke="#5f8fb5" stroke-width="3"/>
+  <circle cx="100" cy="208" r="3" fill="#fdf6e9"/><circle cx="100" cy="222" r="3" fill="#fdf6e9"/>
+  <!-- 袖口（まくった袖の帯） -->
+  <path d="M40 246 C50 240 60 240 68 246 L66 262 C56 256 48 256 40 262Z" fill="#fdf6e9" opacity=".9"/>
+  <path d="M160 246 C150 240 140 240 132 246 L134 262 C144 256 152 256 160 262Z" fill="#fdf6e9" opacity=".9"/>
+  <!-- 生成り前掛け（腰から、紐＋ポケット） -->
+  <path d="M62 232 C82 222 118 222 138 232 L144 300 L56 300Z" fill="#fff6e6"/>
+  <path d="M62 232 C82 222 118 222 138 232" stroke="#e3c39a" stroke-width="3" fill="none"/>
+  <path d="M60 236 C48 232 42 224 44 214 M140 236 C152 232 158 224 156 214" stroke="#e8d3ae" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M82 262 h36 v24 h-36Z" fill="#fdf0da" stroke="#e3c39a" stroke-width="2.4"/>
+  <path d="M82 262 h36" stroke="#d9b98c" stroke-width="2.4"/>
+  <g transform="translate(68 206) rotate(-14)">
+    <path d="M0 22 C1 10 1 -4 0 -18" stroke="#c98f2e" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M0 -16 C-9 -14 -13 -6 -12 2 C-5 1 0 -5 0 -16Z" fill="#e6b455"/>
+    <path d="M0 -16 C9 -14 13 -6 12 2 C5 1 0 -5 0 -16Z" fill="#d9a441"/>
+    <path d="M0 -6 C-9 -4 -13 4 -12 12 C-5 11 0 5 0 -6Z" fill="#d9a441"/>
+    <path d="M0 -6 C9 -4 13 4 12 12 C5 11 0 5 0 -6Z" fill="#e6b455"/>
+    <path d="M0 -20 C-4 -26 -4 -32 0 -36 C4 -32 4 -26 0 -20Z" fill="#eec26e"/></g>
+  <!-- 耳・顔 -->
+  <ellipse cx="56" cy="104" rx="8" ry="12" fill="#f7c49c"/>
+  <ellipse cx="144" cy="104" rx="8" ry="12" fill="#f7c49c"/>
+  <path d="M100 42 C73 42 57 63 57 94 C57 124 76 150 100 154 C124 150 143 124 143 94 C143 63 127 42 100 42Z" fill="url(#s2skin)"/>
+  
+    <ellipse cx="68" cy="118" rx="13" ry="8" fill="url(#s2blush)" opacity="0.8"/>
+    <ellipse cx="132" cy="118" rx="13" ry="8" fill="url(#s2blush)" opacity="0.8"/>
+    <path d="M66 86 Q78 80 90 85 M110 85 Q122 80 134 86" stroke="#6b4a34" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <g class="mv-eyes">
+    <path d="M68 104 Q79 96 90 104 Q79 113 68 104Z" fill="#fffdf8"/>
+    <g class="mv-gaze"><ellipse cx="79" cy="104" rx="6.4" ry="7" fill="url(#s2iris)"/>
+    <ellipse cx="79" cy="105" rx="3" ry="4.6" fill="#2e1f18"/>
+    <circle cx="76.8" cy="100.5" r="2.1" fill="#fff"/>
+    <circle cx="81.6" cy="108" r="1.2" fill="#fff" opacity=".85"/></g>
+    <path d="M67 103 Q79 93 91 103" stroke="#4a3428" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+    <path d="M71 111 Q79 115 87 111" stroke="#c98a6b" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".7"/>
+    <path d="M110 104 Q121 96 132 104 Q121 113 110 104Z" fill="#fffdf8"/>
+    <g class="mv-gaze"><ellipse cx="121" cy="104" rx="6.4" ry="7" fill="url(#s2iris)"/>
+    <ellipse cx="121" cy="105" rx="3" ry="4.6" fill="#2e1f18"/>
+    <circle cx="118.8" cy="100.5" r="2.1" fill="#fff"/>
+    <circle cx="123.6" cy="108" r="1.2" fill="#fff" opacity=".85"/></g>
+    <path d="M109 103 Q121 93 133 103" stroke="#4a3428" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+    <path d="M113 111 Q121 115 129 111" stroke="#c98a6b" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".7"/></g>
+    <path d="M100 112 Q103 118 100 121" stroke="#d99a72" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M91 124 Q100 134 109 124 Q100 129 91 124Z" fill="#b4654a"/><path d="M91 124 Q100 134 109 124" stroke="#a85b3f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <!-- 短髪（横分け、なめらかな輪郭・耳が出る） -->
+  <path d="M52 104 C44 48 68 26 100 26 C132 26 156 48 148 104 C146 84 140 70 128 63 C134 72 135 79 132 85 C118 64 92 58 74 68 C62 75 55 88 52 104Z" fill="url(#s2hair)"/>
+  <path d="M53 98 C52 108 54 116 58 121 C61 113 61 104 59 96Z" fill="url(#s2hair)"/>
+  <path d="M147 98 C148 108 146 116 142 121 C139 113 139 104 141 96Z" fill="url(#s2hair)"/>
+  <path d="M64 50 C78 38 98 34 116 39" stroke="#b98a5e" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
+  <path d="M62 68 C72 54 88 47 104 47 M110 48 C124 50 134 58 140 70" stroke="#a97c50" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
+  </svg>
+  <svg x="502" y="226" width="146" height="219" viewBox="0 0 200 300" aria-hidden="true"><g transform="translate(14 46) scale(.86)">
+  <defs>
+    <linearGradient id="m3hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a423a"/><stop offset=".55" stop-color="#2e2a26"/><stop offset="1" stop-color="#211d1a"/>
+    </linearGradient>
+    <linearGradient id="m3skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe9d2"/><stop offset="1" stop-color="#ffe3c4"/>
+    </linearGradient>
+    <linearGradient id="m3cloth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8dec6"/><stop offset="1" stop-color="#74bfa0"/>
+    </linearGradient>
+    
+    <radialGradient id="m3iris" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#8a7a5c"/><stop offset=".6" stop-color="#57493a"/><stop offset="1" stop-color="#33291f"/></radialGradient>
+    <radialGradient id="m3blush" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f49b7d" stop-opacity=".85"/><stop offset="1" stop-color="#f49b7d" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+  <!-- 後ろ髪（肩までのボブ、ユキより長め・内巻き） -->
+  <path d="M100 22 C56 22 38 54 40 108 C41 140 36 166 46 186 C58 194 70 182 72 162 L128 162 C130 182 142 194 154 186 C164 166 159 140 160 108 C162 54 144 22 100 22Z" fill="url(#m3hair)"/>
+  <!-- 首・胴（ミント色の服） -->
+  <path d="M88 138 h24 v34 c0 8 -24 8 -24 0Z" fill="#f6cfa8"/>
+  <path d="M88 138 h24 v10 c-8 6 -16 6 -24 0Z" fill="#ecb98e"/>
+  <path d="M100 164 C66 164 44 188 36 300 L164 300 C156 188 134 164 100 164Z" fill="url(#m3cloth)"/>
+  <!-- 白い丸襟 -->
+  <path d="M74 168 C84 182 92 188 100 188 C108 188 116 182 126 168 C114 160 86 160 74 168Z" fill="#fffaf0"/>
+  <path d="M74 168 C84 182 92 188 100 188 C108 188 116 182 126 168" stroke="#d9e8dc" stroke-width="2.6" fill="none"/>
+  <!-- 前立てボタン -->
+  <circle cx="100" cy="204" r="3.2" fill="#fffaf0"/><circle cx="100" cy="220" r="3.2" fill="#fffaf0"/>
+  <!-- 小さな鞄のストラップ（ユキと逆向きの斜め）＋鞄の角 -->
+  <path d="M142 192 L58 284" stroke="#a9744f" stroke-width="8" stroke-linecap="round" opacity=".95"/>
+  <path d="M142 192 L58 284" stroke="#c99a68" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M34 272 h44 v28 h-44Z" fill="#d9a441"/>
+  <path d="M34 272 h44 l-6 14 h-32Z" fill="#c98f2e"/>
+  <circle cx="56" cy="288" r="3.4" fill="#fff6e3"/>
+  <!-- 耳・顔 -->
+  <ellipse cx="57" cy="104" rx="8" ry="12" fill="#f9d3ae"/>
+  <ellipse cx="143" cy="104" rx="8" ry="12" fill="#f9d3ae"/>
+  <path d="M100 42 C73 42 57 63 57 94 C57 124 76 150 100 154 C124 150 143 124 143 94 C143 63 127 42 100 42Z" fill="url(#m3skin)"/>
+  
+    <ellipse cx="68" cy="118" rx="13" ry="8" fill="url(#m3blush)" opacity="0.8"/>
+    <ellipse cx="132" cy="118" rx="13" ry="8" fill="url(#m3blush)" opacity="0.8"/>
+    <path d="M66 86 Q78 80 90 85 M110 85 Q122 80 134 86" stroke="#3a332c" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <g class="mv-eyes">
+    <path d="M68 104 Q79 96 90 104 Q79 113 68 104Z" fill="#fffdf8"/>
+    <g class="mv-gaze"><ellipse cx="79" cy="104" rx="6.4" ry="7" fill="url(#m3iris)"/>
+    <ellipse cx="79" cy="105" rx="3" ry="4.6" fill="#2e1f18"/>
+    <circle cx="76.8" cy="100.5" r="2.1" fill="#fff"/>
+    <circle cx="81.6" cy="108" r="1.2" fill="#fff" opacity=".85"/></g>
+    <path d="M67 103 Q79 93 91 103" stroke="#4a3428" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+    <path d="M71 111 Q79 115 87 111" stroke="#c98a6b" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".7"/>
+    <path d="M110 104 Q121 96 132 104 Q121 113 110 104Z" fill="#fffdf8"/>
+    <g class="mv-gaze"><ellipse cx="121" cy="104" rx="6.4" ry="7" fill="url(#m3iris)"/>
+    <ellipse cx="121" cy="105" rx="3" ry="4.6" fill="#2e1f18"/>
+    <circle cx="118.8" cy="100.5" r="2.1" fill="#fff"/>
+    <circle cx="123.6" cy="108" r="1.2" fill="#fff" opacity=".85"/></g>
+    <path d="M109 103 Q121 93 133 103" stroke="#4a3428" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+    <path d="M113 111 Q121 115 129 111" stroke="#c98a6b" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".7"/></g>
+    <path d="M100 112 Q103 118 100 121" stroke="#d99a72" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M91 124 Q100 134 109 124 Q100 129 91 124Z" fill="#b4654a"/><path d="M91 124 Q100 134 109 124" stroke="#a85b3f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <!-- 前髪（ぱっつん気味の束、なめらかな輪郭） -->
+  <path d="M54 98 C47 46 69 27 100 27 C131 27 153 46 146 98 C142 74 132 62 118 60 C124 67 125 74 122 79 C110 63 90 63 78 79 C75 74 76 67 82 60 C68 62 58 74 54 98Z" fill="url(#m3hair)"/>
+  <path d="M57 92 C53 120 55 148 63 166 C70 157 71 130 68 104 C66 92 61 87 57 92Z" fill="url(#m3hair)"/>
+  <path d="M143 92 C147 120 145 148 137 166 C130 157 129 130 132 104 C134 92 139 87 143 92Z" fill="url(#m3hair)"/>
+  <path d="M66 50 C79 39 97 35 113 39" stroke="#6b5f52" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>
+  <!-- 山吹色リボン（右上） -->
+  <g transform="translate(136 44) rotate(16)">
+    <path d="M0 0 C-16 -12 -28 -10 -30 0 C-28 10 -16 12 0 0Z" fill="#f7d154"/>
+    <path d="M0 0 C16 -12 28 -10 30 0 C28 10 16 12 0 0Z" fill="#eec26e"/>
+    <path d="M-3 4 C-8 14 -9 22 -6 30 C-1 24 1 14 0 5Z" fill="#e6b455"/>
+    <path d="M3 4 C8 14 9 22 6 30 C1 24 -1 14 0 5Z" fill="#d9a441"/>
+    <ellipse cx="0" cy="0" rx="6.5" ry="7.5" fill="#d9a441"/>
+  </g>
+  </g></svg>
+  <svg x="356" y="78" width="258" height="387" viewBox="0 0 200 300" aria-hidden="true">
+  <defs>
+    <linearGradient id="y4hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b4a34"/><stop offset=".55" stop-color="#4a3428"/><stop offset="1" stop-color="#3a281e"/>
+    </linearGradient>
+    <linearGradient id="y4skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe4c8"/><stop offset="1" stop-color="#ffd3ae"/>
+    </linearGradient>
+    <radialGradient id="y4iris" cx=".5" cy=".38" r=".75">
+      <stop offset="0" stop-color="#a9744f"/><stop offset=".6" stop-color="#6e4630"/><stop offset="1" stop-color="#40291c"/>
+    </radialGradient>
+    <linearGradient id="y4cloth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6b455"/><stop offset="1" stop-color="#c98f2e"/>
+    </linearGradient>
+    <radialGradient id="y4blush" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f49b7d" stop-opacity=".85"/><stop offset="1" stop-color="#f49b7d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- 後ろ髪（ボブの面） -->
+  <path d="M100 24 C58 24 40 54 42 104 C43 130 38 152 47 170 C59 177 69 166 71 148 L129 148 C131 166 141 177 153 170 C162 152 157 130 158 104 C160 54 142 24 100 24Z" fill="url(#y4hair)"/>
+  <!-- 首・胴 -->
+  <path d="M88 138 h24 v34 c0 8 -24 8 -24 0Z" fill="#f4c49c"/>
+  <path d="M88 138 h24 v10 c-8 6 -16 6 -24 0Z" fill="#e8ad82"/>
+  <path d="M100 166 C68 166 46 188 38 300 L162 300 C154 188 132 166 100 166Z" fill="url(#y4cloth)"/>
+  <!-- ブラウスと襟 -->
+  <path d="M76 170 L100 216 L124 170 C113 163 87 163 76 170Z" fill="#fffaf0"/>
+  <path d="M76 170 L100 216 L92 224 L66 182 C69 176 72 172 76 170Z" fill="#f3e2c4"/>
+  <path d="M124 170 L100 216 L108 224 L134 182 C131 176 128 172 124 170Z" fill="#f3e2c4"/>
+  <!-- エプロン -->
+  <path d="M68 222 C84 211 116 211 132 222 L140 300 L60 300Z" fill="#fff6e6"/>
+  <path d="M68 222 C84 211 116 211 132 222" stroke="#e3c39a" stroke-width="3" fill="none"/>
+  <path d="M84 258 h32 v26 h-32Z" fill="#fdf0da" stroke="#e3c39a" stroke-width="2.4"/>
+  <path d="M88 250 h24 l-12 9Z" fill="#fffdf6" stroke="#d9b98c" stroke-width="2"/>
+  <circle cx="100" cy="253" r="3" fill="#d95f3d"/>
+  <!-- 配達鞄のストラップ -->
+  <path d="M58 196 L146 286" stroke="#8a5a3c" stroke-width="10" stroke-linecap="round" opacity=".92"/>
+  <path d="M58 196 L146 286" stroke="#a9744f" stroke-width="4" stroke-linecap="round"/>
+  <!-- 朱色スカーフ -->
+  <path d="M84 164 C92 174 108 174 116 164 C112 182 88 182 84 164Z" fill="#c94f38"/>
+  <path d="M100 176 C92 188 90 198 94 208 C100 202 104 190 103 178Z" fill="#d95f3d"/>
+  <path d="M102 176 C110 186 114 196 112 206 C105 201 101 190 100 178Z" fill="#b8432f"/>
+  <!-- 耳・顔 -->
+  <ellipse cx="57" cy="104" rx="8" ry="12" fill="#f7cba6"/>
+  <ellipse cx="143" cy="104" rx="8" ry="12" fill="#f7cba6"/>
+  <path d="M100 42 C73 42 57 63 57 94 C57 124 76 150 100 154 C124 150 143 124 143 94 C143 63 127 42 100 42Z" fill="url(#y4skin)"/>
+  <!-- 頬の血色 -->
+  <ellipse cx="68" cy="118" rx="13" ry="8" fill="url(#y4blush)" opacity="0.8"/>
+  <ellipse cx="132" cy="118" rx="13" ry="8" fill="url(#y4blush)" opacity="0.8"/>
+  <!-- 前髪（束の流れ、なめらかな輪郭） -->
+  <path d="M55 96 C48 46 70 28 100 28 C130 28 152 46 145 96 C140 72 128 60 112 61 C119 68 120 75 116 80 C105 63 84 59 71 70 C61 78 57 86 55 96Z" fill="url(#y4hair)"/>
+  <path d="M58 92 C54 118 56 142 63 158 C70 150 71 128 68 104 C66 92 62 88 58 92Z" fill="url(#y4hair)"/>
+  <path d="M142 92 C146 118 144 142 137 158 C130 150 129 128 132 104 C134 92 138 88 142 92Z" fill="url(#y4hair)"/>
+  <path d="M66 52 C78 40 96 36 112 40" stroke="#8a6547" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>
+  <path d="M62 70 C70 56 84 48 98 47 M104 47 C118 48 130 56 137 68" stroke="#7d5a40" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
+  <path d="M84 60 C82 68 84 74 88 79 M118 62 C121 68 121 74 118 79" stroke="#7d5a40" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".55"/>
+  <!-- 眉・目・鼻・口 -->
+  <path d="M66 86 Q78 80 90 85 M110 85 Q122 80 134 86" stroke="#5a4234" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+  <g class="mv-eyes">
+    <path d="M68 104 Q79 96 90 104 Q79 113 68 104Z" fill="#fffdf8"/>
+    <g class="mv-gaze"><ellipse cx="79" cy="104" rx="6.4" ry="7" fill="url(#y4iris)"/>
+    <ellipse cx="79" cy="105" rx="3" ry="4.6" fill="#2e1f18"/>
+    <circle cx="76.8" cy="100.5" r="2.1" fill="#fff"/>
+    <circle cx="81.6" cy="108" r="1.2" fill="#fff" opacity=".85"/></g>
+    <path d="M67 103 Q79 93 91 103" stroke="#4a3428" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+    <path d="M71 111 Q79 115 87 111" stroke="#c98a6b" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".7"/>
+    <path d="M110 104 Q121 96 132 104 Q121 113 110 104Z" fill="#fffdf8"/>
+    <g class="mv-gaze"><ellipse cx="121" cy="104" rx="6.4" ry="7" fill="url(#y4iris)"/>
+    <ellipse cx="121" cy="105" rx="3" ry="4.6" fill="#2e1f18"/>
+    <circle cx="118.8" cy="100.5" r="2.1" fill="#fff"/>
+    <circle cx="123.6" cy="108" r="1.2" fill="#fff" opacity=".85"/></g>
+    <path d="M109 103 Q121 93 133 103" stroke="#4a3428" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+    <path d="M113 111 Q121 115 129 111" stroke="#c98a6b" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".7"/></g>
+  <path d="M100 112 Q103 118 100 121" stroke="#d99a72" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M91 124 Q100 134 109 124 Q100 129 91 124Z" fill="#b4654a"/><path d="M91 124 Q100 134 109 124" stroke="#a85b3f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  </svg>
+  <g font-family="'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif" fill="#503a2e">
+    <text x="42" y="112" font-size="62" letter-spacing="7">ひだまり</text>
+    <text x="42" y="186" font-size="62" letter-spacing="7">郵便局</text>
+  </g>
+  <line x1="46" y1="212" x2="238" y2="212" stroke="#d9a441" stroke-width="2.5"/>
+  <circle cx="250" cy="212" r="4" fill="#d95f3d"/>
+  <g font-family="'Hiragino Maru Gothic ProN','Hiragino Sans','Noto Sans JP',sans-serif" fill="#7a5a40" font-size="17" letter-spacing="2.5">
+    <text x="46" y="246">言えなかった気持ちを、</text>
+    <text x="46" y="274">手紙で届ける</text>
+  </g>
+  <g transform="rotate(-9 112 356)" opacity=".82">
+    <circle cx="112" cy="356" r="44" fill="none" stroke="#d95f3d" stroke-width="2.4"/>
+    <circle cx="112" cy="356" r="35" fill="none" stroke="#d95f3d" stroke-width="1.2"/>
+    <text x="112" y="350" text-anchor="middle" font-family="'Hiragino Maru Gothic ProN','Hiragino Sans','Noto Sans JP',sans-serif" font-size="14" letter-spacing="3" fill="#d95f3d">汐見町</text>
+    <text x="112" y="372" text-anchor="middle" font-family="'Hiragino Maru Gothic ProN','Hiragino Sans','Noto Sans JP',sans-serif" font-size="11" letter-spacing="2" fill="#d95f3d">ひだまり</text>
+    <path d="M162 338 q14 -9 28 0 q14 9 28 0" fill="none" stroke="#d95f3d" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M162 356 q14 -9 28 0 q14 9 28 0" fill="none" stroke="#d95f3d" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M162 374 q14 -9 28 0 q14 9 28 0" fill="none" stroke="#d95f3d" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <g font-family="'Hiragino Maru Gothic ProN','Hiragino Sans','Noto Sans JP',sans-serif">
+    <rect x="42" y="438" width="196" height="34" rx="17" fill="#fffaf0" opacity=".92" stroke="#e0b98c" stroke-width="1.5"/>
+    <text x="140" y="461" text-anchor="middle" font-size="15" letter-spacing="2" fill="#7a5a40">第1〜5話＋最終日</text>
+  </g>
+</svg>
