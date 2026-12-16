@@ -53,11 +53,15 @@
   .mv-expr-in{animation:mvExprIn var(--mv-expr-dur,.2s) var(--mv-expr-ease,ease-out) both}
   .mv-eyes{transform-origin:100px 104px; transform-box:view-box}
   .mv-gaze{transition:transform .32s cubic-bezier(.22,.61,.36,1)}
+  .mv-sway{transform-box:view-box; animation-name:mvSway; animation-timing-function:ease-in-out;
+    animation-iteration-count:infinite}
   .char.enter{animation:mvEnter .38s ease-out backwards}
   .char.exit{animation:mvExit .26s ease-in forwards}
   @keyframes mvBreath{0%,100%{transform:scaleY(1)} 45%{transform:scaleY(var(--mv-breath,1.006))}}
   @keyframes mvFloat{0%,100%{transform:translateY(0)} 45%{transform:translateY(var(--mv-float-amp,0px))}}
   @keyframes mvExprIn{from{opacity:0; transform:var(--mv-expr-from,translateY(1px))} to{opacity:1; transform:none}}
+  @keyframes mvSway{0%,100%{transform:rotate(calc(var(--mv-sway-amp,0deg) * -1))}
+    50%{transform:rotate(var(--mv-sway-amp,0deg))}}
   @keyframes mvEnter{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)}}
   @keyframes mvExit{to{opacity:0; transform:translateY(6px)}}
   #chapter{
@@ -186,7 +190,7 @@
   #toast.show{opacity:1; transform:translateX(-50%)}
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:.01ms !important; transition-duration:.01ms !important}
-    .mv-breath,.mv-float{animation:none !important}
+    .mv-breath,.mv-float,.mv-sway{animation:none !important}
     .mv-gaze{transition:none !important}
   }
 </style>
@@ -8721,6 +8725,15 @@ function validateScenario(scenario=SCENARIO){
 
 /* ---------- SVG: 背景・立ち絵（one 全仕様 visual-all.html より移植） ---------- */
 let __svgUid = 0;
+/* §7 揺れ：生成時刻を周期で割った余りを負の animation-delay にして、
+   表情差し替えでSVGを作り直しても位相が跳ばないようにする（§1-5）。
+   reverse は半周期ずらして左右の横髪を逆位相にする。 */
+function swayAttrs(x, y, amp, period, reverse = false) {
+  const now = (typeof performance !== "undefined" ? performance.now() : Date.now()) / 1000;
+  const phase = (now + (reverse ? period / 2 : 0)) % period;
+  return `class="mv-sway" style="transform-origin:${x}px ${y}px;--mv-sway-amp:${amp}deg;` +
+    `animation-duration:${period}s;animation-delay:${(-phase).toFixed(3)}s"`;
+}
 
 function yukiSVG(expr = "normal") {
   const u = "y" + (++__svgUid); // gradient id の一意化
@@ -8791,8 +8804,10 @@ function yukiSVG(expr = "normal") {
   <path d="M58 196 L146 286" stroke="#a9744f" stroke-width="4" stroke-linecap="round"/>
   <!-- 朱色スカーフ -->
   <path d="M84 164 C92 174 108 174 116 164 C112 182 88 182 84 164Z" fill="#c94f38"/>
+  <g ${swayAttrs(100, 176, 1, 4.8)}>
   <path d="M100 176 C92 188 90 198 94 208 C100 202 104 190 103 178Z" fill="#d95f3d"/>
   <path d="M102 176 C110 186 114 196 112 206 C105 201 101 190 100 178Z" fill="#b8432f"/>
+  </g>
   <!-- 耳・顔 -->
   <ellipse cx="57" cy="104" rx="8" ry="12" fill="#f7cba6"/>
   <ellipse cx="143" cy="104" rx="8" ry="12" fill="#f7cba6"/>
@@ -8802,8 +8817,8 @@ function yukiSVG(expr = "normal") {
   <ellipse cx="132" cy="118" rx="13" ry="8" fill="url(#${u}blush)" opacity="${E.blush}"/>
   <!-- 前髪（束の流れ、なめらかな輪郭） -->
   <path d="M55 96 C48 46 70 28 100 28 C130 28 152 46 145 96 C140 72 128 60 112 61 C119 68 120 75 116 80 C105 63 84 59 71 70 C61 78 57 86 55 96Z" fill="url(#${u}hair)"/>
-  <path d="M58 92 C54 118 56 142 63 158 C70 150 71 128 68 104 C66 92 62 88 58 92Z" fill="url(#${u}hair)"/>
-  <path d="M142 92 C146 118 144 142 137 158 C130 150 129 128 132 104 C134 92 138 88 142 92Z" fill="url(#${u}hair)"/>
+  <g ${swayAttrs(60, 92, .7, 5.4)}><path d="M58 92 C54 118 56 142 63 158 C70 150 71 128 68 104 C66 92 62 88 58 92Z" fill="url(#${u}hair)"/></g>
+  <g ${swayAttrs(140, 92, .7, 5.4, true)}><path d="M142 92 C146 118 144 142 137 158 C130 150 129 128 132 104 C134 92 138 88 142 92Z" fill="url(#${u}hair)"/></g>
   <path d="M66 52 C78 40 96 36 112 40" stroke="#8a6547" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>
   <path d="M62 70 C70 56 84 48 98 47 M104 47 C118 48 130 56 137 68" stroke="#7d5a40" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
   <path d="M84 60 C82 68 84 74 88 79 M118 62 C121 68 121 74 118 79" stroke="#7d5a40" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".55"/>
@@ -8966,13 +8981,13 @@ function soraSVG(expr = "normal") {
     "#6b4a34");
   const defs = face.split("<!--FACE-->")[0], faceParts = face.split("<!--FACE-->")[1];
   // 麦のブローチ（左胸）：茎＋穂はなめらかな楕円の束、小さな丸の密集にしない
-  const wheat = `<g transform="translate(68 206) rotate(-14)">
+  const wheat = `<g ${swayAttrs(68, 228, .6, 5)}><g transform="translate(68 206) rotate(-14)">
     <path d="M0 22 C1 10 1 -4 0 -18" stroke="#c98f2e" stroke-width="3" fill="none" stroke-linecap="round"/>
     <path d="M0 -16 C-9 -14 -13 -6 -12 2 C-5 1 0 -5 0 -16Z" fill="#e6b455"/>
     <path d="M0 -16 C9 -14 13 -6 12 2 C5 1 0 -5 0 -16Z" fill="#d9a441"/>
     <path d="M0 -6 C-9 -4 -13 4 -12 12 C-5 11 0 5 0 -6Z" fill="#d9a441"/>
     <path d="M0 -6 C9 -4 13 4 12 12 C5 11 0 5 0 -6Z" fill="#e6b455"/>
-    <path d="M0 -20 C-4 -26 -4 -32 0 -36 C4 -32 4 -26 0 -20Z" fill="#eec26e"/></g>`;
+    <path d="M0 -20 C-4 -26 -4 -32 0 -36 C4 -32 4 -26 0 -20Z" fill="#eec26e"/></g></g>`;
   return `<svg viewBox="0 0 200 300" aria-hidden="true">
   <defs>
     <linearGradient id="${u}hair" x1="0" y1="0" x2="0" y2="1">
@@ -9064,17 +9079,17 @@ function mioSVG(expr = "normal") {
   ${faceParts}
   <!-- 前髪（ぱっつん気味の束、なめらかな輪郭） -->
   <path d="M54 98 C47 46 69 27 100 27 C131 27 153 46 146 98 C142 74 132 62 118 60 C124 67 125 74 122 79 C110 63 90 63 78 79 C75 74 76 67 82 60 C68 62 58 74 54 98Z" fill="url(#${u}hair)"/>
-  <path d="M57 92 C53 120 55 148 63 166 C70 157 71 130 68 104 C66 92 61 87 57 92Z" fill="url(#${u}hair)"/>
-  <path d="M143 92 C147 120 145 148 137 166 C130 157 129 130 132 104 C134 92 139 87 143 92Z" fill="url(#${u}hair)"/>
+  <g ${swayAttrs(60, 92, .8, 4.6)}><path d="M57 92 C53 120 55 148 63 166 C70 157 71 130 68 104 C66 92 61 87 57 92Z" fill="url(#${u}hair)"/></g>
+  <g ${swayAttrs(140, 92, .8, 4.6, true)}><path d="M143 92 C147 120 145 148 137 166 C130 157 129 130 132 104 C134 92 139 87 143 92Z" fill="url(#${u}hair)"/></g>
   <path d="M66 50 C79 39 97 35 113 39" stroke="#6b5f52" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>
   <!-- 山吹色リボン（右上） -->
-  <g transform="translate(136 44) rotate(16)">
+  <g ${swayAttrs(136, 44, 1.2, 3.9)}><g transform="translate(136 44) rotate(16)">
     <path d="M0 0 C-16 -12 -28 -10 -30 0 C-28 10 -16 12 0 0Z" fill="#f7d154"/>
     <path d="M0 0 C16 -12 28 -10 30 0 C28 10 16 12 0 0Z" fill="#eec26e"/>
     <path d="M-3 4 C-8 14 -9 22 -6 30 C-1 24 1 14 0 5Z" fill="#e6b455"/>
     <path d="M3 4 C8 14 9 22 6 30 C1 24 -1 14 0 5Z" fill="#d9a441"/>
     <ellipse cx="0" cy="0" rx="6.5" ry="7.5" fill="#d9a441"/>
-  </g>
+  </g></g>
   </g></svg>`;
 }
 
@@ -9482,9 +9497,10 @@ function choiceAvailable(choice){
   return Object.entries(choice.require||{}).every(([k,v])=>(state.flags[k]||0)>=v);
 }
 
-/* ---------- 立ち絵モーション第1段階（one motion-spec.md §1〜§6・§9） ----------
-   §7 揺れは検品後の第2段階、§8 場面モーションは soulala／オーナー判断待ちのため未実装。
-   シナリオ・セーブ hidamari-save-v2・造形は不変。SVG側の変更は mv-eyes／mv-gaze の包みのみ。 */
+/* ---------- 立ち絵モーション（one motion-spec.md §1〜§7・§9） ----------
+   §8 場面モーションは soulala／オーナー判断待ちのため未実装（トリガーの推測付けなし）。
+   シナリオ・セーブ hidamari-save-v2・造形は不変。
+   SVG側の変更は mv-eyes／mv-gaze／mv-sway の包みのみ。 */
 const MV_REDUCED = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)")
   : {matches:false, addEventListener(){}};
 const mvBlinkTimers = new Map(), mvExitTimers = new Map();
@@ -9508,8 +9524,8 @@ function mvApplyGaze(el){
   });
 }
 function mvStopBlink(id){
-  const t = mvBlinkTimers.get(id);
-  if(t) clearTimeout(t);
+  const entry = mvBlinkTimers.get(id);
+  if(entry) clearTimeout(entry.timer);
   mvBlinkTimers.delete(id);
 }
 function mvBlinkOnce(el){
@@ -9524,25 +9540,44 @@ function mvBlinkOnce(el){
     {transform:"scaleY(1)", offset:1},
   ], {duration:140});
 }
+function mvBlinkFire(el){
+  mvBlinkTimers.delete(el.dataset.id);
+  if(!el.isConnected || el.classList.contains("exit")) return;
+  mvBlinkOnce(el);
+  if(Math.random() < .12)
+    setTimeout(() => { if(el.isConnected && !el.classList.contains("exit")) mvBlinkOnce(el); }, 320);
+  mvScheduleBlink(el);
+}
+function mvArmBlink(el, wait){
+  const entry = {timer: setTimeout(() => mvBlinkFire(el), wait),
+    deadline: performance.now() + wait};
+  mvBlinkTimers.set(el.dataset.id, entry);
+}
 function mvScheduleBlink(el){
   mvStopBlink(el.dataset.id);
   if(MV_REDUCED.matches) return;
   const [lo, hi] = MV_BLINK[el.dataset.id] || [2600, 5000];
   let wait = lo + Math.random() * (hi - lo);
   if(el.dataset.expr === "surprise") wait *= 1.5;
-  const t = setTimeout(() => {
-    mvBlinkTimers.delete(el.dataset.id);
-    if(!el.isConnected || el.classList.contains("exit")) return;
-    mvBlinkOnce(el);
-    if(Math.random() < .12)
-      setTimeout(() => { if(el.isConnected && !el.classList.contains("exit")) mvBlinkOnce(el); }, 320);
-    mvScheduleBlink(el);
-  }, wait);
-  mvBlinkTimers.set(el.dataset.id, t);
+  mvArmBlink(el, wait);
+}
+/* 表情が途中で surprise に変わった／戻った場合も、待機中の瞬きまでの
+   残り時間を 1.5 倍／1.5 分の1 に伸縮して見開きの保持を効かせる。
+   台詞送りや surprise 以外の表情切替ではタイマーを触らない。 */
+function mvAdjustBlinkForExpr(el, prev, next){
+  if(prev === next || (prev === "surprise") === (next === "surprise")) return;
+  const entry = mvBlinkTimers.get(el.dataset.id);
+  if(!entry) return;
+  const remaining = Math.max(0, entry.deadline - performance.now()) *
+    (next === "surprise" ? 1.5 : 1 / 1.5);
+  clearTimeout(entry.timer);
+  mvArmBlink(el, remaining);
 }
 function mvSetExpr(el, c, instant){
   const expr = c.expr || "normal";
+  const prevExpr = el.dataset.expr;
   el.dataset.expr = expr;
+  mvAdjustBlinkForExpr(el, prevExpr, expr);
   const holder = el.querySelector(".mv-float");
   const front = holder.querySelector(".mv-expr.is-front");
   if(front && front.dataset.expr === expr){
