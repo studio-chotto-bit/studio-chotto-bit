@@ -93,3 +93,4 @@ YouTube 動画台本の保存場所（台本カテゴリ）。Shorts／長尺の
 - 2026-12-16：**Muse共同ゲーム制作の3作目『ひだまり郵便局』（2-3-3、ほのぼの系ノベル）を itch.io で無料公開**（https://chotto-bit.itch.io/hidamari-post-office）。公開直後にキャラクター・背景の作り込みへ移行した。
 - 2026-12-16：2-1-news 第8号（37件、OpenAI Skydive を追加）と第9号・続報（38件、Meta Muse Windowsアプリとブラウザ版との違い）を公開。P38『ポケモンGOは、何を作っていたのか』第2部を公開。
 - 2026-12-17：妖怪ウォッチ単発2本目『妖怪ウォッチは、遊び方を変えて残っている――5,830円の復刻は、なぜ買えないままなのか』を無料公開（https://note.com/chotto_bit/n/n84ff96672002）。Akiraに思い入れがあり、今後も単発で出す可能性があるため、シリーズ共通画像（見出しテンプレート3種・帯・SNS用アイコン）を products/3-1-standalone/02-yokai-watch/assets/ に用意した。
+- 2026-12-17：2-1-news 第10号・続報（39件、Sakana AI「Sakana Code」を追加）を公開（https://note.com/chotto_bit/n/n53a5802d9369）。末尾に「今さら聞けないAI用語」（号ごとに出た言葉だけ、各語に個人への影響を一言）を開始した。
