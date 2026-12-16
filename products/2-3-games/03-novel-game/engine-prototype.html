@@ -9296,7 +9296,7 @@ function bgSVG(kind) {
 /* ---------- 状態・設定・セーブ ---------- */
 const $=id=>document.getElementById(id);
 const SAVE_KEY="hidamari-save-v2", SET_KEY="hidamari-settings-v1";
-const settings=Object.assign({speed:34, volume:.7, muted:false, fontSize:17, serif:false, voiceOn:true, voiceVolume:.9},
+const settings=Object.assign({speed:34, volume:.7, muted:false, fontSize:17, serif:false, voiceOn:false, voiceVolume:.9},
   JSON.parse(localStorage.getItem(SET_KEY)||"{}"));
 let state=null;           // {nodeId, flags, backlog:[], read:[]}
 let typing=null, autoTimer=null, auto=false, skip=false, fullText="", shown=0, textDoneAt=null;
