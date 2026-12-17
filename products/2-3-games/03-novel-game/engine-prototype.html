@@ -26,8 +26,9 @@
   }
   /* ---------- stage ---------- */
   #stage{position:relative; flex:0 0 58%; overflow:hidden}
-  #bg{position:absolute; inset:0; transition:opacity .6s}
-  #bg svg{width:100%;height:100%;display:block}
+  #bg{position:absolute; inset:0; transition:opacity .6s;
+    background:linear-gradient(180deg,#bfe0ea,#fdeed3)}
+  #bg img.bg-img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 32%}
   #bg.fading{opacity:0}
   #tint{position:absolute;inset:0;pointer-events:none;transition:background .8s}
   #tint.morning{background:linear-gradient(rgba(255,214,150,.10),transparent 55%)}
@@ -36,34 +37,30 @@
   #tint.night{background:linear-gradient(rgba(30,45,90,.34),rgba(20,30,70,.42))}
   #chars{position:absolute; inset:0; pointer-events:none}
   @property --mv-float-amp{syntax:"<length>"; inherits:true; initial-value:0px}
-  .char{position:absolute; bottom:-4%; width:46%; --mv-float-amp:0px;
+  .char{position:absolute; bottom:-6%; width:60%; --mv-float-amp:0px;
     transition:left .55s ease, right .55s ease, transform .55s ease, filter .4s ease, --mv-float-amp .4s ease;
     filter:brightness(.82) saturate(.85)}
-  .char svg{width:100%;display:block}
+  .char img.char-img{width:100%;display:block; transform-origin:50% 100%;
+    animation:mvSwayImg calc(var(--mv-period,3.6s) * 1.4) ease-in-out var(--mv-delay,0s) infinite}
   .char.active{filter:none; transform:translateY(-1.2%)}
   .char.mv-speaking{--mv-float-amp:-1px}
-  .char.left{left:1%} .char.center{left:27%} .char.right{left:53%}
+  .char.left{left:-6%} .char.center{left:20%} .char.right{left:46%}
   .char[data-id="yuki"]{--mv-period:3.6s; --mv-delay:0s; --mv-breath:1.006}
   .char[data-id="sora"]{--mv-period:3.2s; --mv-delay:-1.1s; --mv-breath:1.007}
   .char[data-id="mio"]{--mv-period:2.8s; --mv-delay:-2s; --mv-breath:1.005}
-  .mv-breath{position:relative; width:100%; aspect-ratio:2/3; transform-origin:50% 100%;
+  .mv-breath{position:relative; width:100%; aspect-ratio:1/2; transform-origin:50% 100%;
     animation:mvBreath var(--mv-period,3.6s) ease-in-out var(--mv-delay,0s) infinite}
   .mv-float{position:absolute; inset:0;
     animation:mvFloat var(--mv-period,3.6s) ease-in-out var(--mv-delay,0s) infinite}
   .mv-expr{position:absolute; inset:0; transform-origin:50% 62%}
   .mv-expr.is-back{z-index:1} .mv-expr.is-front{z-index:2}
   .mv-expr-in{animation:mvExprIn var(--mv-expr-dur,.2s) var(--mv-expr-ease,ease-out) both}
-  .mv-eyes{transform-origin:100px 104px; transform-box:view-box}
-  .mv-gaze{transition:transform .32s cubic-bezier(.22,.61,.36,1)}
-  .mv-sway{transform-box:view-box; animation-name:mvSway; animation-timing-function:ease-in-out;
-    animation-iteration-count:infinite}
   .char.enter{animation:mvEnter .38s ease-out backwards}
   .char.exit{animation:mvExit .26s ease-in forwards}
   @keyframes mvBreath{0%,100%{transform:scaleY(1)} 45%{transform:scaleY(var(--mv-breath,1.006))}}
   @keyframes mvFloat{0%,100%{transform:translateY(0)} 45%{transform:translateY(var(--mv-float-amp,0px))}}
   @keyframes mvExprIn{from{opacity:0; transform:var(--mv-expr-from,translateY(1px))} to{opacity:1; transform:none}}
-  @keyframes mvSway{0%,100%{transform:rotate(calc(var(--mv-sway-amp,0deg) * -1))}
-    50%{transform:rotate(var(--mv-sway-amp,0deg))}}
+  @keyframes mvSwayImg{0%,100%{transform:rotate(-.35deg)} 50%{transform:rotate(.35deg)}}
   @keyframes mvEnter{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)}}
   @keyframes mvExit{to{opacity:0; transform:translateY(6px)}}
   #chapter{
@@ -182,16 +179,16 @@
     background:linear-gradient(180deg,#bfe0ea 0%,#fdeed3 55%,#f9dfba 100%); overflow:hidden;
   }
   #title .art{position:absolute; inset:0}
-  #title .art svg{width:100%;height:100%;display:block}
+  #title .art img.bg-img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 32%}
   #title .veil{position:absolute; inset:0; pointer-events:none; background:
     linear-gradient(180deg,rgba(255,250,240,.88) 0%,rgba(255,250,240,.45) 24%,rgba(255,250,240,0) 42%),
     linear-gradient(0deg,rgba(255,243,221,.92) 0%,rgba(255,243,221,.55) 26%,rgba(255,243,221,0) 46%)}
   #title .cast{position:absolute; inset:0; pointer-events:none; animation:titleIn .7s ease .12s both}
   #title .cast .c{position:absolute; bottom:15%}
-  #title .cast .c svg{width:100%; display:block; filter:drop-shadow(0 10px 14px rgba(122,92,66,.28))}
-  #title .cast .sora{left:-4%; width:43%; bottom:18.5%}
-  #title .cast .mio{right:-3%; width:39%; bottom:18.5%}
-  #title .cast .yuki{left:23%; width:54%; bottom:14.5%; z-index:2}
+  #title .cast .c img.char-img{width:100%; display:block; filter:drop-shadow(0 10px 14px rgba(122,92,66,.28))}
+  #title .cast .sora{left:-16%; width:60%; bottom:12%}
+  #title .cast .mio{right:-12%; width:54%; bottom:12%}
+  #title .cast .yuki{left:20%; width:60%; bottom:9%; z-index:2}
   #title .inner{position:relative; z-index:3; margin-top:9%; text-align:center; padding:0 20px; animation:titleIn .7s ease both}
   #title h1{margin:0; font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
     font-size:39px; font-weight:600; letter-spacing:.17em; text-indent:.17em; color:#503a2e;
@@ -226,8 +223,7 @@
   #toast.show{opacity:1; transform:translateX(-50%)}
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:.01ms !important; transition-duration:.01ms !important}
-    .mv-breath,.mv-float,.mv-sway{animation:none !important}
-    .mv-gaze{transition:none !important}
+    .mv-breath,.mv-float,.char img.char-img{animation:none !important}
   }
 </style>
 </head>
@@ -8763,612 +8759,21 @@ function validateScenario(scenario=SCENARIO){
   return errors;
 }
 
-/* ---------- SVG: 背景・立ち絵（one 全仕様 visual-all.html より移植） ---------- */
-let __svgUid = 0;
-/* §7 揺れ：生成時刻を周期で割った余りを負の animation-delay にして、
-   表情差し替えでSVGを作り直しても位相が跳ばないようにする（§1-5）。
-   reverse は半周期ずらして左右の横髪を逆位相にする。 */
-function swayAttrs(x, y, amp, period, reverse = false) {
-  const now = (typeof performance !== "undefined" ? performance.now() : Date.now()) / 1000;
-  const phase = (now + (reverse ? period / 2 : 0)) % period;
-  return `class="mv-sway" style="transform-origin:${x}px ${y}px;--mv-sway-amp:${amp}deg;` +
-    `animation-duration:${period}s;animation-delay:${(-phase).toFixed(3)}s"`;
+/* ---------- ラスター: 背景・立ち絵（2026-12-17素材・外部ファイル参照） ----------
+   配置: このHTMLと同じ階層に assets/raster-2026-12-17/ を置く
+   （voice/ と同じ zip 内外部ファイル方式。HTMLへの埋め込みはしない）。
+   キャラはミント単色背景を切り抜いた透過版 {id}-{expr}-t.webp（blink含む21枚）、
+   背景は bg-{kind}.webp（5種）。時間帯は従来どおり #tint のCSS色調で付ける。
+   画像が読めない場合は img を隠し、背景色と本文表示はそのまま残す。 */
+const ASSET_DIR = "assets/raster-2026-12-17";
+function charImg(id, expr = "normal") {
+  if (!CHARACTERS[id]) return "";
+  const e = EXPRESSIONS.includes(expr) ? expr : "normal";
+  return `<img class="char-img" src="${ASSET_DIR}/${id}-${e}-t.webp" alt="" draggable="false" onerror="this.style.visibility='hidden'">`;
 }
-
-function yukiSVG(expr = "normal") {
-  const u = "y" + (++__svgUid); // gradient id の一意化
-  const E = {
-    normal:   { brow: "M66 88 Q78 82 90 87 M110 87 Q122 82 134 88",
-                mouth: '<path d="M93 126 Q100 130 107 126" stroke="#a85b3f" stroke-width="3" fill="none" stroke-linecap="round"/>',
-                blush: .35, lid: 0 },
-    smile:    { brow: "M66 86 Q78 80 90 85 M110 85 Q122 80 134 86",
-                mouth: '<path d="M91 124 Q100 134 109 124 Q100 129 91 124Z" fill="#b4654a"/><path d="M91 124 Q100 134 109 124" stroke="#a85b3f" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
-                blush: .8, lid: 2 },
-    worry:    { brow: "M66 84 L90 91 M134 84 L110 91",
-                mouth: '<path d="M93 130 Q100 125 107 130" stroke="#a85b3f" stroke-width="3" fill="none" stroke-linecap="round"/>',
-                blush: .25, lid: 0 },
-    shy:      { brow: "M66 87 Q78 82 90 86 M110 86 Q122 82 134 87",
-                mouth: '<path d="M94 127 Q100 131 106 127" stroke="#a85b3f" stroke-width="3" fill="none" stroke-linecap="round"/>',
-                blush: 1, lid: 3 },
-    sad:      { brow: "M66 90 L90 82 M134 90 L110 82",
-                mouth: '<path d="M93 131 Q100 126 107 131" stroke="#a85b3f" stroke-width="3" fill="none" stroke-linecap="round"/>',
-                blush: .15, lid: 4 },
-    surprise: { brow: "M66 80 Q78 74 90 80 M110 80 Q122 74 134 80",
-                mouth: '<ellipse cx="100" cy="129" rx="5.5" ry="7.5" fill="#a85b3f"/><ellipse cx="100" cy="132" rx="3" ry="3" fill="#c97b5e"/>',
-                blush: .45, lid: -2 },
-  }[expr] || {};
-  const eye = (cx) => `
-    <path d="M${cx-11} 104 Q${cx} ${94+E.lid} ${cx+11} 104 Q${cx} 113 ${cx-11} 104Z" fill="#fffdf8"/>
-    <g class="mv-gaze"><ellipse cx="${cx}" cy="104" rx="6.4" ry="${8.4-E.lid*.7}" fill="url(#${u}iris)"/>
-    <ellipse cx="${cx}" cy="105" rx="3" ry="4.6" fill="#2e1f18"/>
-    <circle cx="${cx-2.2}" cy="100.5" r="2.1" fill="#fff"/>
-    <circle cx="${cx+2.6}" cy="108" r="1.2" fill="#fff" opacity=".85"/></g>
-    <path d="M${cx-12} 103 Q${cx} ${91+E.lid} ${cx+12} 103" stroke="#4a3428" stroke-width="3.6" fill="none" stroke-linecap="round"/>
-    <path d="M${cx-8} 111 Q${cx} 115 ${cx+8} 111" stroke="#c98a6b" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".7"/>`;
-  return `<svg viewBox="0 0 200 300" aria-hidden="true">
-  <defs>
-    <linearGradient id="${u}hair" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#6b4a34"/><stop offset=".55" stop-color="#4a3428"/><stop offset="1" stop-color="#3a281e"/>
-    </linearGradient>
-    <linearGradient id="${u}skin" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffe4c8"/><stop offset="1" stop-color="#ffd3ae"/>
-    </linearGradient>
-    <radialGradient id="${u}iris" cx=".5" cy=".38" r=".75">
-      <stop offset="0" stop-color="#a9744f"/><stop offset=".6" stop-color="#6e4630"/><stop offset="1" stop-color="#40291c"/>
-    </radialGradient>
-    <linearGradient id="${u}cloth" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#e6b455"/><stop offset="1" stop-color="#c98f2e"/>
-    </linearGradient>
-    <radialGradient id="${u}blush" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#f49b7d" stop-opacity=".85"/><stop offset="1" stop-color="#f49b7d" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <!-- 後ろ髪（ボブの面） -->
-  <path d="M100 24 C58 24 40 54 42 104 C43 130 38 152 47 170 C59 177 69 166 71 148 L129 148 C131 166 141 177 153 170 C162 152 157 130 158 104 C160 54 142 24 100 24Z" fill="url(#${u}hair)"/>
-  <!-- 首・胴 -->
-  <path d="M88 138 h24 v34 c0 8 -24 8 -24 0Z" fill="#f4c49c"/>
-  <path d="M88 138 h24 v10 c-8 6 -16 6 -24 0Z" fill="#e8ad82"/>
-  <path d="M100 166 C68 166 46 188 38 300 L162 300 C154 188 132 166 100 166Z" fill="url(#${u}cloth)"/>
-  <!-- ブラウスと襟 -->
-  <path d="M76 170 L100 216 L124 170 C113 163 87 163 76 170Z" fill="#fffaf0"/>
-  <path d="M76 170 L100 216 L92 224 L66 182 C69 176 72 172 76 170Z" fill="#f3e2c4"/>
-  <path d="M124 170 L100 216 L108 224 L134 182 C131 176 128 172 124 170Z" fill="#f3e2c4"/>
-  <!-- エプロン -->
-  <path d="M68 222 C84 211 116 211 132 222 L140 300 L60 300Z" fill="#fff6e6"/>
-  <path d="M68 222 C84 211 116 211 132 222" stroke="#e3c39a" stroke-width="3" fill="none"/>
-  <path d="M84 258 h32 v26 h-32Z" fill="#fdf0da" stroke="#e3c39a" stroke-width="2.4"/>
-  <path d="M88 250 h24 l-12 9Z" fill="#fffdf6" stroke="#d9b98c" stroke-width="2"/>
-  <circle cx="100" cy="253" r="3" fill="#d95f3d"/>
-  <!-- 配達鞄のストラップ -->
-  <path d="M58 196 L146 286" stroke="#8a5a3c" stroke-width="10" stroke-linecap="round" opacity=".92"/>
-  <path d="M58 196 L146 286" stroke="#a9744f" stroke-width="4" stroke-linecap="round"/>
-  <!-- 朱色スカーフ -->
-  <path d="M84 164 C92 174 108 174 116 164 C112 182 88 182 84 164Z" fill="#c94f38"/>
-  <g ${swayAttrs(100, 176, 1, 4.8)}>
-  <path d="M100 176 C92 188 90 198 94 208 C100 202 104 190 103 178Z" fill="#d95f3d"/>
-  <path d="M102 176 C110 186 114 196 112 206 C105 201 101 190 100 178Z" fill="#b8432f"/>
-  </g>
-  <!-- 耳・顔 -->
-  <ellipse cx="57" cy="104" rx="8" ry="12" fill="#f7cba6"/>
-  <ellipse cx="143" cy="104" rx="8" ry="12" fill="#f7cba6"/>
-  <path d="M100 42 C73 42 57 63 57 94 C57 124 76 150 100 154 C124 150 143 124 143 94 C143 63 127 42 100 42Z" fill="url(#${u}skin)"/>
-  <!-- 頬の血色 -->
-  <ellipse cx="68" cy="118" rx="13" ry="8" fill="url(#${u}blush)" opacity="${E.blush}"/>
-  <ellipse cx="132" cy="118" rx="13" ry="8" fill="url(#${u}blush)" opacity="${E.blush}"/>
-  <!-- 前髪（束の流れ、なめらかな輪郭） -->
-  <path d="M55 96 C48 46 70 28 100 28 C130 28 152 46 145 96 C140 72 128 60 112 61 C119 68 120 75 116 80 C105 63 84 59 71 70 C61 78 57 86 55 96Z" fill="url(#${u}hair)"/>
-  <g ${swayAttrs(60, 92, .7, 5.4)}><path d="M58 92 C54 118 56 142 63 158 C70 150 71 128 68 104 C66 92 62 88 58 92Z" fill="url(#${u}hair)"/></g>
-  <g ${swayAttrs(140, 92, .7, 5.4, true)}><path d="M142 92 C146 118 144 142 137 158 C130 150 129 128 132 104 C134 92 138 88 142 92Z" fill="url(#${u}hair)"/></g>
-  <path d="M66 52 C78 40 96 36 112 40" stroke="#8a6547" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>
-  <path d="M62 70 C70 56 84 48 98 47 M104 47 C118 48 130 56 137 68" stroke="#7d5a40" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
-  <path d="M84 60 C82 68 84 74 88 79 M118 62 C121 68 121 74 118 79" stroke="#7d5a40" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".55"/>
-  <!-- 眉・目・鼻・口 -->
-  <path d="${E.brow}" stroke="#5a4234" stroke-width="3.4" fill="none" stroke-linecap="round"/>
-  <g class="mv-eyes">${eye(79)}${eye(121)}</g>
-  <path d="M100 112 Q103 118 100 121" stroke="#d99a72" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-  ${E.mouth}
-  </svg>`;
-}
-
-function postofficeSVG() {
-  const u = "b" + (++__svgUid);
-  const bundle = (x, y, w, c) => `
-    <g><rect x="${x}" y="${y}" width="${w}" height="26" rx="3" fill="${c}"/>
-    <path d="M${x} ${y+9} h${w} M${x} ${y+17} h${w}" stroke="#e0c9a4" stroke-width="2"/>
-    <path d="M${x+w/2} ${y} v26" stroke="#c94f38" stroke-width="3"/></g>`;
-  return `<svg viewBox="0 0 430 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <defs>
-    <linearGradient id="${u}wall" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fdeed3"/><stop offset="1" stop-color="#f3ddba"/>
-    </linearGradient>
-    <linearGradient id="${u}sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#bfe0ea"/><stop offset=".62" stop-color="#eaf3e2"/><stop offset="1" stop-color="#fdeed3"/>
-    </linearGradient>
-    <linearGradient id="${u}floor" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#c99a68"/><stop offset="1" stop-color="#a9744f"/>
-    </linearGradient>
-    <linearGradient id="${u}wood" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#b98a5e"/><stop offset="1" stop-color="#8a5a3c"/>
-    </linearGradient>
-    <radialGradient id="${u}glow" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#ffe9b8" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/>
-    </radialGradient>
-    <clipPath id="${u}win"><rect x="34" y="58" width="146" height="216" rx="14"/></clipPath>
-  </defs>
-  <!-- 壁と腰板 -->
-  <rect width="430" height="560" fill="url(#${u}wall)"/>
-  <rect y="330" width="430" height="104" fill="#b9c9a8"/>
-  <rect y="330" width="430" height="8" fill="#9db387"/>
-  <!-- 窓（海と丘が見える） -->
-  <g clip-path="url(#${u}win)">
-    <rect x="34" y="58" width="146" height="216" fill="url(#${u}sky)"/>
-    <circle cx="146" cy="98" r="34" fill="url(#${u}glow)"/>
-    <circle cx="146" cy="98" r="17" fill="#ffd98a"/>
-    <path d="M34 196 Q90 172 180 190 L180 232 L34 232Z" fill="#7fb8c9"/>
-    <path d="M34 214 Q70 206 104 214 T180 212" stroke="#cfe8ee" stroke-width="4" fill="none"/>
-    <path d="M34 274 L34 238 Q96 214 180 240 L180 274Z" fill="#a8c686"/>
-    <path d="M34 58 h30 C56 120 56 200 66 274 L34 274Z" fill="#fff6e6" opacity=".92"/>
-    <path d="M180 58 h-26 C162 120 162 200 154 274 L180 274Z" fill="#fff6e6" opacity=".92"/>
-  </g>
-  <rect x="34" y="58" width="146" height="216" rx="14" fill="none" stroke="url(#${u}wood)" stroke-width="10"/>
-  <path d="M107 58 v216 M34 166 h146" stroke="#8a5a3c" stroke-width="6"/>
-  <rect x="24" y="274" width="166" height="12" rx="5" fill="url(#${u}wood)"/>
-  <!-- 窓辺の鉢植え -->
-  <path d="M58 274 h34 l-5 -24 h-24Z" fill="#c96f4a"/>
-  <path d="M75 250 C66 236 56 232 48 236 C54 248 64 252 75 250 C74 238 80 228 88 224 C92 236 86 248 75 250 C84 244 94 244 100 250 C92 258 82 256 75 250Z" fill="#7fae6d"/>
-  <!-- 配達マップ -->
-  <rect x="222" y="54" width="182" height="158" rx="10" fill="#c99a68"/>
-  <rect x="232" y="64" width="162" height="138" rx="6" fill="#fdf3df"/>
-  <path d="M232 150 C272 128 300 142 330 118 C356 98 378 104 394 92 L394 202 L232 202Z" fill="#bcd9de"/>
-  <path d="M232 150 C272 128 300 142 330 118 C356 98 378 104 394 92" stroke="#8fb8a8" stroke-width="4" fill="none"/>
-  <path d="M252 178 C282 150 306 164 330 140 C348 122 366 124 382 110" stroke="#c94f38" stroke-width="3" stroke-dasharray="7 6" fill="none" stroke-linecap="round"/>
-  <g fill="#ffb26b" stroke="#e08a3c" stroke-width="2">
-    <circle cx="252" cy="178" r="7"/><circle cx="286" cy="156" r="7"/><circle cx="316" cy="152" r="7"/>
-    <circle cx="346" cy="130" r="7"/><circle cx="382" cy="110" r="7"/>
-  </g>
-  <text x="313" y="88" text-anchor="middle" font-size="15" letter-spacing="3" fill="#8a5a34">配達マップ</text>
-  <!-- 棚（手紙の束と箱） -->
-  <rect x="222" y="238" width="182" height="10" rx="4" fill="url(#${u}wood)"/>
-  ${bundle(232, 210, 52, "#fffaf0")}${bundle(292, 210, 44, "#fdf0da")}
-  <rect x="344" y="202" width="52" height="36" rx="4" fill="#d9b98c"/>
-  <path d="M344 214 h52 M370 202 v36" stroke="#b98a5e" stroke-width="3"/>
-  <rect x="222" y="300" width="182" height="10" rx="4" fill="url(#${u}wood)"/>
-  ${bundle(236, 272, 46, "#fdf0da")}
-  <rect x="292" y="264" width="40" height="36" rx="4" fill="#a8c8b8"/>
-  <rect x="340" y="270" width="56" height="30" rx="4" fill="#e8b4a0"/>
-  <path d="M340 282 h56" stroke="#c98a72" stroke-width="3"/>
-  <!-- 吊りランプ -->
-  <path d="M107 0 v34 M322 0 v26" stroke="#8a5a3c" stroke-width="4"/>
-  <circle cx="107" cy="58" r="44" fill="url(#${u}glow)"/>
-  <circle cx="322" cy="48" r="40" fill="url(#${u}glow)"/>
-  <path d="M82 58 a25 20 0 0 1 50 0Z" fill="#4f8f8b"/>
-  <path d="M299 48 a23 18 0 0 1 46 0Z" fill="#4f8f8b"/>
-  <circle cx="107" cy="60" r="8" fill="#ffe9b8"/>
-  <circle cx="322" cy="50" r="7" fill="#ffe9b8"/>
-  <!-- 床 -->
-  <path d="M0 434 h430 v126 H0Z" fill="url(#${u}floor)"/>
-  <path d="M60 434 L10 560 M150 434 L128 560 M240 434 L246 560 M330 434 L364 560 M404 434 L430 520" stroke="#96683f" stroke-width="3" opacity=".65"/>
-  <path d="M0 472 h430 M0 516 h430" stroke="#96683f" stroke-width="3" opacity=".5"/>
-  <!-- 窓からの光 -->
-  <path d="M52 286 L180 286 L300 470 L120 470Z" fill="#ffedb8" opacity=".28"/>
-  <!-- カウンター -->
-  <path d="M14 560 L26 452 h378 l12 108Z" fill="url(#${u}wood)"/>
-  <rect x="12" y="436" width="406" height="22" rx="9" fill="#c99a68"/>
-  <rect x="12" y="436" width="406" height="8" rx="4" fill="#e0b98c"/>
-  <path d="M52 486 h96 v52 h-96Z M286 486 h96 v52 h-96Z" fill="none" stroke="#7a4c2e" stroke-width="4" opacity=".7"/>
-  <!-- カウンター上のひだまり箱と封筒の束 -->
-  <rect x="34" y="392" width="92" height="46" rx="6" fill="#a9744f"/>
-  <rect x="30" y="384" width="100" height="14" rx="6" fill="#8a5a3c"/>
-  <rect x="52" y="406" width="56" height="20" rx="4" fill="#fff6e3"/>
-  <text x="80" y="421" text-anchor="middle" font-size="12.5" letter-spacing="1" fill="#8a5a34">ひだまり箱</text>
-  ${bundle(330, 408, 64, "#fffaf0")}
-  <circle cx="310" cy="428" r="10" fill="#e8cfa9"/><circle cx="310" cy="420" r="4" fill="#c99a68"/>
-  </svg>`;
-}
-
-
-/* ============================================================
-   全キャラ・全背景版（one 仕様、2026-12-16）
-   charSVG(id, expr) / bgSVG(kind) は既存エンジンと同名・同引数・同viewBox。
-   ユキ／郵便局内は承認済み試作をそのまま採用。
-   ミオの縮小 transform は現行エンジンどおり charSVG 内で維持。
-   ============================================================ */
-
-/* ---- ソラ／ミオ共通の顔（ユキと同一ジオメトリ・表情表） ---- */
-function faceSVG(u, expr, irisStops, browColor) {
-  const E = {
-    normal:   { brow:"M66 88 Q78 82 90 87 M110 87 Q122 82 134 88", blush:.35, lid:0,
-      mouth:'<path d="M93 126 Q100 130 107 126" stroke="#a85b3f" stroke-width="3" fill="none" stroke-linecap="round"/>' },
-    smile:    { brow:"M66 86 Q78 80 90 85 M110 85 Q122 80 134 86", blush:.8, lid:2,
-      mouth:'<path d="M91 124 Q100 134 109 124 Q100 129 91 124Z" fill="#b4654a"/><path d="M91 124 Q100 134 109 124" stroke="#a85b3f" stroke-width="2.6" fill="none" stroke-linecap="round"/>' },
-    worry:    { brow:"M66 84 L90 91 M134 84 L110 91", blush:.25, lid:0,
-      mouth:'<path d="M93 130 Q100 125 107 130" stroke="#a85b3f" stroke-width="3" fill="none" stroke-linecap="round"/>' },
-    shy:      { brow:"M66 87 Q78 82 90 86 M110 86 Q122 82 134 87", blush:1, lid:3,
-      mouth:'<path d="M94 127 Q100 131 106 127" stroke="#a85b3f" stroke-width="3" fill="none" stroke-linecap="round"/>' },
-    sad:      { brow:"M66 90 L90 82 M134 90 L110 82", blush:.15, lid:4,
-      mouth:'<path d="M93 131 Q100 126 107 131" stroke="#a85b3f" stroke-width="3" fill="none" stroke-linecap="round"/>' },
-    surprise: { brow:"M66 80 Q78 74 90 80 M110 80 Q122 74 134 80", blush:.45, lid:-2,
-      mouth:'<ellipse cx="100" cy="129" rx="5.5" ry="7.5" fill="#a85b3f"/><ellipse cx="100" cy="132" rx="3" ry="3" fill="#c97b5e"/>' },
-  }[expr] || { brow:"M66 88 Q78 82 90 87 M110 87 Q122 82 134 88", blush:.35, lid:0,
-      mouth:'<path d="M93 126 Q100 130 107 126" stroke="#a85b3f" stroke-width="3" fill="none" stroke-linecap="round"/>' };
-  const eye = (cx) => `
-    <path d="M${cx-11} 104 Q${cx} ${94+E.lid} ${cx+11} 104 Q${cx} 113 ${cx-11} 104Z" fill="#fffdf8"/>
-    <g class="mv-gaze"><ellipse cx="${cx}" cy="104" rx="6.4" ry="${8.4-E.lid*.7}" fill="url(#${u}iris)"/>
-    <ellipse cx="${cx}" cy="105" rx="3" ry="4.6" fill="#2e1f18"/>
-    <circle cx="${cx-2.2}" cy="100.5" r="2.1" fill="#fff"/>
-    <circle cx="${cx+2.6}" cy="108" r="1.2" fill="#fff" opacity=".85"/></g>
-    <path d="M${cx-12} 103 Q${cx} ${91+E.lid} ${cx+12} 103" stroke="#4a3428" stroke-width="3.6" fill="none" stroke-linecap="round"/>
-    <path d="M${cx-8} 111 Q${cx} 115 ${cx+8} 111" stroke="#c98a6b" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".7"/>`;
-  return `
-    <radialGradient id="${u}iris" cx=".5" cy=".38" r=".75">${irisStops}</radialGradient>
-    <radialGradient id="${u}blush" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#f49b7d" stop-opacity=".85"/><stop offset="1" stop-color="#f49b7d" stop-opacity="0"/>
-    </radialGradient>
-    <!--FACE-->
-    <ellipse cx="68" cy="118" rx="13" ry="8" fill="url(#${u}blush)" opacity="${E.blush}"/>
-    <ellipse cx="132" cy="118" rx="13" ry="8" fill="url(#${u}blush)" opacity="${E.blush}"/>
-    <path d="${E.brow}" stroke="${browColor}" stroke-width="3.4" fill="none" stroke-linecap="round"/>
-    <g class="mv-eyes">${eye(79)}${eye(121)}</g>
-    <path d="M100 112 Q103 118 100 121" stroke="#d99a72" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    ${E.mouth}`;
-}
-
-/* ---- ソラ：短髪・空色シャツ＋生成り前掛け＋麦のブローチ ---- */
-function soraSVG(expr = "normal") {
-  const u = "s" + (++__svgUid);
-  const face = faceSVG(u, expr,
-    '<stop offset="0" stop-color="#7fb8c9"/><stop offset=".6" stop-color="#4f8f9e"/><stop offset="1" stop-color="#2e5566"/>',
-    "#6b4a34");
-  const defs = face.split("<!--FACE-->")[0], faceParts = face.split("<!--FACE-->")[1];
-  // 麦のブローチ（左胸）：茎＋穂はなめらかな楕円の束、小さな丸の密集にしない
-  const wheat = `<g ${swayAttrs(68, 228, .6, 5)}><g transform="translate(68 206) rotate(-14)">
-    <path d="M0 22 C1 10 1 -4 0 -18" stroke="#c98f2e" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <path d="M0 -16 C-9 -14 -13 -6 -12 2 C-5 1 0 -5 0 -16Z" fill="#e6b455"/>
-    <path d="M0 -16 C9 -14 13 -6 12 2 C5 1 0 -5 0 -16Z" fill="#d9a441"/>
-    <path d="M0 -6 C-9 -4 -13 4 -12 12 C-5 11 0 5 0 -6Z" fill="#d9a441"/>
-    <path d="M0 -6 C9 -4 13 4 12 12 C5 11 0 5 0 -6Z" fill="#e6b455"/>
-    <path d="M0 -20 C-4 -26 -4 -32 0 -36 C4 -32 4 -26 0 -20Z" fill="#eec26e"/></g></g>`;
-  return `<svg viewBox="0 0 200 300" aria-hidden="true">
-  <defs>
-    <linearGradient id="${u}hair" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#9a6f45"/><stop offset=".55" stop-color="#7a5230"/><stop offset="1" stop-color="#5f3f24"/>
-    </linearGradient>
-    <linearGradient id="${u}skin" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffdcb4"/><stop offset="1" stop-color="#ffcf9f"/>
-    </linearGradient>
-    <linearGradient id="${u}cloth" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#9cc8e2"/><stop offset="1" stop-color="#6fa3c9"/>
-    </linearGradient>
-    ${defs}
-  </defs>
-  <!-- 首・胴（空色シャツ） -->
-  <path d="M88 138 h24 v34 c0 8 -24 8 -24 0Z" fill="#f0bd8d"/>
-  <path d="M88 138 h24 v10 c-8 6 -16 6 -24 0Z" fill="#e0a878"/>
-  <path d="M100 164 C66 164 44 188 36 300 L164 300 C156 188 134 164 100 164Z" fill="url(#${u}cloth)"/>
-  <!-- シャツの襟・前立て・ボタン -->
-  <path d="M78 166 L100 196 L122 166 C112 160 88 160 78 166Z" fill="#fdf6e9"/>
-  <path d="M78 166 L100 196 L90 202 L68 178 C71 172 74 168 78 166Z" fill="#7fb3d5"/>
-  <path d="M122 166 L100 196 L110 202 L132 178 C129 172 126 168 122 166Z" fill="#7fb3d5"/>
-  <path d="M100 196 v34" stroke="#5f8fb5" stroke-width="3"/>
-  <circle cx="100" cy="208" r="3" fill="#fdf6e9"/><circle cx="100" cy="222" r="3" fill="#fdf6e9"/>
-  <!-- 袖口（まくった袖の帯） -->
-  <path d="M40 246 C50 240 60 240 68 246 L66 262 C56 256 48 256 40 262Z" fill="#fdf6e9" opacity=".9"/>
-  <path d="M160 246 C150 240 140 240 132 246 L134 262 C144 256 152 256 160 262Z" fill="#fdf6e9" opacity=".9"/>
-  <!-- 生成り前掛け（腰から、紐＋ポケット） -->
-  <path d="M62 232 C82 222 118 222 138 232 L144 300 L56 300Z" fill="#fff6e6"/>
-  <path d="M62 232 C82 222 118 222 138 232" stroke="#e3c39a" stroke-width="3" fill="none"/>
-  <path d="M60 236 C48 232 42 224 44 214 M140 236 C152 232 158 224 156 214" stroke="#e8d3ae" stroke-width="5" fill="none" stroke-linecap="round"/>
-  <path d="M82 262 h36 v24 h-36Z" fill="#fdf0da" stroke="#e3c39a" stroke-width="2.4"/>
-  <path d="M82 262 h36" stroke="#d9b98c" stroke-width="2.4"/>
-  ${wheat}
-  <!-- 耳・顔 -->
-  <ellipse cx="56" cy="104" rx="8" ry="12" fill="#f7c49c"/>
-  <ellipse cx="144" cy="104" rx="8" ry="12" fill="#f7c49c"/>
-  <path d="M100 42 C73 42 57 63 57 94 C57 124 76 150 100 154 C124 150 143 124 143 94 C143 63 127 42 100 42Z" fill="url(#${u}skin)"/>
-  ${faceParts}
-  <!-- 短髪（横分け、なめらかな輪郭・耳が出る） -->
-  <path d="M52 104 C44 48 68 26 100 26 C132 26 156 48 148 104 C146 84 140 70 128 63 C134 72 135 79 132 85 C118 64 92 58 74 68 C62 75 55 88 52 104Z" fill="url(#${u}hair)"/>
-  <path d="M53 98 C52 108 54 116 58 121 C61 113 61 104 59 96Z" fill="url(#${u}hair)"/>
-  <path d="M147 98 C148 108 146 116 142 121 C139 113 139 104 141 96Z" fill="url(#${u}hair)"/>
-  <path d="M64 50 C78 38 98 34 116 39" stroke="#b98a5e" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
-  <path d="M62 68 C72 54 88 47 104 47 M110 48 C124 50 134 58 140 70" stroke="#a97c50" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
-  </svg>`;
-}
-
-/* ---- ミオ：黒ボブ＋山吹色リボン＋ミント色の服＋小さな鞄ストラップ ---- */
-function mioSVG(expr = "normal") {
-  const u = "m" + (++__svgUid);
-  const face = faceSVG(u, expr,
-    '<stop offset="0" stop-color="#8a7a5c"/><stop offset=".6" stop-color="#57493a"/><stop offset="1" stop-color="#33291f"/>',
-    "#3a332c");
-  const defs = face.split("<!--FACE-->")[0], faceParts = face.split("<!--FACE-->")[1];
-  return `<svg viewBox="0 0 200 300" aria-hidden="true"><g transform="translate(14 46) scale(.86)">
-  <defs>
-    <linearGradient id="${u}hair" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#4a423a"/><stop offset=".55" stop-color="#2e2a26"/><stop offset="1" stop-color="#211d1a"/>
-    </linearGradient>
-    <linearGradient id="${u}skin" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffe9d2"/><stop offset="1" stop-color="#ffe3c4"/>
-    </linearGradient>
-    <linearGradient id="${u}cloth" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#a8dec6"/><stop offset="1" stop-color="#74bfa0"/>
-    </linearGradient>
-    ${defs}
-  </defs>
-  <!-- 後ろ髪（肩までのボブ、ユキより長め・内巻き） -->
-  <path d="M100 22 C56 22 38 54 40 108 C41 140 36 166 46 186 C58 194 70 182 72 162 L128 162 C130 182 142 194 154 186 C164 166 159 140 160 108 C162 54 144 22 100 22Z" fill="url(#${u}hair)"/>
-  <!-- 首・胴（ミント色の服） -->
-  <path d="M88 138 h24 v34 c0 8 -24 8 -24 0Z" fill="#f6cfa8"/>
-  <path d="M88 138 h24 v10 c-8 6 -16 6 -24 0Z" fill="#ecb98e"/>
-  <path d="M100 164 C66 164 44 188 36 300 L164 300 C156 188 134 164 100 164Z" fill="url(#${u}cloth)"/>
-  <!-- 白い丸襟 -->
-  <path d="M74 168 C84 182 92 188 100 188 C108 188 116 182 126 168 C114 160 86 160 74 168Z" fill="#fffaf0"/>
-  <path d="M74 168 C84 182 92 188 100 188 C108 188 116 182 126 168" stroke="#d9e8dc" stroke-width="2.6" fill="none"/>
-  <!-- 前立てボタン -->
-  <circle cx="100" cy="204" r="3.2" fill="#fffaf0"/><circle cx="100" cy="220" r="3.2" fill="#fffaf0"/>
-  <!-- 小さな鞄のストラップ（ユキと逆向きの斜め）＋鞄の角 -->
-  <path d="M142 192 L58 284" stroke="#a9744f" stroke-width="8" stroke-linecap="round" opacity=".95"/>
-  <path d="M142 192 L58 284" stroke="#c99a68" stroke-width="3.4" stroke-linecap="round"/>
-  <path d="M34 272 h44 v28 h-44Z" fill="#d9a441"/>
-  <path d="M34 272 h44 l-6 14 h-32Z" fill="#c98f2e"/>
-  <circle cx="56" cy="288" r="3.4" fill="#fff6e3"/>
-  <!-- 耳・顔 -->
-  <ellipse cx="57" cy="104" rx="8" ry="12" fill="#f9d3ae"/>
-  <ellipse cx="143" cy="104" rx="8" ry="12" fill="#f9d3ae"/>
-  <path d="M100 42 C73 42 57 63 57 94 C57 124 76 150 100 154 C124 150 143 124 143 94 C143 63 127 42 100 42Z" fill="url(#${u}skin)"/>
-  ${faceParts}
-  <!-- 前髪（ぱっつん気味の束、なめらかな輪郭） -->
-  <path d="M54 98 C47 46 69 27 100 27 C131 27 153 46 146 98 C142 74 132 62 118 60 C124 67 125 74 122 79 C110 63 90 63 78 79 C75 74 76 67 82 60 C68 62 58 74 54 98Z" fill="url(#${u}hair)"/>
-  <g ${swayAttrs(60, 92, .8, 4.6)}><path d="M57 92 C53 120 55 148 63 166 C70 157 71 130 68 104 C66 92 61 87 57 92Z" fill="url(#${u}hair)"/></g>
-  <g ${swayAttrs(140, 92, .8, 4.6, true)}><path d="M143 92 C147 120 145 148 137 166 C130 157 129 130 132 104 C134 92 139 87 143 92Z" fill="url(#${u}hair)"/></g>
-  <path d="M66 50 C79 39 97 35 113 39" stroke="#6b5f52" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>
-  <!-- 山吹色リボン（右上） -->
-  <g ${swayAttrs(136, 44, 1.2, 3.9)}><g transform="translate(136 44) rotate(16)">
-    <path d="M0 0 C-16 -12 -28 -10 -30 0 C-28 10 -16 12 0 0Z" fill="#f7d154"/>
-    <path d="M0 0 C16 -12 28 -10 30 0 C28 10 16 12 0 0Z" fill="#eec26e"/>
-    <path d="M-3 4 C-8 14 -9 22 -6 30 C-1 24 1 14 0 5Z" fill="#e6b455"/>
-    <path d="M3 4 C8 14 9 22 6 30 C1 24 -1 14 0 5Z" fill="#d9a441"/>
-    <ellipse cx="0" cy="0" rx="6.5" ry="7.5" fill="#d9a441"/>
-  </g></g>
-  </g></svg>`;
-}
-
-function charSVG(id, expr = "normal") {
-  if (id === "yuki") return yukiSVG(expr);
-  if (id === "sora") return soraSVG(expr);
-  if (id === "mio") return mioSVG(expr);
-  return "";
-}
-
-/* ---- 背景共通パーツ ---- */
-function bgDefs(u) {
-  return `<defs>
-    <linearGradient id="${u}sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#a8d4e6"/><stop offset=".6" stop-color="#d9ecd9"/><stop offset="1" stop-color="#fdeed3"/>
-    </linearGradient>
-    <linearGradient id="${u}sea" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#8fc3d4"/><stop offset="1" stop-color="#5f9db5"/>
-    </linearGradient>
-    <linearGradient id="${u}wood" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#b98a5e"/><stop offset="1" stop-color="#8a5a3c"/>
-    </linearGradient>
-    <radialGradient id="${u}glow" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#ffe9b8" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/>
-    </radialGradient>
-  </defs>`;
-}
-const gull = (x, y, s) => `<path d="M${x} ${y} Q${x+9*s} ${y-8*s} ${x+18*s} ${y} Q${x+27*s} ${y-8*s} ${x+36*s} ${y}" stroke="#5f7a86" stroke-width="${3*s}" fill="none" stroke-linecap="round" opacity=".8"/>`;
-const treeSoft = (x, y, s, c1, c2) => `<g transform="translate(${x} ${y}) scale(${s})">
-  <path d="M-6 0 C-4 -22 -3 -38 -1 -52 L3 -52 C5 -38 6 -22 7 0Z" fill="#8a5a3c"/>
-  <path d="M0 -44 C-14 -54 -24 -58 -34 -58 M1 -48 C14 -58 24 -62 34 -62" stroke="#8a5a3c" stroke-width="6" fill="none" stroke-linecap="round"/>
-  <path d="M-52 -52 C-58 -76 -44 -94 -26 -96 C-22 -112 -4 -120 10 -112 C28 -118 46 -106 48 -90 C60 -80 58 -60 46 -52 C30 -44 -36 -44 -52 -52Z" fill="${c1}"/>
-  <path d="M-36 -88 C-20 -100 12 -102 32 -92 C16 -82 -20 -80 -36 -88Z" fill="${c2}" opacity=".85"/>
-  <path d="M-44 -64 C-28 -56 -8 -54 8 -58 M14 -72 C26 -66 38 -64 46 -66" stroke="${c2}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/></g>`;
-const houseSoft = (x, y, w, h, wall, roof) => `<g>
-  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${wall}"/>
-  <path d="M${x-12} ${y+4} L${x+w/2} ${y-h*.42} L${x+w+12} ${y+4} C${x+w*.72} ${y-6} ${x+w*.28} ${y-6} ${x-12} ${y+4}Z" fill="${roof}"/>
-  <rect x="${x+w/2-16}" y="${y+h-56}" width="32" height="56" rx="5" fill="#8a5a3c"/>
-  <circle cx="${x+w/2+9}" cy="${y+h-28}" r="3" fill="#e8cfa9"/>
-  <rect x="${x+14}" y="${y+24}" width="30" height="32" rx="5" fill="#fff3d6" stroke="#c99a68" stroke-width="3"/>
-  <rect x="${x+w-44}" y="${y+24}" width="30" height="32" rx="5" fill="#fff3d6" stroke="#c99a68" stroke-width="3"/>
-  <path d="M${x+29} ${y+24} v32 M${x+w-29} ${y+24} v32" stroke="#c99a68" stroke-width="2.4"/></g>`;
-
-/* ---- 坂道：石畳・家並み・電柱・海 ---- */
-function slopeSVG() {
-  const u = "b" + (++__svgUid);
-  const stones = [0,1,2,3,4].map(i => {
-    const y = 392 + i*38, w = 120 + i*46;
-    return `<path d="M${215-w/2} ${y} Q215 ${y+14} ${215+w/2} ${y}" stroke="#b39a72" stroke-width="3.4" fill="none" opacity=".75"/>`;
-  }).join("");
-  return `<svg viewBox="0 0 430 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  ${bgDefs(u)}
-  <rect width="430" height="560" fill="url(#${u}sky)"/>
-  <circle cx="356" cy="82" r="52" fill="url(#${u}glow)"/><circle cx="356" cy="82" r="26" fill="#ffd98a"/>
-  ${gull(52,86,1)}${gull(118,58,.75)}
-  <!-- 遠景：海と岬 -->
-  <path d="M0 238 Q150 214 430 232 L430 318 L0 318Z" fill="url(#${u}sea)"/>
-  <path d="M0 262 Q80 252 160 262 T340 260 T430 258 M0 292 Q90 282 180 292 T430 290" stroke="#cfe8ee" stroke-width="4" fill="none" opacity=".8"/>
-  <path d="M0 318 L0 262 Q70 240 128 262 Q96 292 118 318Z" fill="#8fb387"/>
-  <!-- 中景：家並み（左右、中央は道） -->
-  ${houseSoft(-16, 300, 128, 104, "#fdeeda", "#7a9e7e")}
-  ${houseSoft(306, 286, 118, 92, "#fff6e3", "#d95f3d")}
-  ${houseSoft(330, 372, 116, 96, "#fdf0da", "#a9744f")}
-  ${treeSoft(66, 452, .95, "#a8c686", "#c4dca4")}
-  <!-- 電柱と電線（右） -->
-  <path d="M402 560 L406 252" stroke="#7a5a40" stroke-width="9" stroke-linecap="round"/>
-  <path d="M378 276 h52 M382 304 h44" stroke="#7a5a40" stroke-width="6" stroke-linecap="round"/>
-  <path d="M378 276 C320 252 250 248 178 262 M430 276 C380 258 320 254 258 264" stroke="#6b5a4a" stroke-width="2.4" fill="none" opacity=".55"/>
-  <circle cx="406" cy="262" r="24" fill="url(#${u}glow)"/>
-  <path d="M391 264 a15 12 0 0 1 30 0Z" fill="#4f8f8b"/><circle cx="406" cy="266" r="5" fill="#ffe9b8"/>
-  <!-- 前景：石畳の坂（中央は描き込み薄く） -->
-  <path d="M96 560 L176 372 Q215 356 254 372 L344 560Z" fill="#e3cda6"/>
-  <path d="M96 560 L176 372 Q215 356 254 372 L344 560" stroke="#c9b088" stroke-width="4" fill="none"/>
-  ${stones}
-  <path d="M0 560 L0 470 Q60 440 96 470 L96 560Z" fill="#cdb894"/>
-  <path d="M344 560 L344 470 Q392 442 430 466 L430 560Z" fill="#cdb894"/>
-  <!-- 植木鉢と郵便受け -->
-  <path d="M28 512 h36 l-5 -26 h-26Z" fill="#c96f4a"/>
-  <path d="M46 486 C38 472 28 468 20 472 C26 484 36 488 46 486 C45 474 51 464 59 460 C63 472 57 484 46 486 C55 480 65 480 71 486 C63 494 53 492 46 486Z" fill="#7fae6d"/>
-  <rect x="352" y="486" width="34" height="52" rx="8" fill="#d95f3d"/>
-  <rect x="359" y="497" width="20" height="6" rx="3" fill="#5a2c1c"/>
-  </svg>`;
-}
-
-/* ---- 港：船・防波堤・カモメ ---- */
-function portSVG() {
-  const u = "b" + (++__svgUid);
-  const boat = (x, y, s, hull, sail) => `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M-72 34 L72 34 L48 66 L-48 66Z" fill="${hull}"/>
-    <path d="M-72 34 h144" stroke="#7a4c2e" stroke-width="5"/>
-    <rect x="-3" y="-74" width="7" height="108" fill="#8a5a3c"/>
-    <path d="M8 -68 L8 26 L58 26Z" fill="${sail}"/>
-    <path d="M-8 -54 L-8 26 L-48 26Z" fill="#f3dfba"/>
-    <path d="M4 -74 l26 8 -26 8Z" fill="#d95f3d"/></g>`;
-  return `<svg viewBox="0 0 430 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  ${bgDefs(u)}
-  <rect width="430" height="560" fill="url(#${u}sky)"/>
-  <circle cx="70" cy="80" r="50" fill="url(#${u}glow)"/><circle cx="70" cy="80" r="25" fill="#ffd98a"/>
-  ${gull(150,72,1)}${gull(238,104,.8)}${gull(322,64,.9)}${gull(282,140,.65)}
-  <!-- 遠景：岬と防波堤・灯台 -->
-  <path d="M0 268 Q120 244 250 262 L430 250 L430 300 L0 300Z" fill="#8fb387"/>
-  <path d="M268 300 L430 282 L430 316 L292 330Z" fill="#b8a888"/>
-  <path d="M292 314 L430 298" stroke="#9a8a6c" stroke-width="4"/>
-  <g><path d="M386 282 l6 -62 h18 l6 62Z" fill="#fff6e3"/>
-  <path d="M390 248 h20 M392 226 h16" stroke="#d95f3d" stroke-width="9"/>
-  <rect x="394" y="204" width="14" height="16" rx="3" fill="#ffe9b8"/>
-  <path d="M390 204 h22 l-5 -12 h-12Z" fill="#c94f38"/>
-  <circle cx="401" cy="212" r="30" fill="url(#${u}glow)"/></g>
-  <!-- 海 -->
-  <rect y="300" width="430" height="168" fill="url(#${u}sea)"/>
-  <path d="M0 336 Q60 326 120 336 T240 336 T360 336 T480 336 M0 386 Q60 376 120 386 T240 386 T360 386 T480 386 M0 432 Q60 424 120 432 T240 432 T360 432 T480 432" stroke="#cfe8ee" stroke-width="4.4" fill="none" opacity=".75"/>
-  <path d="M52 312 q14 22 6 62 M84 312 q-8 30 2 58" stroke="#ffe9b8" stroke-width="7" fill="none" opacity=".45" stroke-linecap="round"/>
-  ${boat(104, 356, .92, "#c4553b", "#fffaf0")}
-  ${boat(330, 392, .68, "#4f8f8b", "#fdf0da")}
-  <!-- 前景：岸壁 -->
-  <path d="M0 468 h430 v92 H0Z" fill="#c9b088"/>
-  <rect y="468" width="430" height="14" fill="#a98f68"/>
-  <path d="M70 482 L44 560 M180 482 L168 560 M292 482 L300 560 M392 482 L416 560 M0 522 h430" stroke="#a98f68" stroke-width="3.4" opacity=".7"/>
-  <!-- 木箱・樽・ロープ・係船柱 -->
-  <rect x="26" y="478" width="58" height="50" rx="5" fill="#c99a68"/>
-  <path d="M26 494 h58 M26 512 h58 M55 478 v50" stroke="#a9744f" stroke-width="3.4"/>
-  <path d="M98 528 c0 -26 6 -40 16 -40 c10 0 16 14 16 40Z" fill="#a9744f"/>
-  <path d="M99 506 h30 M100 520 h28" stroke="#7a4c2e" stroke-width="3.4"/>
-  <ellipse cx="356" cy="522" rx="38" ry="13" fill="none" stroke="#b98a5e" stroke-width="7"/>
-  <ellipse cx="356" cy="522" rx="20" ry="6.5" fill="none" stroke="#c99a68" stroke-width="5"/>
-  <path d="M196 528 v-34 M188 494 h16" stroke="#5f6a72" stroke-width="10" stroke-linecap="round"/>
-  <path d="M196 502 C240 522 300 520 340 516" stroke="#b98a5e" stroke-width="4.4" fill="none"/>
-  </svg>`;
-}
-
-/* ---- パン屋：ショーケース・看板・庇（店先） ---- */
-function bakerySVG() {
-  const u = "b" + (++__svgUid);
-  const bread = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M-26 10 C-28 -8 -14 -18 0 -18 C14 -18 28 -8 26 10 C14 16 -14 16 -26 10Z" fill="${c}"/>
-    <path d="M-14 -12 q5 6 2 12 M0 -15 q5 6 2 13 M14 -12 q5 6 2 12" stroke="#b97e46" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
-  return `<svg viewBox="0 0 430 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  ${bgDefs(u)}
-  <rect width="430" height="560" fill="url(#${u}sky)"/>
-  <circle cx="366" cy="76" r="48" fill="url(#${u}glow)"/><circle cx="366" cy="76" r="24" fill="#ffd98a"/>
-  ${gull(48,72,.85)}
-  <path d="M0 252 Q130 230 260 248 L430 238 L430 300 L0 300Z" fill="#a8c686"/>
-  <!-- 店舗（中央は入口、描き込みは左右へ） -->
-  <rect x="58" y="196" width="314" height="268" rx="12" fill="#fdf0da"/>
-  <path d="M38 204 L215 118 L392 204 C320 186 110 186 38 204Z" fill="#a9744f"/>
-  <path d="M38 204 L215 118 L392 204" stroke="#8a5a3c" stroke-width="5" fill="none"/>
-  <rect x="140" y="158" width="150" height="38" rx="10" fill="#fffaf0" stroke="#a9744f" stroke-width="3.4"/>
-  <text x="215" y="184" text-anchor="middle" font-size="20" fill="#8a5a34" letter-spacing="5">パン屋</text>
-  <!-- 庇（ストライプ） -->
-  <path d="M66 262 h298 l-18 40 H84Z" fill="#e07856"/>
-  <path d="M112 262 l8 40 M162 262 l4 40 M215 262 v40 M268 262 l-4 40 M318 262 l-8 40" stroke="#fff3e0" stroke-width="13"/>
-  <path d="M84 302 h262" stroke="#c95f42" stroke-width="5"/>
-  <!-- 左：ショーケース窓（パン陳列） -->
-  <rect x="78" y="322" width="118" height="104" rx="9" fill="#fff3d6" stroke="url(#${u}wood)" stroke-width="7"/>
-  <path d="M82 372 h110" stroke="#c99a68" stroke-width="5"/>
-  ${bread(108, 356, .72, "#e0aa6e")}${bread(152, 356, .72, "#d99a58")}
-  ${bread(104, 408, .66, "#d99a58")}${bread(146, 408, .66, "#eec26e")}
-  <path d="M88 330 L150 418" stroke="#ffffff" stroke-width="9" opacity=".35" stroke-linecap="round"/>
-  <!-- 中央：入口ドア -->
-  <rect x="186" y="318" width="60" height="146" rx="8" fill="#8a5a3c"/>
-  <rect x="196" y="330" width="40" height="62" rx="6" fill="#fff3d6"/>
-  <path d="M202 336 L228 386" stroke="#ffffff" stroke-width="7" opacity=".4" stroke-linecap="round"/>
-  <circle cx="238" cy="408" r="4" fill="#e8cfa9"/>
-  <rect x="198" y="404" width="36" height="22" rx="4" fill="#fffaf0"/>
-  <text x="216" y="420" text-anchor="middle" font-size="12" fill="#8a5a34" letter-spacing="2">営業中</text>
-  <!-- 右：窓＋吊り看板 -->
-  <rect x="262" y="322" width="92" height="104" rx="9" fill="#fff3d6" stroke="url(#${u}wood)" stroke-width="7"/>
-  <path d="M308 322 v104 M262 374 h92" stroke="#c99a68" stroke-width="4"/>
-  <path d="M276 352 q10 -14 22 0 q-11 8 -22 0Z M316 402 q10 -14 22 0 q-11 8 -22 0Z" fill="#e8b4a0" opacity=".8"/>
-  <path d="M372 262 v30" stroke="#8a5a3c" stroke-width="4"/>
-  <rect x="344" y="292" width="56" height="44" rx="9" fill="#fffaf0" stroke="#a9744f" stroke-width="3.4"/>
-  ${bread(372, 318, .62, "#e0aa6e")}
-  <!-- 前景：石畳とプランター・ベンチ脇の木箱 -->
-  <path d="M0 464 h430 v96 H0Z" fill="#e3cda6"/>
-  <path d="M0 464 h430" stroke="#c9b088" stroke-width="5"/>
-  <path d="M60 464 L30 560 M170 464 L156 560 M282 464 L292 560 M386 464 L414 560 M0 512 h430" stroke="#c9b088" stroke-width="3.4" opacity=".75"/>
-  <path d="M36 520 h52 l-6 -34 h-40Z" fill="#c96f4a"/>
-  <path d="M62 486 C52 470 40 466 30 470 C38 484 50 488 62 486 C60 472 68 460 78 456 C82 470 74 484 62 486 C73 479 85 479 92 486 C82 496 70 494 62 486Z" fill="#7fae6d"/>
-  <rect x="336" y="492" width="62" height="44" rx="5" fill="#c99a68"/>
-  <path d="M336 507 h62 M336 522 h62" stroke="#a9744f" stroke-width="3.4"/>
-  ${bread(367, 486, .8, "#e0aa6e")}
-  </svg>`;
-}
-
-/* ---- 丘：草地・木・ベンチ・夕日 ---- */
-function hillSVG() {
-  const u = "b" + (++__svgUid);
-  const grass = (x, y, s, c) => `<path d="M${x} ${y} q${-6*s} ${-18*s} ${-12*s} ${-24*s} M${x} ${y} q0 ${-20*s} ${4*s} ${-28*s} M${x} ${y} q${7*s} ${-16*s} ${14*s} ${-20*s}" stroke="${c}" stroke-width="${3.4*s}" fill="none" stroke-linecap="round"/>`;
-  const flower = (x, y, c) => `<g><path d="M${x} ${y} v14" stroke="#6f9e5f" stroke-width="3"/>
-    <path d="M${x} ${y-9} c-7 -2 -10 5 -5 9 c-8 2 -6 11 1 11 c1 7 10 7 11 0 c7 0 9 -9 1 -11 c5 -4 2 -11 -5 -9 c-1 -5 -3 -5 -4 0Z" fill="${c}"/>
-    <circle cx="${x}" cy="${y+1}" r="3.4" fill="#f7d154"/></g>`;
-  return `<svg viewBox="0 0 430 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <defs>
-    <linearGradient id="${u}sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f2b8a0"/><stop offset=".55" stop-color="#f6c99b"/><stop offset="1" stop-color="#fdeed3"/>
-    </linearGradient>
-    <linearGradient id="${u}sea" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#e8b48f"/><stop offset="1" stop-color="#7fb0b8"/>
-    </linearGradient>
-    <linearGradient id="${u}hill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#b3cc8e"/><stop offset="1" stop-color="#86ac66"/>
-    </linearGradient>
-    <radialGradient id="${u}glow" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#ffd9a0" stop-opacity=".95"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="430" height="560" fill="url(#${u}sky)"/>
-  <circle cx="215" cy="322" r="104" fill="url(#${u}glow)"/>
-  <circle cx="215" cy="322" r="52" fill="#ffb26b"/>
-  <circle cx="215" cy="322" r="52" fill="none" stroke="#ffc98f" stroke-width="4" opacity=".8"/>
-  ${gull(66,110,.9)}${gull(318,88,.8)}${gull(356,148,.65)}
-  <path d="M28 168 q44 -18 92 -4 M300 196 q48 -16 96 -2" stroke="#fff3e0" stroke-width="10" fill="none" stroke-linecap="round" opacity=".65"/>
-  <!-- 海（夕日の道） -->
-  <path d="M0 330 h430 v66 H0Z" fill="url(#${u}sea)"/>
-  <path d="M196 338 h38 M186 356 h58 M200 374 h30" stroke="#ffd9a0" stroke-width="6" stroke-linecap="round" opacity=".85"/>
-  <path d="M0 352 Q70 344 140 352 M290 352 Q360 344 430 352" stroke="#cfe8ee" stroke-width="4" fill="none" opacity=".7"/>
-  <!-- 丘 -->
-  <path d="M0 560 L0 452 Q120 404 215 412 Q330 404 430 452 L430 560Z" fill="url(#${u}hill)"/>
-  <path d="M0 452 Q120 404 215 412 Q330 404 430 452" stroke="#c9e0a8" stroke-width="5" fill="none"/>
-  <path d="M150 560 C180 512 196 470 204 428 L226 428 C234 470 250 512 282 560Z" fill="#e8d9ae" opacity=".85"/>
-  ${treeSoft(82, 486, 1.25, "#8fb573", "#b3cc8e")}
-  ${treeSoft(356, 492, 1.0, "#7fae6d", "#a8c686")}
-  <!-- ベンチ（右） -->
-  <g><path d="M288 492 h92 M292 508 h84" stroke="#8a5a3c" stroke-width="9" stroke-linecap="round"/>
-  <path d="M296 492 v-26 M372 492 v-26" stroke="#7a4c2e" stroke-width="7"/>
-  <path d="M288 466 h92" stroke="#a9744f" stroke-width="9" stroke-linecap="round"/>
-  <path d="M300 516 v22 M368 516 v22" stroke="#7a4c2e" stroke-width="8" stroke-linecap="round"/></g>
-  <!-- 草・花（小さな丸の密集にしない） -->
-  ${grass(52,540,1,"#6f9e5f")}${grass(128,522,.85,"#7fae6d")}${grass(318,548,1,"#6f9e5f")}${grass(398,528,.9,"#7fae6d")}
-  ${flower(104,506,"#fff6e3")}${flower(160,540,"#f2b8c6")}${flower(262,528,"#fff6e3")}${flower(402,556,"#f2b8c6")}
-  </svg>`;
-}
-
-function bgSVG(kind) {
-  if (kind === "slope") return slopeSVG();
-  if (kind === "port") return portSVG();
-  if (kind === "bakery") return bakerySVG();
-  if (kind === "hill") return hillSVG();
-  return postofficeSVG(); // postoffice（内観）＋未知kindのフォールバックは現行どおり郵便局
+function bgImg(kind) {
+  const k = BACKGROUNDS.includes(kind) ? kind : "postoffice"; // 未知kindは従来どおり郵便局
+  return `<img class="bg-img" src="${ASSET_DIR}/bg-${k}.webp" alt="" draggable="false" onerror="this.style.visibility='hidden'">`;
 }
 
 /* ---------- 状態・設定・セーブ ---------- */
@@ -9537,10 +8942,11 @@ function choiceAvailable(choice){
   return Object.entries(choice.require||{}).every(([k,v])=>(state.flags[k]||0)>=v);
 }
 
-/* ---------- 立ち絵モーション（one motion-spec.md §1〜§7・§9） ----------
+/* ---------- 立ち絵モーション（one motion-spec.md §1〜§7・§9、ラスター版） ----------
    §8 場面モーションは soulala／オーナー判断待ちのため未実装（トリガーの推測付けなし）。
-   シナリオ・セーブ hidamari-save-v2・造形は不変。
-   SVG側の変更は mv-eyes／mv-gaze／mv-sway の包みのみ。 */
+   シナリオ・セーブ hidamari-save-v2 は不変。呼吸・浮遊・表情切替のタイミングは従来どおりで、
+   視線はレイヤーの微小な平行移動、瞬きは blink 画像への一時差し替え、
+   揺れは img 全体の CSS 回転（mvSwayImg）で代替する。 */
 const MV_REDUCED = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)")
   : {matches:false, addEventListener(){}};
 const mvBlinkTimers = new Map(), mvExitTimers = new Map();
@@ -9559,8 +8965,8 @@ function mvSpeakerId(node){
 }
 function mvApplyGaze(el){
   const x = parseFloat(el.dataset.gazeX || 0), y = parseFloat(el.dataset.gazeY || 0);
-  el.querySelectorAll(".mv-gaze").forEach(g => {
-    g.style.transform = MV_REDUCED.matches ? "" : `translate(${x}px, ${y}px)`;
+  el.querySelectorAll(".mv-expr").forEach(l => {
+    l.style.transform = MV_REDUCED.matches ? "" : `translate(${x * 2}px, ${y * 2}px)`;
   });
 }
 function mvStopBlink(id){
@@ -9570,15 +8976,16 @@ function mvStopBlink(id){
 }
 function mvBlinkOnce(el){
   if(MV_REDUCED.matches || !el.isConnected) return;
-  const eyes = el.querySelector(".mv-expr.is-front .mv-eyes");
-  if(!eyes || !eyes.animate) return;
-  const closed = ["shy","sad"].includes(el.dataset.expr) ? .15 : .08;
-  eyes.animate([
-    {transform:"scaleY(1)", easing:"ease-out", offset:0},
-    {transform:`scaleY(${closed})`, offset:55/140},
-    {transform:`scaleY(${closed})`, easing:"ease-in", offset:80/140},
-    {transform:"scaleY(1)", offset:1},
-  ], {duration:140});
+  const img = el.querySelector(".mv-expr.is-front img.char-img");
+  if(!img || img.dataset.blinking) return;
+  const expr = el.dataset.expr || "normal";
+  img.dataset.blinking = "1";
+  img.src = `${ASSET_DIR}/${el.dataset.id}-blink-t.webp`;
+  setTimeout(() => {
+    delete img.dataset.blinking;
+    if(img.isConnected && el.dataset.expr === expr)
+      img.src = `${ASSET_DIR}/${el.dataset.id}-${expr}-t.webp`;
+  }, 140);
 }
 function mvBlinkFire(el){
   mvBlinkTimers.delete(el.dataset.id);
@@ -9627,15 +9034,11 @@ function mvSetExpr(el, c, instant){
   const layer = document.createElement("div");
   layer.className = "mv-expr is-front";
   layer.dataset.expr = expr;
-  layer.innerHTML = charSVG(c.id, expr);
-  mvApplyGaze(el); // 既存レイヤーへ視線を反映（新レイヤーは挿入前に下で直接設定）
-  const gx = parseFloat(el.dataset.gazeX || 0), gy = parseFloat(el.dataset.gazeY || 0);
-  layer.querySelectorAll(".mv-gaze").forEach(g => {
-    g.style.transform = MV_REDUCED.matches ? "" : `translate(${gx}px, ${gy}px)`;
-  });
+  layer.innerHTML = charImg(c.id, expr);
   if(!front || instant){
     holder.innerHTML = "";
     holder.appendChild(layer);
+    mvApplyGaze(el);
     return;
   }
   holder.querySelectorAll(".mv-expr.is-back").forEach(l => l.remove());
@@ -9647,6 +9050,7 @@ function mvSetExpr(el, c, instant){
   layer.style.setProperty("--mv-expr-ease", ease);
   layer.style.setProperty("--mv-expr-from", from);
   holder.appendChild(layer);
+  mvApplyGaze(el);
   setTimeout(() => { front.remove(); layer.classList.remove("mv-expr-in"); }, dur + 60);
 }
 function renderChars(node, stage){
@@ -9737,7 +9141,7 @@ function showNode(id, opts={}){
   const bg=$("bg");
   if(bg.dataset.kind!==stage.bg){
     bg.classList.add("fading");
-    setTimeout(()=>{ bg.innerHTML=bgSVG(stage.bg); bg.dataset.kind=stage.bg; bg.classList.remove("fading"); },180);
+    setTimeout(()=>{ bg.innerHTML=bgImg(stage.bg); bg.dataset.kind=stage.bg; bg.classList.remove("fading"); },180);
   }
   $("tint").className=stage.time||"morning";
   renderChars(node, stage);
@@ -9970,12 +9374,16 @@ document.addEventListener("keydown",e=>{
 });
 
 /* ---------- 起動 ---------- */
-$("titleArt").innerHTML=bgSVG("postoffice");
+// 表情・瞬き・背景の差し替えでちらつかないよう先読みする（zip内ローカル参照）
+[...Object.keys(CHARACTERS).flatMap(id => [...EXPRESSIONS, "blink"].map(e => `${id}-${e}-t.webp`)),
+ ...BACKGROUNDS.map(k => `bg-${k}.webp`)]
+  .forEach(f => { const i = new Image(); i.src = `${ASSET_DIR}/${f}`; });
+$("titleArt").innerHTML=bgImg("postoffice");
 $("titleCast").innerHTML =
-  `<div class="c sora">${charSVG("sora","smile")}</div>` +
-  `<div class="c mio">${charSVG("mio","smile")}</div>` +
-  `<div class="c yuki">${charSVG("yuki","smile")}</div>`;
-$("bg").innerHTML=bgSVG("postoffice"); $("bg").dataset.kind="postoffice";
+  `<div class="c sora">${charImg("sora","smile")}</div>` +
+  `<div class="c mio">${charImg("mio","smile")}</div>` +
+  `<div class="c yuki">${charImg("yuki","smile")}</div>`;
+$("bg").innerHTML=bgImg("postoffice"); $("bg").dataset.kind="postoffice";
 applySettings(); refreshTitle();
 const problems=validateScenario();
 if(problems.length) console.warn("[シナリオ検証]", problems);
