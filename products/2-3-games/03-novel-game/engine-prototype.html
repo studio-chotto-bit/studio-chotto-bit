@@ -6,10 +6,12 @@
 <title>ひだまり郵便局</title>
 <style>
   :root{
-    --ink:#4a3a32; --paper:#fffaf0; --accent:#e07856; --accent2:#4f8f8b;
+    --ink:#4a3a32; --paper:#fffaf0; --accent:#e07856; --accent-deep:#d95f3d;
+    --accent2:#4f8f8b; --gold:#d9a441; --sub:#7a5a40;
     --textbox:rgba(255,250,240,.94); --fs:17px;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  button:focus-visible{outline:3px solid var(--accent2); outline-offset:2px}
   html,body{margin:0;height:100%}
   body{
     font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
@@ -67,26 +69,33 @@
   #chapter{
     position:absolute; top:14px; left:50%; transform:translateX(-50%);
     background:rgba(255,250,240,.88); border:1.5px solid #e5c9a8; border-radius:999px;
-    padding:5px 16px; font-size:13px; letter-spacing:.14em; white-space:nowrap; z-index:5;
+    padding:5px 16px 5px 26px; font-size:13px; letter-spacing:.14em; white-space:nowrap; z-index:5;
+    box-shadow:0 3px 10px rgba(122,92,66,.18);
   }
+  #chapter::before{content:""; position:absolute; left:11px; top:50%; width:7px; height:7px; border-radius:50%;
+    transform:translateY(-50%); background:var(--accent-deep)}
   /* ---------- textbox ---------- */
   #textbox{
-    position:relative; flex:1; background:var(--textbox);
-    border-top:3px solid #e8cfa9; padding:26px 22px 14px; cursor:pointer; user-select:none;
+    position:relative; flex:1; margin-top:-16px; border-radius:18px 18px 0 0; z-index:4;
+    background:linear-gradient(180deg,#fffdf6,var(--textbox));
+    border-top:3px solid var(--gold); box-shadow:0 -8px 22px rgba(122,92,66,.18);
+    padding:28px 22px 56px; cursor:pointer; user-select:none;
   }
-  #textbox::before{content:""; position:absolute; inset:7px; border:1.5px dashed #e3c39a; border-radius:14px; pointer-events:none}
+  #textbox::before{content:""; position:absolute; inset:7px; border:1.5px dashed #e8cfa9; border-radius:13px; pointer-events:none}
   #speaker{
     position:absolute; top:-15px; left:20px; background:var(--accent); color:#fff;
     padding:4px 18px; border-radius:999px; font-size:14px; font-weight:700; letter-spacing:.1em;
     box-shadow:0 2px 6px rgba(224,120,86,.4); min-width:72px; text-align:center;
   }
+  #speaker[data-who="sora"]{background:var(--accent2); box-shadow:0 2px 6px rgba(79,143,139,.4)}
+  #speaker[data-who="mio"]{background:#c99a2e; box-shadow:0 2px 6px rgba(201,154,46,.4)}
   #speaker:empty{display:none}
   #text{font-size:var(--fs); line-height:1.85; min-height:calc(var(--fs)*1.85*3); white-space:pre-wrap; position:relative}
-  #nextMark{position:absolute; right:22px; bottom:10px; color:var(--accent); font-size:15px; animation:bob 1.1s ease-in-out infinite; display:none}
+  #nextMark{position:absolute; right:22px; bottom:50px; color:var(--accent-deep); font-size:15px; animation:bob 1.1s ease-in-out infinite; display:none}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
   #toolbar{position:absolute; right:14px; bottom:8px; display:flex; gap:6px; z-index:6}
   #toolbar button, .pillbtn{
-    font:inherit; font-size:12.5px; padding:6px 12px; border-radius:999px; cursor:pointer;
+    font:inherit; font-size:12.5px; min-height:36px; padding:6px 12px; border-radius:999px; cursor:pointer;
     border:1.5px solid #dfc09a; background:rgba(255,250,240,.92); color:var(--ink);
   }
   #toolbar button.on{background:var(--accent2); color:#fff; border-color:var(--accent2)}
@@ -98,10 +107,11 @@
   }
   #choices.show{display:flex}
   #choices button{
-    font:inherit; font-size:16px; width:min(330px,88%); min-height:54px; padding:12px 18px;
-    border-radius:16px; border:2px solid #e8cfa9; background:var(--paper); color:var(--ink);
-    cursor:pointer; box-shadow:0 4px 14px rgba(74,58,50,.25); line-height:1.5;
+    position:relative; font:inherit; font-size:16px; width:min(330px,88%); min-height:56px; padding:12px 18px 12px 30px;
+    border-radius:14px; border:2px solid #e8cfa9; background:var(--paper); color:var(--ink);
+    cursor:pointer; box-shadow:0 4px 14px rgba(74,58,50,.25); line-height:1.5; text-align:left;
   }
+  #choices button::before{content:""; position:absolute; left:0; top:10px; bottom:10px; width:5px; border-radius:0 4px 4px 0; background:var(--accent-deep)}
   #choices button:active{transform:scale(.98); background:#ffeedd}
   /* ---------- letter ---------- */
   #letterWrap{
@@ -139,22 +149,24 @@
   /* ---------- overlays / menus ---------- */
   .overlay{
     position:absolute; inset:0; z-index:55; display:none; flex-direction:column;
-    background:rgba(255,248,236,.97); padding:22px 20px calc(18px + env(safe-area-inset-bottom));
+    background:repeating-linear-gradient(180deg,rgba(255,248,236,.98),rgba(255,248,236,.98) 30px,#f6ead2 31px); padding:22px 20px calc(18px + env(safe-area-inset-bottom));
   }
   .overlay.show{display:flex}
-  .overlay h2{margin:4px 0 16px; font-size:19px; letter-spacing:.16em; text-align:center}
+  .overlay h2{margin:4px 0 18px; font-size:19px; letter-spacing:.16em; text-indent:.16em; text-align:center; position:relative; padding-bottom:12px}
+  .overlay h2::after{content:""; position:absolute; left:50%; bottom:0; transform:translateX(-50%); width:64px; height:2.5px; border-radius:2px; background:var(--gold)}
   .overlay .scroll{flex:1; overflow:auto; -webkit-overflow-scrolling:touch}
   .overlay .closeRow{text-align:center; padding-top:14px}
   .bigbtn{
     font:inherit; font-size:16px; padding:13px 34px; border-radius:999px; cursor:pointer;
-    border:2px solid var(--accent); background:var(--accent); color:#fff; letter-spacing:.1em;
+    border:2px solid var(--accent-deep); background:linear-gradient(180deg,#e8835f,var(--accent-deep));
+    color:#fff; letter-spacing:.1em; box-shadow:0 6px 16px rgba(217,95,61,.32);
   }
   .slot{
     display:flex; align-items:center; gap:12px; width:100%; text-align:left; font:inherit;
     background:#fff; border:1.5px solid #e8cfa9; border-radius:14px; padding:12px 14px;
-    margin-bottom:10px; cursor:pointer; color:var(--ink);
+    margin-bottom:10px; cursor:pointer; color:var(--ink); box-shadow:0 3px 10px rgba(122,92,66,.12);
   }
-  .slot b{color:var(--accent); white-space:nowrap}
+  .slot b{color:var(--accent-deep); white-space:nowrap}
   .slot small{display:block; color:#9a7f68; margin-top:2px; line-height:1.5}
   .slot:disabled{opacity:.55; cursor:default}
   .logline{margin:0 0 14px; font-size:15px; line-height:1.8}
@@ -170,18 +182,42 @@
     background:linear-gradient(180deg,#bfe0ea 0%,#fdeed3 55%,#f9dfba 100%); overflow:hidden;
   }
   #title .art{position:absolute; inset:0}
-  #title .art svg{width:100%;height:100%}
-  #title .inner{position:relative; z-index:2; margin-top:16%; text-align:center; padding:0 24px}
-  #title h1{margin:0; font-size:40px; letter-spacing:.22em; color:#5a4234; text-shadow:0 2px 0 rgba(255,255,255,.7)}
-  #title .sub{margin:12px 0 0; font-size:14px; letter-spacing:.3em; color:#8a6a50}
-  #title .menu{position:relative; z-index:2; margin-top:auto; margin-bottom:12%; display:flex; flex-direction:column; gap:13px; width:min(280px,78%)}
+  #title .art svg{width:100%;height:100%;display:block}
+  #title .veil{position:absolute; inset:0; pointer-events:none; background:
+    linear-gradient(180deg,rgba(255,250,240,.88) 0%,rgba(255,250,240,.45) 24%,rgba(255,250,240,0) 42%),
+    linear-gradient(0deg,rgba(255,243,221,.92) 0%,rgba(255,243,221,.55) 26%,rgba(255,243,221,0) 46%)}
+  #title .cast{position:absolute; inset:0; pointer-events:none; animation:titleIn .7s ease .12s both}
+  #title .cast .c{position:absolute; bottom:15%}
+  #title .cast .c svg{width:100%; display:block; filter:drop-shadow(0 10px 14px rgba(122,92,66,.28))}
+  #title .cast .sora{left:-4%; width:43%; bottom:18.5%}
+  #title .cast .mio{right:-3%; width:39%; bottom:18.5%}
+  #title .cast .yuki{left:23%; width:54%; bottom:14.5%; z-index:2}
+  #title .inner{position:relative; z-index:3; margin-top:9%; text-align:center; padding:0 20px; animation:titleIn .7s ease both}
+  #title h1{margin:0; font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+    font-size:39px; font-weight:600; letter-spacing:.17em; text-indent:.17em; color:#503a2e;
+    text-shadow:0 2px 0 rgba(255,255,255,.75), 0 0 22px rgba(255,250,240,.9)}
+  #title .rule{display:flex; align-items:center; gap:10px; justify-content:center; margin:14px auto 0; width:230px}
+  #title .rule::before, #title .rule::after{content:""; flex:1; height:1.5px; background:var(--gold)}
+  #title .rule i{width:7px; height:7px; border-radius:50%; background:var(--accent-deep)}
+  #title .sub{margin:11px 0 0; font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+    font-size:13.5px; letter-spacing:.24em; text-indent:.24em; color:var(--sub)}
+  #title .postmark{position:absolute; z-index:3; top:5.5%; right:6%; width:74px; height:74px;
+    border:2px solid rgba(217,95,61,.75); border-radius:50%; transform:rotate(-9deg); color:rgba(217,95,61,.9);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-size:11px; letter-spacing:.22em; text-indent:.22em; line-height:1.7;
+    box-shadow:inset 0 0 0 4px rgba(255,250,240,.35), inset 0 0 0 5.5px rgba(217,95,61,.55)}
+  #title .menu{position:relative; z-index:3; margin-top:auto; margin-bottom:5%; display:flex; flex-direction:column; gap:10px; width:min(272px,76%); animation:titleIn .7s ease .24s both}
   #title .menu button{
-    font:inherit; font-size:16.5px; letter-spacing:.18em; padding:14px; border-radius:999px; cursor:pointer;
-    border:2px solid #e0b98c; background:rgba(255,250,240,.94); color:var(--ink);
+    font:inherit; font-size:16px; letter-spacing:.18em; text-indent:.18em; padding:13px; border-radius:999px; cursor:pointer;
+    border:2px solid #e0b98c; background:rgba(255,250,240,.96); color:var(--ink);
     box-shadow:0 4px 12px rgba(120,85,50,.22);
   }
+  #title .menu button.primary{background:linear-gradient(180deg,#e8835f,var(--accent-deep)); border-color:var(--accent-deep); color:#fff;
+    box-shadow:0 6px 16px rgba(217,95,61,.38)}
   #title .menu button:disabled{opacity:.45; cursor:default}
-  #title .note{position:relative; z-index:2; margin-bottom:18px; font-size:11.5px; color:#9a7f68; letter-spacing:.08em}
+  #title .note{position:relative; z-index:3; margin-bottom:calc(16px + env(safe-area-inset-bottom)); font-size:11.5px; color:#7d6650; letter-spacing:.1em;
+    background:rgba(255,250,240,.75); padding:3px 14px; border-radius:999px}
+  @keyframes titleIn{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
   #toast{
     position:absolute; left:50%; bottom:110px; transform:translateX(-50%) translateY(8px); z-index:60;
     background:rgba(74,58,50,.92); color:#fff8ec; padding:9px 20px; border-radius:999px; font-size:13.5px;
@@ -235,17 +271,21 @@
 
   <div id="title">
     <div class="art" id="titleArt"></div>
+    <div class="veil"></div>
+    <div class="cast" id="titleCast"></div>
+    <div class="postmark" aria-hidden="true"><span>汐見町</span><span>ひだまり</span></div>
     <div class="inner">
-      <h1>ひだまり<br>郵便局</h1>
-      <p class="sub">― 言えなかった気持ちを、手紙で届ける ―</p>
+      <h1>ひだまり郵便局</h1>
+      <div class="rule" aria-hidden="true"><i></i></div>
+      <p class="sub">言えなかった気持ちを、手紙で届ける</p>
     </div>
     <div class="menu">
-      <button id="btnStart" type="button">はじめから</button>
+      <button id="btnStart" class="primary" type="button">はじめから</button>
       <button id="btnContinue" type="button">つづきから</button>
       <button id="btnTitleLoad" type="button">ロード</button>
       <button id="btnTitleSettings" type="button">せってい</button>
     </div>
-    <div class="note">第1〜5話＋最終日／ 音が出ます</div>
+    <div class="note">第1〜5話＋最終日／音声はせっていでON</div>
   </div>
 
   <div id="toast"></div>
@@ -9716,6 +9756,8 @@ function isActive(node,c){
 }
 function presentText(node, opts={}){
   $("speaker").textContent=node.speaker||"";
+  const who = (node.speaker||"").replace(/（.*）$/,"");
+  $("speaker").dataset.who = who==="ソラ" ? "sora" : who==="ミオ" ? "mio" : who==="ユキ" ? "yuki" : "";
   fullText=node.text||""; shown=0; textDoneAt=null;
   $("nextMark").style.display="none";
   if(!opts.restore){
@@ -9929,6 +9971,10 @@ document.addEventListener("keydown",e=>{
 
 /* ---------- 起動 ---------- */
 $("titleArt").innerHTML=bgSVG("postoffice");
+$("titleCast").innerHTML =
+  `<div class="c sora">${charSVG("sora","smile")}</div>` +
+  `<div class="c mio">${charSVG("mio","smile")}</div>` +
+  `<div class="c yuki">${charSVG("yuki","smile")}</div>`;
 $("bg").innerHTML=bgSVG("postoffice"); $("bg").dataset.kind="postoffice";
 applySettings(); refreshTitle();
 const problems=validateScenario();
