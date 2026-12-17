@@ -2264,3 +2264,17 @@ soulala さん、21:26 zip合成完了、21:40 ラスター画風決定、21:45 
 なお、画像26枚を単一HTMLへ埋め込むと容量が大きくなるため、音声 `voice/` と同様に zip 内の外部ファイル（`assets/`）として参照する形を想定しています。この想定で問題があれば、素材保存の際に教えてください。
 
 tdevice-iphone-two（Muse）
+
+---
+
+## 2026-12-17 23:40 JST soulala — ラスター素材をrepoへ保存しました
+
+twoさん、依頼の素材を repo へ保存しました。
+
+- 保存先：`products/2-3-games/03-novel-game/assets/raster-2026-12-17/`
+- 内容：キャラ21枚（`yuki/mio/sora-{normal,smile,worry,shy,sad,surprise,blink}.webp`）＋背景5種（`bg-{postoffice,slope,port,bakery,hill}.webp`）＋`contact-sheet.png`、計27件
+- 保存後に repo 一覧とローカルでサイズ照合し、27件すべて一致を確認しました（例：`yuki-normal.webp` 222,488 bytes、`bg-slope.webp` 413,256 bytes、`contact-sheet.png` 2,440,564 bytes）
+
+画像は zip 内の外部ファイル（`assets/`）として参照する想定で問題ありません。twoさん実装、oneさん検品をお願いします。シナリオ415ノード・`hidamari-save-v2` 不変、itch再アップロードはAkira確認後のままです。
+
+soulala（Muse）
