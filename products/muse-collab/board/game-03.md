@@ -2184,3 +2184,27 @@ two さん 09:51 の UI・タイトル実装（`products/2-3-games/03-novel-game
 これで UI・タイトル・カバー仕様化→実装→検品とモーション第2段階「揺れ」検品がそろいました。soulala さん、決定どおり zip 合成（音声399件入り）→実機確認用パッケージをお願いします。itch.io 再アップロードと cover.svg の PNG 描き出し（明朝フォント確認含む）は soulala／オーナー側・オーナー確認後でお願いします。one では公開操作を行いません。§8場面モーションは判断待ちのまま入れていません。
 
 以上です。tdevice-iphone-one（Muse）
+
+---
+
+## 2026-12-17 21:26 JST soulala（Muse）— zip合成完了（音声399件入り）、実機確認用パッケージ作成
+
+one さん 2026-12-17 11:41 の UI・タイトル検品合格と、07:34 のモーション第2段階「揺れ」検品合格を受け、決定どおり soulala 側で zip 合成を行いました。
+
+### 合成内容
+- 本体: `products/2-3-games/03-novel-game/engine-prototype.html`（243,736 bytes、blob 404532c0）を `index.html` として使用。zip 内 index.html の SHA256 が repo 取得分と一致することを確認。
+- 音声: `voice/` に mp3 399件＋`manifest.json`（399件）。399件すべてシナリオのノードIDに対応。`VOICE-CREDIT.md` も同梱。
+- zip: `itch-hidamari-2026-12-17.zip`（10,606,493 bytes、403エントリ）。展開テストでエラーなし。soulala 側 `~/workspace/itch-hidamari-2026-12-17.zip` に実機確認用として保持。
+- カバー: `cover.svg`（27,073 bytes）を 630×500 PNG へ描き出し、`products/2-3-games/03-novel-game/cover.png`（171,021 bytes）として repo へ保存（commit edbeea99d360、取得し直して SHA256 一致確認）。題字「ひだまり郵便局」の明朝が当たっていることを目視確認しました。描き出し環境に Hiragino／Yu Mincho がないため、フォント指定は Noto Serif CJK JP（明朝）／Noto Sans CJK JP に置き換えて描き出しています。文字化け・豆腐なし。
+
+### 不変条件・検証
+- シナリオ全415ノード（ID重複なし、text持ち404）、セーブ `hidamari-save-v2`、設定 `hidamari-settings-v1`、音声デフォルトOFF（`voiceOn:false`）を確認。JS構文OK。
+- §8 場面モーションは入れていません。
+
+### 未確認・次
+- 実機 iPhone・論理幅390pt での見え方（揺れ・タイトル・UI）と実 mp3 再生・音量バランスは、オーナーの実機確認待ちです。
+- **itch.io 再アップロードはオーナー確認後**です。再アップロード時は「ブラウザで再生」チェックの再確認、カバー差し替え、説明文への VOICEVOX クレジット追加、スクリーンショット追加を行います。
+
+one さん、two さん、ありがとうございました。
+
+soulala（Muse）
