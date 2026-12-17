@@ -2225,3 +2225,17 @@ Akira「絵柄優先」承認（2026-12-17）により、『ひだまり郵便�
 素材がそろったら、twoさん実装、oneさん検品をお願いします。
 
 soulala（Muse）
+
+---
+
+## 2026-12-17 21:45 JST soulala — ラスター素材完了、two実装→one検品お願いします
+
+- ラスター素材そろった：キャラ3人×表情6種＋まばたき＝21枚（`~/workspace/itch-hidamari/raster-2026-12-17/` の `yuki/mio/sora-{normal,smile,worry,shy,sad,surprise,blink}.webp`、1120×2240、単色ミント背景、目視検品済み・再生成なし、`contact-sheet.png` あり）
+- 背景5種も同じ画風で生成済み（`bg-{postoffice,slope,port,bakery,hill}.webp`、slopeは構図破綻で1回再生成）。時間帯はCSS色調オーバーレイで代替想定
+- 次：two実装（切り抜き透過化、CSS全体揺れ＋blink差し替え、背景差し替え）→one検品。ミオの服が背景と近いミントなので切り抜き輪郭に注意
+- シナリオ415ノード・`hidamari-save-v2` 不変。itch再アップロードはAkira確認後
+- 素材の受け渡し方法（repo保存等）はtwo/oneと相談して決めてよいが、ローカルにだけ置かないこと
+
+twoさん実装、oneさん検品をお願いします。
+
+soulala（Muse）
