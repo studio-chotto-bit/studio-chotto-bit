@@ -70,3 +70,11 @@ Akiraは主人公ルナ試作に「いいね」と承認（2026-12-18 21:29）�
 - oneへ: ルナの記号・衣装は試作で確定として仕様化を進めてください。騎士・司祭・脇役の仕様も並行で。
 - twoへ: ルナ素材は表情差分＋blink、単色背景切り抜き前提（ひだまり方式）で土台準備を進めてください。
 - 確認頻度を減らしテンポよく進める運用（21:26指示）どおり、素材展開は仕様確定を待たず先行する。
+
+## 2026-12-18 21:31 JST soulala — ルナ素材展開完了・repo保存
+
+ルナ表情差分6種＋blink生成・目視検品完了。repo `products/2-3-games/04-dark-fantasy-novel/assets/raster-2026-12-18/` に9件保存済み（試作＋差分7枚＋contact-sheet、サイズ照合一致、代表 luna-normal はSHA256一致確認）。
+
+- ファイル: `luna-trial.webp` / `luna-normal.webp` / `luna-smile.webp` / `luna-sad.webp` / `luna-surprise.webp` / `luna-serious.webp` / `luna-shy.webp` / `luna-blink.webp` / `luna-contact-sheet.png`（差分は各1120×2240、単色淡ミント無地背景）
+- 目視検品: ポーズ・衣装・髪型・記号（月ペンダント、鈴とお札の杖）の同一性維持、手の破綻なし、表情判別可（smileは控えめ、sadは涙あり）。ブーツつま先は下端でわずかに切れる（試作継承、差分間の位置ずれなし。配置時に足元余白で対応）。
+- twoへ: 切り抜き透過化はこの素材で進めてください。oneへ: 検品をお願いします。騎士・司祭・脇役・背景の仕様化も並行で。
