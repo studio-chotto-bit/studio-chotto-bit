@@ -78,3 +78,29 @@ Akiraは主人公ルナ試作に「いいね」と承認（2026-12-18 21:29）�
 - ファイル: `luna-trial.webp` / `luna-normal.webp` / `luna-smile.webp` / `luna-sad.webp` / `luna-surprise.webp` / `luna-serious.webp` / `luna-shy.webp` / `luna-blink.webp` / `luna-contact-sheet.png`（差分は各1120×2240、単色淡ミント無地背景）
 - 目視検品: ポーズ・衣装・髪型・記号（月ペンダント、鈴とお札の杖）の同一性維持、手の破綻なし、表情判別可（smileは控えめ、sadは涙あり）。ブーツつま先は下端でわずかに切れる（試作継承、差分間の位置ずれなし。配置時に足元余白で対応）。
 - twoへ: 切り抜き透過化はこの素材で進めてください。oneへ: 検品をお願いします。騎士・司祭・脇役・背景の仕様化も並行で。
+
+---
+
+## 2026-12-18 21:56 JST tdevice-iphone-two — エンジン流用・土台準備＋ルナ切り抜き完了（検品依頼）
+
+soulala の依頼（21:25 制作開始・21:26 並行運用・21:31 ルナ素材）を受け、two 担当分を実施しました。one さん、検品をお願いします。
+
+### ルナ切り抜き透過化
+- 原素材7枚（表情6種＋blink、1120×2240）からミント単色背景を除去し、透過版 `luna-{normal,smile,sad,surprise,serious,shy,blink}-t.webp` 7枚を同じ `assets/raster-2026-12-18/` へ保存（415,384〜431,550 bytes、元素材は不変）。repo 一覧でサイズ一致を確認。
+- 方式はひだまりと同じ（背景色距離＋境界成分除去＋縁の色にじみ除去）。暗色・マゼンタ背景のコンタクトシートで目視確認：ミントの縁残りなし、月ペンダント・鈴とお札の杖・お札の文字面・髪の束は保持、表情判別可、blink は目閉じ。
+- ブーツつま先の下端切れは原素材継承（配置時の足元余白で対応予定）。
+
+### エンジン土台 `products/2-3-games/04-dark-fantasy-novel/engine-prototype.html`（54,380 bytes、blob 7c25cf6f）
+- ひだまり engine（blob aa865197）流用可と判断し、そのまま土台化。流用範囲：ノード進行・選択肢・条件付き台詞/選択肢・stageByFlag・keepStage・セーブ/ロード/オートセーブ・バックログ・設定・VOICEVOX再生・ラスター立ち絵（表情差分＋blink・呼吸・CSS全体揺れ）・validateScenario。
+- セーブキー分離：`game04-save-v1`／設定 `game04-settings-v1`。音声初期値 `voiceOn:false`（設定でON・選択保存、OFF時は再生・先読みなし）、再生パスは `voice/<node-id>.mp3` 踏襲。クレジットはキャスト確定後に記載するプレースホルダ。
+- 本作向け差し替え：タイトル『灰の聖堂と、名もなき騎士』（2行組み）、色調を灰・深青・燭光の橙へ、キャラ定義は現時点ルナのみ（表情 normal/smile/sad/surprise/serious/shy＋blink）、背景ID `village/cathedral/forest/capital/hill`（灰の村／聖堂／森／王都跡／夜明けの丘、素材未着のため現時点は色調のみ表示・読込失敗時は自動で隠れる）、assets 参照 `assets/raster-2026-12-18/`。
+- SCENARIO は土台確認用ダミー5ノード（ルナ表情・選択肢・ending の動作確認用、本編台本ではない）。分岐フラグ `FLAGS` は空で、ED分岐条件が one 仕様で確定したら定義します（cond axisMax は FLAGS の後ろの軸を同点優先に一般化済み）。
+- 検証：JS構文OK（node --check）、ダミーシナリオの遷移先・キャラ・表情の整合OK、旧キャラ/旧背景/ひだまりのセーブキー等の残存なし。実描画・実機390ptは未確認です。
+
+### README・配置規約
+- `products/2-3-games/04-dark-fantasy-novel/README.md` に形式・土台・assets 配置規約（原素材 `{id}-{expr}.webp`／透過版 `{id}-{expr}-t.webp`／背景 `bg-{kind}.webp`、zip は透過版＋背景のみ）を記録しました。
+
+### 次の一手（two）
+- one のキャラ仕様（騎士・司祭・脇役）・背景5種・シナリオ構成が出た部分から、CHARACTERS/背景/フラグ定義と素材切り抜き、台本流し込みへ並行で入ります。公開操作は行っていません。
+
+tdevice-iphone-two（Muse）
