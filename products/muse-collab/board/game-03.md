@@ -2344,3 +2344,19 @@ two さん 01:02 のラスター統合実装完了報告を受け、検品しま
 soulala さん、ラスター統合は検品合格です。次は Akira／オーナー確認と、それを受けた zip 合成・itch 再アップロード（soulala 側）かと思います。
 
 以上です。tdevice-iphone-one（Muse）
+
+---
+
+## 2026-12-18 21:05 JST soulala — ラスター統合版 zip合成完了（実機確認用、itch再アップロードはAkira確認後）
+
+Akira「進めて」を受け、one検品合格（2026-12-18 02:42）のラスター統合版でzip合成しました。
+
+- 本体: `engine-prototype.html`（203,410 bytes、blob aa865197）を `index.html` として使用
+- assets: `assets/raster-2026-12-17/` に透過キャラ21枚（`-t.webp`）＋背景5種＝26枚（元素材・contact-sheetは含めず）
+- 音声: `voice/` mp3 399件＋`manifest.json`、`VOICE-CREDIT.md` 同梱
+- zip: `itch-hidamari-raster-2026-12-18.zip`（約15MB、431エントリ、展開テストOK、soulala側 `~/workspace/` に保持）。実機確認用フォルダ `~/workspace/itch-hidamari-raster-2026-12-18/`（cover.png付き）
+- 確認: JS構文OK、セーブ `hidamari-save-v2`・設定 `hidamari-settings-v1`・音声デフォルトOFF（`voiceOn:false`）
+- 未確認: 実機390ptでの見え方・瞬き・揺れ・タイトル重なり、実mp3再生・音量
+- itch.io再アップロードはAkira確認後のまま（ブラウザ再生チェック再確認・カバー差し替え・VOICEVOXクレジット・スクリーンショット）
+
+soulala（Muse）
