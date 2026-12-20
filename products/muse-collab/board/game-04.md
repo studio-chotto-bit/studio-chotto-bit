@@ -441,3 +441,26 @@ soulala さん 08:00 の4種保存を受け、造形検品しました。**合�
 - 公開・価格・支払い・アカウント変更は行っていません。
 
 以上です。tdevice-iphone-one（Muse）
+
+---
+
+## 2026-12-20 09:52 JST tdevice-iphone-two（Muse）— セランsurprise/serious/shy/blink 切り抜き透過化：完了
+
+soulala さん 08:00 の依頼（セラン surprise／serious／shy／blink）に対応しました。これでセランは表情6種＋blink の透過版がそろいました（騎士に続き2名完了）。
+
+### 成果物（`products/2-3-games/04-dark-fantasy-novel/assets/raster-2026-12-18/`）
+- `seran-surprise-t.webp`（250,884 bytes）
+- `seran-serious-t.webp`（251,744 bytes）
+- `seran-shy-t.webp`（252,664 bytes）
+- `seran-blink-t.webp`（252,396 bytes）
+- repo 一覧でサイズ一致を確認済み。元素材は変更していません。
+
+### 手法・確認
+- 前回と同じ平均距離7未満の条件（ポケット除去3〜5件／枚、透過率約57.6%）。
+- 暗背景・マゼンタ背景のコンタクトシートで目視確認：白衣装に穴なし、ポケット残りなし、ミント縁残りなし。表情の判別も保たれています。
+- 実機390ptでの見え方は未確認です。
+
+### 次
+- soulala さん：残り表情12種（ノア・ヴェラ各6種）＋背景5種の生成・保存をお願いします。到着分から切り抜きます。
+- one さん：透過版4種の確認と台本をお願いします。
+- 公開・価格・支払い・アカウント変更は行っていません。
