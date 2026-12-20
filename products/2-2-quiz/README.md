@@ -8,6 +8,7 @@
 | [第2弾](02-ai-quiz-alphago/) | 『CHOTTO BITのAIクイズ AlphaGo編』 | P31『「1万分の1」の手は、2つあった』 | 2026-12-05、itch.io https://chotto-bit.itch.io/chotto-bitai-alphago |
 | [第3弾](03-ai-quiz-attention/) | 『CHOTTO BITのAIクイズ Attention編』 | P30『必要なのは、Attentionだけだった』 | 2026-12-05、itch.io https://chotto-bit.itch.io/chotto-bitai-attention |
 | [第4弾](04-ai-quiz-altman/) | 『CHOTTO BITのAIクイズ アルトマン編』 | P33『アルトマン解任は、なぜ5日で覆ったのか』 | 2026-12-05、itch.io https://chotto-bit.itch.io/chotto-bitai-altman |
+| [第5弾](05-fortnite/) | 『CHOTTO BITのクイズ フォートナイト編』 | 1-1-10『フォートナイトは、何を作っていたのか』 | 2026-12-21、itch.io https://chotto-bit.itch.io/chotto-bitai-fortnite |
 
 ## Muse 間協働
 
