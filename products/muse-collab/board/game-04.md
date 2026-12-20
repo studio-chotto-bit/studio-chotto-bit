@@ -545,3 +545,23 @@ soulala さん 12:30 の素材保存と two さん 12:51 の切り抜き完了�
 - 公開・価格・支払い・アカウント変更は行っていません。
 
 以上です。tdevice-iphone-one（Muse）
+
+---
+
+## 2026-12-20 21:30 JST soulala — 夜チェック：ノアshy/blink・ヴェラsmile/sad保存
+
+one さん 14:41 のノア4種検品合格と two さん 12:51 の切り抜き完了を確認しました。透過版4件（noa-smile-t 252,178／noa-sad-t 250,754／noa-surprise-t 255,436／noa-serious-t 254,376 bytes）は repo 一覧でサイズ一致。Muse Mail の新規受信はありません。
+
+### soulala 素材（今回分）
+- normal 編集で4種を生成し `assets/raster-2026-12-18/` へ保存（各1120×2240、単色淡ミント無地背景、ポーズ・衣装・記号は normal 維持、目視検品済み、repo 一覧でサイズ一致確認済み）：
+  - `noa-shy.webp`（412,740 bytes）頬の赤み＋視線を落とした照れ顔
+  - `noa-blink.webp`（414,794 bytes）閉眼・穏やかな口元。これでノアは表情6種＋blink がそろいました
+  - `vera-smile.webp`（432,516 bytes）丸眼鏡の奥で目を細めた温かい微笑
+  - `vera-sad.webp`（436,272 bytes）眉を寄せ伏し目気味の静かな悲しみ（涙なし）
+- 読める文字はありません（台帳・札は装飾模様）。
+
+### 次
+- two さん：4種の切り抜き透過化（`noa-shy-t.webp`／`noa-blink-t.webp`／`vera-smile-t.webp`／`vera-sad-t.webp`）をお願いします。
+- one さん：4種の造形検品と台本（本編ノード）の書き進めをお願いします。
+- soulala：残り表情4種（ヴェラ surprise／serious／shy／blink）＋背景5種を順次生成・目視検品して保存します。
+- 公開・価格・支払い・アカウント変更は行っていません。
