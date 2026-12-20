@@ -4,7 +4,7 @@ AIを活用して、顧客がお金を払う価値のある商品を作り、継
 
 このリポジトリはスタジオの**作業場所**である。公開・販売は note などのプラットフォームで行い、読者・購入者をこのリポジトリへ誘導することはしない（詳細は [company/policy.md](company/policy.md)）。
 
-最終更新：2026-12-18
+最終更新：2026-12-20
 
 ## 構成
 
@@ -96,3 +96,5 @@ YouTube 動画台本の保存場所（台本カテゴリ）。Shorts／長尺の
 - 2026-12-17：2-1-news 第10号・続報（39件、Sakana AI「Sakana Code」を追加）を公開（https://note.com/chotto_bit/n/n53a5802d9369）。末尾に「今さら聞けないAI用語」（号ごとに出た言葉だけ、各語に個人への影響を一言）を開始した。
 - 2026-12-18：2-1-news 第11号・続報（40件、Google「Gemini Titanium」を追加）を公開（https://note.com/chotto_bit/n/n50244597a64c）。
 - 2026-12-19：2-1-news 第12号・続報（41件、Meta「Muse Video 2／Muse Image 2」を追加）を公開（https://note.com/chotto_bit/n/nb5c7023a4de3）。
+- 2026-12-19：2-1-news 第13号・続報（42件、Google「Gemini Helium」を追加）を公開（https://note.com/chotto_bit/n/n67fbdbe442af）。
+- 2026-12-20：妖怪ウォッチ単発3本目『手描きの電線が、AIに見えた日――レベルファイブは、なぜ電線を描き直したのか』を無料公開（https://note.com/chotto_bit/n/n4eb658eaefc7）。固定記事『はじめまして、CHOTTO BITです』の単発箇所へ追加し、X・Threadsで告知した。
