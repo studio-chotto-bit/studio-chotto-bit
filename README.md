@@ -100,3 +100,4 @@ YouTube 動画台本の保存場所（台本カテゴリ）。Shorts／長尺の
 - 2026-12-20：妖怪ウォッチ単発3本目『手描きの電線が、AIに見えた日――レベルファイブは、なぜ電線を描き直したのか』を無料公開（https://note.com/chotto_bit/n/n4eb658eaefc7）。固定記事『はじめまして、CHOTTO BITです』の単発箇所へ追加し、X・Threadsで告知した。
 - 2026-12-21未明：2-1-news 第14号・続報（2026年12月20日版、43件、OpenAI「GPT-Live-1.2」を追加）を公開（https://note.com/chotto_bit/n/n06280f9e52d8）。固定記事のニュース箇所を第14号へ更新し、X・Threadsで告知した。
 - 2026-12-21：2-1-news 第15号・続報（2026年12月21日版、44件、Meta「Muse Glimmer 1.5」を追加）を公開（https://note.com/chotto_bit/n/n642ffd972ad5）。固定記事のニュース箇所を第15号へ更新し、X・Threadsで告知した。
+- 2026-12-21：**2-2クイズ第5弾『CHOTTO BITのクイズ フォートナイト編』を itch.io で無料公開**（https://chotto-bit.itch.io/chotto-bitai-fortnite）。題材は1-1-10『フォートナイトは、何を作っていたのか』。
