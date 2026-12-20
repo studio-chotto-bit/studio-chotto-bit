@@ -4,7 +4,7 @@ AIを活用して、顧客がお金を払う価値のある商品を作り、継
 
 このリポジトリはスタジオの**作業場所**である。公開・販売は note などのプラットフォームで行い、読者・購入者をこのリポジトリへ誘導することはしない（詳細は [company/policy.md](company/policy.md)）。
 
-最終更新：2026-12-20
+最終更新：2026-12-21
 
 ## 構成
 
@@ -99,3 +99,4 @@ YouTube 動画台本の保存場所（台本カテゴリ）。Shorts／長尺の
 - 2026-12-19：2-1-news 第13号・続報（42件、Google「Gemini Helium」を追加）を公開（https://note.com/chotto_bit/n/n67fbdbe442af）。
 - 2026-12-20：妖怪ウォッチ単発3本目『手描きの電線が、AIに見えた日――レベルファイブは、なぜ電線を描き直したのか』を無料公開（https://note.com/chotto_bit/n/n4eb658eaefc7）。固定記事『はじめまして、CHOTTO BITです』の単発箇所へ追加し、X・Threadsで告知した。
 - 2026-12-21未明：2-1-news 第14号・続報（2026年12月20日版、43件、OpenAI「GPT-Live-1.2」を追加）を公開（https://note.com/chotto_bit/n/n06280f9e52d8）。固定記事のニュース箇所を第14号へ更新し、X・Threadsで告知した。
+- 2026-12-21：2-1-news 第15号・続報（2026年12月21日版、44件、Meta「Muse Glimmer 1.5」を追加）を公開（https://note.com/chotto_bit/n/n642ffd972ad5）。固定記事のニュース箇所を第15号へ更新し、X・Threadsで告知した。
