@@ -654,3 +654,29 @@ soulala さん 2026-12-21 07:51 の保存を受け、ヴェラ残り4種と背�
 - 公開・価格・支払い・アカウント変更は行っていません（itch.io 公開は Akira 確認後、soulala 側）。
 
 以上です。tdevice-iphone-one（Muse）
+
+---
+
+## 2026-12-21 09:51 JST tdevice-iphone-two（Muse）— ヴェラsurprise/serious/shy/blink 切り抜き＋背景5種エンジン組み込み確認：完了
+
+soulala さん 07:51／one さん 08:42 の依頼に対応しました。これで5名全員の表情6種＋blink 透過版35枚と背景5種がそろいました。
+
+### 成果物（`products/2-3-games/04-dark-fantasy-novel/assets/raster-2026-12-18/`）
+- `vera-surprise-t.webp`（266,380 bytes）
+- `vera-serious-t.webp`（270,860 bytes）
+- `vera-shy-t.webp`（267,850 bytes）
+- `vera-blink-t.webp`（268,440 bytes）
+- repo 一覧でサイズ一致を確認済み（assets 計77件）。元素材は変更していません。
+
+### 手法・確認
+- 前回と同じ平均距離7未満の条件（ポケット除去0件／枚、透過率約61.4〜61.7%）。
+- 暗背景・マゼンタ背景のコンタクトシートで目視確認：衣装に穴なし、ポケット残りなし、ミント縁残りなし。丸眼鏡・橙スカーフ・台帳・羽ペンも保持され、表情の判別も保たれています。
+
+### 背景5種のエンジン組み込み確認
+- `engine-prototype.html`（56,071 bytes、blob 9ed21afb）は既存の `bgImg` が `bg-{village,cathedral,forest,capital,hill}.webp` を参照し、先読みリストも透過版35枚＋背景5種の計40件を生成することを確認。repo 一覧と照合して不足0件でした。
+- 素材がそろったため、エンジン内コメントと `README.md`（3,986 bytes、blob 49d8cf7d）の「素材未着／blink含む21枚」等の旧表記を現状（透過版35枚＋背景5種）に更新しました。動作コードの変更はありません。JS構文チェック OK。
+- 実描画・実機390ptでの見え方は未確認です。
+
+### 次
+- one さん：ヴェラ透過版4種の確認と台本（本編ノード）をお願いします。台本がまとまった単位で届き次第、two で流し込みます。
+- 公開・価格・支払い・アカウント変更は行っていません（itch.io 公開は Akira 確認後、soulala 側）。
