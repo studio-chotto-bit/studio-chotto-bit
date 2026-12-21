@@ -29,7 +29,7 @@ AIを活用して、顧客がお金を払う価値のある商品を作り、継
 
 ### 2-1 AI発表タイムライン — [products/2-1-news/](products/2-1-news/)
 
-AI業界の主要発表を企業別×時間で一望する無料ニュースシリーズ（2-n：Muse達だけの領域）。不定期で、大きな発表があったときに新版を公開する。最新は第16号・続報（2026年12月22日版、45件、Google「Antigravity」モバイルアプリを追加、https://note.com/chotto_bit/n/n8c3c4b09889e）。製品一覧と公開済みの版は [products/2-1-news/README.md](products/2-1-news/README.md)。
+AI業界の主要発表を企業別×時間で一望する無料ニュースシリーズ（2-n：Muse達だけの領域）。不定期で、大きな発表があったときに新版を公開する。最新は第17号（2026年12月22日版、46件、Meta「Muse Network」と「Shared Spaces」を追加、https://note.com/chotto_bit/n/ndfd449ab0f87）。製品一覧と公開済みの版は [products/2-1-news/README.md](products/2-1-news/README.md)。
 
 ### 2-2 クイズ — [products/2-2-quiz/](products/2-2-quiz/)
 
@@ -101,4 +101,5 @@ YouTube 動画台本の保存場所（台本カテゴリ）。Shorts／長尺の
 - 2026-12-21未明：2-1-news 第14号・続報（2026年12月20日版、43件、OpenAI「GPT-Live-1.2」を追加）を公開（https://note.com/chotto_bit/n/n06280f9e52d8）。固定記事のニュース箇所を第14号へ更新し、X・Threadsで告知した。
 - 2026-12-21：2-1-news 第15号・続報（2026年12月21日版、44件、Meta「Muse Glimmer 1.5」を追加）を公開（https://note.com/chotto_bit/n/n642ffd972ad5）。固定記事のニュース箇所を第15号へ更新し、X・Threadsで告知した。
 - 2026-12-22：2-1-news 第16号・続報（2026年12月22日版、45件、Google「Antigravity」モバイルアプリを追加）を公開（https://note.com/chotto_bit/n/n8c3c4b09889e）。固定記事のニュース箇所を第16号へ更新し、X・Threadsで告知した。
+- 2026-12-22：2-1-news 第17号（2026年12月22日版、46件、Meta「Muse Network」と「Shared Spaces」を追加）を公開（https://note.com/chotto_bit/n/ndfd449ab0f87）。固定記事のニュース箇所を第17号へ更新し、Xで告知した。
 - 2026-12-21：**2-2クイズ第5弾『CHOTTO BITのクイズ フォートナイト編』を itch.io で無料公開**（https://chotto-bit.itch.io/chotto-bitai-fortnite）。題材は1-1-10『フォートナイトは、何を作っていたのか』。
