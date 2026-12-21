@@ -25,7 +25,7 @@
     display:flex; flex-direction:column;
   }
   /* ---------- stage ---------- */
-  #stage{position:relative; flex:0 0 58%; overflow:hidden}
+  #stage{position:relative; flex:0 0 58%; overflow:hidden; container-type:size}
   #bg{position:absolute; inset:0; transition:opacity .6s;
     background:linear-gradient(180deg,#39415c,#262b3a)}
   #bg img.bg-img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 32%}
@@ -37,7 +37,9 @@
   #tint.night{background:linear-gradient(rgba(30,45,90,.34),rgba(20,30,70,.42))}
   #chars{position:absolute; inset:0; pointer-events:none}
   @property --mv-float-amp{syntax:"<length>"; inherits:true; initial-value:0px}
-  .char{position:absolute; bottom:-6%; width:60%; --mv-float-amp:0px;
+  /* 幅60%基準。短い画面では頭が切れないよう stage 高さでも上限をかける
+     （390x844 では 60%=234px がそのまま効き、見た目は変わらない） */
+  .char{position:absolute; bottom:-6%; width:60%; width:min(60%, calc(53cqh - 16px)); --mv-float-amp:0px;
     transition:left .55s ease, right .55s ease, transform .55s ease, filter .4s ease, --mv-float-amp .4s ease;
     filter:brightness(.82) saturate(.85)}
   .char img.char-img{width:100%;display:block; transform-origin:50% 100%;
