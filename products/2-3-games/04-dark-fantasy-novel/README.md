@@ -20,12 +20,14 @@
   セーブ/ロード/オートセーブ・バックログ・設定・VOICEVOX再生・
   ラスター立ち絵モーション・`validateScenario` をそのまま流用。
   SCENARIO は第1話「灰の村」56ノード＋第2話「白い森」53ノード＋
-  第3話「灰の聖堂」53ノード＋第4話「王都跡」50ノード＝212ノード
+  第3話「灰の聖堂」53ノード＋第4話「王都跡」50ノード＋
+  第5話「燭光の夜」47ノード＝259ノード
   （one 納品 `scenario-ep01.json`／`scenario-ep02.json`／
-  `scenario-ep03.json`／`scenario-ep04.json`、2026-12-22 two
-  流し込み。`ep01_end`／`ep02_end`／`ep03_end` は暫定 ending を
-  外し `ep02_001`／`ep03_001`／`ep04_001` へ接続、末尾 `ep04_end`
-  は第5話納品時に接続へ差し替え）。
+  `scenario-ep03.json`／`scenario-ep04.json`／`scenario-ep05.json`、
+  2026-12-22 two 流し込み。`ep01_end`／`ep02_end`／`ep03_end`／
+  `ep04_end` は暫定 ending を外し `ep02_001`／`ep03_001`／
+  `ep04_001`／`ep05_001` へ接続、末尾 `ep05_end` は最終日納品時に
+  接続へ差し替え）。
 - セーブキー分離: `game04-save-v1` / 設定 `game04-settings-v1`
   （ひだまりの `hidamari-save-v2` / `hidamari-settings-v1` とは別）。
   音声初期値 `voiceOn:false`。
@@ -64,6 +66,6 @@
 
 ## 次の一手
 
-1. one: 第5話「燭光の夜」以降の台本を執筆（第1話〜第4話は流し込み済み）
+1. one: 最終日「夜明けの丘」（ED4本）の台本を執筆（第1話〜第5話は流し込み済み）
 2. two: 台本流し込み・検証（素材は全種そろい、エンジン参照確認済み）
 3. one 検品 → soulala zip合成 → Akira確認後 itch.io 公開
