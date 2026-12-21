@@ -1,0 +1,1391 @@
+[
+ {
+  "id": "final_001",
+  "chapter": "最終日「夜明けの丘」",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "儀式の夜。夜明けの丘へ登る道は、灰で白く、静かだった。",
+  "next": "final_002"
+ },
+ {
+  "id": "final_002",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "丘の上なら、灰も薄いです。村も聖堂も、ここから全部見えます。",
+  "next": "final_003"
+ },
+ {
+  "id": "final_003",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "丘の頂には、古い石の輪があった。守り手が名前を預けた場所だという。",
+  "next": "final_004"
+ },
+ {
+  "id": "final_004",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "今夜、灰をどうするか決めます。燃やすか、封じるか、引き受けるか。",
+  "next": "final_005"
+ },
+ {
+  "id": "final_005",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "あるいは、預けられた名を呼ぶか。選ぶのは、あなたたちです。",
+  "next": "final_006"
+ },
+ {
+  "id": "final_006",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "ルナ。俺は今も、自分の名を知らない。それでも、ここまで来た。",
+  "next": "final_007"
+ },
+ {
+  "id": "final_007",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "うん。名前がなくても、騎士さんは騎士さん。……でも、聞きたい気持ちもある。",
+  "next": "final_008"
+ },
+ {
+  "id": "final_008",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "surprise",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "灰が、鈴の音に震えるように渦を巻いた。忘れられた顔や声が、霧の向こうに浮かぶ。",
+  "next": "final_009"
+ },
+ {
+  "id": "final_009",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "灰が集まってきます。儀式の刻限が、近づいているんですね。",
+  "next": "final_010"
+ },
+ {
+  "id": "final_010",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "忘れたい人の願いも、覚えていたい人の願いも、今夜ここに集まります。",
+  "next": "final_011"
+ },
+ {
+  "id": "final_011",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "最後に一つ、聞いていいか。お前は、俺に何を望む。",
+  "choices": [
+   {
+    "label": "「名前を取り戻してほしい。一緒に呼ぶから」",
+    "next": "final_012a",
+    "set": {
+     "bond": 1
+    }
+   },
+   {
+    "label": "「何も望まないよ。今の騎士さんでいて」",
+    "next": "final_012b",
+    "set": {
+     "mercy": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "final_012a",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "surprise",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "名前を取り戻してほしい。手がかりは集めたよ。一緒に呼ぼう。",
+  "next": "final_013"
+ },
+ {
+  "id": "final_012b",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "shy",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "何も望まないよ。今の騎士さんのままで、そばにいて。",
+  "next": "final_013"
+ },
+ {
+  "id": "final_013",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ヴェラ",
+  "text": "遅れてすまないね。台帳の欠けた頁、写しが見つかったよ。",
+  "next": "final_014"
+ },
+ {
+  "id": "final_014",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ヴェラ",
+  "text": "守り手の誓いの頁だ。『名は、覚えている者の声で帰る』とある。",
+  "next": "final_015"
+ },
+ {
+  "id": "final_015",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "覚えている者……。型も、誓いも、歌も。その全部が手がかりだったんだ。",
+  "next": "final_016"
+ },
+ {
+  "id": "final_016",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "ルナ。灰が満ちる前に、お前の歌を聞かせてくれ。",
+  "choices": [
+   {
+    "label": "鈴を鳴らして、騎士さんと一緒に歌う",
+    "next": "final_017a",
+    "set": {
+     "bond": 1
+    }
+   },
+   {
+    "label": "台帳を開いて、みんなの記憶を読み上げる",
+    "next": "final_017b",
+    "set": {
+     "memory": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "final_017a",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "『月が眠るまで、鈴は鳴る』。二人の声が、灰の丘に重なった。",
+  "next": "final_018"
+ },
+ {
+  "id": "final_017b",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "ルナは台帳を読み上げた。名前と顔と、大切だった日々を、一つずつ。",
+  "next": "final_018"
+ },
+ {
+  "id": "final_018",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "灰の渦が、丘の上で大きく膨らんだ。空の端が、わずかに白み始めている。",
+  "next": "final_019"
+ },
+ {
+  "id": "final_019",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "刻限です。灰は、答えを待っています。……あなたの答えを。",
+  "next": "final_020"
+ },
+ {
+  "id": "final_020",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "私は燭台を守ります。ルナさん、騎士さん、選んでください。",
+  "next": "final_021"
+ },
+ {
+  "id": "final_021",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "行こう、ルナ。鈴の音のする方へ。今度は、俺が先に歩く。",
+  "next": "final_022"
+ },
+ {
+  "id": "final_022",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "うん。忘れたい人も、覚えていたい人も、みんなの答えを持ってきたよ。",
+  "next": "final_023"
+ },
+ {
+  "id": "final_023",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "ルナは石の輪の中央に立った。杖の鈴が、一度だけ澄んだ音を立てた。",
+  "next": "final_024"
+ },
+ {
+  "id": "final_024",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "……",
+  "choices": [
+   {
+    "label": "灰を封じる。「記憶は、燃やさない」",
+    "next": "ed1_001",
+    "require": {
+     "memory": 5
+    }
+   },
+   {
+    "label": "「私が全部引き受ける」",
+    "next": "ed2_001"
+   },
+   {
+    "label": "救いを受け入れる。「静けさを、選ぶ」",
+    "next": "ed3_001"
+   },
+   {
+    "label": "名前を呼ぶ。「帰ってきて、守り手さん」",
+    "next": "ed4_001",
+    "require": {
+     "bond": 5,
+     "name_route_1": 1,
+     "name_route_2": 1,
+     "name_route_3": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "ed1_001",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "灰を封じる。記憶は燃やさない。忘れたい願いも、覚えていたい願いも、そのままに。",
+  "next": "ed1_002"
+ },
+ {
+  "id": "ed1_002",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "鈴の音が石の輪を巡り、灰の渦がゆっくりとほどけていった。",
+  "next": "ed1_003"
+ },
+ {
+  "id": "ed1_003",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "surprise",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "封じるとは……。灰は止まります。けれど、消えはしませんよ。",
+  "next": "ed1_004"
+ },
+ {
+  "id": "ed1_004",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "いいんだ。いつか思い出したい人が、思い出せるように。鍵は、みんなで持とう。",
+  "next": "ed1_005"
+ },
+ {
+  "id": "ed1_005",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "守ってきた記憶の重さが、封印を支えた。灰は丘の石の下で、眠りについた。",
+  "next": "ed1_006",
+  "cond": {
+   "axisMax": "memory"
+  }
+ },
+ {
+  "id": "ed1_006",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "俺の名前は、戻らなかったな。……だが、不思議と悔しくはない。",
+  "next": "ed1_007"
+ },
+ {
+  "id": "ed1_007",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "探そう。これからも、一緒に。時間は、もう灰に奪われないから。",
+  "next": "ed1_008"
+ },
+ {
+  "id": "ed1_008",
+  "bg": "hill",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "朝です。灰の降らない朝を、初めて見ました。",
+  "next": "ed1_009"
+ },
+ {
+  "id": "ed1_009",
+  "bg": "hill",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "夜明けの丘に、橙の光が満ちた。二人の記憶は、そのまま残った。",
+  "next": "ed1_end"
+ },
+ {
+  "id": "ed1_end",
+  "bg": "hill",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "ED①「救済」おわり",
+  "ending": true
+ },
+ {
+  "id": "ed2_001",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "私が全部引き受ける。灰も、忘れられた記憶も、この鈴に封じる。",
+  "next": "ed2_002"
+ },
+ {
+  "id": "ed2_002",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "surprise",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "待て、ルナ。それではお前が——",
+  "next": "ed2_003"
+ },
+ {
+  "id": "ed2_003",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "大丈夫。祓い屋は、そのためにいるんだよ。……たぶんね。",
+  "next": "ed2_004"
+ },
+ {
+  "id": "ed2_004",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "灰の渦が、ルナの杖へ吸い込まれていった。鈴の音が、遠くで鳴っている。",
+  "next": "ed2_005"
+ },
+ {
+  "id": "ed2_005",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "なんということを。あなたの記憶が、灰に……。",
+  "next": "ed2_006"
+ },
+ {
+  "id": "ed2_006",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "静けさを求める者への慈しみが、ルナの背中を押していたのかもしれない。",
+  "next": "ed2_007",
+  "cond": {
+   "axisMax": "mercy"
+  }
+ },
+ {
+  "id": "ed2_007",
+  "bg": "hill",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "あれ……。騎士さん、だよね。名前は……ううん、大丈夫。顔は、覚えてる。",
+  "next": "ed2_008"
+ },
+ {
+  "id": "ed2_008",
+  "bg": "hill",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "ああ。俺が覚えている。お前のことも、歌のことも、全部だ。",
+  "next": "ed2_009"
+ },
+ {
+  "id": "ed2_009",
+  "bg": "hill",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "灰は止まった。失われた記憶の分だけ、二人はこれからを作っていく。",
+  "next": "ed2_end"
+ },
+ {
+  "id": "ed2_end",
+  "bg": "hill",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "ED②「犠牲」おわり",
+  "ending": true
+ },
+ {
+  "id": "ed3_001",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "救いを受け入れる。……静けさを、選ぶよ、セラン様。",
+  "next": "ed3_002"
+ },
+ {
+  "id": "ed3_002",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "ありがとうございます。では、儀式を始めましょう。",
+  "next": "ed3_003"
+ },
+ {
+  "id": "ed3_003",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "燭台の火が灰に移り、丘全体が穏やかな橙に包まれた。",
+  "next": "ed3_004"
+ },
+ {
+  "id": "ed3_004",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "灰が、燃えていきます。顔も、声も、名前も……静かに。",
+  "next": "ed3_005"
+ },
+ {
+  "id": "ed3_005",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "忘れたい願いに寄り添ってきた日々が、この選択を静かに支えていた。",
+  "next": "ed3_006",
+  "cond": {
+   "axisMax": "mercy"
+  }
+ },
+ {
+  "id": "ed3_006",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "ルナ。……歌は、もう聞こえないのか。",
+  "next": "ed3_007"
+ },
+ {
+  "id": "ed3_007",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "うん。でも、痛みもないよ。……それが、救いなんだって。",
+  "next": "ed3_008"
+ },
+ {
+  "id": "ed3_008",
+  "bg": "hill",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "朝が来た。灰のない、穏やかな朝。けれど、何も残らなかった。",
+  "next": "ed3_009"
+ },
+ {
+  "id": "ed3_009",
+  "bg": "hill",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "村の人々は微笑んでいた。何を忘れたのかも、もう思い出せないままに。",
+  "next": "ed3_end"
+ },
+ {
+  "id": "ed3_end",
+  "bg": "hill",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "ED③「静寂」おわり",
+  "ending": true
+ },
+ {
+  "id": "ed4_001",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "帰ってきて、守り手さん。型も、誓いも、歌も、全部覚えてるよ。",
+  "next": "ed4_002"
+ },
+ {
+  "id": "ed4_002",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "surprise",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "鈴の音に合わせて、ルナは歌った。灰の渦が、声の方へ寄っていく。",
+  "next": "ed4_003"
+ },
+ {
+  "id": "ed4_003",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "『灰の丘を越えて、鈴は帰る』……この先を、俺は知っている。",
+  "next": "ed4_004"
+ },
+ {
+  "id": "ed4_004",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "守り手の誓いは、帰還の約束。覚えている者がいれば、名は帰る。",
+  "next": "ed4_005"
+ },
+ {
+  "id": "ed4_005",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "絆を拾い続けてきた日々が、灰の底の名前へと道を作っていた。",
+  "next": "ed4_006",
+  "cond": {
+   "axisMax": "bond"
+  }
+ },
+ {
+  "id": "ed4_006",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "surprise",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "アルヴェン。……あなたの名前、届いた？",
+  "next": "ed4_007"
+ },
+ {
+  "id": "ed4_007",
+  "bg": "hill",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "ああ。アルヴェンだ。俺は、王都の守り手アルヴェン。……ただいま、ルナ。",
+  "next": "ed4_008"
+ },
+ {
+  "id": "ed4_008",
+  "bg": "hill",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "灰の正体は、預けられた名と記憶。その持ち主が戻れば、灰は還ります。",
+  "next": "ed4_009"
+ },
+ {
+  "id": "ed4_009",
+  "bg": "hill",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "灰は光になって空へ還った。名前を取り戻した騎士と、夜明けの丘で。",
+  "next": "ed4_end"
+ },
+ {
+  "id": "ed4_end",
+  "bg": "hill",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "ED④「真ED」おわり",
+  "ending": true
+ }
+]
