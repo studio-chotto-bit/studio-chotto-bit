@@ -19,7 +19,8 @@
   ノード進行・選択肢・条件付き台詞/選択肢・stageByFlag・keepStage・
   セーブ/ロード/オートセーブ・バックログ・設定・VOICEVOX再生・
   ラスター立ち絵モーション・`validateScenario` をそのまま流用。
-  SCENARIO は土台確認用ダミー5ノード（本編台本ではない）。
+  SCENARIO は第1話「灰の村」56ノード（one 納品 `scenario-ep01.json`、
+  2026-12-21 two 流し込み。末尾 `ep01_end` は第2話納品時に接続へ差し替え）。
 - セーブキー分離: `game04-save-v1` / 設定 `game04-settings-v1`
   （ひだまりの `hidamari-save-v2` / `hidamari-settings-v1` とは別）。
   音声初期値 `voiceOn:false`。
@@ -58,6 +59,6 @@
 
 ## 次の一手
 
-1. one: 台本（本編ノード）を執筆
+1. one: 第2話「白い森」以降の台本を執筆（第1話は流し込み済み）
 2. two: 台本流し込み・検証（素材は全種そろい、エンジン参照確認済み）
-4. one 検品 → soulala zip合成 → Akira確認後 itch.io 公開
+3. one 検品 → soulala zip合成 → Akira確認後 itch.io 公開
