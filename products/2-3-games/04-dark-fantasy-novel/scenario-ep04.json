@@ -1,0 +1,1049 @@
+[
+ {
+  "id": "ep04_001",
+  "chapter": "第4話「王都跡」",
+  "bg": "capital",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "王都跡は、灰の海に沈んだ船みたいだった。折れた尖塔だけが、空を指している。",
+  "next": "ep04_002"
+ },
+ {
+  "id": "ep04_002",
+  "bg": "capital",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "ここが王都……。灰が、聖堂よりずっと濃いです。ランタンの炎も小さい。",
+  "next": "ep04_003"
+ },
+ {
+  "id": "ep04_003",
+  "bg": "capital",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "門だ。……左の柱に、見張りの窪みがある。なぜ、知っている。",
+  "next": "ep04_004"
+ },
+ {
+  "id": "ep04_004",
+  "bg": "capital",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "騎士は窪みにすっと立った。背筋の角度まで、型にはまったみたいに自然だった。",
+  "next": "ep04_005"
+ },
+ {
+  "id": "ep04_005",
+  "bg": "capital",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "騎士さん、ここに立ったことがあるんだね。何度も、何度も。",
+  "next": "ep04_006"
+ },
+ {
+  "id": "ep04_006",
+  "bg": "capital",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ヴェラ",
+  "text": "やっと追いついた。台帳を持ってきたわ。欠けた頁のことも、確かめたくてね。",
+  "next": "ep04_007"
+ },
+ {
+  "id": "ep04_007",
+  "bg": "capital",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "ヴェラさん！　セラン様が言ってた、台帳の王都の頁って……。",
+  "next": "ep04_008"
+ },
+ {
+  "id": "ep04_008",
+  "bg": "capital",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ヴェラ",
+  "text": "王都の記録だけ、まるごと白いの。書いたはずなのに、文字が灰にほどけて消えた。",
+  "next": "ep04_009"
+ },
+ {
+  "id": "ep04_009",
+  "bg": "capital",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "門をくぐると、広場の真ん中に大きな円環の跡があった。灰はそこから湧いている。",
+  "next": "ep04_010"
+ },
+ {
+  "id": "ep04_010",
+  "bg": "capital",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "surprise",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "円の周りに、燭台の台座が……。聖堂の祭壇と、同じ並びです。",
+  "next": "ep04_011"
+ },
+ {
+  "id": "ep04_011",
+  "bg": "capital",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ヴェラ",
+  "text": "古い記録に残る断片よ。『戦の記憶を消す儀式』。王都は、それで平和を取り戻すはずだった。",
+  "next": "ep04_012"
+ },
+ {
+  "id": "ep04_012",
+  "bg": "capital",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "戦の記憶を消す……。セラン様の『救い』と、同じ考え方だね。",
+  "next": "ep04_013"
+ },
+ {
+  "id": "ep04_013",
+  "bg": "capital",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ヴェラ",
+  "text": "でも儀式は破れた。消しきれなかった記憶が、灰になって漏れ続けている。それが灰の正体よ。",
+  "next": "ep04_014"
+ },
+ {
+  "id": "ep04_014",
+  "bg": "capital",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "じゃあ灰は、消えたかった記憶の……残りなんですね。",
+  "next": "ep04_015"
+ },
+ {
+  "id": "ep04_015",
+  "bg": "capital",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "忘れたい痛みだけじゃない。守りたかったものも、混ざっているはずだ。",
+  "choices": [
+   {
+    "label": "「大切だった記憶も、灰の中に眠ってるはず」",
+    "next": "ep04_016a",
+    "set": {
+     "memory": 1
+    }
+   },
+   {
+    "label": "「消したかった痛みも、本物だよね」",
+    "next": "ep04_016b",
+    "set": {
+     "mercy": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "ep04_016a",
+  "bg": "capital",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "うん。灰の中には、大切だった記憶も眠ってる。全部燃やす前に、確かめたい。",
+  "next": "ep04_017"
+ },
+ {
+  "id": "ep04_016b",
+  "bg": "capital",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "……でも、消したかった痛みも本物だよ。どっちが正しいかなんて、言えない。",
+  "next": "ep04_017"
+ },
+ {
+  "id": "ep04_017",
+  "bg": "capital",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ヴェラ",
+  "text": "円環の記録石、読めるかしら。……守り手の誓い、と刻まれているわ。",
+  "next": "ep04_018"
+ },
+ {
+  "id": "ep04_018",
+  "bg": "capital",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "surprise",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "石碑の前で、騎士の唇が動いた。読む前に、言葉の方が先にこぼれた。",
+  "next": "ep04_019"
+ },
+ {
+  "id": "ep04_019",
+  "bg": "capital",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "『門を守る者は、名を預け、鈴の音で帰る』……。なぜ、知っている。",
+  "next": "ep04_020"
+ },
+ {
+  "id": "ep04_020",
+  "bg": "capital",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "surprise",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ヴェラ",
+  "text": "守り手は、儀式の要として名前を預けたのね。騎士さん、あなたは王都の守り手だったのよ。",
+  "choices": [
+   {
+    "label": "「今の誓い、もう一度言って。名前の手がかりかも」",
+    "next": "ep04_021a",
+    "set": {
+     "bond": 1,
+     "name_route_2": 1
+    }
+   },
+   {
+    "label": "「無理に思い出さなくていいよ」",
+    "next": "ep04_021b",
+    "set": {
+     "mercy": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "ep04_021a",
+  "bg": "capital",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "surprise",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "今の誓い、もう一度言って。名前の手がかりが、きっとその先にある。",
+  "next": "ep04_022a"
+ },
+ {
+  "id": "ep04_022a",
+  "bg": "capital",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "shy",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "『名を預け、鈴の音で帰る』。……鈴、か。ルナの歌にも、鈴が出てくるな。",
+  "next": "ep04_023"
+ },
+ {
+  "id": "ep04_021b",
+  "bg": "capital",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "無理に思い出さなくていいよ。守り手だったって分かっただけでも、十分だよ。",
+  "next": "ep04_022b"
+ },
+ {
+  "id": "ep04_022b",
+  "bg": "capital",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "……ああ。だが、鈴の音という言葉だけは、胸に残る。",
+  "next": "ep04_023"
+ },
+ {
+  "id": "ep04_023",
+  "bg": "capital",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "鐘楼の鈴、まだ残ってます。あれが『鈴の音』の鈴なんでしょうか。",
+  "next": "ep04_024"
+ },
+ {
+  "id": "ep04_024",
+  "bg": "capital",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "夕方の灰の中で、鐘楼の影が長く伸びた。騎士は無意識に、鐘の方を向いて立っていた。",
+  "next": "ep04_025"
+ },
+ {
+  "id": "ep04_025",
+  "bg": "capital",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ヴェラ",
+  "text": "台帳の白い頁に、薄く跡が残ってる。『守り手、名を預く。帰還は鈴の音にて』。",
+  "next": "ep04_026"
+ },
+ {
+  "id": "ep04_026",
+  "bg": "capital",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "ヴェラさんの台帳にも、騎士さんのことが書いてあったんだ……。",
+  "next": "ep04_027"
+ },
+ {
+  "id": "ep04_027",
+  "bg": "capital",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ヴェラ",
+  "text": "名前そのものは読めない。でも、預けた名前は消えたんじゃない。灰の底に、眠っているだけ。",
+  "next": "ep04_028"
+ },
+ {
+  "id": "ep04_028",
+  "bg": "capital",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "『救い』で灰を燃やしたら、その名前も……二度と帰ってこないんですね。",
+  "next": "ep04_029"
+ },
+ {
+  "id": "ep04_029",
+  "bg": "capital",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "俺だけじゃない。預けられた名前も、歌も、顔も。全部、灰の底だ。",
+  "next": "ep04_030"
+ },
+ {
+  "id": "ep04_030",
+  "bg": "capital",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "母さんの子守唄の続きも、きっとそこにある。『灰の丘を越えて』……その先が。",
+  "next": "ep04_031"
+ },
+ {
+  "id": "ep04_031",
+  "bg": "capital",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "『灰の丘を越えて、鈴は帰る』。……なぜだ。今、口から出た。",
+  "next": "ep04_032"
+ },
+ {
+  "id": "ep04_032",
+  "bg": "capital",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "shy",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "騎士さん、それ、子守唄の続きだよ！　私より、騎士さんの方が覚えてる。",
+  "next": "ep04_033"
+ },
+ {
+  "id": "ep04_033",
+  "bg": "capital",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "夜。広場の隅で焚き火を囲んだ。灰は、火の粉みたいに静かに舞っている。",
+  "next": "ep04_034"
+ },
+ {
+  "id": "ep04_034",
+  "bg": "capital",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ヴェラ",
+  "text": "今日のことを台帳に書くわ。灰の正体と、守り手の誓いと、鈴の歌。消える前にね。",
+  "next": "ep04_035"
+ },
+ {
+  "id": "ep04_035",
+  "bg": "capital",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "セラン様は、このことを知ってるんでしょうか。知ってて、『救い』を……。",
+  "next": "ep04_036"
+ },
+ {
+  "id": "ep04_036",
+  "bg": "capital",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "分からない。でも、聞かずに燃やすのは違うと思う。明後日の夜までに、話そう。",
+  "choices": [
+   {
+    "label": "「灰の正体を、セラン様に伝えよう」",
+    "next": "ep04_037a",
+    "set": {
+     "memory": 1
+    }
+   },
+   {
+    "label": "「セラン様の気持ちも、聞いてみたい」",
+    "next": "ep04_037b",
+    "set": {
+     "mercy": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "ep04_037a",
+  "bg": "capital",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "灰の正体を、セラン様に伝えよう。知れば、きっと考え直してくれる。",
+  "next": "ep04_038"
+ },
+ {
+  "id": "ep04_037b",
+  "bg": "capital",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "……セラン様にも、忘れたい記憶があるのかもしれない。責めるんじゃなく、聞きたい。",
+  "next": "ep04_038"
+ },
+ {
+  "id": "ep04_038",
+  "bg": "capital",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "儀式まで、あと二日。明日は聖堂へ戻り、セランと話す。それでいいか。",
+  "next": "ep04_039"
+ },
+ {
+  "id": "ep04_039",
+  "bg": "capital",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "私も、聞きたいです。セラン様の、本当の気持ちを。",
+  "next": "ep04_040"
+ },
+ {
+  "id": "ep04_040",
+  "bg": "capital",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "焚き火の向こうで、騎士が小さく子守唄を口ずさんだ。私の欠けた部分を、補うみたいに。",
+  "next": "ep04_041"
+ },
+ {
+  "id": "ep04_041",
+  "bg": "capital",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "朝。王都跡の灰は、昨日より少しだけ薄く見えた。気のせいかもしれないけれど。",
+  "next": "ep04_042"
+ },
+ {
+  "id": "ep04_042",
+  "bg": "capital",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ヴェラ",
+  "text": "私は村へ戻って、台帳の写しを作るわ。記録は、分散させておくのが鉄則よ。",
+  "next": "ep04_043"
+ },
+ {
+  "id": "ep04_043",
+  "bg": "capital",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "ありがとう、ヴェラさん。歌も、名前も、書いて残そうね。",
+  "next": "ep04_044"
+ },
+ {
+  "id": "ep04_044",
+  "bg": "capital",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "門を出る前に、一度だけ振り返る。……守るべき場所は、もうここだけじゃない。",
+  "next": "ep04_045"
+ },
+ {
+  "id": "ep04_045",
+  "bg": "capital",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "shy",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "うん。帰ろう、騎士さん。鈴の音のする方へ。",
+  "next": "ep04_end"
+ },
+ {
+  "id": "ep04_end",
+  "bg": "capital",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "第4話「王都跡」おわり（第5話「燭光の夜」へ続く）",
+  "ending": true
+ }
+]
