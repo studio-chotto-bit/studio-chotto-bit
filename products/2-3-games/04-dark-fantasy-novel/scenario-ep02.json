@@ -1,0 +1,1109 @@
+[
+ {
+  "id": "ep02_001",
+  "chapter": "第2話「白い森」",
+  "bg": "forest",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "白い森は、朝でも薄暗かった。灰をかぶった木々が、音を吸って立っている。",
+  "next": "ep02_002"
+ },
+ {
+  "id": "ep02_002",
+  "bg": "forest",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "木に結ばれたお札、見て。昔の祓い屋が、ここで何度も封じた跡だよ。",
+  "next": "ep02_003"
+ },
+ {
+  "id": "ep02_003",
+  "bg": "forest",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "文字が、灰で読めなくなっている。……誰の名前が、書かれていたのだろうな。",
+  "next": "ep02_004"
+ },
+ {
+  "id": "ep02_004",
+  "bg": "forest",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "……",
+  "choices": [
+   {
+    "label": "お札に触れて、残った名前を読み取ろうとする",
+    "next": "ep02_005a",
+    "set": {
+     "memory": 1
+    }
+   },
+   {
+    "label": "読めないまま、静かに手を合わせて通り過ぎる",
+    "next": "ep02_005b",
+    "set": {
+     "mercy": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "ep02_005a",
+  "bg": "forest",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "surprise",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "……『かえり道』。名前じゃなくて、願いが書いてある。帰り道を、忘れませんようにって。",
+  "next": "ep02_006"
+ },
+ {
+  "id": "ep02_005b",
+  "bg": "forest",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "読めなくても、結んだ人の願いは残ってるよ。……行こう、騎士さん。",
+  "next": "ep02_006"
+ },
+ {
+  "id": "ep02_006",
+  "bg": "forest",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "その時、私の鈴が、触れてもいないのに小さく鳴った。",
+  "next": "ep02_007"
+ },
+ {
+  "id": "ep02_007",
+  "bg": "forest",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "……近い。灰が、塊になって動いてる。",
+  "next": "ep02_008"
+ },
+ {
+  "id": "ep02_008",
+  "bg": "forest",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "獣の足跡だ。だが、灰の上に、重さの跡がない。",
+  "next": "ep02_009"
+ },
+ {
+  "id": "ep02_009",
+  "bg": "forest",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "灰の獣だよ。忘れられた記憶が寄り集まって、獣の形を取るの。悪意はないの、ただ……帰る場所を探してるだけ。",
+  "next": "ep02_010"
+ },
+ {
+  "id": "ep02_010",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "霧の向こうで、白い影が揺れた。大きな狼のような輪郭が、こちらを見ていた。",
+  "next": "ep02_011"
+ },
+ {
+  "id": "ep02_011",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "来る。下がっていろ、ルナ。",
+  "next": "ep02_012"
+ },
+ {
+  "id": "ep02_012",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "灰の獣が跳んだ。騎士さんは考えるより先に、私の前に立っていた。",
+  "next": "ep02_013"
+ },
+ {
+  "id": "ep02_013",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "鞘だけの剣が、弧を描いた。刃はないのに、灰がその軌跡で割れていく。",
+  "next": "ep02_014"
+ },
+ {
+  "id": "ep02_014",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "surprise",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "……今のは。体が、勝手に。",
+  "next": "ep02_015"
+ },
+ {
+  "id": "ep02_015",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "獣は怯えたように後ずさり、唸り声が、人の泣き声みたいに震えた。",
+  "next": "ep02_016"
+ },
+ {
+  "id": "ep02_016",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "待って、騎士さん。あの子、攻撃したいんじゃない。……思い出してほしいだけなんだ。",
+  "next": "ep02_017"
+ },
+ {
+  "id": "ep02_017",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "私は鈴を鳴らした。灰の獣は渦の中で小さくなり、最後に、誰かの声が残った。",
+  "next": "ep02_018"
+ },
+ {
+  "id": "ep02_018",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "『帰ってきたら、名前を呼んで。門の前で、待ってるから』",
+  "next": "ep02_019"
+ },
+ {
+  "id": "ep02_019",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "……誰かが、帰りを待ってた記憶だね。名前を呼ぶ約束ごと、灰になっちゃったんだ。",
+  "next": "ep02_020"
+ },
+ {
+  "id": "ep02_020",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "俺の型は、斬るためのものではなかった。後ろの誰かを、守るための型だ。",
+  "next": "ep02_021"
+ },
+ {
+  "id": "ep02_021",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "……",
+  "choices": [
+   {
+    "label": "「今の型、もう一度見せて。名前の手がかりかもしれない」",
+    "next": "ep02_022a",
+    "set": {
+     "bond": 1,
+     "name_route_1": 1
+    }
+   },
+   {
+    "label": "「無理に思い出さなくていいよ。今は、それで十分」",
+    "next": "ep02_022b",
+    "set": {
+     "mercy": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "ep02_022a",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "騎士さんは目を閉じ、鞘を構え直した。左足を半歩引き、盾を斜めに。迷いのない、美しい型だった。",
+  "next": "ep02_023a"
+ },
+ {
+  "id": "ep02_023a",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "この型には、名前があったはずだ。舌の先まで来ているのに……あと少しで、届かない。",
+  "next": "ep02_024"
+ },
+ {
+  "id": "ep02_022b",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "無理に思い出さなくていいよ。守ってくれたこと、それだけで十分だよ。",
+  "next": "ep02_023b"
+ },
+ {
+  "id": "ep02_023b",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "……ああ。だが、この型だけは、忘れたくないと思う。",
+  "next": "ep02_024"
+ },
+ {
+  "id": "ep02_024",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "その時、森の奥で燭光が揺れた。大きなランタンを抱えた少女が、息を切らして駆けてくる。",
+  "next": "ep02_025"
+ },
+ {
+  "id": "ep02_025",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "surprise",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "あ、あの！　今の灰の獣、封じてくれたんですか……！？",
+  "next": "ep02_026"
+ },
+ {
+  "id": "ep02_026",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "shy",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "わ、私はノア。聖堂の見習いで……セラン様に、森のお札を見てくるよう言われて。",
+  "next": "ep02_027"
+ },
+ {
+  "id": "ep02_027",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "祓い屋のルナだよ。こっちは騎士さん。……ノアちゃん、ひとりで森は危ないよ？",
+  "next": "ep02_028"
+ },
+ {
+  "id": "ep02_028",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "大丈夫です！　セラン様の燭光があれば、灰は近づきませんから。……たぶん。",
+  "next": "ep02_029"
+ },
+ {
+  "id": "ep02_029",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "ランタンの炎が、灰を寄せ付けていない。聖堂の火は、特別なのか。",
+  "next": "ep02_030"
+ },
+ {
+  "id": "ep02_030",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "はい。セラン様は言います。『救い』の儀式が終われば、灰も、つらい記憶も、全部消えるって。",
+  "next": "ep02_031"
+ },
+ {
+  "id": "ep02_031",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "そうしたら、もう誰も、忘れる痛みに苦しまなくて済むんです。すごいでしょう？",
+  "next": "ep02_032"
+ },
+ {
+  "id": "ep02_032",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "……",
+  "choices": [
+   {
+    "label": "「忘れたくない記憶も、あると思うな」",
+    "next": "ep02_033a",
+    "set": {
+     "memory": 1
+    }
+   },
+   {
+    "label": "「忘れたい気持ちも、間違いじゃないよね」",
+    "next": "ep02_033b",
+    "set": {
+     "mercy": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "ep02_033a",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "surprise",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "さっきの獣は、誰かの『名前を呼んで』って約束だったよ。消してしまったら、約束ごと無くなるの。",
+  "next": "ep02_034a"
+ },
+ {
+  "id": "ep02_034a",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "約束……。でも、思い出せない約束は、苦しいだけじゃ……ないですか？",
+  "next": "ep02_035"
+ },
+ {
+  "id": "ep02_033b",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "忘れたい気持ちも、間違いじゃないよね。苦しい記憶を抱えるのは、本当に大変だもん。",
+  "next": "ep02_034b"
+ },
+ {
+  "id": "ep02_034b",
+  "bg": "forest",
+  "time": "noon",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "……はい。セラン様は、苦しむ人をたくさん見てきたから。だから『救い』を考えたんです。",
+  "next": "ep02_035"
+ },
+ {
+  "id": "ep02_035",
+  "bg": "forest",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "あの、ルナさんは聖堂へ行くんですか？　だったら、私が案内します。森の抜け道、知ってますから。",
+  "next": "ep02_036"
+ },
+ {
+  "id": "ep02_036",
+  "bg": "forest",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "助かる。『救い』が何なのか、セラン様に直接聞きたいんだ。",
+  "next": "ep02_037"
+ },
+ {
+  "id": "ep02_037",
+  "bg": "forest",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "surprise",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "ノア。聖堂では、名前を失った者の記録はあるか。",
+  "next": "ep02_038"
+ },
+ {
+  "id": "ep02_038",
+  "bg": "forest",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "knight",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "記録は……灰で読めなくなったものが多くて。でも、セラン様なら何か知ってるかもしれません。",
+  "next": "ep02_039"
+ },
+ {
+  "id": "ep02_039",
+  "bg": "forest",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "ノアのランタンに導かれて、私たちは白い森を進んだ。灰は、炎の周りだけ静かだった。",
+  "next": "ep02_040"
+ },
+ {
+  "id": "ep02_040",
+  "bg": "forest",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "（子守唄の続き、今日は思い出せるかな……『月が眠るまで、鈴は鳴る』、その次は）",
+  "next": "ep02_041"
+ },
+ {
+  "id": "ep02_041",
+  "bg": "forest",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "ルナさん、今の歌……聖堂の鐘の音に、少し似てますね。",
+  "next": "ep02_042"
+ },
+ {
+  "id": "ep02_042",
+  "bg": "forest",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "shy",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "母さんの子守唄だよ。半分、灰に持っていかれちゃったけどね。",
+  "next": "ep02_043"
+ },
+ {
+  "id": "ep02_043",
+  "bg": "forest",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "『救い』が終われば、その歌も……あ。いえ、なんでもないです。",
+  "next": "ep02_044"
+ },
+ {
+  "id": "ep02_044",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "森が開けた。夕方の光の中に、灰の聖堂の尖塔が立っていた。",
+  "next": "ep02_045"
+ },
+ {
+  "id": "ep02_045",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "あそこに、答えがあるのか。俺の名前も、『救い』の意味も。",
+  "next": "ep02_046"
+ },
+ {
+  "id": "ep02_046",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "セラン様が待ってます。……きっと、ルナさんの話も聞いてくれます。",
+  "next": "ep02_047"
+ },
+ {
+  "id": "ep02_047",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "行こう。私の歌も、騎士さんの名前も、消す前に確かめたい。",
+  "next": "ep02_end"
+ },
+ {
+  "id": "ep02_end",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "第2話「白い森」おわり（第3話「灰の聖堂」へ続く）",
+  "ending": true
+ }
+]
