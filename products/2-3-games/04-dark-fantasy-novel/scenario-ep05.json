@@ -1,0 +1,989 @@
+[
+ {
+  "id": "ep05_001",
+  "chapter": "第5話「燭光の夜」",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "聖堂へ戻る道は、灰で白かった。明日の夜、儀式が始まる。",
+  "next": "ep05_002"
+ },
+ {
+  "id": "ep05_002",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "セラン様、戻りました。王都跡で、分かったことがあります。",
+  "next": "ep05_003"
+ },
+ {
+  "id": "ep05_003",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "祭壇の前で、セランは燭台に火を移していた。一つ、また一つと。",
+  "next": "ep05_004"
+ },
+ {
+  "id": "ep05_004",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "お帰りなさい。灰の正体を、知ってしまったのですね。",
+  "next": "ep05_005"
+ },
+ {
+  "id": "ep05_005",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "知ってたんだね、セラン様。灰が、消しきれなかった記憶だってこと。",
+  "next": "ep05_006"
+ },
+ {
+  "id": "ep05_006",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "ええ。戦の記憶を消す儀式が破れ、灰が漏れ続けている。……古い記録で知りました。",
+  "next": "ep05_007"
+ },
+ {
+  "id": "ep05_007",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "知っていて、なお燃やすのか。預けられた名前も、歌も、顔も一緒に。",
+  "next": "ep05_008"
+ },
+ {
+  "id": "ep05_008",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "燃やさなければ、灰は増え続けます。忘れかけの顔に、怯える人が増え続ける。",
+  "next": "ep05_009"
+ },
+ {
+  "id": "ep05_009",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "私は、忘れたいと願う人を何百人も見てきました。その願いは、嘘ではありません。",
+  "next": "ep05_010"
+ },
+ {
+  "id": "ep05_010",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "surprise",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "……セラン様にも、忘れたい記憶があるの？",
+  "next": "ep05_011"
+ },
+ {
+  "id": "ep05_011",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "燭台の炎が、大きく揺れた。セランはしばらく、火を見つめていた。",
+  "next": "ep05_012"
+ },
+ {
+  "id": "ep05_012",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "妻の声を、もう思い出せません。灰に触れ続けた、私の代償です。",
+  "next": "ep05_013"
+ },
+ {
+  "id": "ep05_013",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "それでも私は、静けさを求める人を責められない。……これが、私の結論です。",
+  "next": "ep05_014"
+ },
+ {
+  "id": "ep05_014",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "……",
+  "choices": [
+   {
+    "label": "「忘れたい願いも、覚えていたい願いも、同じだけ本物だよ」",
+    "next": "ep05_015a",
+    "set": {
+     "memory": 1
+    }
+   },
+   {
+    "label": "「セラン様の静けさも、間違いじゃないと思う」",
+    "next": "ep05_015b",
+    "set": {
+     "mercy": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "ep05_015a",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "surprise",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "忘れたい願いも、覚えていたい願いも、同じだけ本物だよ。片方だけ燃やすのは違う。",
+  "next": "ep05_016"
+ },
+ {
+  "id": "ep05_015b",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "……セラン様の静けさも、間違いじゃないと思う。だからこそ、選びたいんだ。",
+  "next": "ep05_016"
+ },
+ {
+  "id": "ep05_016",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "……ええ。明日の夜、最後に選ぶのは、あなたたちです。私は止めません。",
+  "next": "ep05_017"
+ },
+ {
+  "id": "ep05_017",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "夜。聖堂の燭台は、儀式の前夜だというのに、いつもより明るかった。",
+  "next": "ep05_018"
+ },
+ {
+  "id": "ep05_018",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "ルナさん、私、決めました。明日の夜、私はここで燭台を守ります。",
+  "next": "ep05_019"
+ },
+ {
+  "id": "ep05_019",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "忘れたい人のためじゃなく、覚えていたい人のために。火を、絶やさないように。",
+  "next": "ep05_020"
+ },
+ {
+  "id": "ep05_020",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "ノア……。セラン様のそばにいるって、決めたんだね。",
+  "next": "ep05_021"
+ },
+ {
+  "id": "ep05_021",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "はい。でも、セラン様の言うとおりには、もうしません。私の疑問を持ったまま、います。",
+  "next": "ep05_022"
+ },
+ {
+  "id": "ep05_022",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "ノアはランタンを掲げた。小さな炎が、灰の粒を橙に染めている。",
+  "next": "ep05_023"
+ },
+ {
+  "id": "ep05_023",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "shy",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "いい顔だ、ノア。迷いながら立つ者は、強い。",
+  "next": "ep05_024"
+ },
+ {
+  "id": "ep05_024",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "騎士は祭壇の灰の山を見ていた。預けた名前が、その底で眠っている。",
+  "next": "ep05_025"
+ },
+ {
+  "id": "ep05_025",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "ルナ。明日の夜、俺はどうすればいい。名前を取り戻すか、静けさを受け入れるか。",
+  "next": "ep05_026"
+ },
+ {
+  "id": "ep05_026",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "surprise",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "騎士さんは、どうしたい？　守り手じゃなく、今の騎士さんとして。",
+  "next": "ep05_027"
+ },
+ {
+  "id": "ep05_027",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "shy",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "……お前の歌を、最後まで聞きたい。それが、今の俺の答えだ。",
+  "next": "ep05_028"
+ },
+ {
+  "id": "ep05_028",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "……",
+  "choices": [
+   {
+    "label": "「じゃあ一緒に歌おう。私の鈴の音に合わせて」",
+    "next": "ep05_029a",
+    "set": {
+     "bond": 1,
+     "name_route_3": 1
+    }
+   },
+   {
+    "label": "「うん。今夜はゆっくり休もう」",
+    "next": "ep05_029b",
+    "set": {
+     "mercy": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "ep05_029a",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "surprise",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "じゃあ一緒に歌おう。私の杖の鈴に合わせて。『月が眠るまで、鈴は鳴る』——",
+  "next": "ep05_030a"
+ },
+ {
+  "id": "ep05_030a",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "『灰の丘を越えて、鈴は帰る』。……待て。その先に、誰かの声がする。",
+  "next": "ep05_031"
+ },
+ {
+  "id": "ep05_029b",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "うん。今夜はゆっくり休もう。明日の夜、答えはきっと出るよ。",
+  "next": "ep05_030b"
+ },
+ {
+  "id": "ep05_030b",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "ああ。……鈴の音だけは、夢の中でも聞こえる気がする。",
+  "next": "ep05_031"
+ },
+ {
+  "id": "ep05_031",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "燭台の列の向こうで、セランが静かに祈っていた。誰の名を呼ぶでもなく。",
+  "next": "ep05_032"
+ },
+ {
+  "id": "ep05_032",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "明日の夜、灰を燃やすか、封じるか、引き受けるか。……あるいは、名を呼ぶか。",
+  "next": "ep05_033"
+ },
+ {
+  "id": "ep05_033",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "名を呼ぶ……。預けられた名前を、鈴の音で呼び戻すってこと？",
+  "next": "ep05_034"
+ },
+ {
+  "id": "ep05_034",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "守り手の誓いは、帰還の約束でもありました。覚えている者がいれば、届くかもしれません。",
+  "next": "ep05_035"
+ },
+ {
+  "id": "ep05_035",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "覚えている者、か。俺の名を覚えているのは、もう灰の底だけだ。",
+  "next": "ep05_036"
+ },
+ {
+  "id": "ep05_036",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "……",
+  "choices": [
+   {
+    "label": "「私が覚える。歌も、誓いも、騎士さんのことも」",
+    "next": "ep05_037a",
+    "set": {
+     "memory": 1
+    }
+   },
+   {
+    "label": "「名前がなくても、騎士さんは騎士さんだよ」",
+    "next": "ep05_037b",
+    "set": {
+     "mercy": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "ep05_037a",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "surprise",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "私が覚える。歌も、誓いも、騎士さんのことも。灰に預けたりしない。",
+  "next": "ep05_038"
+ },
+ {
+  "id": "ep05_037b",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "shy",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "名前がなくても、騎士さんは騎士さんだよ。それは、もう変わらない。",
+  "next": "ep05_038"
+ },
+ {
+  "id": "ep05_038",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "深夜。灰は窓の外で、雪みたいに静かに降り続いていた。",
+  "next": "ep05_039"
+ },
+ {
+  "id": "ep05_039",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "明日の夜、丘の上で儀式を見届けましょう。夜明けの丘なら、灰も薄いです。",
+  "next": "ep05_040"
+ },
+ {
+  "id": "ep05_040",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "うん。忘れたい人も、覚えていたい人も、みんなの答えを持っていこう。",
+  "next": "ep05_041"
+ },
+ {
+  "id": "ep05_041",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "行こう、ルナ。鈴の音のする方へ。今度は、俺が先に歩く。",
+  "next": "ep05_042"
+ },
+ {
+  "id": "ep05_042",
+  "bg": "cathedral",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "燭光の夜が明けていく。儀式の日は、もうすぐそこまで来ていた。",
+  "next": "ep05_end"
+ },
+ {
+  "id": "ep05_end",
+  "bg": "cathedral",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "第5話「燭光の夜」おわり（最終日「夜明けの丘」へ続く）",
+  "ending": true
+ }
+]
