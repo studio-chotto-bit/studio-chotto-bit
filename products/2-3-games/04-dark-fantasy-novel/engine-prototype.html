@@ -286,7 +286,7 @@
       <button id="btnTitleLoad" type="button">ロード</button>
       <button id="btnTitleSettings" type="button">せってい</button>
     </div>
-    <div class="note">制作中（土台確認版）／音声はせっていでON</div>
+    <div class="note">制作中（第1話まで）／音声はせっていでON</div>
   </div>
 
   <div id="toast"></div>
@@ -307,8 +307,9 @@
    背景ID（village/cathedral/forest/capital/hill、背景5種あり）、
    セーブ/設定キー分離（game04-save-v1 / game04-settings-v1）、
    assets 配置（assets/raster-2026-12-18/）。
-   SCENARIO は土台確認用ダミー（本編台本ではない）。one のシナリオ
-   構成・台本が確定したら丸ごと差し替える。分岐フラグ（FLAGS）は
+   SCENARIO は one 納品の第1話「灰の村」56ノード（2026-12-21 流し込み、
+   scenario-ep01.json と同一内容。末尾 ep01_end は第2話納品時に接続へ
+   差し替える暫定 ending）。分岐フラグ（FLAGS）は
    one 仕様（2026-12-18 23:40）の3軸 mercy/memory/bond。名前の
    手がかり3つは name_route_1〜3（第2話・第4話・第5話の特定選択で
    set し、最終日「名前を呼ぶ」の require 条件に使う）。
@@ -336,18 +337,27 @@ const NAME_CLUES = ["name_route_1","name_route_2","name_route_3"]; // 名前の�
 const SCENARIO = [
  {
   "id": "start",
-  "chapter": "土台確認（ダミー）",
+  "chapter": "第1話「灰の村」",
   "bg": "village",
-  "time": "night",
+  "time": "evening",
   "chars": [],
   "speaker": "",
-  "text": "土台確認（ダミー）",
-  "next": "demo_001"
+  "text": "灰は、音もなく降る。",
+  "next": "ep01_001"
  },
  {
-  "id": "demo_001",
+  "id": "ep01_001",
   "bg": "village",
-  "time": "night",
+  "time": "evening",
+  "chars": [],
+  "speaker": "",
+  "text": "積もった灰は、踏むたびに小さく崩れて、誰かの忘れた昨日の匂いがした。",
+  "next": "ep01_002"
+ },
+ {
+  "id": "ep01_002",
+  "bg": "village",
+  "time": "evening",
   "chars": [
    {
     "id": "luna",
@@ -355,14 +365,14 @@ const SCENARIO = [
     "pos": "center"
    }
   ],
-  "speaker": "",
-  "text": "（土台確認用ダミーです。本編の台本ではありません）",
-  "next": "demo_002"
+  "speaker": "ルナ",
+  "text": "……この村も、だいぶ降ったね。",
+  "next": "ep01_003"
  },
  {
-  "id": "demo_002",
+  "id": "ep01_003",
   "bg": "village",
-  "time": "night",
+  "time": "evening",
   "chars": [
    {
     "id": "luna",
@@ -371,46 +381,1067 @@ const SCENARIO = [
    }
   ],
   "speaker": "ルナ",
-  "text": "表情差分と瞬き、セーブキーの分離を確認するための表示です。",
-  "next": "demo_003"
+  "text": "祓い屋のルナ。灰を集めて、札と鈴で封じるのが私の仕事。",
+  "next": "ep01_004"
  },
  {
-  "id": "demo_003",
-  "bg": "cathedral",
+  "id": "ep01_004",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "",
+  "text": "鈴を鳴らすと、灰は渦を巻いて集まり、お札の中へ吸い込まれていく。",
+  "next": "ep01_005"
+ },
+ {
+  "id": "ep01_005",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "（……あれ。母さんの子守唄、出だしの次が……）",
+  "next": "ep01_006"
+ },
+ {
+  "id": "ep01_006",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "大丈夫。まだ、半分は覚えてる。半分あれば、きっと取り戻せる。",
+  "next": "ep01_007"
+ },
+ {
+  "id": "ep01_007",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ヴェラ",
+  "text": "あら、祓い屋さん。ちょうどよかった、井戸の灰が増えて困ってたの。",
+  "next": "ep01_008"
+ },
+ {
+  "id": "ep01_008",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ヴェラ",
+  "text": "私はヴェラ。村人の記憶の台帳を付けている記録屋よ。",
+  "next": "ep01_009"
+ },
+ {
+  "id": "ep01_009",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "記憶の台帳？",
+  "next": "ep01_010"
+ },
+ {
+  "id": "ep01_010",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ヴェラ",
+  "text": "灰に触れると、大切な記憶がひとつ欠けるでしょう。欠ける前に書き留めておけば、読み返して繋ぎ直せるの。",
+  "next": "ep01_011"
+ },
+ {
+  "id": "ep01_011",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ヴェラ",
+  "text": "……でも今朝、台帳だけじゃ足りない子が出てね。",
+  "next": "ep01_012"
+ },
+ {
+  "id": "ep01_012",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "ヴェラに連れられて行った家の前で、小さな子が泣いていた。",
+  "next": "ep01_013"
+ },
+ {
+  "id": "ep01_013",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "「お母さんの顔が、思い出せないの。声は覚えてるのに、顔だけ、灰みたいに白くて……」",
+  "next": "ep01_014"
+ },
+ {
+  "id": "ep01_014",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ヴェラ",
+  "text": "お母さんは去年、灰の病で亡くなったの。台帳には、笑うと左の頬にえくぼ、って書いてある。",
+  "next": "ep01_015"
+ },
+ {
+  "id": "ep01_015",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "……",
+  "choices": [
+   {
+    "label": "台帳を読み聞かせて、思い出す手伝いをする",
+    "next": "ep01_016a",
+    "set": {
+     "memory": 1
+    }
+   },
+   {
+    "label": "無理に思い出させず、そばに座る",
+    "next": "ep01_016b",
+    "set": {
+     "mercy": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "ep01_016a",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "左の頬にえくぼ。笑うと、目が三日月みたいになるんだって。ほら、思い出してごらん。",
+  "next": "ep01_017a"
+ },
+ {
+  "id": "ep01_017a",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "「……あ。お母さん、笑うとき、鼻にしわが寄るの。思い出した！」",
+  "next": "ep01_018"
+ },
+ {
+  "id": "ep01_016b",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "思い出せない日は、思い出せなくていいよ。顔が浮かばなくても、お母さんがいたことは消えないから。",
+  "next": "ep01_017b"
+ },
+ {
+  "id": "ep01_017b",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "子は泣き止んで、私の袖をぎゅっと掴んだ。「……うん。声は、ここにある」",
+  "next": "ep01_018"
+ },
+ {
+  "id": "ep01_018",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "surprise",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "その時、灰の風が路地を吹き抜けた。",
+  "next": "ep01_019"
+ },
+ {
+  "id": "ep01_019",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "破れた深青のマントが、子の頭上に広がって灰を受け止めた。",
+  "next": "ep01_020"
+ },
+ {
+  "id": "ep01_020",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "……大丈夫か。灰は、直接触れなければ、記憶を奪わない。",
+  "next": "ep01_021"
+ },
+ {
+  "id": "ep01_021",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "ありがとう。あなたは……騎士さん？",
+  "next": "ep01_022"
+ },
+ {
+  "id": "ep01_022",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "そう呼ばれることが多い。名前は、思い出せない。",
+  "next": "ep01_023"
+ },
+ {
+  "id": "ep01_023",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "彼の首には、白紙の認識票。紋章の削り取られた盾と、鞘だけの剣。片方だけの手袋。",
+  "next": "ep01_024"
+ },
+ {
+  "id": "ep01_024",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "名前ごと、灰に……？",
+  "next": "ep01_025"
+ },
+ {
+  "id": "ep01_025",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "分からない。気づいたらこの村の外れで、剣の持ち方だけが体に残っていた。",
+  "next": "ep01_026"
+ },
+ {
+  "id": "ep01_026",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "vera",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ヴェラ",
+  "text": "彼は三日前から村にいるの。井戸の水汲みを手伝ってくれて、みんな助かってる。",
+  "next": "ep01_027"
+ },
+ {
+  "id": "ep01_027",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "井戸の灰、私が封じるね。下がってて。",
+  "next": "ep01_028"
+ },
+ {
+  "id": "ep01_028",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "center"
+   }
+  ],
+  "speaker": "",
+  "text": "鈴の音が、夕方の村に澄んで響いた。灰は渦を巻き、お札が燭光みたいに橙に光る。",
+  "next": "ep01_029"
+ },
+ {
+  "id": "ep01_029",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "（……子守唄、二番の歌詞が、また遠くなった）",
+  "next": "ep01_030"
+ },
+ {
+  "id": "ep01_030",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "surprise",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "顔色が悪い。封じるたびに、何か失っているのか。",
+  "next": "ep01_031"
+ },
+ {
+  "id": "ep01_031",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "祓い屋の代償。人の記憶を守る代わりに、私のが少しずつ欠けるの。……慣れてるよ。",
+  "next": "ep01_032"
+ },
+ {
+  "id": "ep01_032",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "慣れるようなことじゃないだろう。",
+  "choices": [
+   {
+    "label": "「名前、一緒に探そう。手がかりはきっとある」",
+    "next": "ep01_033a",
+    "set": {
+     "bond": 1
+    }
+   },
+   {
+    "label": "「思い出せないなら、無理しなくていいよ」",
+    "next": "ep01_033b",
+    "set": {
+     "mercy": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "ep01_033a",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "surprise",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "名前、一緒に探そう。剣の型も、盾の削り跡も、全部手がかりだよ。",
+  "next": "ep01_034a"
+ },
+ {
+  "id": "ep01_034a",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "shy",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "……ありがとう。誰かに、そう言われたのは初めてだ。",
+  "next": "ep01_035"
+ },
+ {
+  "id": "ep01_033b",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "思い出せないなら、無理しなくていいよ。今のあなたが、ここにいる。それで十分。",
+  "next": "ep01_034b"
+ },
+ {
+  "id": "ep01_034b",
+  "bg": "village",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "……そう言われると、少しだけ、肩の力が抜ける。",
+  "next": "ep01_035"
+ },
+ {
+  "id": "ep01_035",
+  "bg": "village",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ヴェラ",
+  "text": "ねえ、ルナ。最近、聖堂の噂を聞いた？",
+  "next": "ep01_036"
+ },
+ {
+  "id": "ep01_036",
+  "bg": "village",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ヴェラ",
+  "text": "司祭セラン様が、灰を一斉に燃やす『救い』の儀式を準備しているって。つらい記憶ごと消して、人を救うんだそうよ。",
+  "next": "ep01_037"
+ },
+ {
+  "id": "ep01_037",
+  "bg": "village",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "記憶ごと……。それは、救いなのかな。",
+  "next": "ep01_038"
+ },
+ {
+  "id": "ep01_038",
+  "bg": "village",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "名前を失った身で言うのも何だが、忘れることは、軽くなることと同義ではない気がする。",
+  "next": "ep01_039"
+ },
+ {
+  "id": "ep01_039",
+  "bg": "village",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ヴェラ",
+  "text": "台帳に今日のことを書いておくわ。ルナが来て、井戸の灰を封じて、子が母の顔を思い出した日、って。",
+  "next": "ep01_040"
+ },
+ {
+  "id": "ep01_040",
+  "bg": "village",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "……",
+  "choices": [
+   {
+    "label": "「私の子守唄も、台帳に書いてほしい」",
+    "next": "ep01_041a",
+    "set": {
+     "memory": 1
+    }
+   },
+   {
+    "label": "「書かなくていい。忘れるのも、私の一部だから」",
+    "next": "ep01_041b",
+    "set": {
+     "mercy": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "ep01_041a",
+  "bg": "village",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "shy",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "私の子守唄も、覚えている分だけ台帳に書いてほしいな。欠けても、読み返せるように。",
+  "next": "ep01_042a"
+ },
+ {
+  "id": "ep01_042a",
+  "bg": "village",
   "time": "night",
   "chars": [
    {
     "id": "luna",
     "expr": "smile",
-    "pos": "center"
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ヴェラ",
+  "text": "いいわよ。『月が眠るまで、鈴は鳴る』……素敵な歌ね。",
+  "next": "ep01_043"
+ },
+ {
+  "id": "ep01_041b",
+  "bg": "village",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "sad",
+    "pos": "right"
    }
   ],
   "speaker": "ルナ",
-  "text": "背景素材が届くまでは、背景は色調のみで表示されます。",
-  "choices": [
-   {
-    "label": "確認を終える",
-    "next": "demo_end"
-   },
-   {
-    "label": "もう一度見る",
-    "next": "demo_001"
-   }
-  ]
+  "text": "書かなくていいよ。忘れるのも、私の一部だから。……たぶんね。",
+  "next": "ep01_042b"
  },
  {
-  "id": "demo_end",
-  "bg": "hill",
+  "id": "ep01_042b",
+  "bg": "village",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ヴェラ",
+  "text": "……分かった。でも、気が変わったらいつでも言って。台帳は逃げないから。",
+  "next": "ep01_043"
+ },
+ {
+  "id": "ep01_043",
+  "bg": "village",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "明日、白い森を抜けて聖堂へ行く。『救い』が何なのか、自分の目で見たい。",
+  "next": "ep01_044"
+ },
+ {
+  "id": "ep01_044",
+  "bg": "village",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "同行しよう。森の灰は濃いと聞く。鞘だけの剣でも、盾は使える。",
+  "next": "ep01_045"
+ },
+ {
+  "id": "ep01_045",
+  "bg": "village",
   "time": "morning",
   "chars": [
    {
     "id": "luna",
-    "expr": "shy",
-    "pos": "center"
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
    }
   ],
   "speaker": "",
-  "text": "土台確認おわり",
+  "text": "夜明け、村の門でヴェラが見送ってくれた。",
+  "next": "ep01_046"
+ },
+ {
+  "id": "ep01_046",
+  "bg": "village",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "vera",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ヴェラ",
+  "text": "気をつけて。台帳の新しい頁、開けて待ってるから。",
+  "next": "ep01_047"
+ },
+ {
+  "id": "ep01_047",
+  "bg": "forest",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "白い木々の森へ、灰の道が続いていた。遠くで、獣の唸りのような風の音がした。",
+  "next": "ep01_048"
+ },
+ {
+  "id": "ep01_048",
+  "bg": "forest",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "行こう、騎士さん。あなたの名前も、私の歌も、きっとこの先にある。",
+  "next": "ep01_end"
+ },
+ {
+  "id": "ep01_end",
+  "bg": "forest",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "第1話「灰の村」おわり（第2話「白い森」へ続く）",
   "ending": true
  }
 ];
