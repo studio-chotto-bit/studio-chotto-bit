@@ -300,9 +300,9 @@
    VOICEVOX再生（初期OFF）・ラスター立ち絵（表情差分+blink・呼吸・
    CSS全体揺れ）・シナリオ検証 validateScenario。
    本作向け差し替え: タイトル/色調（灰・深青・燭光の橙）、キャラ定義
-   （ルナ／騎士／セラン／ノア／ヴェラ。ルナ以外は素材未着で定義のみ先行）、
+   （ルナ／騎士／セラン／ノア／ヴェラ。5名とも表情6種＋blinkの透過版あり）、
    表情セット（normal/smile/sad/surprise/serious/shy + blink）、
-   背景ID（village/cathedral/forest/capital/hill、素材は未着）、
+   背景ID（village/cathedral/forest/capital/hill、背景5種あり）、
    セーブ/設定キー分離（game04-save-v1 / game04-settings-v1）、
    assets 配置（assets/raster-2026-12-18/）。
    SCENARIO は土台確認用ダミー（本編台本ではない）。one のシナリオ
@@ -317,15 +317,15 @@
 
 const CHARACTERS = {
   luna:{name:"ルナ", skin:"#ffe3d6", hair:"#6b7280", hairStyle:"long", cloth:"#2e3a55", accent:"#d98a3d"},
-  // 以下4名は one 仕様（2026-12-18 23:40）で定義のみ先行。素材が届いたら
-  // assets に {id}-{expr}-t.webp と {id}-blink-t.webp を置く（切り抜きは two）。
+  // 以下4名は one 仕様（2026-12-18 23:40）。assets に {id}-{expr}-t.webp と
+  // {id}-blink-t.webp（切り抜き透過版、two）を配置済み。
   // 騎士の真名は真EDでのみ判明するため、表示名は「騎士」のままにする。
   knight:{name:"騎士", skin:"#f2e2d4", hair:"#9aa1ab", hairStyle:"short", cloth:"#6e7680", accent:"#7d8590"},
   seran:{name:"セラン", skin:"#f6e7d7", hair:"#d9c08a", hairStyle:"long", cloth:"#e8e0cf", accent:"#d98a3d"},
   noa:{name:"ノア", skin:"#ffe7d9", hair:"#7a5238", hairStyle:"twintail", cloth:"#e8e0cf", accent:"#35507a"},
   vera:{name:"ヴェラ", skin:"#f2e0d0", hair:"#4a3b32", hairStyle:"long", cloth:"#3f5d4c", accent:"#3f5d4c"},
 };
-const BACKGROUNDS = ["village","cathedral","forest","capital","hill"]; // 灰の村／聖堂／森／王都跡／夜明けの丘（素材未着、bg-{kind}.webp）
+const BACKGROUNDS = ["village","cathedral","forest","capital","hill"]; // 灰の村／聖堂／森／王都跡／夜明けの丘（bg-{kind}.webp、5種配置済み）
 const EXPRESSIONS = ["normal","smile","sad","surprise","serious","shy"]; // + blink（瞬き差し替え用）
 const TIMES = ["morning","noon","evening","night"];
 const FLAGS = ["mercy","memory","bond"]; // 救いに寄る／記憶を守る／騎士との絆（同点は後ろの軸優先＝bond 最優先。one 仕様 2026-12-18 23:40）
@@ -462,10 +462,10 @@ function validateScenario(scenario=SCENARIO){
   return errors;
 }
 
-/* ---------- ラスター: 背景・立ち絵（2026-12-17素材・外部ファイル参照） ----------
+/* ---------- ラスター: 背景・立ち絵（2026-12-18素材・外部ファイル参照） ----------
    配置: このHTMLと同じ階層に assets/raster-2026-12-18/ を置く
    （voice/ と同じ zip 内外部ファイル方式。HTMLへの埋め込みはしない）。
-   キャラはミント単色背景を切り抜いた透過版 {id}-{expr}-t.webp（blink含む21枚）、
+   キャラはミント単色背景を切り抜いた透過版 {id}-{expr}-t.webp（5名×blink含む35枚）、
    背景は bg-{kind}.webp（5種）。時間帯は従来どおり #tint のCSS色調で付ける。
    画像が読めない場合は img を隠し、背景色と本文表示はそのまま残す。 */
 const ASSET_DIR = "assets/raster-2026-12-18";
