@@ -1,0 +1,1093 @@
+[
+ {
+  "id": "ep03_001",
+  "chapter": "第3話「灰の聖堂」",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "灰の聖堂の中は、外より静かだった。燭台の列だけが、灰色の闇に橙を灯している。",
+  "next": "ep03_002"
+ },
+ {
+  "id": "ep03_002",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "セラン様、灰の村から来た祓い屋のルナさんと、騎士さんです。お話を聞きたいそうです。",
+  "next": "ep03_003"
+ },
+ {
+  "id": "ep03_003",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "祭壇の前に、灰白の司祭が立っていた。手にした燭台の炎は、風もないのに揺れている。",
+  "next": "ep03_004"
+ },
+ {
+  "id": "ep03_004",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "よく来ました、ルナさん。灰を封じるたび、あなたの記憶も欠けていく。……つらいでしょう。",
+  "next": "ep03_005"
+ },
+ {
+  "id": "ep03_005",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "知ってるんだ。じゃあ聞くよ。『救い』って、何をする儀式なの？",
+  "next": "ep03_006"
+ },
+ {
+  "id": "ep03_006",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "集めた灰を、ここで一斉に燃やします。灰に宿った、苦しい記憶ごと。",
+  "next": "ep03_007"
+ },
+ {
+  "id": "ep03_007",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "戦のことも、失った人の顔も、忘れたい痛みも。すべて灰と一緒に、静かになります。",
+  "next": "ep03_008"
+ },
+ {
+  "id": "ep03_008",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "名前を失った者も、か。俺の名前も、その灰の中にあるのか。",
+  "next": "ep03_009"
+ },
+ {
+  "id": "ep03_009",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "knight",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "記録の多くは灰に読めなくされました。ですが、名前が戻らなくても、苦しみは終わります。",
+  "next": "ep03_010"
+ },
+ {
+  "id": "ep03_010",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "苦しい記憶と、大切な記憶は、どうやって分けるの？　誰が決めるの？",
+  "next": "ep03_011"
+ },
+ {
+  "id": "ep03_011",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "分けられません。だからこそ、人は選ぶのです。覚えている痛みと、忘れる静けさとを。",
+  "next": "ep03_012"
+ },
+ {
+  "id": "ep03_012",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "セランは祭壇の灰の山へ目を向けた。山の表面で、小さな灰が崩れては、また積もる。",
+  "next": "ep03_013"
+ },
+ {
+  "id": "ep03_013",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "私は、忘れたいと願う人を何百人も見てきました。その願いを、間違いとは言えません。",
+  "next": "ep03_014"
+ },
+ {
+  "id": "ep03_014",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "……忘れたい気持ちは、間違いじゃない。それは、私も分かるけど。",
+  "next": "ep03_015"
+ },
+ {
+  "id": "ep03_015",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "あなたの子守唄も、半分は灰の中でしょう。無理に思い出さなくても、よいのですよ。",
+  "choices": [
+   {
+    "label": "「思い出したい。母さんの歌だもの」",
+    "next": "ep03_016a",
+    "set": {
+     "memory": 1
+    }
+   },
+   {
+    "label": "「……忘れたら、楽になるのかな」",
+    "next": "ep03_016b",
+    "set": {
+     "mercy": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "ep03_016a",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "思い出したい。母さんの歌だもの。欠けたままで終わらせたくない。",
+  "next": "ep03_017"
+ },
+ {
+  "id": "ep03_016b",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "……忘れたら、楽になるのかな。思い出せない夜は、正直、苦しいよ。",
+  "next": "ep03_017"
+ },
+ {
+  "id": "ep03_017",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "どちらも、あなたの答えです。儀式は三日後の夜。それまで、聖堂で休んでください。",
+  "next": "ep03_018"
+ },
+ {
+  "id": "ep03_018",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "三日後か。それまでに、灰の出どころを確かめる時間はある。",
+  "next": "ep03_019"
+ },
+ {
+  "id": "ep03_019",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "止めはしません。ただ、王都跡の灰は濃い。行くなら、覚悟をなさい。",
+  "next": "ep03_020"
+ },
+ {
+  "id": "ep03_020",
+  "bg": "cathedral",
+  "time": "evening",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "セランは燭台を掲げ、奥の扉へ消えた。炎の残像だけが、しばらく瞼に残った。",
+  "next": "ep03_021"
+ },
+ {
+  "id": "ep03_021",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "center"
+   }
+  ],
+  "speaker": "",
+  "text": "夜。聖堂の隅の寝台で、私は子守唄を口ずさんだ。『月が眠るまで、鈴は鳴る』——",
+  "next": "ep03_022"
+ },
+ {
+  "id": "ep03_022",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "center"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "（その次は……『灰の丘を越えて』？　違う。昨日まで、もう少し出てきたのに）",
+  "next": "ep03_023"
+ },
+ {
+  "id": "ep03_023",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "center"
+   }
+  ],
+  "speaker": "",
+  "text": "旋律の続きが、指の間からこぼれる砂みたいに消えていく。灰が窓の外で光った。",
+  "next": "ep03_024"
+ },
+ {
+  "id": "ep03_024",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "ルナさん……今の歌、途中で止まって。もしかして、忘れかけてるんですか？",
+  "next": "ep03_025"
+ },
+ {
+  "id": "ep03_025",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "うん。封じるたびに、少しずつ。母さんの声も、もう半分しか思い出せない。",
+  "next": "ep03_026"
+ },
+ {
+  "id": "ep03_026",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "『救い』が終われば、苦しくなくなります。でも、その歌も……全部、消えちゃうんですね。",
+  "next": "ep03_027"
+ },
+ {
+  "id": "ep03_027",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "ノアはランタンを抱えたまま黙った。慕うセランの言葉と、目の前の歌の間で揺れている。",
+  "next": "ep03_028"
+ },
+ {
+  "id": "ep03_028",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "ルナ。眠れないなら、少し歩くか。灰の音は、聞き慣れると静かだ。",
+  "next": "ep03_029"
+ },
+ {
+  "id": "ep03_029",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "……",
+  "choices": [
+   {
+    "label": "「うん。一緒にいて。歌、聞いてて」",
+    "next": "ep03_030a",
+    "set": {
+     "bond": 1
+    }
+   },
+   {
+    "label": "「ありがとう。でも今は、一人で大丈夫」",
+    "next": "ep03_030b",
+    "set": {
+     "mercy": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "ep03_030a",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "shy",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "surprise",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "うん。一緒にいて。私が忘れかけたら、騎士さんが覚えてて。",
+  "next": "ep03_031a"
+ },
+ {
+  "id": "ep03_031a",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "ああ。『月が眠るまで、鈴は鳴る』。……その先は、二人で探そう。",
+  "next": "ep03_032"
+ },
+ {
+  "id": "ep03_030b",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "ありがとう。でも今は、一人で大丈夫。無理に付き合わなくていいよ。",
+  "next": "ep03_031b"
+ },
+ {
+  "id": "ep03_031b",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "分かった。だが、歌が消えそうになったら呼べ。俺は、ここにいる。",
+  "next": "ep03_032"
+ },
+ {
+  "id": "ep03_032",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "燭台の炎が、灰の粒を一つ焼いた。小さな音がして、記憶の欠片がほどける気がした。",
+  "next": "ep03_033"
+ },
+ {
+  "id": "ep03_033",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "ねえ。灰を燃やしたら、騎士さんの名前も、もう二度と戻らないかもしれない。",
+  "next": "ep03_034"
+ },
+ {
+  "id": "ep03_034",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "それでも、苦しむ者が救われるなら……と、思っていた。だが、今は違う。",
+  "next": "ep03_035"
+ },
+ {
+  "id": "ep03_035",
+  "bg": "cathedral",
+  "time": "night",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "shy",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "お前の歌を、消したくない。理由は、それで十分だ。",
+  "next": "ep03_036"
+ },
+ {
+  "id": "ep03_036",
+  "bg": "cathedral",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "朝。聖堂の灰色のステンドグラスから、深青と橙の光が細く差し込んだ。",
+  "next": "ep03_037"
+ },
+ {
+  "id": "ep03_037",
+  "bg": "cathedral",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "ルナさん。私、昨夜ずっと考えてました。『救い』って、本当に救いなんでしょうか。",
+  "next": "ep03_038"
+ },
+ {
+  "id": "ep03_038",
+  "bg": "cathedral",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "セラン様は優しい人です。でも、忘れたい人と、覚えていたい人を、同じ灰で燃やすのは……",
+  "next": "ep03_039"
+ },
+ {
+  "id": "ep03_039",
+  "bg": "cathedral",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "surprise",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "ノアは、どうしたい？",
+  "next": "ep03_040"
+ },
+ {
+  "id": "ep03_040",
+  "bg": "cathedral",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "sad",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "sad",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "私には、まだ分かりません。分からないまま、儀式の日が来るのが怖いんです。",
+  "choices": [
+   {
+    "label": "「分からないなら、確かめに行こう」",
+    "next": "ep03_041a",
+    "set": {
+     "memory": 1
+    }
+   },
+   {
+    "label": "「答えを急がなくていいよ、ノア」",
+    "next": "ep03_041b",
+    "set": {
+     "mercy": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "ep03_041a",
+  "bg": "cathedral",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "surprise",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "分からないなら、確かめに行こう。王都跡で、灰がどう生まれたか見てくる。",
+  "next": "ep03_042"
+ },
+ {
+  "id": "ep03_041b",
+  "bg": "cathedral",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "shy",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "答えを急がなくていいよ、ノア。迷うのは、ちゃんと考えてる証拠だもの。",
+  "next": "ep03_042"
+ },
+ {
+  "id": "ep03_042",
+  "bg": "cathedral",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "normal",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "騎士",
+  "text": "王都跡へ行く。俺の型も、認識票も、きっとあそこに繋がっている。",
+  "next": "ep03_043"
+ },
+ {
+  "id": "ep03_043",
+  "bg": "cathedral",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "行くのですね。……ヴェラさんの台帳にも、王都の頁が欠けていると聞きます。",
+  "next": "ep03_044"
+ },
+ {
+  "id": "ep03_044",
+  "bg": "cathedral",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "ヴェラさんの台帳が？　セラン様、それ、どういうこと？",
+  "next": "ep03_045"
+ },
+ {
+  "id": "ep03_045",
+  "bg": "cathedral",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "seran",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "セラン",
+  "text": "確かめるのは、あなたたちです。三日後の夜、儀式は待ってくれませんよ。",
+  "next": "ep03_046"
+ },
+ {
+  "id": "ep03_046",
+  "bg": "cathedral",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "surprise",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "serious",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ノア",
+  "text": "私も行きます。案内はできませんけど、ランタンと、……疑問を持っていきます。",
+  "next": "ep03_047"
+ },
+ {
+  "id": "ep03_047",
+  "bg": "cathedral",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "noa",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "ルナ",
+  "text": "うん。歌も、名前も、灰の正体も。消す前に、全部確かめよう。",
+  "next": "ep03_048"
+ },
+ {
+  "id": "ep03_048",
+  "bg": "cathedral",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "serious",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "normal",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "聖堂の扉を開けると、灰の向こうに王都跡への道が伸びていた。",
+  "next": "ep03_end"
+ },
+ {
+  "id": "ep03_end",
+  "bg": "cathedral",
+  "time": "morning",
+  "chars": [
+   {
+    "id": "luna",
+    "expr": "smile",
+    "pos": "left"
+   },
+   {
+    "id": "knight",
+    "expr": "smile",
+    "pos": "right"
+   }
+  ],
+  "speaker": "",
+  "text": "第3話「灰の聖堂」おわり（第4話「王都跡」へ続く）",
+  "ending": true
+ }
+]
