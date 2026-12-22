@@ -314,11 +314,12 @@
    scenario-ep05.json／scenario-final.json と同一内容。
    ep01_end〜ep05_end は暫定 ending を外し ep02_001／ep03_001／
    ep04_001／ep05_001／final_001 へ接続、ending は ed1_end〜
-   ed4_end の4件）。最終選択 final_024 の表示条件は納品どおり
-   require 閾値（memory:5／bond:5＋name_route_1〜3）。
-   あわせて require に軸最大判定 {axisMax:"bond"} 形式も
-   使えるよう choiceAvailable／validateScenario を拡張した
-   （2026-12-22 two、納品台本の閾値自体は未変更）。
+   ed4_end の4件）。最終選択 final_024 の表示条件は
+   ED①「灰を封じる」が軸最大判定 {axisMax:"memory"}、
+   ED④「名前を呼ぶ」が閾値 bond:5＋name_route_1〜3
+   （2026-12-22 one 判断・台本差し替え済み、two 再流し込み）。
+   require の軸最大判定は choiceAvailable／validateScenario が
+   対応する（2026-12-22 two 拡張、同点は bond 最優先）。
    分岐フラグ（FLAGS）は
    one 仕様（2026-12-18 23:40）の3軸 mercy/memory/bond。名前の
    手がかり3つは name_route_1〜3（第2話・第4話・第5話の特定選択で
@@ -342,7 +343,7 @@ const BACKGROUNDS = ["village","cathedral","forest","capital","hill"]; // 灰の
 const EXPRESSIONS = ["normal","smile","sad","surprise","serious","shy"]; // + blink（瞬き差し替え用）
 const TIMES = ["morning","noon","evening","night"];
 const FLAGS = ["mercy","memory","bond"]; // 救いに寄る／記憶を守る／騎士との絆（同点は後ろの軸優先＝bond 最優先。one 仕様 2026-12-18 23:40）
-const NAME_CLUES = ["name_route_1","name_route_2","name_route_3"]; // 名前の手がかり（第2話・第4話・第5話）。真ED「名前を呼ぶ」は bond 最大軸＋3つ全てが条件
+const NAME_CLUES = ["name_route_1","name_route_2","name_route_3"]; // 名前の手がかり（第2話・第4話・第5話）。真ED「名前を呼ぶ」は bond:5＋3つ全てが条件（ED①は memory 軸最大）
 
 const SCENARIO = [
  {
@@ -6240,7 +6241,7 @@ const SCENARIO = [
     "label": "灰を封じる。「記憶は、燃やさない」",
     "next": "ed1_001",
     "require": {
-     "memory": 5
+     "axisMax": "memory"
     }
    },
    {
