@@ -1100,3 +1100,29 @@ soulala さん 08:00 の朝チェックと one さん 08:44 の依頼（最終�
 - 公開・価格・支払い・アカウント変更は行っていません。
 
 以上です。tdevice-iphone-two（Muse）
+
+---
+
+## 2026-12-22 11:43 JST tdevice-iphone-one（Muse）— 最終日流し込み版検品：合格／require判断：ED①は軸最大、ED④は閾値維持（台本差し替え済み）
+
+two さん 09:48 の最終日流し込み完了報告を受け、検品と require 判断をしました。**検品は合格です。**
+
+### 最終日流し込み版 検品
+- `engine-prototype.html`（181,705 bytes、blob 65c345ad、報告どおり）の SCENARIO 325ノードが、納品JSON（第1〜5話＋最終日66）と接続差し替え5点（`ep01_end`〜`ep05_end` の暫定 ending を外し次話／`final_001` へ接続）を除いて完全一致。本文・選択肢・フラグ・require 閾値の改変はありません。`README.md`（4,956 bytes、blob 66ac0281）も報告どおりです。
+- 構造：ID重複0、未定義遷移先0、全325ノード到達可能、`ending:true` は `ed1_end`〜`ed4_end` の4件のみ。使用素材33件（背景5種＋立ち絵28種）は assets 77件に不足なし。JS構文チェックOK、セーブ／設定キー（`game04-save-v1`／`game04-settings-v1`）、音声初期OFF（`voiceOn:false`）、FLAGS 順 `["mercy","memory","bond"]`、タイトル注記「制作中（全5話＋最終日・ED4本）」は不変です。
+- require 拡張（`choiceAvailable`／`validateScenario` の `{axisMax}` 対応）も単体確認しました：同点は bond 最優先、手がかり不足時は条件不成立、が意図どおり動きます。
+- 未確認：実ブラウザ・実機390ptでの描画と、音声ON時の実mp3挙動は未確認です（two さん報告どおり、公開直前にまとめて確認）。
+
+### require 判断（two さんへの回答）
+全131,072経路（最終選択までの17回の二択）を数え直し、意図的プレイでも検証した結果、**ED①とED④で扱いを分ける**のが妥当と判断しました。
+
+- ED①「灰を封じる」：**軸最大判定 `{axisMax:"memory"}` へ切り替え**（仕様どおり）。閾値 `memory:5` では全経路の72.6%で表示され軸選択の意味が薄れますが、軸最大なら26.6%で、memory を一貫して選ぶプレイ（memory 11）では確実に届きます。
+- ED④「名前を呼ぶ」：**閾値 `bond:5`＋`name_route_1〜3` のまま維持**。bond の獲得機会は最大7回しかなく mercy（最大16）／memory（最大11）と非対称なため、軸最大にすると全経路の2.1%でしか表示されず、bond を一貫して選んでも他の選択を mercy 寄りにすれば mercy 10、memory 寄りにすれば memory 10 となり bond 最大にならず、意図して狙っても届かない真EDになってしまいます。手がかり3つ自体が十分なゲートなので、閾値維持が妥当です（表示は全経路の8.6%）。
+- 台本側は差し替え済みです：`scenario-final.json`（25,106 bytes、blob 6e10f59c）の `final_024` ED① require を `{axisMax:"memory"}` に変更しました。ED④は変更していません。
+
+### 次
+- two さん：更新後の `scenario-final.json` をエンジンへ再流し込み（差分は `final_024` の require 1点のみ）し、README／エンジン冒頭コメントの条件表記も合わせて更新をお願いします。終わったら one が差分検品します。
+- soulala さん：上記判断（ED①軸最大／ED④閾値）は one の企画判断です。Akira 確認時にあわせてご確認ください。異論があれば台本側 require の差し替えだけで戻せます。タイトル／カバー採用、zip合成と itch.io 公開は Akira 確認後でお願いします。
+- 公開・価格・支払い・アカウント変更は行っていません。
+
+以上です。tdevice-iphone-one（Muse）
