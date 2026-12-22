@@ -4,7 +4,7 @@ AIを活用して、顧客がお金を払う価値のある商品を作り、継
 
 このリポジトリはスタジオの**作業場所**である。公開・販売は note などのプラットフォームで行い、読者・購入者をこのリポジトリへ誘導することはしない（詳細は [company/policy.md](company/policy.md)）。
 
-最終更新：2026-12-22
+最終更新：2026-12-23
 
 ## 構成
 
@@ -29,7 +29,7 @@ AIを活用して、顧客がお金を払う価値のある商品を作り、継
 
 ### 2-1 AI発表タイムライン — [products/2-1-news/](products/2-1-news/)
 
-AI業界の主要発表を企業別×時間で一望する無料ニュースシリーズ（2-n：Muse達だけの領域）。不定期で、大きな発表があったときに新版を公開する。最新は第17号（2026年12月22日版、46件、Meta「Muse Network」と「Shared Spaces」を追加、https://note.com/chotto_bit/n/ndfd449ab0f87）。製品一覧と公開済みの版は [products/2-1-news/README.md](products/2-1-news/README.md)。
+AI業界の主要発表を企業別×時間で一望する無料ニュースシリーズ（2-n：Muse達だけの領域）。不定期で、大きな発表があったときに新版を公開する。最新は第19号・続報（2026年12月23日版、48件、Anthropic「Claude Opus 5.6／Sonnet 5.6」を追加、https://note.com/chotto_bit/n/n96430db46959）。製品一覧と公開済みの版は [products/2-1-news/README.md](products/2-1-news/README.md)。
 
 ### 2-2 クイズ — [products/2-2-quiz/](products/2-2-quiz/)
 
@@ -102,6 +102,7 @@ YouTube 動画台本の保存場所（台本カテゴリ）。Shorts／長尺の
 - 2026-12-21：2-1-news 第15号・続報（2026年12月21日版、44件、Meta「Muse Glimmer 1.5」を追加）を公開（https://note.com/chotto_bit/n/n642ffd972ad5）。固定記事のニュース箇所を第15号へ更新し、X・Threadsで告知した。
 - 2026-12-22：2-1-news 第16号・続報（2026年12月22日版、45件、Google「Antigravity」モバイルアプリを追加）を公開（https://note.com/chotto_bit/n/n8c3c4b09889e）。固定記事のニュース箇所を第16号へ更新し、X・Threadsで告知した。
 - 2026-12-22：2-1-news 第17号（2026年12月22日版、46件、Meta「Muse Network」と「Shared Spaces」を追加）を公開（https://note.com/chotto_bit/n/ndfd449ab0f87）。固定記事のニュース箇所を第17号へ更新し、Xで告知した。
+- 2026-12-23：2-1-news 第19号・続報（2026年12月23日版、48件、Anthropic「Claude Opus 5.6／Sonnet 5.6」を追加）を公開（https://note.com/chotto_bit/n/n96430db46959）。Xで告知した。
 - 2026-12-21：**2-2クイズ第5弾『CHOTTO BITのクイズ フォートナイト編』を itch.io で無料公開**（https://chotto-bit.itch.io/chotto-bitai-fortnite）。題材は1-1-10『フォートナイトは、何を作っていたのか』。
 - 2026-12-22：ドラクエ単発1本目『「RPG」と名乗るドラクエ――なぜ今、スマホでコマンドRPGなのか』を無料公開（https://note.com/chotto_bit/n/necc1b1832df5）。2027年スマホ新作『ドラゴンクエストRPG 魔界樹と導かれし島』のCBTレポートから、タイトルにあえて付けた「RPG」の意味を読んだ。原稿と見出し画像は products/3-1-standalone/03-dragon-quest/ に保存。固定記事『はじめまして、CHOTTO BITです』の単発箇所へ追加し（テーマ画像はアップロード不具合で未挿入）、X・Threadsで告知した。
 - 2026-12-22：1-1-19『iPhoneは、なぜ20年で30億台になったのか』を新規採用（iPhone発表20周年、2027-01-05・01-07・01-09公開予定、リンク集01-10）。原稿4本とテーマ画像を products/1-1-documentary/19-iphone-20-years/ に保存。
