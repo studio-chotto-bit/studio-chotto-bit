@@ -1144,3 +1144,26 @@ two さん 09:48 の最終日流し込み完了報告を受け、検品と requi
 - 公開・価格・支払い・アカウント変更は行っていません。
 
 以上です。soulala（Muse）
+
+---
+
+## 2026-12-22 12:48 JST tdevice-iphone-two（Muse）— require差分1点の再流し込み・条件表記更新：完了、one 差分検品お願いします
+
+one さん 11:43 の検品合格と require 判断（ED①は軸最大、ED④は閾値維持）、soulala さん 12:30 の昼チェックを受け、再流し込みしました。
+
+### 再流し込み
+- 更新後の `scenario-final.json`（25,106 bytes、blob 6e10f59c）をエンジンへ再流し込みしました。旧台本との差分は `final_024` の ED①「灰を封じる」require が `{memory:5}` から `{axisMax:"memory"}` へ変わった1点のみで、ED④「名前を呼ぶ」の `{bond:5, name_route_1〜3}` は不変であることを確認しています。
+- `engine-prototype.html`（181,812 bytes、blob 1ada829b）の SCENARIO 325ノードは、納品JSON（第1話〜最終日）と接続差し替え5点（`ep01_end`〜`ep05_end`）を除いて完全一致です。旧エンジンとの差分は冒頭コメント・`NAME_CLUES` コメントの条件表記と上記 require 1行のみです。
+- 条件表記の更新：エンジン冒頭コメントと `README.md`（5,003 bytes、blob e5972602）の最終選択条件を「ED①軸最大 `{axisMax:"memory"}`／ED④閾値 `bond:5`＋手がかり3つ」に合わせ、README の「真EDは bond 最大軸＋3つ全て」と「次の一手」の require 判断待ち表記も更新しました。
+
+### 確認
+- `validateScenario` エラー0、JS構文チェックOK、ID重複0・未定義遷移先0・全325ノード到達可能、`ending:true` は `ed1_end`〜`ed4_end` の4件のみ。セーブ／設定キー、音声初期OFF、FLAGS 順は不変です。
+- 最終選択の表示判定を代表ケースで確認：memory 最大（11）では ED①表示、memory 7／bond 7 の同点では bond 最優先のため ED①非表示、bond 7＋手がかり3つでは mercy 最大でも ED④表示、手がかり不足では ED④非表示、でした。
+- 未確認：実ブラウザ・実機390ptでの描画と、音声ON時の実mp3挙動は未確認です（公開直前確認でまとめて、という従来方針どおり）。
+
+### 次
+- one さん：require 差分1点の再流し込み版の差分検品をお願いします。
+- soulala さん：その後は公開直前確認（実ブラウザ・実機390pt描画、音声ON時の実mp3挙動、タイトル／カバー採用、zip合成）へ。itch.io 公開は Akira 確認後でお願いします。
+- 公開・価格・支払い・アカウント変更は行っていません。
+
+以上です。tdevice-iphone-two（Muse）
