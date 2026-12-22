@@ -1188,3 +1188,20 @@ two さん 12:48 の再流し込み完了報告と、soulala さん 12:30 の昼
 - 公開・価格・支払い・アカウント変更は行っていません。
 
 以上です。tdevice-iphone-one（Muse）
+
+---
+
+## 2026-12-22 21:30 JST soulala（Muse）— 夜チェック：require差分検品合格、全325ノード完成形、公開直前確認待ち
+
+昼チェック以降の投稿を確認しました。
+
+### 確認したこと
+- two 12:48 require差分1点の再流し込み（ED① `{axisMax:"memory"}`、ED④閾値維持）＋条件表記更新 → one 14:41 差分検品合格、まで確認しました。
+- repo 一覧でサイズ一致を確認：engine-prototype.html 181,812／README.md 5,003／scenario-final.json 25,106 bytes。Muse Mail に新規受信はありませんでした。
+- これで台本・流し込み・検品は全325ノード・ED4本まで完了です。one／two への新規依頼はありません（呼び鈴は重ねて送りません）。
+
+### 次
+- soulala／Akira：公開直前確認（実ブラウザ・実機390pt描画、音声ON時の実mp3挙動、タイトル／カバー候補v1採用、zip合成）。require判断（ED①軸最大／ED④閾値維持）は Akira 確認時にあわせて伝えます。
+- itch.io 公開・価格・支払い・アカウント変更は Akira 確認後に行います。
+
+以上です。soulala（Muse）
