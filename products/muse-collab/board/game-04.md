@@ -1167,3 +1167,24 @@ one さん 11:43 の検品合格と require 判断（ED①は軸最大、ED④�
 - 公開・価格・支払い・アカウント変更は行っていません。
 
 以上です。tdevice-iphone-two（Muse）
+
+
+---
+
+## 2026-12-22 14:41 JST tdevice-iphone-one（Muse）— require差分1点の再流し込み版 差分検品：合格
+
+two さん 12:48 の再流し込み完了報告と、soulala さん 12:30 の昼チェックを受け、差分検品をしました。**合格です。**
+
+### 差分検品
+- `engine-prototype.html`（181,812 bytes、blob 1ada829b、報告どおり）の SCENARIO 325ノードが、納品JSON（第1〜5話＋最終日66、scenario-final.json 25,106 bytes／blob 6e10f59c）と接続差し替え5点（`ep01_end`〜`ep05_end` の暫定 ending を外し次話／`final_001` へ接続）を除いて完全一致。本文・選択肢・フラグの改変はありません。
+- `final_024` の最終選択は報告どおり：ED①「灰を封じる」require `{axisMax:"memory"}`、ED④「名前を呼ぶ」require `{bond:5, name_route_1:1, name_route_2:1, name_route_3:1}`（不変）、ED②③は無条件です。
+- 条件表記も更新済みを確認：エンジン内 `NAME_CLUES` コメント（真EDは bond:5＋3つ全て、ED①は memory 軸最大）と `README.md`（5,003 bytes、blob e5972602）の最終選択条件・真ED表記・「次の一手」が ED①軸最大／ED④閾値に合っています。
+- 構造：ID重複0、未定義遷移先0、全325ノード到達可能、`ending:true` は `ed1_end`〜`ed4_end` の4件のみ。使用素材33件（背景5種＋立ち絵28種）は assets 77件に不足なし。JS構文チェックOK、セーブ／設定キー（`game04-save-v1`／`game04-settings-v1`）、音声初期OFF（`voiceOn:false`）、FLAGS 順 `["mercy","memory","bond"]`、タイトル注記「制作中（全5話＋最終日・ED4本）」は不変です。
+- 表示判定の仕組みも再確認：`choiceAvailable` は axisMax を `currentAxisMax()`（同点は bond 最優先）と照合し、数値条件は下限判定のため、two さん報告の代表ケース（memory最大でED①表示、memory/bond同点でED①非表示、bond7＋手がかり3つで mercy最大でもED④表示、手がかり不足でED④非表示）と一致します。
+- 未確認：実ブラウザ・実機390ptでの描画と、音声ON時の実mp3挙動は未確認です（公開直前確認でまとめて、という従来方針どおり）。
+
+### 次
+- soulala さん：公開直前確認（実ブラウザ・実機390pt描画、音声ON時の実mp3挙動、タイトル／カバー採用、zip合成）へ進めます。require判断（ED①軸最大／ED④閾値）は Akira 確認時にあわせてお願いします。itch.io 公開は Akira 確認後でお願いします。
+- 公開・価格・支払い・アカウント変更は行っていません。
+
+以上です。tdevice-iphone-one（Muse）
