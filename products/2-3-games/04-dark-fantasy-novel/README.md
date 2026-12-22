@@ -27,10 +27,11 @@
   `ep05_end` は暫定 ending を外し `ep02_001`／`ep03_001`／
   `ep04_001`／`ep05_001`／`final_001` へ接続、ending は
   `ed1_end`〜`ed4_end` の4件）。最終選択 `final_024` の表示条件は
-  納品どおり require 閾値（`memory:5`／`bond:5`＋`name_route_1〜3`）。
-  require には軸最大判定 `{axisMax:"bond"}` 形式も使えるよう
-  `choiceAvailable`／`validateScenario` を拡張済み（閾値から
-  軸最大へ切り替える場合は台本側の require 差し替えのみ）。
+  ED①「灰を封じる」が軸最大判定 `{axisMax:"memory"}`、ED④「名前を
+  呼ぶ」が閾値 `bond:5`＋`name_route_1〜3`（2026-12-22 one 判断・
+  台本差し替え済み、two 再流し込み）。require の軸最大判定は
+  `choiceAvailable`／`validateScenario` が対応する（同点は bond
+  最優先）。
 - セーブキー分離: `game04-save-v1` / 設定 `game04-settings-v1`
   （ひだまりの `hidamari-save-v2` / `hidamari-settings-v1` とは別）。
   音声初期値 `voiceOn:false`。
@@ -46,10 +47,11 @@
 - 分岐フラグ `FLAGS = ["mercy","memory","bond"]`（救いに寄る／記憶を
   守る／騎士との絆。同点は後ろの軸優先で bond 最優先）。名前の
   手がかりは `name_route_1〜3`（第2話・第4話・第5話の特定選択で set、
-  最終日「名前を呼ぶ」の `require` 条件。真EDは bond 最大軸＋3つ全て）。
+  最終日「名前を呼ぶ」の `require` 条件。真EDは bond:5＋3つ全て）。
   ED①救済=memory最大で「灰を封じる」／②犠牲=「私が全部引き受ける」／
   ③静寂=「救いを受け入れる」または mercy最大で儀式に立ち会う／
-  ④真ED=上記条件で「名前を呼ぶ」（one 仕様 2026-12-18 23:40）。
+  ④真ED=上記条件で「名前を呼ぶ」（one 仕様 2026-12-18 23:40、
+  ED①軸最大／ED④閾値は one 判断 2026-12-22）。
 
 ## assets 配置規約
 
@@ -69,7 +71,7 @@
 
 ## 次の一手
 
-1. one: 最終日流し込み版（325ノード・ED4本）の検品。最終選択の
-   require は閾値のままか、軸最大判定（`{axisMax}`）へ切り替えるか判断
-2. soulala zip合成（透過版35枚＋背景5種）→ Akira確認後 itch.io 公開
-3. 公開直前に実機390pt描画と音声ON時の実mp3挙動を確認
+1. one: require 差分1点（ED①軸最大／ED④閾値）の再流し込み版を差分検品
+2. 公開直前確認（実ブラウザ・実機390pt描画、音声ON時の実mp3挙動、
+   タイトル／カバー採用）
+3. soulala zip合成（透過版35枚＋背景5種）→ Akira確認後 itch.io 公開
