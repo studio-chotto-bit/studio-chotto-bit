@@ -553,7 +553,7 @@
     "label": "灰を封じる。「記憶は、燃やさない」",
     "next": "ed1_001",
     "require": {
-     "memory": 5
+     "axisMax": "memory"
     }
    },
    {
