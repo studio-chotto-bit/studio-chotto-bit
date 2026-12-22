@@ -7683,7 +7683,7 @@ function menuAction(act){
       <div class="setrow"><span>音声の音量</span><input type="range" id="setVoiceVol" min="0" max="100" value="${settings.voiceVolume*100}"></div>
       <div class="setrow"><span>ミュート</span><input type="checkbox" id="setMute" ${settings.muted?"checked":""}></div>
       <div class="setrow"><span>明朝体</span><input type="checkbox" id="setSerif" ${settings.serif?"checked":""}></div>
-      <p class="credit">音声：VOICEVOX（キャスト確定後にクレジットを記載）</p>`);
+      <p class="credit">音声：VOICEVOX:中国うさぎ / VOICEVOX:剣崎雌雄 / VOICEVOX:玄野武宏 / VOICEVOX:櫻歌ミコ / VOICEVOX:後鬼 / VOICEVOX:小夜/SAYO</p>`);
     $("setSpeed").oninput=e=>{settings.speed=+e.target.value; persistSettings();};
     $("setFont").oninput=e=>{settings.fontSize=+e.target.value; persistSettings();};
     $("setVol").oninput=e=>{settings.volume=e.target.value/100; persistSettings();};
