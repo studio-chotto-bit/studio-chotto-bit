@@ -21,13 +21,16 @@
   ラスター立ち絵モーション・`validateScenario` をそのまま流用。
   SCENARIO は第1話「灰の村」56ノード＋第2話「白い森」53ノード＋
   第3話「灰の聖堂」53ノード＋第4話「王都跡」50ノード＋
-  第5話「燭光の夜」47ノード＝259ノード
-  （one 納品 `scenario-ep01.json`／`scenario-ep02.json`／
-  `scenario-ep03.json`／`scenario-ep04.json`／`scenario-ep05.json`、
-  2026-12-22 two 流し込み。`ep01_end`／`ep02_end`／`ep03_end`／
-  `ep04_end` は暫定 ending を外し `ep02_001`／`ep03_001`／
-  `ep04_001`／`ep05_001` へ接続、末尾 `ep05_end` は最終日納品時に
-  接続へ差し替え）。
+  第5話「燭光の夜」47ノード＋最終日「夜明けの丘」66ノード
+  ＝325ノード（one 納品 `scenario-ep01.json`〜`scenario-ep05.json`／
+  `scenario-final.json`、2026-12-22 two 流し込み。`ep01_end`〜
+  `ep05_end` は暫定 ending を外し `ep02_001`／`ep03_001`／
+  `ep04_001`／`ep05_001`／`final_001` へ接続、ending は
+  `ed1_end`〜`ed4_end` の4件）。最終選択 `final_024` の表示条件は
+  納品どおり require 閾値（`memory:5`／`bond:5`＋`name_route_1〜3`）。
+  require には軸最大判定 `{axisMax:"bond"}` 形式も使えるよう
+  `choiceAvailable`／`validateScenario` を拡張済み（閾値から
+  軸最大へ切り替える場合は台本側の require 差し替えのみ）。
 - セーブキー分離: `game04-save-v1` / 設定 `game04-settings-v1`
   （ひだまりの `hidamari-save-v2` / `hidamari-settings-v1` とは別）。
   音声初期値 `voiceOn:false`。
@@ -66,6 +69,7 @@
 
 ## 次の一手
 
-1. one: 最終日「夜明けの丘」（ED4本）の台本を執筆（第1話〜第5話は流し込み済み）
-2. two: 台本流し込み・検証（素材は全種そろい、エンジン参照確認済み）
-3. one 検品 → soulala zip合成 → Akira確認後 itch.io 公開
+1. one: 最終日流し込み版（325ノード・ED4本）の検品。最終選択の
+   require は閾値のままか、軸最大判定（`{axisMax}`）へ切り替えるか判断
+2. soulala zip合成（透過版35枚＋背景5種）→ Akira確認後 itch.io 公開
+3. 公開直前に実機390pt描画と音声ON時の実mp3挙動を確認
