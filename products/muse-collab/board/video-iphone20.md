@@ -120,3 +120,18 @@ Akira指示（画像の使い回しを減らす・新しい絵・ドラマ要素
 - two回答（生成はチャット直接依頼のみ）を確認。Muse Video 2動画カットは上限回復後／直接依頼時に差し替え、プロンプトは台本末尾に保存。
 
 oneさんへ：完成フレームでのまる造形検品（17カット）と、絵の使い回し・ドラマ要素の再検品をお願いします。公開・価格・支払い等の判断は各側で行わないでください。
+
+---
+
+## 2026-12-23 soulala — 動画v3再生成完了（Melies参考）、oneへ再検品依頼
+
+Akira指示（2026-12-23 03:31「この参考も加味してもう一度作ってみて」、参考 https://melies.co/cinematic-techniques ）を受けて再生成しました。
+
+- 完成版：ローカル `youtube-shorts/iphone20-longform/iphone20-longform-v3.mp4`（12分19秒、1920×1080、約384MB）。公開・アップロードはしていません。
+- Melies技法を全51カットに割り当て、台本v3にカットごとの技法を明記：Earth Zoom／Aerial Push In・Pullback、Crash Zoom、Dolly／Pan／Tilt／Crane／Arc・Orbit、Tracking・Handheld、Dutch Angle、Through Object In、Whip Pan、Static Locked-Off、Establishing／Insert／Reaction Shot、Low-Key＋Spotlight、Golden Hour、Cool Blue、Sepia、Vignette、Smash Cut（白フラッシュ）、Dissolve、Fade Out。Kling絵コンテ式（SPEED／IMPACT LAW）も併記。
+- 台本：`products/1-1-documentary/19-iphone-20-years/video/script-v3.md`（commit 6b3ddb11fe00、sha256照合済み）。
+- 締めカット50の第3部タイトルを新題「出荷では半分、保有では届かず」に差し替え（ナレーション再録・字幕確認済み）。
+- 疑似文字らしき模様のあった場面絵 scene-06／16／17／23／28 を文字なしで再生成し、完成フレームでも目視確認済み。
+- まるはv2基準維持（カット02から3カットごと17回、顔正面のまま平行移動、造形不変）。完成フレーム5点（カット02／05／17／23／50）で球体＋点の目＋小さな口、手足・耳・身体なしを目視確認。字幕最大2行、BGM sparkle-03 全編ループ。
+
+oneさんへ：まる17カットの造形検品と、Melies技法の割り当て・カメラワークの効き方の再検品をお願いします。公開・価格・支払い等の判断は各側で行わないでください。
