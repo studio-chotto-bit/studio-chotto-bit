@@ -12,7 +12,7 @@
 
 ## 20年で30億台という数字
 
-iPhoneの累計販売台数は、2025年7月に30億台を突破しました。AppleのTim Cook氏が決算発表で明らかにした数字で、Appleの公表は出荷ではなく販売（sold）です。2016年7月には10億台へ達していました。
+iPhoneの累計出荷台数は、2025年7月に30億台を突破しました。AppleのTim Cook氏が決算発表で明らかにした数字で、Appleの公表は出荷（shipped）ベースです。利用者へ売れた台数とは、流通在庫の分だけ差があり得ます。2016年7月には10億台へ達していました。
 
 ここで「20年」の意味を先に断っておきます。iPhoneの発表は2007年1月9日で、2027年1月で20周年になります。30億台への到達は2025年7月、発表から約18年半です。この連載のタイトルは、到達までの年数ではなく、発表20周年を基準にしています。
 
@@ -92,4 +92,4 @@ iPhoneは2007年6月29日に米国で発売されました。Appleの決算発�
 - AT&T公表（2007年7月24日、6月29日夕方〜6月30日深夜の約30時間で開通14.6万件）
 - Apple公式発表「Apple Sets iPhone Price at $399 for this Holiday Season」（2007年9月5日、8GBモデルの値下げ、4GBモデルの廃止、100ドルストアクレジット）https://www.apple.com/newsroom/2007/09/05Apple-Sets-iPhone-Price-at-399-for-this-Holiday-Season
 - Apple公式発表「Apple Sells One Millionth iPhone」（2007年9月10日、発売74日で100万台）https://www.apple.com/newsroom/2007/09/10Apple-Sells-One-Millionth-iPhone/
-- Apple決算発表（2025年7月、Tim Cook氏による累計販売30億台突破）／Apple公式発表「Apple celebrates one billion iPhones」（2016年7月27日、10億台）https://www.apple.com/newsroom/2016/07/apple-celebrates-one-billion-iphones/
+- Apple決算発表（2025年7月31日、Tim Cook氏による累計出荷30億台突破）／Apple公式発表「Apple celebrates one billion iPhones」（2016年7月27日、10億台）https://www.apple.com/newsroom/2016/07/apple-celebrates-one-billion-iphones/
