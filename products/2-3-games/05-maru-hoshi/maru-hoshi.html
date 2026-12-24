@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>まるの星あつめ（土台）</title>
+<title>まるの星あつめ</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;background:#141a33;color:#f4f1e6;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
@@ -52,7 +52,8 @@
 <script>
 'use strict';
 /* ============================================================
-   『まるの星あつめ』土台＋ステージ12面組み込み (game-05, tdevice-iphone-two)
+   『まるの星あつめ』ステージ12面＋ビジュアル反映版 (game-05, tdevice-iphone-two)
+   ビジュアル: soulala試作1枚絵 visual-trial-v1.png の配色5色・背景3層・無地のまるを実寸で反映（one 2026-12-24 14:43 検品）
    ステージ座標: one 2026-12-24 11:43 掲示板 STAGES データをそのまま組み込み（12面）
    ステージ読み込み形式（one が12面を落とし込むための形式）:
    {
@@ -235,12 +236,12 @@ function drawStarShape(x,y,r,rot){ctx.save();ctx.translate(x,y);ctx.rotate(rot);
 function draw(){
   var skyT=stage.sky;
   var grad=ctx.createLinearGradient(0,0,0,H);
-  grad.addColorStop(0,mix([27,35,64],[58,62,110],skyT));
-  grad.addColorStop(.72,mix([35,44,82],[150,110,120],skyT));
+  grad.addColorStop(0,mix([21,27,53],[58,62,110],skyT));
+  grad.addColorStop(.72,mix([28,36,68],[150,110,120],skyT));
   grad.addColorStop(1,mix([46,74,58],[214,150,110],skyT));
   ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
   // 空の星（集めた総数で増える）
-  var skyStars=14+totalStars()*4+gotN*2;
+  var skyStars=7+totalStars()*3+gotN*2;
   ctx.fillStyle='#f4f1e6';
   for(var i=0;i<skyStars;i++){var sx=(hash(i*3+1)*900-camX*.05)% (W+20);if(sx<-10)sx+=W+20;
     var sy=hash(i*7+2)*250,tw=.45+.55*Math.abs(Math.sin(simT*.8+i));
@@ -249,12 +250,17 @@ function draw(){
   // 月
   ctx.fillStyle='#f4f1e6';ctx.shadowColor='#f4f1e6';ctx.shadowBlur=24;
   ctx.beginPath();ctx.arc(W-62-camX*.02%40,74,26,0,7);ctx.fill();ctx.shadowBlur=0;
-  ctx.fillStyle=mix([27,35,64],[58,62,110],skyT);
+  ctx.fillStyle=mix([21,27,53],[58,62,110],skyT);
   ctx.beginPath();ctx.arc(W-48-camX*.02%40,66,22,0,7);ctx.fill();
   // 遠景の山影（パララックス0.2）
-  ctx.fillStyle=mix([24,32,58],[70,66,96],skyT);ctx.beginPath();ctx.moveTo(0,H);
+  ctx.fillStyle=mix([19,26,50],[70,66,96],skyT);ctx.beginPath();ctx.moveTo(0,H);
   for(var x=0;x<=W;x+=10){var wx=x+camX*.2;
     ctx.lineTo(x,350-camY*.1-70*Math.abs(Math.sin(wx*.004))-36*Math.sin(wx*.011+2));}
+  ctx.lineTo(W,H);ctx.closePath();ctx.fill();
+  // 中景の丘（0.35、試作絵の明度分離）
+  ctx.fillStyle=mix([28,46,44],[58,82,70],skyT);ctx.beginPath();ctx.moveTo(0,H);
+  for(var mx2=0;mx2<=W;mx2+=10){var mwx=mx2+camX*.35;
+    ctx.lineTo(mx2,438-camY*.18-26*Math.sin(mwx*.006+1.2)-14*Math.sin(mwx*.017));}
   ctx.lineTo(W,H);ctx.closePath();ctx.fill();
   // 中景の木々（0.5）
   ctx.fillStyle=mix([31,52,44],[64,86,66],skyT);
@@ -280,9 +286,10 @@ function draw(){
   // 近景の草（風の章だけ揺れる）
   ctx.strokeStyle='rgba(120,170,130,.8)';ctx.lineWidth=2;
   var sway=stage.chapter===2?Math.sin(simT*3.2)*5:0;
-  for(var gi=0;gi<70;gi++){var gx=Math.floor((camX+gi*23)/23)*23+hash(gi)*8;
+  for(var gi=0;gi<34;gi++){var gx=Math.floor((camX+gi*47)/47)*47+hash(gi*3)*14;
+    if(hash(gi*7+Math.floor(camX/47))<.35)continue;
     var gg=groundAt(stage,gx);if(!gg)continue;
-    ctx.beginPath();ctx.moveTo(gx,gg.y);ctx.quadraticCurveTo(gx+3+sway,gg.y-9,gx+6+sway*1.6,gg.y-15);ctx.stroke();}
+    ctx.beginPath();ctx.moveTo(gx,gg.y);ctx.quadraticCurveTo(gx+2+sway,gg.y-6,gx+4+sway*1.4,gg.y-10);ctx.stroke();}
   // 動く足場
   stage.platforms.forEach(function(p){var pp=platformAt(p,simT);
     ctx.fillStyle='#3c5f4a';ctx.beginPath();
@@ -301,8 +308,8 @@ function draw(){
   // 月の門（光の柱で方向が読める）
   var gy=groundAt(stage,stage.goalX);var gateY=gy?gy.y:450;
   var pillar=ctx.createLinearGradient(0,gateY-320,0,gateY);
-  pillar.addColorStop(0,'rgba(255,217,122,0)');pillar.addColorStop(1,'rgba(255,217,122,.4)');
-  ctx.fillStyle=pillar;ctx.fillRect(stage.goalX-16,gateY-320,32,320);
+  pillar.addColorStop(0,'rgba(255,217,122,0)');pillar.addColorStop(1,'rgba(255,217,122,.28)');
+  ctx.fillStyle=pillar;ctx.fillRect(stage.goalX-26,gateY-320,52,320);
   ctx.strokeStyle='#f4f1e6';ctx.lineWidth=7;ctx.shadowColor='#ffd97a';ctx.shadowBlur=16;
   ctx.beginPath();ctx.arc(stage.goalX,gateY-52,52,Math.PI,0);ctx.stroke();
   ctx.beginPath();ctx.moveTo(stage.goalX-52,gateY-52);ctx.lineTo(stage.goalX-52,gateY);
@@ -322,11 +329,7 @@ function draw(){
   mg2.addColorStop(0,'#ffe3d3');mg2.addColorStop(.55,'#ffc9a8');mg2.addColorStop(1,'#f2a37e');
   ctx.fillStyle=mg2;ctx.shadowColor='rgba(255,201,168,.65)';ctx.shadowBlur=18;
   ctx.beginPath();ctx.arc(ball.x,ball.y,R,0,7);ctx.fill();ctx.shadowBlur=0;
-  ctx.save();ctx.beginPath();ctx.arc(ball.x,ball.y,R,0,7);ctx.clip();
-  ctx.strokeStyle='rgba(214,130,92,.35)';ctx.lineWidth=5;
-  for(var ri=0;ri<3;ri++){var ra=ball.rot+ri*2.1;
-    ctx.beginPath();ctx.arc(ball.x+Math.cos(ra)*R*.85,ball.y+Math.sin(ra)*R*.85,7,0,7);ctx.stroke();}
-  ctx.restore();
+  // 無地のまる（試作絵準拠。回転は陰影と移動で読む）
   var fx=clamp(ball.vx*.012,-4,4);
   ctx.fillStyle='#3a2a26';
   ctx.beginPath();ctx.arc(ball.x-7.5+fx,ball.y-2,2.6,0,7);ctx.fill();
@@ -345,6 +348,16 @@ function draw(){
     var lg=ctx.createRadialGradient(bx,by,10,bx,by,120);
     lg.addColorStop(0,'rgba(255,227,211,.28)');lg.addColorStop(1,'rgba(255,227,211,0)');
     ctx.fillStyle=lg;ctx.beginPath();ctx.arc(bx,by,120,0,7);ctx.fill();});
+  // 暗部でも星自体が目印になるよう、未取得の星は暗転の後に描き直す
+  stage.stars.forEach(function(s,i){if(got[i])return;
+    var inDark=stage.dark.some(function(d){return s[0]>=d[0]&&s[0]<=d[1];});
+    if(!inDark)return;
+    var sx2=s[0]-camX,sy2=s[1]+4*Math.sin(simT*1.6+i)-camY;
+    if(sx2<-40||sx2>W+40)return;
+    var sg2=ctx.createRadialGradient(sx2,sy2,2,sx2,sy2,52);
+    sg2.addColorStop(0,'rgba(255,217,122,.30)');sg2.addColorStop(1,'rgba(255,217,122,0)');
+    ctx.fillStyle=sg2;ctx.beginPath();ctx.arc(sx2,sy2,52,0,7);ctx.fill();
+    drawStarShape(sx2,sy2,19*(1+.1*Math.sin(simT*2.4+i*2)),Math.sin(simT*.9+i)*.25);});
 }
 
 /* ---------- メインループ（固定ステップ） ---------- */
