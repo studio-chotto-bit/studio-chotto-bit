@@ -52,7 +52,7 @@
 <script>
 'use strict';
 /* ============================================================
-   『まるの星あつめ』ステージ12面＋ビジュアル反映版 (game-05, tdevice-iphone-two)
+   『まるの星あつめ』ステージ12面＋ビジュアル試作v3反映版 (game-05, tdevice-iphone-two)
    ビジュアル: soulala試作1枚絵 visual-trial-v1.png の配色5色・背景3層・無地のまるを実寸で反映（one 2026-12-24 14:43 検品）
    ステージ座標: one 2026-12-24 11:43 掲示板 STAGES データをそのまま組み込み（12面）
    ステージ読み込み形式（one が12面を落とし込むための形式）:
@@ -235,23 +235,93 @@ function drawStarShape(x,y,r,rot){ctx.save();ctx.translate(x,y);ctx.rotate(rot);
   ctx.closePath();ctx.fillStyle='#ffd97a';ctx.shadowColor='#ffd97a';ctx.shadowBlur=14;ctx.fill();ctx.restore();}
 function draw(){
   var skyT=stage.sky;
+  // 空（試作v3：藍の多段グラデーション。章が進むほど夜明け前の藍へ）
   var grad=ctx.createLinearGradient(0,0,0,H);
-  grad.addColorStop(0,mix([21,27,53],[58,62,110],skyT));
-  grad.addColorStop(.72,mix([28,36,68],[150,110,120],skyT));
+  grad.addColorStop(0,mix([13,18,42],[52,58,104],skyT));
+  grad.addColorStop(.38,mix([21,27,53],[86,88,128],skyT));
+  grad.addColorStop(.72,mix([30,40,74],[150,110,120],skyT));
   grad.addColorStop(1,mix([46,74,58],[214,150,110],skyT));
   ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
-  // 空の星（集めた総数で増える）
+  // 地平の柔らかい光の広がり（白〜淡い藍。金は星とゴールのみ）
+  var horizon=ctx.createRadialGradient(W*.42,H*.78,10,W*.42,H*.78,W*.85);
+  horizon.addColorStop(0,'rgba(214,220,240,'+(.16+skyT*.10)+')');
+  horizon.addColorStop(1,'rgba(214,220,240,0)');
+  ctx.fillStyle=horizon;ctx.fillRect(0,0,W,H);
+  // 天の川の淡い帯（斜め、疎らな小星つき）
+  ctx.save();ctx.translate(W*.38,150);ctx.rotate(-.42);
+  var mw=ctx.createLinearGradient(0,-52,0,52);
+  mw.addColorStop(0,'rgba(220,226,245,0)');
+  mw.addColorStop(.5,'rgba(220,226,245,'+(.13*(1-skyT*.6))+')');
+  mw.addColorStop(1,'rgba(220,226,245,0)');
+  ctx.fillStyle=mw;ctx.fillRect(-W,-52,W*2,104);
+  ctx.fillStyle='#f4f1e6';
+  for(var mi=0;mi<46;mi++){var mxx=(hash(mi*11+5)*760-camX*.03)%760;if(mxx<0)mxx+=760;
+    ctx.globalAlpha=(.10+hash(mi*13)*.30)*(1-skyT*.6);
+    ctx.beginPath();ctx.arc(mxx-380,(hash(mi*17)-.5)*76,hash(mi*19)>.82?1.5:.8,0,7);ctx.fill();}
+  ctx.restore();ctx.globalAlpha=1;
+  // 空の星（集めた総数で増える。大きさ・明るさで奥行き）
   var skyStars=7+totalStars()*3+gotN*2;
   ctx.fillStyle='#f4f1e6';
   for(var i=0;i<skyStars;i++){var sx=(hash(i*3+1)*900-camX*.05)% (W+20);if(sx<-10)sx+=W+20;
-    var sy=hash(i*7+2)*250,tw=.45+.55*Math.abs(Math.sin(simT*.8+i));
-    ctx.globalAlpha=tw*(1-skyT*.55);ctx.beginPath();ctx.arc(sx,sy,i%5?1.4:2.2,0,7);ctx.fill();}
+    var sy=hash(i*7+2)*270,tw=.45+.55*Math.abs(Math.sin(simT*.8+i));
+    var depth=hash(i*23+4),sr=depth>.88?2.3:(depth>.55?1.5:.9);
+    ctx.globalAlpha=tw*(.35+depth*.65)*(1-skyT*.55);
+    ctx.beginPath();ctx.arc(sx,sy,sr,0,7);ctx.fill();
+    if(depth>.88){ctx.globalAlpha*=.5;ctx.fillRect(sx-5,sy-.5,10,1);ctx.fillRect(sx-.5,sy-5,1,10);}}
   ctx.globalAlpha=1;
-  // 月
+  // 戻りかけの星座2つ（最後の1星は未帰還：破線＋淡い輪。金は使わない）
+  var consts=[[[52,96],[92,74],[132,92],[164,62],[196,84]],
+              [[96,196],[140,172],[182,190],[222,158],[258,182]]];
+  consts.forEach(function(cs,ci){
+    var ox=-((camX*.04+ci*30)%36);
+    ctx.strokeStyle='rgba(244,241,230,.34)';ctx.lineWidth=1;
+    ctx.beginPath();cs.forEach(function(pt,pi){
+      pi?ctx.lineTo(pt[0]+ox,pt[1]):ctx.moveTo(pt[0]+ox,pt[1]);});ctx.stroke();
+    // 最後の1星への破線（まだ戻っていない）
+    var last=cs[cs.length-1],ghost=[last[0]+42,last[1]-24];
+    ctx.strokeStyle='rgba(244,241,230,.28)';
+    if(ctx.setLineDash)ctx.setLineDash([3,5]);
+    ctx.beginPath();ctx.moveTo(last[0]+ox,last[1]);ctx.lineTo(ghost[0]+ox,ghost[1]);ctx.stroke();
+    if(ctx.setLineDash)ctx.setLineDash([]);
+    ctx.strokeStyle='rgba(244,241,230,.38)';
+    ctx.beginPath();ctx.arc(ghost[0]+ox,ghost[1],7,0,7);ctx.stroke();
+    ctx.fillStyle='#f4f1e6';
+    cs.forEach(function(pt,pi){ctx.globalAlpha=.65+.35*Math.abs(Math.sin(simT+pi+ci*2));
+      ctx.beginPath();ctx.arc(pt[0]+ox,pt[1],2.1,0,7);ctx.fill();});
+    ctx.globalAlpha=1;});
+  // 流れ星（ときどき1つ、白い尾）
+  var shoot=(simT%9)/1.1;
+  if(shoot<1){var shx=70+shoot*210,shy=58+shoot*74;
+    var tail=ctx.createLinearGradient(shx-56,shy-20,shx,shy);
+    tail.addColorStop(0,'rgba(244,241,230,0)');
+    tail.addColorStop(1,'rgba(244,241,230,'+(.75*(1-shoot))+')');
+    ctx.strokeStyle=tail;ctx.lineWidth=2;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(shx-56,shy-20);ctx.lineTo(shx,shy);ctx.stroke();}
+  // 薄雲4層（不規則な横長の房、層で濃淡、ゆっくり流れる）
+  for(var cl=0;cl<4;cl++){var cy=74+cl*58+hash(cl*7)*18;
+    ctx.fillStyle='rgba(226,231,246,'+(.05+cl*.018)+')';
+    for(var cb=0;cb<7;cb++){
+      var cxx=((cb*97+hash(cl*31+cb)*56-camX*(.02+cl*.012)-simT*(2+cl))%(W+220)+(W+220))%(W+220)-110;
+      var cw=58+hash(cl*41+cb*3)*72,ch=7+hash(cl*43+cb)*6;
+      ctx.beginPath();ctx.ellipse(cxx,cy+hash(cb*7+cl)*10-5,cw,ch,0,0,7);ctx.fill();
+      ctx.beginPath();ctx.ellipse(cxx+cw*.45,cy+4,cw*.55,ch*.75,0,0,7);ctx.fill();}}
+  // 月（暈＋淡いクレーター、月明かりの淡い柱）
+  var moonX=W-62-camX*.02%40,moonY=74;
+  var halo=ctx.createRadialGradient(moonX,moonY,8,moonX,moonY,86);
+  halo.addColorStop(0,'rgba(244,241,230,.34)');halo.addColorStop(1,'rgba(244,241,230,0)');
+  ctx.fillStyle=halo;ctx.beginPath();ctx.arc(moonX,moonY,86,0,7);ctx.fill();
+  var moonPillar=ctx.createLinearGradient(0,moonY,0,470);
+  moonPillar.addColorStop(0,'rgba(244,241,230,.10)');moonPillar.addColorStop(1,'rgba(244,241,230,0)');
+  ctx.fillStyle=moonPillar;ctx.beginPath();
+  ctx.moveTo(moonX-16,moonY+18);ctx.lineTo(moonX+16,moonY+18);
+  ctx.lineTo(moonX+58,470);ctx.lineTo(moonX-58,470);ctx.closePath();ctx.fill();
   ctx.fillStyle='#f4f1e6';ctx.shadowColor='#f4f1e6';ctx.shadowBlur=24;
-  ctx.beginPath();ctx.arc(W-62-camX*.02%40,74,26,0,7);ctx.fill();ctx.shadowBlur=0;
+  ctx.beginPath();ctx.arc(moonX,moonY,26,0,7);ctx.fill();ctx.shadowBlur=0;
   ctx.fillStyle=mix([21,27,53],[58,62,110],skyT);
-  ctx.beginPath();ctx.arc(W-48-camX*.02%40,66,22,0,7);ctx.fill();
+  ctx.beginPath();ctx.arc(moonX+14,moonY-8,22,0,7);ctx.fill();
+  ctx.fillStyle='rgba(190,196,214,.5)';
+  [[-15,6,4],[-9,15,3],[-18,-6,2.6]].forEach(function(cr){
+    ctx.beginPath();ctx.arc(moonX+cr[0],moonY+cr[1],cr[2],0,7);ctx.fill();});
   // 遠景の山影（パララックス0.2）
   ctx.fillStyle=mix([19,26,50],[70,66,96],skyT);ctx.beginPath();ctx.moveTo(0,H);
   for(var x=0;x<=W;x+=10){var wx=x+camX*.2;
@@ -282,14 +352,26 @@ function draw(){
     ctx.lineTo(pts[pts.length-1][0],820);ctx.lineTo(pts[0][0],820);ctx.closePath();
     ctx.fillStyle='#2e4a3a';ctx.fill();
     ctx.beginPath();pts.forEach(function(p,i){i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);});
-    ctx.strokeStyle='rgba(244,241,230,.55)';ctx.lineWidth=3;ctx.stroke();});
-  // 近景の草（風の章だけ揺れる）
-  ctx.strokeStyle='rgba(120,170,130,.8)';ctx.lineWidth=2;
-  var sway=stage.chapter===2?Math.sin(simT*3.2)*5:0;
-  for(var gi=0;gi<34;gi++){var gx=Math.floor((camX+gi*47)/47)*47+hash(gi*3)*14;
-    if(hash(gi*7+Math.floor(camX/47))<.35)continue;
+    ctx.strokeStyle='rgba(244,241,230,.55)';ctx.lineWidth=3;ctx.stroke();
+    // 地面の面は稜線に平行な柔らかい明暗の帯のみ（縦線なし＝雨に見せない）
+    [[20,'rgba(244,241,230,.07)'],[44,'rgba(10,18,24,.16)'],[72,'rgba(244,241,230,.05)']]
+    .forEach(function(band){ctx.strokeStyle=band[1];ctx.lineWidth=9;
+      ctx.beginPath();pts.forEach(function(p,i){
+        i?ctx.lineTo(p[0],p[1]+band[0]):ctx.moveTo(p[0],p[1]+band[0]);});ctx.stroke();});});
+  // 草は稜線に根を持つ房だけ、疎らに（扇状に曲がる葉5枚。面に線なし）
+  ctx.strokeStyle='rgba(126,176,134,.85)';ctx.lineWidth=2;ctx.lineCap='round';
+  var sway=stage.chapter===2?Math.sin(simT*3.2)*4:Math.sin(simT*1.4)*1.2;
+  var seg0=Math.floor((camX-60)/118);
+  for(var gi=0;gi<7;gi++){var seg=seg0+gi;
+    if(hash(seg*7+3)<.28)continue;
+    var gx=seg*118+18+hash(seg*3+1)*72;
     var gg=groundAt(stage,gx);if(!gg)continue;
-    ctx.beginPath();ctx.moveTo(gx,gg.y);ctx.quadraticCurveTo(gx+2+sway,gg.y-6,gx+4+sway*1.4,gg.y-10);ctx.stroke();}
+    for(var blade=-2;blade<=2;blade++){
+      var bh=11+hash(seg*13+blade*5+20)*7-Math.abs(blade)*1.6;
+      var lean=blade*4.6+sway*(.6+Math.abs(blade)*.25);
+      ctx.beginPath();ctx.moveTo(gx+blade*2.2,gg.y+1);
+      ctx.quadraticCurveTo(gx+blade*3.2+lean*.35,gg.y-bh*.62,
+        gx+blade*4.4+lean,gg.y-bh);ctx.stroke();}}
   // 動く足場
   stage.platforms.forEach(function(p){var pp=platformAt(p,simT);
     ctx.fillStyle='#3c5f4a';ctx.beginPath();
