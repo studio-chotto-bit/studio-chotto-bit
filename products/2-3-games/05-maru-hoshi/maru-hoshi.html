@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>まるの星あつめ（土台）</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:#141a33;color:#f4f1e6;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+  #wrap{max-width:430px;margin:0 auto;padding:8px 8px 16px}
+  #hud{display:flex;align-items:center;gap:8px;padding:4px 2px 8px;font-size:15px}
+  #hud .title{font-weight:700;letter-spacing:.04em}
+  #hud .sp{flex:1}
+  #stars{color:#ffd97a;font-size:18px;letter-spacing:2px}
+  #time{opacity:.85;font-variant-numeric:tabular-nums}
+  button{background:#2e4a3a;color:#f4f1e6;border:1px solid rgba(244,241,230,.35);border-radius:999px;padding:6px 12px;font-size:14px}
+  button:active{filter:brightness(1.25)}
+  #stage{position:relative;width:100%;aspect-ratio:390/560;border-radius:14px;overflow:hidden;background:#1b2340;touch-action:none;user-select:none;-webkit-user-select:none}
+  canvas{display:block;width:100%;height:100%}
+  #hint{text-align:center;opacity:.9;font-size:14px;padding:10px 4px 2px;line-height:1.6}
+  #select{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding-top:8px}
+  #select button{padding:5px 10px;font-size:13px}
+  #select button[disabled]{opacity:.35}
+  #select button.cur{outline:2px solid #f4f1e6}
+  #clear{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(20,26,51,.45)}
+  #clear .card{text-align:center;background:rgba(27,35,64,.92);border:1px solid rgba(244,241,230,.3);border-radius:16px;padding:22px 28px}
+  #clear .big{font-size:22px;font-weight:700;margin-bottom:6px}
+  #clear .st{color:#ffd97a;font-size:34px;letter-spacing:6px;margin:6px 0}
+  #clear .row{display:flex;gap:10px;justify-content:center;margin-top:14px}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="hud">
+    <span class="title">まるの星あつめ</span><span id="stageName"></span>
+    <span class="sp"></span><span id="stars">☆☆☆</span><span id="time">0.0</span>
+    <button id="mute" aria-label="音のオン・オフ">音ON</button>
+    <button id="retry" aria-label="やり直し">↺</button>
+  </div>
+  <div id="stage">
+    <canvas id="cv" width="390" height="560"></canvas>
+    <div id="clear"><div class="card">
+      <div class="big">月の門に着いた</div>
+      <div class="st" id="clearStars">★★★</div>
+      <div id="clearTime"></div>
+      <div class="row"><button id="again">もう一度</button><button id="next">つぎへ</button></div>
+    </div></div>
+  </div>
+  <div id="hint">まるは自動で転がります。<br>タップで跳躍／長押しで停止（離すと再び転がります）</div>
+  <div id="select"></div>
+</div>
+<script>
+'use strict';
+/* ============================================================
+   『まるの星あつめ』土台 (game-05, tdevice-iphone-two)
+   ステージ読み込み形式（one が12面を落とし込むための形式）:
+   {
+     id:'1-1', name:'丘のはじめ', chapter:1,
+     sky:0..1,            // 空の朝焼け度（章で段階変化）
+     length:2000,         // ゴールまでの目安（px）
+     start:[x,y],         // まる開始位置（中心）
+     goalX:1850,          // 月の門のx（地形上に立つ）
+     terrain:[ [[x,y],...], ... ],  // ポリラインの配列。区間を分けると穴になる。yは下向き正
+     stars:[[x,y],...],   // 星3つ（中心座標）
+     spikes:[[x,w],...],  // 棘（地形表面に置く、左端xと幅）
+     wind:[[x1,x2,ax],...],          // 風区間（ax: 横加速度 px/s^2、+で追い風）
+     platforms:[{x,y,w,dx,dy,period,phase}], // 動く足場（中心x,y、往復振幅dx,dy、周期秒）
+     mushrooms:[[x],...], // 跳ねるキノコ（xのみ、地形表面に置く）
+     dark:[[x1,x2],...]   // 暗い区間
+   }
+   セーブ: localStorage 'game05-save-v1' = {unlocked:数, stars:{id:0..3}, muted:bool}
+   ============================================================ */
+var W=390,H=560,R=22,GRAV=1500,JUMP=-680,MAXVX=330,SAVE_KEY='game05-save-v1';
+
+var STAGES=[
+ {id:'1-1',name:'丘のはじめ',chapter:1,sky:0,length:1900,start:[80,330],goalX:1760,
+  terrain:[[[0,380],[420,440],[820,470],[1200,430],[1560,460],[1900,450]]],
+  stars:[[520,400],[980,360],[1500,400]],spikes:[],wind:[],platforms:[],mushrooms:[],dark:[]},
+ {id:'1-3',name:'小さな穴',chapter:1,sky:.08,length:2000,start:[80,340],goalX:1860,
+  terrain:[[[0,390],[600,440],[900,450]],[[1010,450],[1400,410],[1700,450],[2000,440]]],
+  stars:[[700,390],[955,360],[1450,340]],spikes:[],wind:[],platforms:[],mushrooms:[],dark:[]},
+ {id:'2-2',name:'風の谷（土台デモ）',chapter:2,sky:.3,length:2200,start:[80,330],goalX:2060,
+  terrain:[[[0,380],[500,440],[850,460]],[[1180,460],[1650,420],[2200,450]]],
+  stars:[[620,380],[1050,330],[1750,360]],spikes:[],wind:[[500,850,-170]],
+  platforms:[{x:1015,y:445,w:140,dx:120,dy:0,period:4.0,phase:0}],mushrooms:[],dark:[]},
+ {id:'3-2',name:'月明かりの森（土台デモ）',chapter:3,sky:.55,length:2200,start:[80,340],goalX:2060,
+  terrain:[[[0,390],[550,450],[1050,440],[1400,330],[1750,350],[1980,450],[2200,440]]],
+  stars:[[650,390],[1220,260],[1850,380]],spikes:[[820,60]],wind:[],platforms:[],
+  mushrooms:[[1080]],dark:[[1450,1900]]}
+];
+
+/* ---------- セーブ ---------- */
+function loadSave(){try{var s=JSON.parse(localStorage.getItem(SAVE_KEY));if(s&&typeof s==='object')return{unlocked:s.unlocked|0||1,stars:s.stars||{},muted:!!s.muted};}catch(e){}return{unlocked:1,stars:{},muted:false};}
+function storeSave(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}}
+var save=loadSave();
+function totalStars(){var t=0;for(var k in save.stars)t+=save.stars[k]|0;return t;}
+
+/* ---------- 地形 ---------- */
+function groundAt(stage,x){
+  var best=null;
+  for(var i=0;i<stage.terrain.length;i++){var pts=stage.terrain[i];
+    if(x<pts[0][0]||x>pts[pts.length-1][0])continue;
+    for(var j=0;j<pts.length-1;j++){var a=pts[j],b=pts[j+1];
+      if(x>=a[0]&&x<=b[0]){var t=(x-a[0])/Math.max(1,b[0]-a[0]);
+        var y=a[1]+(b[1]-a[1])*t,slope=(b[1]-a[1])/Math.max(1,b[0]-a[0]);
+        if(!best||y<best.y)best={y:y,slope:slope};break;}}}
+  return best;
+}
+function platformAt(p,t){var s=Math.sin(t*2*Math.PI/p.period+(p.phase||0));
+  return{x:p.x+(p.dx||0)*s,y:p.y+(p.dy||0)*s,w:p.w};}
+
+/* ---------- 物理（純粋ステップ：検証用に分離） ---------- */
+function newBall(stage){return{x:stage.start[0],y:stage.start[1],vx:60,vy:0,grounded:false,rot:0,dead:false,cleared:false};}
+function stepBall(stage,b,dt,t,input,events){
+  events=events||{};
+  var windAx=0;
+  for(var i=0;i<stage.wind.length;i++){var w=stage.wind[i];if(b.x>=w[0]&&b.x<=w[1])windAx+=w[2];}
+  if(b.grounded){
+    var g=groundAt(stage,b.x),slope=g?g.slope:0;
+    if(input.brake){b.vx-=b.vx*Math.min(1,10*dt);if(Math.abs(b.vx)<4)b.vx=0;}
+    else{
+      b.vx+=900*slope*dt;                       // 傾斜で加速・減速（下りslope>0で加速）
+      if(b.vx<135)b.vx+=340*dt;                 // 自動で転がる駆動（最低速度へ）
+      b.vx-=b.vx*0.25*dt;                       // 転がり抵抗
+    }
+    if(!input.brake)b.vx+=windAx*dt; // 長押し停止は風に負けずその場で待てる
+  }else{
+    b.vy+=GRAV*dt;b.vx+=windAx*dt;
+  }
+  if(b.vx>MAXVX)b.vx=MAXVX;if(b.vx<-MAXVX)b.vx=-MAXVX;
+  b.x+=b.vx*dt;b.y+=b.vy*dt;
+  if(b.x<R){b.x=R;if(b.vx<0)b.vx=0;}
+  var wasGrounded=b.grounded;b.grounded=false;
+  // 動く足場（上面のみ）
+  for(var pi=0;pi<stage.platforms.length;pi++){var p=platformAt(stage.platforms[pi],t);
+    if(Math.abs(b.x-p.x)<=p.w/2&&b.vy>=0&&b.y+R>=p.y&&b.y+R<=p.y+26){
+      var pp=platformAt(stage.platforms[pi],t-dt);
+      b.x+=p.x-pp.x;b.y=p.y-R;b.vy=0;b.grounded=true;}} // 足場に運ばれる
+  // 地形
+  var gr=groundAt(stage,b.x);
+  if(gr&&b.vy>=0&&b.y+R>=gr.y-2&&b.y+R<=gr.y+40){b.y=gr.y-R;b.vy=0;b.grounded=true;}
+  if(b.grounded&&!wasGrounded&&events.land)events.land();
+  // キノコ
+  for(var mi=0;mi<stage.mushrooms.length;mi++){var mx=stage.mushrooms[mi][0],mg=groundAt(stage,mx);
+    if(mg&&Math.abs(b.x-mx)<30&&Math.abs((b.y+R)-mg.y)<34&&b.vy>=-60){
+      b.vy=-940;b.grounded=false;if(events.bounce)events.bounce();}}
+  // 棘・落下
+  for(var si=0;si<stage.spikes.length;si++){var sp=stage.spikes[si],sg=groundAt(stage,sp[0]+sp[1]/2);
+    if(sg&&b.x>sp[0]+6&&b.x<sp[0]+sp[1]-6&&(b.y+R)>sg.y-16)b.dead=true;}
+  if(b.y>760)b.dead=true;
+  if(b.x>=stage.goalX-10)b.cleared=true;
+  b.rot+=b.vx*dt/R;
+  return b;
+}
+function tryJump(b){if(b.grounded){b.vy=JUMP;b.grounded=false;return true;}return false;}
+
+/* ---------- 音（WebAudio生成、BGM/SEはsoulala素材で差し替え前提の骨格） ---------- */
+var AC=null,bgmTimer=null,bgmStep=0;
+function audio(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}
+  if(AC&&AC.state==='suspended')AC.resume();return AC;}
+function tone(freq,dur,type,vol,when){if(save.muted||!audio())return;
+  var t0=AC.currentTime+(when||0),o=AC.createOscillator(),g=AC.createGain();
+  o.type=type||'sine';o.frequency.value=freq;
+  g.gain.setValueAtTime(vol||.12,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+  o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+dur+.02);}
+var STAR_NOTES=[880,1108.7,1318.5];
+function seStar(n){tone(STAR_NOTES[Math.min(2,n-1)],.45,'sine',.16);
+  if(n>=3){tone(659.3,.6,'sine',.1,.02);tone(987.8,.6,'sine',.1,.02);}}
+function startBgm(){if(bgmTimer||save.muted)return;
+  var scale=[523.3,587.3,659.3,784,880,784,659.3,587.3];
+  bgmTimer=setInterval(function(){if(save.muted)return;
+    tone(scale[bgmStep%scale.length],.9,'triangle',.035);
+    if(bgmStep%4===0)tone(261.6,1.6,'sine',.03);bgmStep++;},430);}
+function stopBgm(){if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null;}}
+
+/* ---------- ゲーム状態 ---------- */
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+var stageIdx=0,stage=STAGES[0],ball=newBall(stage),got=[false,false,false],gotN=0;
+var camX=0,camY=0,elapsed=0,playing=true,ringT=0,lastTs=0,simT=0;
+var input={brake:false},pressAt=0,pressing=false,brakedThisPress=false;
+var HOLD_MS=220;
+
+function reset(idx){stageIdx=idx;stage=STAGES[idx];ball=newBall(stage);
+  got=stage.stars.map(function(){return false;});gotN=0;elapsed=0;playing=true;ringT=0;
+  camX=Math.max(0,ball.x-130);camY=clamp(ball.y-330,-40,220);
+  document.getElementById('stageName').textContent=stage.id+' '+stage.name;
+  document.getElementById('clear').style.display='none';updateHud();buildSelect();}
+function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+function lerp(a,b,t){return a+(b-a)*t;}
+function mix(c1,c2,t){return'rgb('+Math.round(lerp(c1[0],c2[0],t))+','+Math.round(lerp(c1[1],c2[1],t))+','+Math.round(lerp(c1[2],c2[2],t))+')';}
+function updateHud(){
+  document.getElementById('stars').textContent=[0,1,2].map(function(i){return got[i]?'★':'☆';}).join('');
+  document.getElementById('time').textContent=elapsed.toFixed(1);
+  document.getElementById('mute').textContent=save.muted?'音OFF':'音ON';}
+function buildSelect(){var el=document.getElementById('select');el.innerHTML='';
+  STAGES.forEach(function(s,i){var b=document.createElement('button');
+    var st=save.stars[s.id]|0;b.textContent=s.id+(st?' '+'★'.repeat(st):'');
+    b.disabled=i>=save.unlocked;if(i===stageIdx)b.className='cur';
+    b.onclick=function(){audio();startBgm();reset(i);};el.appendChild(b);});}
+
+function onClear(){playing=false;
+  if(gotN>(save.stars[stage.id]|0))save.stars[stage.id]=gotN;
+  if(stageIdx+2>save.unlocked)save.unlocked=Math.min(STAGES.length,stageIdx+2);
+  storeSave();tone(784,.5,'sine',.14);tone(1046.5,.7,'sine',.14,.12);
+  document.getElementById('clearStars').textContent='★'.repeat(gotN)+'☆'.repeat(3-gotN);
+  document.getElementById('clearTime').textContent='タイム '+elapsed.toFixed(1)+' 秒（表示のみ）';
+  document.getElementById('next').style.display=stageIdx+1<STAGES.length?'':'none';
+  document.getElementById('clear').style.display='flex';buildSelect();}
+function onDead(){tone(196,.25,'triangle',.1);reset(stageIdx);} // 即リスタート（ダイアログなし）
+
+/* ---------- 入力：タップ=跳躍／長押し=停止 ---------- */
+var stageEl=document.getElementById('stage');
+function pressDown(e){e.preventDefault();audio();startBgm();
+  if(!playing)return;pressing=true;brakedThisPress=false;pressAt=performance.now();}
+function pressUp(e){e.preventDefault();if(!pressing)return;pressing=false;input.brake=false;
+  if(!playing)return;
+  if(!brakedThisPress&&performance.now()-pressAt<HOLD_MS){
+    if(tryJump(ball))tone(520,.18,'sine',.07);}}
+stageEl.addEventListener('pointerdown',pressDown);
+window.addEventListener('pointerup',pressUp);
+window.addEventListener('pointercancel',function(){pressing=false;input.brake=false;});
+window.addEventListener('keydown',function(e){if(e.code==='Space'&&!e.repeat)pressDown(e);});
+window.addEventListener('keyup',function(e){if(e.code==='Space')pressUp(e);});
+document.getElementById('retry').onclick=function(){reset(stageIdx);};
+document.getElementById('again').onclick=function(){reset(stageIdx);};
+document.getElementById('next').onclick=function(){reset(Math.min(STAGES.length-1,stageIdx+1));};
+document.getElementById('mute').onclick=function(){save.muted=!save.muted;storeSave();
+  if(save.muted)stopBgm();else{audio();startBgm();}updateHud();};
+
+/* ---------- 描画 ---------- */
+function hash(n){var x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x);}
+function drawStarShape(x,y,r,rot){ctx.save();ctx.translate(x,y);ctx.rotate(rot);
+  ctx.beginPath();for(var i=0;i<10;i++){var rr=i%2?r*.45:r,a=-Math.PI/2+i*Math.PI/5;
+    var px=Math.cos(a)*rr,py=Math.sin(a)*rr;i?ctx.lineTo(px,py):ctx.moveTo(px,py);}
+  ctx.closePath();ctx.fillStyle='#ffd97a';ctx.shadowColor='#ffd97a';ctx.shadowBlur=14;ctx.fill();ctx.restore();}
+function draw(){
+  var skyT=stage.sky;
+  var grad=ctx.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0,mix([27,35,64],[58,62,110],skyT));
+  grad.addColorStop(.72,mix([35,44,82],[150,110,120],skyT));
+  grad.addColorStop(1,mix([46,74,58],[214,150,110],skyT));
+  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+  // 空の星（集めた総数で増える）
+  var skyStars=14+totalStars()*4+gotN*2;
+  ctx.fillStyle='#f4f1e6';
+  for(var i=0;i<skyStars;i++){var sx=(hash(i*3+1)*900-camX*.05)% (W+20);if(sx<-10)sx+=W+20;
+    var sy=hash(i*7+2)*250,tw=.45+.55*Math.abs(Math.sin(simT*.8+i));
+    ctx.globalAlpha=tw*(1-skyT*.55);ctx.beginPath();ctx.arc(sx,sy,i%5?1.4:2.2,0,7);ctx.fill();}
+  ctx.globalAlpha=1;
+  // 月
+  ctx.fillStyle='#f4f1e6';ctx.shadowColor='#f4f1e6';ctx.shadowBlur=24;
+  ctx.beginPath();ctx.arc(W-62-camX*.02%40,74,26,0,7);ctx.fill();ctx.shadowBlur=0;
+  ctx.fillStyle=mix([27,35,64],[58,62,110],skyT);
+  ctx.beginPath();ctx.arc(W-48-camX*.02%40,66,22,0,7);ctx.fill();
+  // 遠景の山影（パララックス0.2）
+  ctx.fillStyle=mix([24,32,58],[70,66,96],skyT);ctx.beginPath();ctx.moveTo(0,H);
+  for(var x=0;x<=W;x+=10){var wx=x+camX*.2;
+    ctx.lineTo(x,350-camY*.1-70*Math.abs(Math.sin(wx*.004))-36*Math.sin(wx*.011+2));}
+  ctx.lineTo(W,H);ctx.closePath();ctx.fill();
+  // 中景の木々（0.5）
+  ctx.fillStyle=mix([31,52,44],[64,86,66],skyT);
+  for(var ti=0;ti<14;ti++){var tx=((ti*137+40-camX*.5)%(W+160)+(W+160))%(W+160)-80;
+    var th=64+hash(ti*13)*54,ty=452-camY*.25;
+    ctx.beginPath();ctx.moveTo(tx,ty-th);ctx.lineTo(tx-20,ty);ctx.lineTo(tx+20,ty);ctx.closePath();ctx.fill();
+    ctx.fillRect(tx-3,ty-8,6,12);}
+  ctx.save();ctx.translate(-camX,-camY);
+  // 風区間の流れ
+  stage.wind.forEach(function(w){ctx.strokeStyle='rgba(244,241,230,.35)';ctx.lineWidth=2;
+    for(var wy=300;wy<440;wy+=36){var off=(simT*(w[2]>0?160:-160)+wy*3)%120;
+      ctx.beginPath();for(var wx2=w[0]+off;wx2<w[1];wx2+=120){
+        ctx.moveTo(wx2,wy+6*Math.sin(simT*3+wx2*.02));
+        ctx.lineTo(wx2+(w[2]>0?44:-44),wy+6*Math.sin(simT*3+wx2*.02));}ctx.stroke();}});
+  // 地形
+  stage.terrain.forEach(function(pts){
+    ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
+    pts.forEach(function(p){ctx.lineTo(p[0],p[1]);});
+    ctx.lineTo(pts[pts.length-1][0],820);ctx.lineTo(pts[0][0],820);ctx.closePath();
+    ctx.fillStyle='#2e4a3a';ctx.fill();
+    ctx.beginPath();pts.forEach(function(p,i){i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);});
+    ctx.strokeStyle='rgba(244,241,230,.55)';ctx.lineWidth=3;ctx.stroke();});
+  // 近景の草（風の章だけ揺れる）
+  ctx.strokeStyle='rgba(120,170,130,.8)';ctx.lineWidth=2;
+  var sway=stage.chapter===2?Math.sin(simT*3.2)*5:0;
+  for(var gi=0;gi<70;gi++){var gx=Math.floor((camX+gi*23)/23)*23+hash(gi)*8;
+    var gg=groundAt(stage,gx);if(!gg)continue;
+    ctx.beginPath();ctx.moveTo(gx,gg.y);ctx.quadraticCurveTo(gx+3+sway,gg.y-9,gx+6+sway*1.6,gg.y-15);ctx.stroke();}
+  // 動く足場
+  stage.platforms.forEach(function(p){var pp=platformAt(p,simT);
+    ctx.fillStyle='#3c5f4a';ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(pp.x-pp.w/2,pp.y,pp.w,16,8);else ctx.rect(pp.x-pp.w/2,pp.y,pp.w,16);
+    ctx.fill();ctx.strokeStyle='rgba(244,241,230,.6)';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(pp.x-pp.w/2+6,pp.y+2);ctx.lineTo(pp.x+pp.w/2-6,pp.y+2);ctx.stroke();});
+  // キノコ
+  stage.mushrooms.forEach(function(m){var mg=groundAt(stage,m[0]);if(!mg)return;
+    ctx.fillStyle='#f4f1e6';ctx.fillRect(m[0]-7,mg.y-16,14,16);
+    ctx.fillStyle='#7a4a56';ctx.beginPath();ctx.arc(m[0],mg.y-14,26,Math.PI,0);ctx.closePath();ctx.fill();});
+  // 棘
+  stage.spikes.forEach(function(sp){var sg=groundAt(stage,sp[0]+sp[1]/2);if(!sg)return;
+    ctx.fillStyle='#d8d4c8';var n=Math.max(3,Math.round(sp[1]/18));
+    for(var i2=0;i2<n;i2++){var bx=sp[0]+sp[1]*i2/n,bw=sp[1]/n;
+      ctx.beginPath();ctx.moveTo(bx,sg.y);ctx.lineTo(bx+bw/2,sg.y-30);ctx.lineTo(bx+bw,sg.y);ctx.closePath();ctx.fill();}});
+  // 月の門（光の柱で方向が読める）
+  var gy=groundAt(stage,stage.goalX);var gateY=gy?gy.y:450;
+  var pillar=ctx.createLinearGradient(0,gateY-320,0,gateY);
+  pillar.addColorStop(0,'rgba(255,217,122,0)');pillar.addColorStop(1,'rgba(255,217,122,.4)');
+  ctx.fillStyle=pillar;ctx.fillRect(stage.goalX-16,gateY-320,32,320);
+  ctx.strokeStyle='#f4f1e6';ctx.lineWidth=7;ctx.shadowColor='#ffd97a';ctx.shadowBlur=16;
+  ctx.beginPath();ctx.arc(stage.goalX,gateY-52,52,Math.PI,0);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(stage.goalX-52,gateY-52);ctx.lineTo(stage.goalX-52,gateY);
+  ctx.moveTo(stage.goalX+52,gateY-52);ctx.lineTo(stage.goalX+52,gateY);ctx.stroke();ctx.shadowBlur=0;
+  drawStarShape(stage.goalX,gateY-122,15,simT*.4);
+  // 星
+  stage.stars.forEach(function(s,i){if(got[i])return;
+    var pulse=1+.1*Math.sin(simT*2.4+i*2);
+    drawStarShape(s[0],s[1]+4*Math.sin(simT*1.6+i),19*pulse,Math.sin(simT*.9+i)*.25);});
+  // まるの影（高さで小さく薄く）
+  var shG=groundAt(stage,ball.x);
+  if(shG){var hgt=clamp(shG.y-(ball.y+R),0,240),sr=R*(1-hgt/420);
+    ctx.fillStyle='rgba(10,14,28,'+(0.35-hgt/900)+')';
+    ctx.beginPath();ctx.ellipse(ball.x,shG.y+5,sr,sr*.3,0,0,7);ctx.fill();}
+  // まる（ピーチ球体＋点の目＋小さな口のみ。表情不変、回転は陰影で表現）
+  var mg2=ctx.createRadialGradient(ball.x-8,ball.y-10,4,ball.x,ball.y,R+4);
+  mg2.addColorStop(0,'#ffe3d3');mg2.addColorStop(.55,'#ffc9a8');mg2.addColorStop(1,'#f2a37e');
+  ctx.fillStyle=mg2;ctx.shadowColor='rgba(255,201,168,.65)';ctx.shadowBlur=18;
+  ctx.beginPath();ctx.arc(ball.x,ball.y,R,0,7);ctx.fill();ctx.shadowBlur=0;
+  ctx.save();ctx.beginPath();ctx.arc(ball.x,ball.y,R,0,7);ctx.clip();
+  ctx.strokeStyle='rgba(214,130,92,.35)';ctx.lineWidth=5;
+  for(var ri=0;ri<3;ri++){var ra=ball.rot+ri*2.1;
+    ctx.beginPath();ctx.arc(ball.x+Math.cos(ra)*R*.85,ball.y+Math.sin(ra)*R*.85,7,0,7);ctx.stroke();}
+  ctx.restore();
+  var fx=clamp(ball.vx*.012,-4,4);
+  ctx.fillStyle='#3a2a26';
+  ctx.beginPath();ctx.arc(ball.x-7.5+fx,ball.y-2,2.6,0,7);ctx.fill();
+  ctx.beginPath();ctx.arc(ball.x+7.5+fx,ball.y-2,2.6,0,7);ctx.fill();
+  ctx.strokeStyle='#3a2a26';ctx.lineWidth=2;ctx.lineCap='round';
+  ctx.beginPath();ctx.arc(ball.x+fx,ball.y+3.5,4.6,.25*Math.PI,.75*Math.PI);ctx.stroke();
+  // 星取得の金の輪
+  if(ringT>0){ctx.strokeStyle='rgba(255,217,122,'+(ringT*1.6)+')';ctx.lineWidth=3;
+    ctx.beginPath();ctx.arc(ball.x,ball.y,R+(0.45-ringT)*90,0,7);ctx.stroke();}
+  ctx.restore();
+  // 暗い区間（足元は星明かりで読める）
+  stage.dark.forEach(function(d){var dx1=d[0]-camX,dx2=d[1]-camX;
+    if(dx2<0||dx1>W)return;
+    ctx.fillStyle='rgba(8,10,24,.55)';ctx.fillRect(Math.max(0,dx1),0,Math.min(W,dx2)-Math.max(0,dx1),H);
+    var bx=ball.x-camX,by=ball.y-camY;
+    var lg=ctx.createRadialGradient(bx,by,10,bx,by,120);
+    lg.addColorStop(0,'rgba(255,227,211,.28)');lg.addColorStop(1,'rgba(255,227,211,0)');
+    ctx.fillStyle=lg;ctx.beginPath();ctx.arc(bx,by,120,0,7);ctx.fill();});
+}
+
+/* ---------- メインループ（固定ステップ） ---------- */
+function frame(ts){requestAnimationFrame(frame);
+  if(!lastTs)lastTs=ts;var dt=Math.min(.05,(ts-lastTs)/1000);lastTs=ts;
+  if(pressing&&performance.now()-pressAt>=HOLD_MS){input.brake=true;brakedThisPress=true;}
+  if(playing){
+    elapsed+=dt;simT+=dt;if(ringT>0)ringT-=dt;
+    var steps=Math.max(1,Math.round(dt/(1/120))),sdt=dt/steps;
+    for(var i=0;i<steps&&playing;i++){
+      stepBall(stage,ball,sdt,simT,input,{land:function(){tone(330,.08,'sine',.04);},
+        bounce:function(){tone(660,.2,'sine',.1);}});
+      stage.stars.forEach(function(s,si){if(!got[si]&&Math.hypot(ball.x-s[0],ball.y-s[1])<R+22){
+        got[si]=true;gotN++;ringT=.45;seStar(gotN);updateHud();}});
+      if(ball.dead){onDead();break;}
+      if(ball.cleared){onClear();break;}
+    }
+    camX+=(clamp(ball.x-130,0,Math.max(0,stage.length-W+120))-camX)*Math.min(1,dt*6);
+    camY+=(clamp(ball.y-330,-40,220)-camY)*Math.min(1,dt*4);
+    updateHud();
+  }
+  draw();
+}
+function fitCanvas(){var dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+window.addEventListener('resize',fitCanvas);fitCanvas();reset(0);requestAnimationFrame(frame);
+
+/* 検証用フック（one検品・自動確認用） */
+window.__game05={STAGES:STAGES,groundAt:groundAt,stepBall:stepBall,newBall:newBall,
+  tryJump:tryJump,platformAt:platformAt,SAVE_KEY:SAVE_KEY,
+  getState:function(){return{stage:stage.id,x:ball.x,y:ball.y,vx:ball.vx,got:gotN,playing:playing};}};
+</script>
+</body>
+</html>
