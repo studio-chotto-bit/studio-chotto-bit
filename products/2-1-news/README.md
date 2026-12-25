@@ -13,5 +13,23 @@ AI業界の主要発表を企業別×時間で一望する無料ニュースシ�
 |---|---|---|---|---|
 | 2026年12月3日版（第1号） | 2026-12-03 | https://note.com/chotto_bit/n/n75c0ab2c15cb | manuscript/2026-12-03.md | images/ai-timeline-2026-12-03.png |
 | 2026年12月4日版（第2号） | 2026-12-04 | https://note.com/chotto_bit/n/n5c717867e9f7 | manuscript/2026-12-04.md | images/ai-timeline-2026-12-04.png |
+| 2026年12月8日版（第3号） | 2026-12-08 | https://note.com/chotto_bit/n/n6990c35663e6 | manuscript/2026-12-08.md | images/ai-timeline-2026-12-08.png |
+| 2026年12月11日版（第4号） | 2026-12-11 | https://note.com/chotto_bit/n/n1cd807458efe | manuscript/2026-12-11.md | images/ai-timeline-2026-12-11.png |
+| 2026年12月12日版（第5号） | 2026-12-12 | https://note.com/chotto_bit/n/n2ce6efaf3243 | manuscript/2026-12-12.md | images/ai-timeline-2026-12-12.png |
+| 2026年12月15日版（第6号） | 2026-12-15 | https://note.com/chotto_bit/n/n08be743e7bf8 | manuscript/2026-12-15.md | images/ai-timeline-2026-12-15.png |
+| 2026年12月15日版・続報（第7号） | 2026-12-15 | https://note.com/chotto_bit/n/na77e26028f1e | manuscript/2026-12-15-zokuho.md | images/ai-timeline-2026-12-15-v7.png |
+| 2026年12月16日版（第8号） | 2026-12-16 | https://note.com/chotto_bit/n/n1528b1dbded9 | manuscript/2026-12-16.md | images/ai-timeline-2026-12-16-v8.png |
+| 2026年12月16日版・続報（第9号） | 2026-12-16 | https://note.com/chotto_bit/n/nc3200ff25fd2 | manuscript/2026-12-16-zokuho.md | images/ai-timeline-2026-12-16-v9.png |
+| 2026年12月17日版・続報（第10号） | 2026-12-17 | https://note.com/chotto_bit/n/n53a5802d9369 | manuscript/2026-12-17-zokuho.md | images/ai-timeline-2026-12-17-v10.png |
+| 2026年12月18日版・続報（第11号） | 2026-12-18 | https://note.com/chotto_bit/n/n50244597a64c | manuscript/2026-12-18-zokuho.md | images/ai-timeline-2026-12-18-v11.png |
+| 2026年12月19日版（第12号） | 2026-12-19 | https://note.com/chotto_bit/n/nb5c7023a4de3 | manuscript/2026-12-19-zokuho.md | images/ai-timeline-2026-12-19-v12.png |
+| 2026年12月19日版・続報（第13号） | 2026-12-19 | https://note.com/chotto_bit/n/n67fbdbe442af | manuscript/2026-12-19-helium-zokuho.md | images/ai-timeline-2026-12-19-v13.png |
+| 2026年12月20日版・続報（第14号） | 2026-12-21 | https://note.com/chotto_bit/n/n06280f9e52d8 | manuscript/2026-12-20-gpt-live-zokuho.md | images/ai-timeline-2026-12-20-v14.png |
+| 2026年12月21日版・続報（第15号） | 2026-12-21 | https://note.com/chotto_bit/n/n642ffd972ad5 | manuscript/2026-12-21-glimmer-zokuho.md | images/ai-timeline-2026-12-21-v15.png |
+| 2026年12月22日版（第16号） | 2026-12-22 | https://note.com/chotto_bit/n/n8c3c4b09889e | manuscript/2026-12-22-antigravity-zokuho.md | images/ai-timeline-2026-12-22-v16.png |
+| 2026年12月22日版（第17号） | 2026-12-22 | https://note.com/chotto_bit/n/ndfd449ab0f87 | manuscript/2026-12-22-muse-network.md | images/ai-timeline-2026-12-22-v17.png |
+| 2026年12月23日版（第18号） | 2026-12-23 | https://note.com/chotto_bit/n/nd8cffd3c562f | manuscript/2026-12-23-gpt-ada.md | images/ai-timeline-2026-12-23-v18.png |
+| 2026年12月23日版・続報（第19号） | 2026-12-23 | https://note.com/chotto_bit/n/n96430db46959 | manuscript/2026-12-23-claude-56-zokuho.md | images/ai-timeline-2026-12-23-v19.png |
+| 2026年12月25日版（第20号） | 2026-12-25 | https://note.com/chotto_bit/n/n60b2f076e288 | manuscript/2026-12-25-issue20.md | images/ai-timeline-2026-12-25-v20.png |
 
 アイキャッチは images/ai-news-header.png を全版で使い回す（内部コード・月表記なし）。
