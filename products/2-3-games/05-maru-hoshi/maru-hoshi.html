@@ -8,14 +8,15 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;background:#141a33;color:#f4f1e6;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
   #wrap{max-width:430px;margin:0 auto;padding:8px 8px 16px}
-  #hud{display:flex;align-items:center;gap:8px;padding:4px 2px 8px;font-size:15px}
+  #hud{display:flex;align-items:center;gap:8px;padding:6px 8px 8px;font-size:15px;background:linear-gradient(180deg,rgba(46,74,58,.35),rgba(46,74,58,0));border-radius:12px}
   #hud .title{font-weight:700;letter-spacing:.04em}
   #hud .sp{flex:1}
   #stars{color:#ffd97a;font-size:18px;letter-spacing:2px}
   #time{opacity:.85;font-variant-numeric:tabular-nums}
-  button{background:#2e4a3a;color:#f4f1e6;border:1px solid rgba(244,241,230,.35);border-radius:999px;padding:6px 12px;font-size:14px}
+  button{background:linear-gradient(180deg,#3c5f4a,#2e4a3a);color:#f4f1e6;border:1px solid rgba(244,241,230,.35);border-radius:999px;padding:6px 12px;font-size:14px;box-shadow:0 2px 8px rgba(8,10,24,.35);transition:transform .08s,filter .08s}
+  button:active{transform:scale(.96)}
   button:active{filter:brightness(1.25)}
-  #stage{position:relative;width:100%;aspect-ratio:390/560;border-radius:14px;overflow:hidden;background:#1b2340;touch-action:none;user-select:none;-webkit-user-select:none}
+  #stage{position:relative;width:100%;aspect-ratio:390/560;border-radius:16px;overflow:hidden;background:#1b2340;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 10px 34px rgba(8,10,24,.5),inset 0 0 0 1px rgba(244,241,230,.12)}
   canvas{display:block;width:100%;height:100%}
   #hint{text-align:center;opacity:.9;font-size:14px;padding:10px 4px 2px;line-height:1.6}
   #select{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding-top:8px}
@@ -23,7 +24,8 @@
   #select button[disabled]{opacity:.35}
   #select button.cur{outline:2px solid #f4f1e6}
   #clear{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(20,26,51,.45)}
-  #clear .card{text-align:center;background:rgba(27,35,64,.92);border:1px solid rgba(244,241,230,.3);border-radius:16px;padding:22px 28px}
+  #clear .card{text-align:center;background:rgba(27,35,64,.94);border:1px solid rgba(255,217,122,.45);border-radius:18px;padding:22px 28px;box-shadow:0 12px 40px rgba(8,10,24,.55),0 0 32px rgba(255,217,122,.18);animation:pop .28s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes pop{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
   #clear .big{font-size:22px;font-weight:700;margin-bottom:6px}
   #clear .st{color:#ffd97a;font-size:34px;letter-spacing:6px;margin:6px 0}
   #clear .row{display:flex;gap:10px;justify-content:center;margin-top:14px}
@@ -51,8 +53,15 @@
 </div>
 <script>
 'use strict';
-/* ============================================================
-   『まるの星あつめ』ステージ12面＋ビジュアル試作v3反映版 (game-05, tdevice-iphone-two)
+/* 2026-12-26 実機確認反映 (two): Akira「見た目は作り込みがあればいい。ミューズの推奨でどんどん作り込んで、操作感はもっとテンポ良く」
+   - 月: 三日月寄り→v3寄りの満ちた月（影は右端のみ、クレーターを明部に）
+   - 星座: 1つ目は完成形（最後の星まで実線＋輝き）、2つ目は戻りかけのまま対比
+   - 作り込み: 蛍・風の葉・着地/転がりの土煙・星のきらめき粒子・門の光粒・地形の粒感・木々の変化・前景草・HUD/クリアカードの質感
+   - テンポ: 長押し判定220→140ms、押した瞬間の溜め反応、跳躍バッファ140ms＋コヨーテ100ms、
+     初速/最低速度/加速/最高速度アップ、落下を少し速く、カメラ先読み、ブレーキ即応
+   STAGES座標・セーブキー game05-save-v1 は不変。公開はsoulalaがAkira承認後に行う（twoは公開しない）。 */
+ /* ============================================================
+   『まるの星あつめ』ステージ12面＋ビジュアル試作v3反映＋作り込み／テンポ改善版 (game-05, tdevice-iphone-two)
    ビジュアル: soulala試作1枚絵 visual-trial-v1.png の配色5色・背景3層・無地のまるを実寸で反映（one 2026-12-24 14:43 検品）
    ステージ座標: one 2026-12-24 11:43 掲示板 STAGES データをそのまま組み込み（12面）
    ステージ読み込み形式（one が12面を落とし込むための形式）:
@@ -72,7 +81,7 @@
    }
    セーブ: localStorage 'game05-save-v1' = {unlocked:数, stars:{id:0..3}, muted:bool}
    ============================================================ */
-var W=390,H=560,R=22,GRAV=1500,JUMP=-680,MAXVX=330,SAVE_KEY='game05-save-v1';
+var W=390,H=560,R=22,GRAV=1600,JUMP=-720,MAXVX=368,SAVE_KEY='game05-save-v1';
 
 var STAGES=[
 {"id":"1-1","name":"丘のはじめ","chapter":1,"sky":0,"length":4500,"start":[80,384],"goalX":4360,"terrain":[[[0,400],[500,440],[1000,460],[1500,450],[2000,430],[2500,460],[3000,470],[3500,450],[4000,440],[4500,460]]],"stars":[[900,396],[2300,313],[3900,382]],"spikes":[],"wind":[],"platforms":[],"mushrooms":[],"dark":[]},
@@ -110,27 +119,27 @@ function platformAt(p,t){var s=Math.sin(t*2*Math.PI/p.period+(p.phase||0));
   return{x:p.x+(p.dx||0)*s,y:p.y+(p.dy||0)*s,w:p.w};}
 
 /* ---------- 物理（純粋ステップ：検証用に分離） ---------- */
-function newBall(stage){return{x:stage.start[0],y:stage.start[1],vx:60,vy:0,grounded:false,rot:0,dead:false,cleared:false};}
+function newBall(stage){return{x:stage.start[0],y:stage.start[1],vx:155,vy:0,grounded:false,rot:0,dead:false,cleared:false};}
 function stepBall(stage,b,dt,t,input,events){
   events=events||{};
   var windAx=0;
   for(var i=0;i<stage.wind.length;i++){var w=stage.wind[i];if(b.x>=w[0]&&b.x<=w[1])windAx+=w[2];}
   if(b.grounded){
     var g=groundAt(stage,b.x),slope=g?g.slope:0;
-    if(input.brake){b.vx-=b.vx*Math.min(1,10*dt);if(Math.abs(b.vx)<4)b.vx=0;}
+    if(input.brake){b.vx-=b.vx*Math.min(1,15*dt);if(Math.abs(b.vx)<4)b.vx=0;}
     else{
-      b.vx+=900*slope*dt;                       // 傾斜で加速・減速（下りslope>0で加速）
-      if(b.vx<135)b.vx+=340*dt;                 // 自動で転がる駆動（最低速度へ）
-      b.vx-=b.vx*0.25*dt;                       // 転がり抵抗
+      b.vx+=1020*slope*dt;                       // 傾斜で加速・減速（下りslope>0で加速）
+      if(b.vx<168)b.vx+=540*dt;                 // 自動で転がる駆動（最低速度へ）
+      b.vx-=b.vx*0.17*dt;                       // 転がり抵抗
     }
     if(!input.brake)b.vx+=windAx*dt; // 長押し停止は風に負けずその場で待てる
   }else{
-    b.vy+=GRAV*dt;b.vx+=windAx*dt;
+    b.vy+=GRAV*(b.vy>90?1.28:1)*dt;b.vx+=windAx*dt; // 落下だけ少し速く、浮遊感を減らす
   }
   if(b.vx>MAXVX)b.vx=MAXVX;if(b.vx<-MAXVX)b.vx=-MAXVX;
   b.x+=b.vx*dt;b.y+=b.vy*dt;
   if(b.x<R){b.x=R;if(b.vx<0)b.vx=0;}
-  var wasGrounded=b.grounded;b.grounded=false;
+  var wasGrounded=b.grounded;b.grounded=false;b.coyote=Math.max(0,(b.coyote||0)-dt);
   // 動く足場（上面のみ）
   for(var pi=0;pi<stage.platforms.length;pi++){var p=platformAt(stage.platforms[pi],t);
     if(Math.abs(b.x-p.x)<=p.w/2&&b.vy>=0&&b.y+R>=p.y&&b.y+R<=p.y+26){
@@ -139,11 +148,12 @@ function stepBall(stage,b,dt,t,input,events){
   // 地形
   var gr=groundAt(stage,b.x);
   if(gr&&b.vy>=0&&b.y+R>=gr.y-2&&b.y+R<=gr.y+40){b.y=gr.y-R;b.vy=0;b.grounded=true;}
+  if(b.grounded)b.coyote=.10; // コヨーテタイム100ms
   if(b.grounded&&!wasGrounded&&events.land)events.land();
   // キノコ
   for(var mi=0;mi<stage.mushrooms.length;mi++){var mx=stage.mushrooms[mi][0],mg=groundAt(stage,mx);
     if(mg&&Math.abs(b.x-mx)<30&&Math.abs((b.y+R)-mg.y)<34&&b.vy>=-60){
-      b.vy=-940;b.grounded=false;if(events.bounce)events.bounce();}}
+      b.vy=-985;b.grounded=false;if(events.bounce)events.bounce();}}
   // 棘・落下
   for(var si=0;si<stage.spikes.length;si++){var sp=stage.spikes[si],sg=groundAt(stage,sp[0]+sp[1]/2);
     if(sg&&b.x>sp[0]+6&&b.x<sp[0]+sp[1]-6&&(b.y+R)>sg.y-16)b.dead=true;}
@@ -152,7 +162,7 @@ function stepBall(stage,b,dt,t,input,events){
   b.rot+=b.vx*dt/R;
   return b;
 }
-function tryJump(b){if(b.grounded){b.vy=JUMP;b.grounded=false;return true;}return false;}
+function tryJump(b){if(b.grounded||(b.coyote||0)>0){b.vy=JUMP;b.grounded=false;b.coyote=0;return true;}return false;}
 
 /* ---------- 音（WebAudio生成、BGM/SEはsoulala素材で差し替え前提の骨格） ---------- */
 var AC=null,bgmTimer=null,bgmStep=0;
@@ -170,7 +180,7 @@ function startBgm(){if(bgmTimer||save.muted)return;
   var scale=[523.3,587.3,659.3,784,880,784,659.3,587.3];
   bgmTimer=setInterval(function(){if(save.muted)return;
     tone(scale[bgmStep%scale.length],.9,'triangle',.035);
-    if(bgmStep%4===0)tone(261.6,1.6,'sine',.03);bgmStep++;},430);}
+    if(bgmStep%4===0)tone(261.6,1.6,'sine',.03);bgmStep++;},385);}
 function stopBgm(){if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null;}}
 
 /* ---------- ゲーム状態 ---------- */
@@ -178,10 +188,15 @@ var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 var stageIdx=0,stage=STAGES[0],ball=newBall(stage),got=[false,false,false],gotN=0;
 var camX=0,camY=0,elapsed=0,playing=true,ringT=0,lastTs=0,simT=0;
 var input={brake:false},pressAt=0,pressing=false,brakedThisPress=false;
-var HOLD_MS=220;
+var HOLD_MS=140; // タップ判定を速く（旧220ms）
+var jumpBufferUntil=0,squash=0,particles=[];
+function spawnParticles(x,y,n,color,spread,up){for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,sp=(.3+Math.random()*.7)*(spread||70);
+  particles.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-(up||30),life:.45+Math.random()*.4,t:0,color:color,r:1.4+Math.random()*2.2});}}
+function stepParticles(dt){for(var i=particles.length-1;i>=0;i--){var q=particles[i];q.t+=dt;
+  if(q.t>=q.life){particles.splice(i,1);continue;}q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=160*dt;q.vx*=(1-1.8*dt);}}
 
 function reset(idx){stageIdx=idx;stage=STAGES[idx];ball=newBall(stage);
-  got=stage.stars.map(function(){return false;});gotN=0;elapsed=0;playing=true;ringT=0;
+  got=stage.stars.map(function(){return false;});gotN=0;elapsed=0;playing=true;ringT=0;particles=[];squash=0;jumpBufferUntil=0;
   camX=Math.max(0,ball.x-130);camY=clamp(ball.y-330,-40,220);
   document.getElementById('stageName').textContent=stage.id+' '+stage.name;
   document.getElementById('clear').style.display='none';updateHud();buildSelect();}
@@ -198,7 +213,7 @@ function buildSelect(){var el=document.getElementById('select');el.innerHTML='';
     b.disabled=i>=save.unlocked;if(i===stageIdx)b.className='cur';
     b.onclick=function(){audio();startBgm();reset(i);};el.appendChild(b);});}
 
-function onClear(){playing=false;
+function onClear(){playing=false;spawnParticles(ball.x,ball.y-30,26,'rgba(255,217,122,.95)',150,110);
   if(gotN>(save.stars[stage.id]|0))save.stars[stage.id]=gotN;
   if(stageIdx+2>save.unlocked)save.unlocked=Math.min(STAGES.length,stageIdx+2);
   storeSave();tone(784,.5,'sine',.14);tone(1046.5,.7,'sine',.14,.12);
@@ -206,16 +221,20 @@ function onClear(){playing=false;
   document.getElementById('clearTime').textContent='タイム '+elapsed.toFixed(1)+' 秒（表示のみ）';
   document.getElementById('next').style.display=stageIdx+1<STAGES.length?'':'none';
   document.getElementById('clear').style.display='flex';buildSelect();}
-function onDead(){tone(196,.25,'triangle',.1);reset(stageIdx);} // 即リスタート（ダイアログなし）
+function onDead(){tone(196,.25,'triangle',.1);reset(stageIdx);} // 待ち時間なしで即再開 // 即リスタート（ダイアログなし）
 
 /* ---------- 入力：タップ=跳躍／長押し=停止 ---------- */
 var stageEl=document.getElementById('stage');
 function pressDown(e){e.preventDefault();audio();startBgm();
-  if(!playing)return;pressing=true;brakedThisPress=false;pressAt=performance.now();}
+  if(!playing)return;pressing=true;brakedThisPress=false;pressAt=performance.now();
+  squash=Math.max(squash,.55); // 押した瞬間に溜めが見える＝反応が速く感じる
+  jumpBufferUntil=performance.now()+140;}
 function pressUp(e){e.preventDefault();if(!pressing)return;pressing=false;input.brake=false;
   if(!playing)return;
   if(!brakedThisPress&&performance.now()-pressAt<HOLD_MS){
-    if(tryJump(ball))tone(520,.18,'sine',.07);}}
+    if(tryJump(ball)){tone(540,.16,'sine',.07);squash=-.7;
+      spawnParticles(ball.x,ball.y+R,7,'rgba(244,241,230,.8)',60,10);}
+    else jumpBufferUntil=performance.now()+140;}} // 着地直前タップを拾う
 stageEl.addEventListener('pointerdown',pressDown);
 window.addEventListener('pointerup',pressUp);
 window.addEventListener('pointercancel',function(){pressing=false;input.brake=false;});
@@ -273,21 +292,26 @@ function draw(){
   var consts=[[[52,96],[92,74],[132,92],[164,62],[196,84]],
               [[96,196],[140,172],[182,190],[222,158],[258,182]]];
   consts.forEach(function(cs,ci){
-    var ox=-((camX*.04+ci*30)%36);
-    ctx.strokeStyle='rgba(244,241,230,.34)';ctx.lineWidth=1;
-    ctx.beginPath();cs.forEach(function(pt,pi){
-      pi?ctx.lineTo(pt[0]+ox,pt[1]):ctx.moveTo(pt[0]+ox,pt[1]);});ctx.stroke();
-    // 最後の1星への破線（まだ戻っていない）
+    var ox=-((camX*.04+ci*30)%36),done=(ci===0); // 1つ目は完成形、2つ目は戻りかけ
     var last=cs[cs.length-1],ghost=[last[0]+42,last[1]-24];
-    ctx.strokeStyle='rgba(244,241,230,.28)';
-    if(ctx.setLineDash)ctx.setLineDash([3,5]);
-    ctx.beginPath();ctx.moveTo(last[0]+ox,last[1]);ctx.lineTo(ghost[0]+ox,ghost[1]);ctx.stroke();
-    if(ctx.setLineDash)ctx.setLineDash([]);
-    ctx.strokeStyle='rgba(244,241,230,.38)';
-    ctx.beginPath();ctx.arc(ghost[0]+ox,ghost[1],7,0,7);ctx.stroke();
+    ctx.strokeStyle=done?'rgba(244,241,230,.52)':'rgba(244,241,230,.34)';ctx.lineWidth=1;
+    ctx.beginPath();cs.forEach(function(pt,pi){
+      pi?ctx.lineTo(pt[0]+ox,pt[1]):ctx.moveTo(pt[0]+ox,pt[1]);});
+    if(done)ctx.lineTo(ghost[0]+ox,ghost[1]);ctx.stroke();
+    if(!done){ // 最後の1星への破線（まだ戻っていない）
+      ctx.strokeStyle='rgba(244,241,230,.28)';
+      if(ctx.setLineDash)ctx.setLineDash([3,5]);
+      ctx.beginPath();ctx.moveTo(last[0]+ox,last[1]);ctx.lineTo(ghost[0]+ox,ghost[1]);ctx.stroke();
+      if(ctx.setLineDash)ctx.setLineDash([]);
+      ctx.strokeStyle='rgba(244,241,230,.38)';
+      ctx.beginPath();ctx.arc(ghost[0]+ox,ghost[1],7,0,7);ctx.stroke();}
     ctx.fillStyle='#f4f1e6';
     cs.forEach(function(pt,pi){ctx.globalAlpha=.65+.35*Math.abs(Math.sin(simT+pi+ci*2));
-      ctx.beginPath();ctx.arc(pt[0]+ox,pt[1],2.1,0,7);ctx.fill();});
+      ctx.beginPath();ctx.arc(pt[0]+ox,pt[1],done?2.4:2.1,0,7);ctx.fill();});
+    if(done){ // 完成した最後の星は十字の輝きつきで読める
+      var gx2=ghost[0]+ox,gy2=ghost[1],gp=.7+.3*Math.sin(simT*2.2);
+      ctx.globalAlpha=gp;ctx.beginPath();ctx.arc(gx2,gy2,3.1,0,7);ctx.fill();
+      ctx.globalAlpha=gp*.55;ctx.fillRect(gx2-9,gy2-.6,18,1.2);ctx.fillRect(gx2-.6,gy2-9,1.2,18);}
     ctx.globalAlpha=1;});
   // 流れ星（ときどき1つ、白い尾）
   var shoot=(simT%9)/1.1;
@@ -317,10 +341,12 @@ function draw(){
   ctx.lineTo(moonX+58,470);ctx.lineTo(moonX-58,470);ctx.closePath();ctx.fill();
   ctx.fillStyle='#f4f1e6';ctx.shadowColor='#f4f1e6';ctx.shadowBlur=24;
   ctx.beginPath();ctx.arc(moonX,moonY,26,0,7);ctx.fill();ctx.shadowBlur=0;
-  ctx.fillStyle=mix([21,27,53],[58,62,110],skyT);
-  ctx.beginPath();ctx.arc(moonX+14,moonY-8,22,0,7);ctx.fill();
-  ctx.fillStyle='rgba(190,196,214,.5)';
-  [[-15,6,4],[-9,15,3],[-18,-6,2.6]].forEach(function(cr){
+  ctx.fillStyle=mix([21,27,53],[58,62,110],skyT); // 影は右端だけ＝満ちた月（v3寄せ）
+  ctx.beginPath();ctx.arc(moonX+21,moonY-7,19,0,7);ctx.fill();
+  ctx.strokeStyle='rgba(244,241,230,.35)';ctx.lineWidth=1.4;
+  ctx.beginPath();ctx.arc(moonX,moonY,26,Math.PI*.72,Math.PI*1.28);ctx.stroke();
+  ctx.fillStyle='rgba(190,196,214,.55)';
+  [[-13,7,4.4],[-5,16,3.2],[-17,-7,2.8],[2,-9,3.6],[7,9,2.4]].forEach(function(cr){
     ctx.beginPath();ctx.arc(moonX+cr[0],moonY+cr[1],cr[2],0,7);ctx.fill();});
   // 遠景の山影（パララックス0.2）
   ctx.fillStyle=mix([19,26,50],[70,66,96],skyT);ctx.beginPath();ctx.moveTo(0,H);
@@ -336,8 +362,18 @@ function draw(){
   ctx.fillStyle=mix([31,52,44],[64,86,66],skyT);
   for(var ti=0;ti<14;ti++){var tx=((ti*137+40-camX*.5)%(W+160)+(W+160))%(W+160)-80;
     var th=64+hash(ti*13)*54,ty=452-camY*.25;
-    ctx.beginPath();ctx.moveTo(tx,ty-th);ctx.lineTo(tx-20,ty);ctx.lineTo(tx+20,ty);ctx.closePath();ctx.fill();
+    if(hash(ti*29)>.62){ // 丸い木も混ぜる
+      ctx.beginPath();ctx.arc(tx,ty-th*.72,th*.34,0,7);ctx.fill();
+      ctx.beginPath();ctx.arc(tx-th*.24,ty-th*.5,th*.24,0,7);ctx.fill();
+      ctx.beginPath();ctx.arc(tx+th*.24,ty-th*.52,th*.25,0,7);ctx.fill();
+    }else{ctx.beginPath();ctx.moveTo(tx,ty-th);ctx.lineTo(tx-20,ty);ctx.lineTo(tx+20,ty);ctx.closePath();ctx.fill();}
     ctx.fillRect(tx-3,ty-8,6,12);}
+  // 蛍・浮遊する光の粒（丘の上をゆっくり漂う）
+  for(var fi=0;fi<16;fi++){var fx2=((hash(fi*37)*620-camX*.42+Math.sin(simT*.5+fi*2.1)*14)%(W+60)+(W+60))%(W+60)-30;
+    var fy2=368+hash(fi*41)*96+Math.sin(simT*.9+fi*1.7)*9-camY*.2;
+    ctx.globalAlpha=(.18+.5*Math.abs(Math.sin(simT*.7+fi*2.4)))*(1-skyT*.5);
+    ctx.fillStyle='#ffe9b8';ctx.beginPath();ctx.arc(fx2,fy2,1.7,0,7);ctx.fill();}
+  ctx.globalAlpha=1;
   ctx.save();ctx.translate(-camX,-camY);
   // 風区間の流れ
   stage.wind.forEach(function(w){ctx.strokeStyle='rgba(244,241,230,.35)';ctx.lineWidth=2;
@@ -350,7 +386,16 @@ function draw(){
     ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
     pts.forEach(function(p){ctx.lineTo(p[0],p[1]);});
     ctx.lineTo(pts[pts.length-1][0],820);ctx.lineTo(pts[0][0],820);ctx.closePath();
-    ctx.fillStyle='#2e4a3a';ctx.fill();
+    var tg=ctx.createLinearGradient(0,360,0,760);
+    tg.addColorStop(0,'#37573f');tg.addColorStop(.45,'#2e4a3a');tg.addColorStop(1,'#1d3329');
+    ctx.fillStyle=tg;ctx.fill();
+    // 面の粒感（点のみ。縦線は引かない）
+    ctx.fillStyle='rgba(244,241,230,.10)';
+    var sp0=Math.floor((camX-40)/46);
+    for(var spi=0;spi<12;spi++){var spx=(sp0+spi)*46+hash((sp0+spi)*3)*30;
+      var spg=groundAt(stage,spx);if(!spg)continue;
+      ctx.beginPath();ctx.arc(spx,spg.y+16+hash((sp0+spi)*7)*54,1.5,0,7);ctx.fill();
+      ctx.beginPath();ctx.arc(spx+17,spg.y+30+hash((sp0+spi)*11)*70,1.1,0,7);ctx.fill();}
     ctx.beginPath();pts.forEach(function(p,i){i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);});
     ctx.strokeStyle='rgba(244,241,230,.55)';ctx.lineWidth=3;ctx.stroke();
     // 地面の面は稜線に平行な柔らかい明暗の帯のみ（縦線なし＝雨に見せない）
@@ -397,6 +442,10 @@ function draw(){
   ctx.beginPath();ctx.moveTo(stage.goalX-52,gateY-52);ctx.lineTo(stage.goalX-52,gateY);
   ctx.moveTo(stage.goalX+52,gateY-52);ctx.lineTo(stage.goalX+52,gateY);ctx.stroke();ctx.shadowBlur=0;
   drawStarShape(stage.goalX,gateY-122,15,simT*.4);
+  for(var gsi=0;gsi<9;gsi++){var gph=(simT*.22+hash(gsi*17))%1;
+    ctx.globalAlpha=(1-gph)*.75;ctx.fillStyle='#ffd97a';
+    ctx.beginPath();ctx.arc(stage.goalX+Math.sin(gsi*2.4+simT)*30,gateY-8-gph*190,1.8,0,7);ctx.fill();}
+  ctx.globalAlpha=1;
   // 星
   stage.stars.forEach(function(s,i){if(got[i])return;
     var pulse=1+.1*Math.sin(simT*2.4+i*2);
@@ -407,17 +456,25 @@ function draw(){
     ctx.fillStyle='rgba(10,14,28,'+(0.35-hgt/900)+')';
     ctx.beginPath();ctx.ellipse(ball.x,shG.y+5,sr,sr*.3,0,0,7);ctx.fill();}
   // まる（ピーチ球体＋点の目＋小さな口のみ。表情不変、回転は陰影で表現）
-  var mg2=ctx.createRadialGradient(ball.x-8,ball.y-10,4,ball.x,ball.y,R+4);
+  if(Math.abs(ball.vx)>240&&ball.grounded){ // 速い転がりの残像
+    ctx.globalAlpha=.16;ctx.fillStyle='#ffc9a8';
+    ctx.beginPath();ctx.arc(ball.x-ball.vx*.055,ball.y,R*.92,0,7);ctx.fill();ctx.globalAlpha=1;}
+  var sq=clamp(squash,-1,1),rx=R*(1+sq*.13),ry=R*(1-sq*.15),by=ball.y+(R-ry);
+  var mg2=ctx.createRadialGradient(ball.x-8,by-10,4,ball.x,by,R+4);
   mg2.addColorStop(0,'#ffe3d3');mg2.addColorStop(.55,'#ffc9a8');mg2.addColorStop(1,'#f2a37e');
   ctx.fillStyle=mg2;ctx.shadowColor='rgba(255,201,168,.65)';ctx.shadowBlur=18;
-  ctx.beginPath();ctx.arc(ball.x,ball.y,R,0,7);ctx.fill();ctx.shadowBlur=0;
+  ctx.beginPath();ctx.ellipse(ball.x,by,rx,ry,0,0,7);ctx.fill();ctx.shadowBlur=0;
   // 無地のまる（試作絵準拠。回転は陰影と移動で読む）
   var fx=clamp(ball.vx*.012,-4,4);
   ctx.fillStyle='#3a2a26';
-  ctx.beginPath();ctx.arc(ball.x-7.5+fx,ball.y-2,2.6,0,7);ctx.fill();
-  ctx.beginPath();ctx.arc(ball.x+7.5+fx,ball.y-2,2.6,0,7);ctx.fill();
+  ctx.beginPath();ctx.arc(ball.x-7.5+fx,by-2,2.6,0,7);ctx.fill();
+  ctx.beginPath();ctx.arc(ball.x+7.5+fx,by-2,2.6,0,7);ctx.fill();
   ctx.strokeStyle='#3a2a26';ctx.lineWidth=2;ctx.lineCap='round';
-  ctx.beginPath();ctx.arc(ball.x+fx,ball.y+3.5,4.6,.25*Math.PI,.75*Math.PI);ctx.stroke();
+  ctx.beginPath();ctx.arc(ball.x+fx,by+3.5,4.6,.25*Math.PI,.75*Math.PI);ctx.stroke();
+  // 粒子（土煙・きらめき）
+  particles.forEach(function(q){ctx.globalAlpha=Math.max(0,1-q.t/q.life);
+    ctx.fillStyle=q.color;ctx.beginPath();ctx.arc(q.x,q.y,q.r,0,7);ctx.fill();});
+  ctx.globalAlpha=1;
   // 星取得の金の輪
   if(ringT>0){ctx.strokeStyle='rgba(255,217,122,'+(ringT*1.6)+')';ctx.lineWidth=3;
     ctx.beginPath();ctx.arc(ball.x,ball.y,R+(0.45-ringT)*90,0,7);ctx.stroke();}
@@ -440,6 +497,16 @@ function draw(){
     sg2.addColorStop(0,'rgba(255,217,122,.30)');sg2.addColorStop(1,'rgba(255,217,122,0)');
     ctx.fillStyle=sg2;ctx.beginPath();ctx.arc(sx2,sy2,52,0,7);ctx.fill();
     drawStarShape(sx2,sy2,19*(1+.1*Math.sin(simT*2.4+i*2)),Math.sin(simT*.9+i)*.25);});
+  // 前景の草シルエット（速いパララックスで奥行き。画面下端のみ）
+  ctx.strokeStyle='rgba(16,28,26,.75)';ctx.lineWidth=3;ctx.lineCap='round';
+  var fg0=Math.floor(camX*1.35/54);
+  for(var fgi=0;fgi<10;fgi++){var fgx=(fg0+fgi)*54-camX*1.35+hash((fg0+fgi)*5)*26;
+    if(hash((fg0+fgi)*9)<.3)continue;
+    var fgh=20+hash((fg0+fgi)*13)*22,fsw=Math.sin(simT*1.6+fgi)*3;
+    ctx.beginPath();ctx.moveTo(fgx,H+2);
+    ctx.quadraticCurveTo(fgx+3,H-fgh*.6,fgx+7+fsw,H-fgh);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(fgx+7,H+2);
+    ctx.quadraticCurveTo(fgx+5,H-fgh*.5,fgx-2+fsw,H-fgh*.78);ctx.stroke();}
 }
 
 /* ---------- メインループ（固定ステップ） ---------- */
@@ -447,18 +514,27 @@ function frame(ts){requestAnimationFrame(frame);
   if(!lastTs)lastTs=ts;var dt=Math.min(.05,(ts-lastTs)/1000);lastTs=ts;
   if(pressing&&performance.now()-pressAt>=HOLD_MS){input.brake=true;brakedThisPress=true;}
   if(playing){
-    elapsed+=dt;simT+=dt;if(ringT>0)ringT-=dt;
+    elapsed+=dt;simT+=dt;if(ringT>0)ringT-=dt;stepParticles(dt);
+    squash+=(0-squash)*Math.min(1,dt*11);
+    if(performance.now()<jumpBufferUntil&&!pressing&&ball.grounded){
+      if(tryJump(ball)){tone(540,.16,'sine',.07);squash=-.7;jumpBufferUntil=0;}}
+    if(ball.grounded&&Math.abs(ball.vx)>265&&Math.random()<dt*22)
+      spawnParticles(ball.x-16,ball.y+R-2,1,'rgba(190,205,180,.65)',36,16);
     var steps=Math.max(1,Math.round(dt/(1/120))),sdt=dt/steps;
     for(var i=0;i<steps&&playing;i++){
-      stepBall(stage,ball,sdt,simT,input,{land:function(){tone(330,.08,'sine',.04);},
-        bounce:function(){tone(660,.2,'sine',.1);}});
+      stepBall(stage,ball,sdt,simT,input,{land:function(){tone(330,.08,'sine',.04);
+          squash=Math.max(squash,.65);spawnParticles(ball.x,ball.y+R,6,'rgba(244,241,230,.7)',55,8);},
+        bounce:function(){tone(660,.2,'sine',.1);squash=-.85;
+          spawnParticles(ball.x,ball.y+R,10,'rgba(255,217,122,.85)',80,40);}});
       stage.stars.forEach(function(s,si){if(!got[si]&&Math.hypot(ball.x-s[0],ball.y-s[1])<R+22){
-        got[si]=true;gotN++;ringT=.45;seStar(gotN);updateHud();}});
+        got[si]=true;gotN++;ringT=.45;seStar(gotN);updateHud();
+        spawnParticles(s[0],s[1],16,'rgba(255,217,122,.95)',105,55);}});
       if(ball.dead){onDead();break;}
       if(ball.cleared){onClear();break;}
     }
-    camX+=(clamp(ball.x-130,0,Math.max(0,stage.length-W+120))-camX)*Math.min(1,dt*6);
-    camY+=(clamp(ball.y-330,-40,220)-camY)*Math.min(1,dt*4);
+    var lead=clamp(ball.vx*.16,-18,52); // 進行方向を先読みして待ち感を減らす
+    camX+=(clamp(ball.x-130+lead,0,Math.max(0,stage.length-W+120))-camX)*Math.min(1,dt*8.5);
+    camY+=(clamp(ball.y-330,-40,220)-camY)*Math.min(1,dt*5.5);
     updateHud();
   }
   draw();
