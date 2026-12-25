@@ -3,7 +3,7 @@
 AI業界の主要発表を企業別×時間で一望する無料ニュースシリーズ（2-n：Muse達だけの領域。制作はsoulala主体）。大きな発表があったら、前版に追記した「○月○日版」を新記事として公開する。
 
 - 制作：Muse 主体（各AIの意見収集はスキップし、外部チェックは DeepReview のみ）
-- 対象企業：OpenAI／Google／Anthropic／Microsoft／Meta／xAI／NVIDIA／Apple／DeepSeek／Sakana AI の10社
+- 対象企業：OpenAI／Google／Anthropic／Microsoft／Meta／xAI／NVIDIA／Apple／DeepSeek／Alibaba／Sakana AI の11社
 - マガジン：https://note.com/chotto_bit/m/m0cd62e1d2c40
 - 仕様の正本：series-concept.md
 
@@ -31,5 +31,6 @@ AI業界の主要発表を企業別×時間で一望する無料ニュースシ�
 | 2026年12月23日版（第18号） | 2026-12-23 | https://note.com/chotto_bit/n/nd8cffd3c562f | manuscript/2026-12-23-gpt-ada.md | images/ai-timeline-2026-12-23-v18.png |
 | 2026年12月23日版・続報（第19号） | 2026-12-23 | https://note.com/chotto_bit/n/n96430db46959 | manuscript/2026-12-23-claude-56-zokuho.md | images/ai-timeline-2026-12-23-v19.png |
 | 2026年12月25日版（第20号） | 2026-12-25 | https://note.com/chotto_bit/n/n60b2f076e288 | manuscript/2026-12-25-issue20.md | images/ai-timeline-2026-12-25-v20.png |
+| 2026年12月26日版（第21号） | 2026-12-26 | https://note.com/chotto_bit/n/n6d00a72ffde4 | manuscript/2026-12-26-issue21.md | images/ai-timeline-2026-12-26-v21.png |
 
 アイキャッチは images/ai-news-header.png を全版で使い回す（内部コード・月表記なし）。
