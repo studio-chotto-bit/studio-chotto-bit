@@ -18,6 +18,8 @@
   #time{opacity:.85;font-variant-numeric:tabular-nums}
   button{background:linear-gradient(180deg,#3c5f4a,#2e4a3a);color:#f4f1e6;border:1px solid rgba(244,241,230,.35);border-radius:999px;padding:6px 12px;font-size:14px;box-shadow:0 2px 8px rgba(8,10,24,.35);transition:transform .08s,filter .08s}
   button:active{transform:scale(.96)}
+  #mute{min-width:64px;font-weight:700}
+  #mute.muted{opacity:.5;background:linear-gradient(180deg,#3a3f55,#2a2e42);text-decoration:line-through;text-decoration-thickness:2px}
   button:active{filter:brightness(1.25)}
   #stage{-webkit-touch-callout:none;position:relative;width:100%;aspect-ratio:390/560;border-radius:16px;overflow:hidden;background:#1b2340;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 10px 34px rgba(8,10,24,.5),inset 0 0 0 1px rgba(244,241,230,.12)}
   canvas{display:block;width:100%;height:100%}
@@ -39,7 +41,7 @@
   <div id="hud">
     <span class="title">まるの星あつめ</span><span id="stageName"></span>
     <span class="sp"></span><span id="total" title="集めた星の合計"></span><span id="stars">☆☆☆</span><span id="time">0.0</span>
-    <button id="mute" aria-label="音のオン・オフ">音ON</button>
+    <button id="mute" aria-label="音は現在オンです。押すとオフになります" aria-pressed="true" title="音は現在オン">♪ ON</button>
     <button id="retry" aria-label="やり直し">↺</button>
   </div>
   <div id="stage">
@@ -62,6 +64,7 @@
    - 作り込み: 蛍・風の葉・着地/転がりの土煙・星のきらめき粒子・門の光粒・地形の粒感・木々の変化・前景草・HUD/クリアカードの質感
    - テンポ: 長押し判定220→140ms、押した瞬間の溜め反応、跳躍バッファ140ms＋コヨーテ100ms、
      初速/最低速度/加速/最高速度アップ、落下を少し速く、カメラ先読み、ブレーキ即応
+   Akira実機指摘「音量は、onとoffがわからない」へ対応：音ボタンは現在の状態を ♪ ON／♪ OFF で表示し、OFFは淡色＋打ち消し線、aria-labelも状態明示。
    年末完成へ向けた仕上げ（実機確認なしで進められる範囲）：合計星表示、最終面クリア文、面名トースト、星24個で2つ目の星座も完成、門の近接グロー、粒子上限、長押しメニュー抑止。物理・STAGES・セーブは不変。
    one 2026-12-26 11:42 条件付き可を受け、金の2点（蛍・キノコ粒子）を白〜淡い藍／白〜ピーチへ修正。クリアの金は維持。
    STAGES座標・セーブキー game05-save-v1 は不変。公開はsoulalaがAkira承認後に行う（twoは公開しない）。 */
@@ -212,7 +215,12 @@ function updateHud(){
   document.getElementById('total').textContent='★'+totalStars()+'/36';
   document.getElementById('stars').textContent=[0,1,2].map(function(i){return got[i]?'★':'☆';}).join('');
   document.getElementById('time').textContent=elapsed.toFixed(1);
-  document.getElementById('mute').textContent=save.muted?'音OFF':'音ON';}
+  var muteBtn=document.getElementById('mute');
+  muteBtn.textContent=save.muted?'♪ OFF':'♪ ON'; // 現在の状態を表示
+  muteBtn.className=save.muted?'muted':'';
+  muteBtn.setAttribute('aria-pressed',save.muted?'false':'true');
+  muteBtn.setAttribute('aria-label',save.muted?'音は現在オフです。押すとオンになります':'音は現在オンです。押すとオフになります');
+  muteBtn.title=save.muted?'音は現在オフ':'音は現在オン';}
 function buildSelect(){var el=document.getElementById('select');el.innerHTML='';
   STAGES.forEach(function(s,i){var b=document.createElement('button');
     var st=save.stars[s.id]|0;b.textContent=s.id+(st?' '+'★'.repeat(st):'');
