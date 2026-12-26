@@ -59,6 +59,7 @@
    - 作り込み: 蛍・風の葉・着地/転がりの土煙・星のきらめき粒子・門の光粒・地形の粒感・木々の変化・前景草・HUD/クリアカードの質感
    - テンポ: 長押し判定220→140ms、押した瞬間の溜め反応、跳躍バッファ140ms＋コヨーテ100ms、
      初速/最低速度/加速/最高速度アップ、落下を少し速く、カメラ先読み、ブレーキ即応
+   one 2026-12-26 11:42 条件付き可を受け、金の2点（蛍・キノコ粒子）を白〜淡い藍／白〜ピーチへ修正。クリアの金は維持。
    STAGES座標・セーブキー game05-save-v1 は不変。公開はsoulalaがAkira承認後に行う（twoは公開しない）。 */
  /* ============================================================
    『まるの星あつめ』ステージ12面＋ビジュアル試作v3反映＋作り込み／テンポ改善版 (game-05, tdevice-iphone-two)
@@ -372,7 +373,7 @@ function draw(){
   for(var fi=0;fi<16;fi++){var fx2=((hash(fi*37)*620-camX*.42+Math.sin(simT*.5+fi*2.1)*14)%(W+60)+(W+60))%(W+60)-30;
     var fy2=368+hash(fi*41)*96+Math.sin(simT*.9+fi*1.7)*9-camY*.2;
     ctx.globalAlpha=(.18+.5*Math.abs(Math.sin(simT*.7+fi*2.4)))*(1-skyT*.5);
-    ctx.fillStyle='#ffe9b8';ctx.beginPath();ctx.arc(fx2,fy2,1.7,0,7);ctx.fill();}
+    ctx.fillStyle='#dfe6f5'; /* 蛍は月の白〜淡い藍（金は星とゴールのみ） */ctx.beginPath();ctx.arc(fx2,fy2,1.7,0,7);ctx.fill();}
   ctx.globalAlpha=1;
   ctx.save();ctx.translate(-camX,-camY);
   // 風区間の流れ
@@ -525,7 +526,7 @@ function frame(ts){requestAnimationFrame(frame);
       stepBall(stage,ball,sdt,simT,input,{land:function(){tone(330,.08,'sine',.04);
           squash=Math.max(squash,.65);spawnParticles(ball.x,ball.y+R,6,'rgba(244,241,230,.7)',55,8);},
         bounce:function(){tone(660,.2,'sine',.1);squash=-.85;
-          spawnParticles(ball.x,ball.y+R,10,'rgba(255,217,122,.85)',80,40);}});
+          spawnParticles(ball.x,ball.y+R,10,'rgba(255,227,211,.9)',80,40); /* キノコ粒子は白〜ピーチ */}});
       stage.stars.forEach(function(s,si){if(!got[si]&&Math.hypot(ball.x-s[0],ball.y-s[1])<R+22){
         got[si]=true;gotN++;ringT=.45;seStar(gotN);updateHud();
         spawnParticles(s[0],s[1],16,'rgba(255,217,122,.95)',105,55);}});
