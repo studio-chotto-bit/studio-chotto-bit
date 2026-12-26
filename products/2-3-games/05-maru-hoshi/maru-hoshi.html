@@ -53,7 +53,7 @@
       <div class="row"><button id="again">もう一度</button><button id="next">つぎへ</button></div>
     </div></div>
   </div>
-  <div id="hint">まるは自動で転がります。<br>短くタップで跳躍／長押しで停止（離すと再び転がります）</div>
+  <div id="hint">まるは自動で転がります。<br>短く押すと小ジャンプ／長く押すと大ジャンプ<br>空中でもう一度押すと二段ジャンプ／着地後も押し続けると停止</div>
   <div id="select"></div>
 </div>
 <script>
@@ -64,6 +64,7 @@
    - 作り込み: 蛍・風の葉・着地/転がりの土煙・星のきらめき粒子・門の光粒・地形の粒感・木々の変化・前景草・HUD/クリアカードの質感
    - テンポ: 長押し判定220→140ms、押した瞬間の溜め反応、跳躍バッファ140ms＋コヨーテ100ms、
      初速/最低速度/加速/最高速度アップ、落下を少し速く、カメラ先読み、ブレーキ即応
+   Akira実機追加要望「小ジャンプ、二段ジャンプも欲しい」へ対応：押した瞬間に跳び、押す長さで小／大（保持中ブースト）、空中でもう一度押すと二段ジャンプ。着地後も押し続けると停止。まる造形・金ルール・セーブキー不変。
    Akira実機指摘「音量は、onとoffがわからない」へ対応：音ボタンは現在の状態を ♪ ON／♪ OFF で表示し、OFFは淡色＋打ち消し線、aria-labelも状態明示。
    年末完成へ向けた仕上げ（実機確認なしで進められる範囲）：合計星表示、最終面クリア文、面名トースト、星24個で2つ目の星座も完成、門の近接グロー、粒子上限、長押しメニュー抑止。物理・STAGES・セーブは不変。
    one 2026-12-26 11:42 条件付き可を受け、金の2点（蛍・キノコ粒子）を白〜淡い藍／白〜ピーチへ修正。クリアの金は維持。
@@ -89,7 +90,7 @@
    }
    セーブ: localStorage 'game05-save-v1' = {unlocked:数, stars:{id:0..3}, muted:bool}
    ============================================================ */
-var W=390,H=560,R=22,GRAV=1600,JUMP=-720,MAXVX=368,SAVE_KEY='game05-save-v1';
+var W=390,H=560,R=22,GRAV=1600,JUMP=-545,JUMP_BOOST=1500,DOUBLE_JUMP=-625,MAXVX=368,SAVE_KEY='game05-save-v1';
 
 var STAGES=[
 {"id":"1-1","name":"丘のはじめ","chapter":1,"sky":0,"length":4500,"start":[80,384],"goalX":4360,"terrain":[[[0,400],[500,440],[1000,460],[1500,450],[2000,430],[2500,460],[3000,470],[3500,450],[4000,440],[4500,460]]],"stars":[[900,396],[2300,313],[3900,382]],"spikes":[],"wind":[],"platforms":[],"mushrooms":[],"dark":[]},
@@ -127,7 +128,7 @@ function platformAt(p,t){var s=Math.sin(t*2*Math.PI/p.period+(p.phase||0));
   return{x:p.x+(p.dx||0)*s,y:p.y+(p.dy||0)*s,w:p.w};}
 
 /* ---------- 物理（純粋ステップ：検証用に分離） ---------- */
-function newBall(stage){return{x:stage.start[0],y:stage.start[1],vx:155,vy:0,grounded:false,rot:0,dead:false,cleared:false};}
+function newBall(stage){return{x:stage.start[0],y:stage.start[1],vx:155,vy:0,grounded:false,rot:0,dead:false,cleared:false,jumps:0,boost:0,coyote:0};}
 function stepBall(stage,b,dt,t,input,events){
   events=events||{};
   var windAx=0;
@@ -143,6 +144,7 @@ function stepBall(stage,b,dt,t,input,events){
     if(!input.brake)b.vx+=windAx*dt; // 長押し停止は風に負けずその場で待てる
   }else{
     b.vy+=GRAV*(b.vy>90?1.28:1)*dt;b.vx+=windAx*dt; // 落下だけ少し速く、浮遊感を減らす
+    if(b.boost>0){if(input.jumpHeld){b.vy-=JUMP_BOOST*dt;b.boost-=dt;}else b.boost=0;} // 押す長さで小／大ジャンプ
   }
   if(b.vx>MAXVX)b.vx=MAXVX;if(b.vx<-MAXVX)b.vx=-MAXVX;
   b.x+=b.vx*dt;b.y+=b.vy*dt;
@@ -156,12 +158,12 @@ function stepBall(stage,b,dt,t,input,events){
   // 地形
   var gr=groundAt(stage,b.x);
   if(gr&&b.vy>=0&&b.y+R>=gr.y-2&&b.y+R<=gr.y+40){b.y=gr.y-R;b.vy=0;b.grounded=true;}
-  if(b.grounded)b.coyote=.10; // コヨーテタイム100ms
+  if(b.grounded){b.coyote=.10;b.jumps=0;b.boost=0;} // コヨーテタイム100ms
   if(b.grounded&&!wasGrounded&&events.land)events.land();
   // キノコ
   for(var mi=0;mi<stage.mushrooms.length;mi++){var mx=stage.mushrooms[mi][0],mg=groundAt(stage,mx);
     if(mg&&Math.abs(b.x-mx)<30&&Math.abs((b.y+R)-mg.y)<34&&b.vy>=-60){
-      b.vy=-985;b.grounded=false;if(events.bounce)events.bounce();}}
+      b.vy=-985;b.grounded=false;b.jumps=0;b.boost=0;if(events.bounce)events.bounce();}} // キノコ後は二段ジャンプ復活
   // 棘・落下
   for(var si=0;si<stage.spikes.length;si++){var sp=stage.spikes[si],sg=groundAt(stage,sp[0]+sp[1]/2);
     if(sg&&b.x>sp[0]+6&&b.x<sp[0]+sp[1]-6&&(b.y+R)>sg.y-16)b.dead=true;}
@@ -170,7 +172,10 @@ function stepBall(stage,b,dt,t,input,events){
   b.rot+=b.vx*dt/R;
   return b;
 }
-function tryJump(b){if(b.grounded||(b.coyote||0)>0){b.vy=JUMP;b.grounded=false;b.coyote=0;return true;}return false;}
+function tryJump(b){
+  if(b.grounded||(b.coyote||0)>0){b.vy=JUMP;b.grounded=false;b.coyote=0;b.jumps=1;b.boost=.16;return 1;}
+  if(b.jumps===1){b.vy=DOUBLE_JUMP;b.jumps=2;b.boost=0;return 2;} // 空中でもう一度で二段ジャンプ
+  return 0;}
 
 /* ---------- 音（WebAudio生成、BGM/SEはsoulala素材で差し替え前提の骨格） ---------- */
 var AC=null,bgmTimer=null,bgmStep=0;
@@ -195,7 +200,7 @@ function stopBgm(){if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null;}}
 var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 var stageIdx=0,stage=STAGES[0],ball=newBall(stage),got=[false,false,false],gotN=0;
 var camX=0,camY=0,elapsed=0,playing=true,ringT=0,lastTs=0,simT=0,introT=0;
-var input={brake:false},pressAt=0,pressing=false,brakedThisPress=false;
+var input={brake:false,jumpHeld:false},pressAt=0,pressing=false,brakedThisPress=false,jumpedThisPress=false;
 var HOLD_MS=140; // タップ判定を速く（旧220ms）
 var jumpBufferUntil=0,squash=0,particles=[];
 function spawnParticles(x,y,n,color,spread,up){if(particles.length>220)particles.splice(0,particles.length-220);for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,sp=(.3+Math.random()*.7)*(spread||70);
@@ -242,19 +247,23 @@ function onDead(){tone(196,.25,'triangle',.1);reset(stageIdx);} // 待ち時間�
 
 /* ---------- 入力：タップ=跳躍／長押し=停止 ---------- */
 var stageEl=document.getElementById('stage');
+function doJump(){var kind=tryJump(ball);if(!kind)return 0;
+  jumpedThisPress=true;squash=-.7;
+  tone(kind===2?760:540,.16,'sine',.07);
+  spawnParticles(ball.x,ball.y+R,kind===2?12:7,
+    kind===2?'rgba(255,227,211,.95)':'rgba(244,241,230,.8)',kind===2?85:60,10);
+  if(kind===2)ringT=Math.max(ringT,.28);
+  return kind;}
 function pressDown(e){e.preventDefault();audio();startBgm();
-  if(!playing)return;pressing=true;brakedThisPress=false;pressAt=performance.now();
-  squash=Math.max(squash,.55); // 押した瞬間に溜めが見える＝反応が速く感じる
-  jumpBufferUntil=performance.now()+140;}
-function pressUp(e){e.preventDefault();if(!pressing)return;pressing=false;input.brake=false;
+  if(!playing)return;pressing=true;brakedThisPress=false;jumpedThisPress=false;pressAt=performance.now();
+  input.jumpHeld=true;
+  if(!doJump()){squash=Math.max(squash,.55);jumpBufferUntil=performance.now()+140;}} // 押した瞬間に跳ぶ＝テンポ良く
+function pressUp(e){e.preventDefault();if(!pressing)return;pressing=false;input.brake=false;input.jumpHeld=false;
   if(!playing)return;
-  if(!brakedThisPress&&performance.now()-pressAt<HOLD_MS){
-    if(tryJump(ball)){tone(540,.16,'sine',.07);squash=-.7;
-      spawnParticles(ball.x,ball.y+R,7,'rgba(244,241,230,.8)',60,10);}
-    else jumpBufferUntil=performance.now()+140;}} // 着地直前タップを拾う
+  if(!jumpedThisPress&&!brakedThisPress)jumpBufferUntil=performance.now()+140;} // 着地直前タップを拾う（小ジャンプ）
 stageEl.addEventListener('pointerdown',pressDown);
 window.addEventListener('pointerup',pressUp);
-window.addEventListener('pointercancel',function(){pressing=false;input.brake=false;});
+window.addEventListener('pointercancel',function(){pressing=false;input.brake=false;input.jumpHeld=false;});
 window.addEventListener('keydown',function(e){if(e.code==='Space'&&!e.repeat)pressDown(e);});
 window.addEventListener('keyup',function(e){if(e.code==='Space')pressUp(e);});
 stageEl.addEventListener('contextmenu',function(e){e.preventDefault();});
@@ -542,12 +551,14 @@ function draw(){
 /* ---------- メインループ（固定ステップ） ---------- */
 function frame(ts){requestAnimationFrame(frame);
   if(!lastTs)lastTs=ts;var dt=Math.min(.05,(ts-lastTs)/1000);lastTs=ts;
-  if(pressing&&performance.now()-pressAt>=HOLD_MS){input.brake=true;brakedThisPress=true;}
+  input.jumpHeld=pressing&&!brakedThisPress;
+  if(pressing&&ball.grounded&&jumpedThisPress&&performance.now()-pressAt>=HOLD_MS){
+    input.brake=true;input.jumpHeld=false;brakedThisPress=true;} // 着地後も押し続けると停止
   if(playing){
     elapsed+=dt;simT+=dt;if(ringT>0)ringT-=dt;if(introT>0)introT-=dt;stepParticles(dt);
     squash+=(0-squash)*Math.min(1,dt*11);
     if(performance.now()<jumpBufferUntil&&!pressing&&ball.grounded){
-      if(tryJump(ball)){tone(540,.16,'sine',.07);squash=-.7;jumpBufferUntil=0;}}
+      if(doJump())jumpBufferUntil=0;}
     if(ball.grounded&&Math.abs(ball.vx)>265&&Math.random()<dt*22)
       spawnParticles(ball.x-16,ball.y+R-2,1,'rgba(190,205,180,.65)',36,16);
     var steps=Math.max(1,Math.round(dt/(1/120))),sdt=dt/steps;
