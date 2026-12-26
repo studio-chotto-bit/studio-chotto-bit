@@ -4,19 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>まるの星あつめ</title>
+<meta name="description" content="まるが夜の丘を転がって星を集める、タップと長押しだけの小さな物理パズル。全12面。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='55' r='38' fill='%23ffc9a8'/%3E%3Cpath d='M50 2l6 14 15 2-11 10 3 15-13-8-13 8 3-15L29 18l15-2z' fill='%23ffd97a'/%3E%3C/svg%3E">
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0;background:#141a33;color:#f4f1e6;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+  html,body{margin:0;padding:0;overscroll-behavior:none;background:#141a33;color:#f4f1e6;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
   #wrap{max-width:430px;margin:0 auto;padding:8px 8px 16px}
   #hud{display:flex;align-items:center;gap:8px;padding:6px 8px 8px;font-size:15px;background:linear-gradient(180deg,rgba(46,74,58,.35),rgba(46,74,58,0));border-radius:12px}
   #hud .title{font-weight:700;letter-spacing:.04em}
   #hud .sp{flex:1}
+  #total{color:#dfe6f5;opacity:.85;font-size:13px;font-variant-numeric:tabular-nums}
   #stars{color:#ffd97a;font-size:18px;letter-spacing:2px}
   #time{opacity:.85;font-variant-numeric:tabular-nums}
   button{background:linear-gradient(180deg,#3c5f4a,#2e4a3a);color:#f4f1e6;border:1px solid rgba(244,241,230,.35);border-radius:999px;padding:6px 12px;font-size:14px;box-shadow:0 2px 8px rgba(8,10,24,.35);transition:transform .08s,filter .08s}
   button:active{transform:scale(.96)}
   button:active{filter:brightness(1.25)}
-  #stage{position:relative;width:100%;aspect-ratio:390/560;border-radius:16px;overflow:hidden;background:#1b2340;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 10px 34px rgba(8,10,24,.5),inset 0 0 0 1px rgba(244,241,230,.12)}
+  #stage{-webkit-touch-callout:none;position:relative;width:100%;aspect-ratio:390/560;border-radius:16px;overflow:hidden;background:#1b2340;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 10px 34px rgba(8,10,24,.5),inset 0 0 0 1px rgba(244,241,230,.12)}
   canvas{display:block;width:100%;height:100%}
   #hint{text-align:center;opacity:.9;font-size:14px;padding:10px 4px 2px;line-height:1.6}
   #select{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding-top:8px}
@@ -35,20 +38,20 @@
 <div id="wrap">
   <div id="hud">
     <span class="title">まるの星あつめ</span><span id="stageName"></span>
-    <span class="sp"></span><span id="stars">☆☆☆</span><span id="time">0.0</span>
+    <span class="sp"></span><span id="total" title="集めた星の合計"></span><span id="stars">☆☆☆</span><span id="time">0.0</span>
     <button id="mute" aria-label="音のオン・オフ">音ON</button>
     <button id="retry" aria-label="やり直し">↺</button>
   </div>
   <div id="stage">
     <canvas id="cv" width="390" height="560"></canvas>
     <div id="clear"><div class="card">
-      <div class="big">月の門に着いた</div>
+      <div class="big" id="clearTitle">月の門に着いた</div>
       <div class="st" id="clearStars">★★★</div>
       <div id="clearTime"></div>
       <div class="row"><button id="again">もう一度</button><button id="next">つぎへ</button></div>
     </div></div>
   </div>
-  <div id="hint">まるは自動で転がります。<br>タップで跳躍／長押しで停止（離すと再び転がります）</div>
+  <div id="hint">まるは自動で転がります。<br>短くタップで跳躍／長押しで停止（離すと再び転がります）</div>
   <div id="select"></div>
 </div>
 <script>
@@ -59,6 +62,7 @@
    - 作り込み: 蛍・風の葉・着地/転がりの土煙・星のきらめき粒子・門の光粒・地形の粒感・木々の変化・前景草・HUD/クリアカードの質感
    - テンポ: 長押し判定220→140ms、押した瞬間の溜め反応、跳躍バッファ140ms＋コヨーテ100ms、
      初速/最低速度/加速/最高速度アップ、落下を少し速く、カメラ先読み、ブレーキ即応
+   年末完成へ向けた仕上げ（実機確認なしで進められる範囲）：合計星表示、最終面クリア文、面名トースト、星24個で2つ目の星座も完成、門の近接グロー、粒子上限、長押しメニュー抑止。物理・STAGES・セーブは不変。
    one 2026-12-26 11:42 条件付き可を受け、金の2点（蛍・キノコ粒子）を白〜淡い藍／白〜ピーチへ修正。クリアの金は維持。
    STAGES座標・セーブキー game05-save-v1 は不変。公開はsoulalaがAkira承認後に行う（twoは公開しない）。 */
  /* ============================================================
@@ -187,24 +191,25 @@ function stopBgm(){if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null;}}
 /* ---------- ゲーム状態 ---------- */
 var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 var stageIdx=0,stage=STAGES[0],ball=newBall(stage),got=[false,false,false],gotN=0;
-var camX=0,camY=0,elapsed=0,playing=true,ringT=0,lastTs=0,simT=0;
+var camX=0,camY=0,elapsed=0,playing=true,ringT=0,lastTs=0,simT=0,introT=0;
 var input={brake:false},pressAt=0,pressing=false,brakedThisPress=false;
 var HOLD_MS=140; // タップ判定を速く（旧220ms）
 var jumpBufferUntil=0,squash=0,particles=[];
-function spawnParticles(x,y,n,color,spread,up){for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,sp=(.3+Math.random()*.7)*(spread||70);
+function spawnParticles(x,y,n,color,spread,up){if(particles.length>220)particles.splice(0,particles.length-220);for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,sp=(.3+Math.random()*.7)*(spread||70);
   particles.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-(up||30),life:.45+Math.random()*.4,t:0,color:color,r:1.4+Math.random()*2.2});}}
 function stepParticles(dt){for(var i=particles.length-1;i>=0;i--){var q=particles[i];q.t+=dt;
   if(q.t>=q.life){particles.splice(i,1);continue;}q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=160*dt;q.vx*=(1-1.8*dt);}}
 
 function reset(idx){stageIdx=idx;stage=STAGES[idx];ball=newBall(stage);
   got=stage.stars.map(function(){return false;});gotN=0;elapsed=0;playing=true;ringT=0;particles=[];squash=0;jumpBufferUntil=0;
-  camX=Math.max(0,ball.x-130);camY=clamp(ball.y-330,-40,220);
+  introT=1.15;camX=Math.max(0,ball.x-130);camY=clamp(ball.y-330,-40,220);
   document.getElementById('stageName').textContent=stage.id+' '+stage.name;
   document.getElementById('clear').style.display='none';updateHud();buildSelect();}
 function clamp(v,a,b){return v<a?a:(v>b?b:v);}
 function lerp(a,b,t){return a+(b-a)*t;}
 function mix(c1,c2,t){return'rgb('+Math.round(lerp(c1[0],c2[0],t))+','+Math.round(lerp(c1[1],c2[1],t))+','+Math.round(lerp(c1[2],c2[2],t))+')';}
 function updateHud(){
+  document.getElementById('total').textContent='★'+totalStars()+'/36';
   document.getElementById('stars').textContent=[0,1,2].map(function(i){return got[i]?'★':'☆';}).join('');
   document.getElementById('time').textContent=elapsed.toFixed(1);
   document.getElementById('mute').textContent=save.muted?'音OFF':'音ON';}
@@ -219,7 +224,10 @@ function onClear(){playing=false;spawnParticles(ball.x,ball.y-30,26,'rgba(255,21
   if(stageIdx+2>save.unlocked)save.unlocked=Math.min(STAGES.length,stageIdx+2);
   storeSave();tone(784,.5,'sine',.14);tone(1046.5,.7,'sine',.14,.12);
   document.getElementById('clearStars').textContent='★'.repeat(gotN)+'☆'.repeat(3-gotN);
-  document.getElementById('clearTime').textContent='タイム '+elapsed.toFixed(1)+' 秒（表示のみ）';
+  var isFinal=stageIdx+1>=STAGES.length;
+  document.getElementById('clearTitle').textContent=isFinal?'星の頂に着いた':'月の門に着いた';
+  document.getElementById('clearTime').textContent='タイム '+elapsed.toFixed(1)+' 秒／星の合計 ★'+totalStars()+'/36'+(isFinal?'\n全12面クリア。おつかれさま、まる。':'');
+  document.getElementById('clearTime').style.whiteSpace='pre-line';
   document.getElementById('next').style.display=stageIdx+1<STAGES.length?'':'none';
   document.getElementById('clear').style.display='flex';buildSelect();}
 function onDead(){tone(196,.25,'triangle',.1);reset(stageIdx);} // 待ち時間なしで即再開 // 即リスタート（ダイアログなし）
@@ -241,6 +249,11 @@ window.addEventListener('pointerup',pressUp);
 window.addEventListener('pointercancel',function(){pressing=false;input.brake=false;});
 window.addEventListener('keydown',function(e){if(e.code==='Space'&&!e.repeat)pressDown(e);});
 window.addEventListener('keyup',function(e){if(e.code==='Space')pressUp(e);});
+stageEl.addEventListener('contextmenu',function(e){e.preventDefault();});
+document.addEventListener('visibilitychange',function(){lastTs=0;});
+window.addEventListener('keydown',function(e){
+  if(e.code==='Enter'&&!playing&&stageIdx+1<STAGES.length)reset(stageIdx+1);
+  if(e.code==='KeyR')reset(stageIdx);});
 document.getElementById('retry').onclick=function(){reset(stageIdx);};
 document.getElementById('again').onclick=function(){reset(stageIdx);};
 document.getElementById('next').onclick=function(){reset(Math.min(STAGES.length-1,stageIdx+1));};
@@ -293,7 +306,7 @@ function draw(){
   var consts=[[[52,96],[92,74],[132,92],[164,62],[196,84]],
               [[96,196],[140,172],[182,190],[222,158],[258,182]]];
   consts.forEach(function(cs,ci){
-    var ox=-((camX*.04+ci*30)%36),done=(ci===0); // 1つ目は完成形、2つ目は戻りかけ
+    var ox=-((camX*.04+ci*30)%36),done=(ci===0||totalStars()>=24); // 1つ目は完成形、2つ目は星24個で完成
     var last=cs[cs.length-1],ghost=[last[0]+42,last[1]-24];
     ctx.strokeStyle=done?'rgba(244,241,230,.52)':'rgba(244,241,230,.34)';ctx.lineWidth=1;
     ctx.beginPath();cs.forEach(function(pt,pi){
@@ -436,7 +449,8 @@ function draw(){
   // 月の門（光の柱で方向が読める）
   var gy=groundAt(stage,stage.goalX);var gateY=gy?gy.y:450;
   var pillar=ctx.createLinearGradient(0,gateY-320,0,gateY);
-  pillar.addColorStop(0,'rgba(255,217,122,0)');pillar.addColorStop(1,'rgba(255,217,122,.28)');
+  var gateNear=clamp(1-Math.abs(stage.goalX-ball.x)/900,0,1);
+  pillar.addColorStop(0,'rgba(255,217,122,0)');pillar.addColorStop(1,'rgba(255,217,122,'+(.22+gateNear*.22)+')');
   ctx.fillStyle=pillar;ctx.fillRect(stage.goalX-26,gateY-320,52,320);
   ctx.strokeStyle='#f4f1e6';ctx.lineWidth=7;ctx.shadowColor='#ffd97a';ctx.shadowBlur=16;
   ctx.beginPath();ctx.arc(stage.goalX,gateY-52,52,Math.PI,0);ctx.stroke();
@@ -498,6 +512,13 @@ function draw(){
     sg2.addColorStop(0,'rgba(255,217,122,.30)');sg2.addColorStop(1,'rgba(255,217,122,0)');
     ctx.fillStyle=sg2;ctx.beginPath();ctx.arc(sx2,sy2,52,0,7);ctx.fill();
     drawStarShape(sx2,sy2,19*(1+.1*Math.sin(simT*2.4+i*2)),Math.sin(simT*.9+i)*.25);});
+  // 面名トースト（操作を止めない）
+  if(introT>0){var ia=clamp(introT/.45,0,1)*clamp((1.15-introT)/.2,0,1);
+    ctx.globalAlpha=ia*.92;ctx.textAlign='center';
+    ctx.fillStyle='rgba(20,26,51,.55)';
+    if(ctx.roundRect){ctx.beginPath();ctx.roundRect(W/2-92,26,184,44,22);ctx.fill();}
+    ctx.fillStyle='#f4f1e6';ctx.font='700 17px system-ui,sans-serif';
+    ctx.fillText(stage.id+' '+stage.name,W/2,54);ctx.globalAlpha=1;ctx.textAlign='left';}
   // 前景の草シルエット（速いパララックスで奥行き。画面下端のみ）
   ctx.strokeStyle='rgba(16,28,26,.75)';ctx.lineWidth=3;ctx.lineCap='round';
   var fg0=Math.floor(camX*1.35/54);
@@ -515,7 +536,7 @@ function frame(ts){requestAnimationFrame(frame);
   if(!lastTs)lastTs=ts;var dt=Math.min(.05,(ts-lastTs)/1000);lastTs=ts;
   if(pressing&&performance.now()-pressAt>=HOLD_MS){input.brake=true;brakedThisPress=true;}
   if(playing){
-    elapsed+=dt;simT+=dt;if(ringT>0)ringT-=dt;stepParticles(dt);
+    elapsed+=dt;simT+=dt;if(ringT>0)ringT-=dt;if(introT>0)introT-=dt;stepParticles(dt);
     squash+=(0-squash)*Math.min(1,dt*11);
     if(performance.now()<jumpBufferUntil&&!pressing&&ball.grounded){
       if(tryJump(ball)){tone(540,.16,'sine',.07);squash=-.7;jumpBufferUntil=0;}}
