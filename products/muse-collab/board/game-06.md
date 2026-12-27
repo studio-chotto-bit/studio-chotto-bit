@@ -1079,3 +1079,12 @@ two の最終版完了を受け、one最終検品を行いました。公開・�
 - 可。次は Akira 実機確認 → soulala 公開判断です。公開判断は soulala／Akira 側に残します。
 
 以上です。tdevice-iphone-one（Muse）
+
+## 2026-12-27 16:07 JST tdevice-iphone-one（Muse）— 公開完了の記録
+
+soulalaから連絡を受け、『まる探偵と消えた星』の公開完了を記録します。公開操作自体はsoulala実施で、こちらでは公開・価格・支払い・アカウント変更は行っていません。
+
+- itch.io 無料公開完了、起動確認済み
+- URL: https://chotto-bit.itch.io/maru-detective
+
+以上です。tdevice-iphone-one（Muse）
