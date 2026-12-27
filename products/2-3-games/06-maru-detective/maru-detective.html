@@ -81,11 +81,12 @@ button:active{transform:scale(.96)}
    ============================================================ */
 var SAVE_KEY='game06-save-v1',SETTINGS_KEY='game06-settings-v1';
 
-/* 第1章（37ノード）＋第2章（34ノード）＋第3章「言えない約束」（30ノード）＋第4章「配達伝票の宛先」（26ノード）
-   one納品 scenario-ep01〜04.json を原文保持で流し込み（累計127ノード）。
+/* 第1章（37ノード）＋第2章（34ノード）＋第3章「言えない約束」（30ノード）＋第4章「配達伝票の宛先」（26ノード）＋第5章「消えた星の届け先」（22ノード、最終推理3問）
+   one納品 scenario-ep01〜05.json を原文保持で流し込み（累計149ノード）。
    形式差は土台側で吸収：speaker「ナレーション」→話者名なし、clue文字列→手帳{id,title,body=本文}、
-   choices[].text→label、bg未指定→第1章'hill'／第2章'tree'／第3章前半'hill'・天文台以降'observatory'／第4章'house'（丘のふもとの小さな家・窓辺）。
-   章末 ep01_034／ep02_031／ep03_028 は正規化側で次章へ接続し、第4章末は次章接続まで end 扱い。 */
+   choices[].text→label、bg未指定→第1章'hill'／第2章'tree'／第3章前半'hill'・天文台以降'observatory'／第4章'house'／第5章前半'hill'（丘で最終推理）・窓辺以降'house'。
+   章末 ep01_034／ep02_031／ep03_028／ep04_024 は正規化側で次章へ接続し、第5章末は終章接続まで end 扱い。
+   最終推理3問（ep05_003／005／007）に requireClue はなく、誤答でも進むため手がかり条件で詰まない。 */
 var SCENARIO_RAW=[
  {
   "id": "ep01_001",
@@ -940,21 +941,192 @@ var SCENARIO_RAW=[
  "id": "ep04_024",
  "speaker": "ナレーション",
  "text": "第4章「配達伝票の宛先」――おわり。次章「消えた星の届け先」へ続く。"
+},
+{
+ "id": "ep05_001",
+ "speaker": "ナレーション",
+ "text": "第5章「消えた星の届け先」。翌日の夜、約束した人たちが丘にそろった。",
+ "next": "ep05_002"
+},
+{
+ "id": "ep05_002",
+ "speaker": "まる",
+ "text": "最終推理を始めるよ。手帳の手がかりは、全部そろっている。",
+ "next": "ep05_003"
+},
+{
+ "id": "ep05_003",
+ "speaker": "まる",
+ "text": "（最終推理①：星はどこへ行った？）",
+ "choices": [
+  {
+   "text": "クロの巣に隠された",
+   "next": "ep05_004a"
+  },
+  {
+   "text": "丘のふもとの小さな家へ届けられた",
+   "next": "ep05_004b"
+  },
+  {
+   "text": "天文台に保管された",
+   "next": "ep05_004c"
+  }
+ ]
+},
+{
+ "id": "ep05_004a",
+ "speaker": "まる",
+ "text": "……違った。クロの巣に星はなかった。",
+ "next": "ep05_005"
+},
+{
+ "id": "ep05_004b",
+ "speaker": "まる",
+ "text": "そう。窓辺の星が、証拠だ。",
+ "next": "ep05_005"
+},
+{
+ "id": "ep05_004c",
+ "speaker": "まる",
+ "text": "……違った。天文台に星はない。記録だけがあった。",
+ "next": "ep05_005"
+},
+{
+ "id": "ep05_005",
+ "speaker": "まる",
+ "text": "（最終推理②：誰が運んだ？）",
+ "choices": [
+  {
+   "text": "ミミが盗んだ",
+   "next": "ep05_006a"
+  },
+  {
+   "text": "フクさんが正式に配達した",
+   "next": "ep05_006b"
+  },
+  {
+   "text": "ホシオ爺さんが持ち去った",
+   "next": "ep05_006c"
+  }
+ ]
+},
+{
+ "id": "ep05_006a",
+ "speaker": "まる",
+ "text": "……違った。ミミは見届け人だ。足跡は、それだけを言っていた。",
+ "next": "ep05_007"
+},
+{
+ "id": "ep05_006b",
+ "speaker": "まる",
+ "text": "そう。配達伝票と、フクさんの言葉が証拠だ。",
+ "next": "ep05_007"
+},
+{
+ "id": "ep05_006c",
+ "speaker": "まる",
+ "text": "……違った。爺さんは約束を守っていただけだ。",
+ "next": "ep05_007"
+},
+{
+ "id": "ep05_007",
+ "speaker": "まる",
+ "text": "（最終推理③：なぜ、みんな言えなかった？）",
+ "choices": [
+  {
+   "text": "犯人をかばうため",
+   "next": "ep05_008a"
+  },
+  {
+   "text": "約束と、配達先の秘密を守るため",
+   "next": "ep05_008b"
+  }
+ ]
+},
+{
+ "id": "ep05_008a",
+ "speaker": "まる",
+ "text": "……違った。かばう相手は、いなかった。",
+ "next": "ep05_009"
+},
+{
+ "id": "ep05_008b",
+ "speaker": "まる",
+ "text": "そう。みんな、優しい約束を守っていた。",
+ "next": "ep05_009"
+},
+{
+ "id": "ep05_009",
+ "speaker": "ホシオ爺さん",
+ "text": "まる探偵、真相を話そう。あの星は、何十年かに一度降りる星じゃ。",
+ "next": "ep05_010"
+},
+{
+ "id": "ep05_010",
+ "speaker": "ホシオ爺さん",
+ "text": "星空を見られない子へ、星を届ける約束。わしは若い頃、その立会人じゃった。",
+ "next": "ep05_011",
+ "clue": "降星の約束"
+},
+{
+ "id": "ep05_011",
+ "speaker": "ミミ",
+ "text": "届け先の子は、私の友達。病気で、外に出られないの。",
+ "next": "ep05_012",
+ "clue": "届け先の子はミミの友達"
+},
+{
+ "id": "ep05_012",
+ "speaker": "フクさん",
+ "text": "だから配達先は言えませんでした。掟と、約束の両方です。",
+ "next": "ep05_013"
+},
+{
+ "id": "ep05_013",
+ "speaker": "クロ",
+ "text": "俺の巣のガラス片は、あの子の窓の欠片だ。星の光を集めてたんだ。",
+ "next": "ep05_014",
+ "clue": "ガラス片は窓の欠片"
+},
+{
+ "id": "ep05_014",
+ "speaker": "まる",
+ "text": "温かい星屑、小さな足跡、言えない約束。全部、つながった。",
+ "next": "ep05_015"
+},
+{
+ "id": "ep05_015",
+ "speaker": "ナレーション",
+ "text": "小さな家の窓辺で、星は小さく、温かく光っていた。",
+ "next": "ep05_016"
+},
+{
+ "id": "ep05_016",
+ "speaker": "まる",
+ "text": "事件は解決。星は消えたんじゃない。届いたんだ。",
+ "next": "ep05_017"
+},
+{
+ "id": "ep05_017",
+ "speaker": "ナレーション",
+ "text": "第5章「消えた星の届け先」――おわり。終章「星は、増えていた」へ続く。"
 }
 ];
 var CLUE_IDS={'空席は寂しくない':'vacant-seat','フクさんは配達先を言わない':'fuku-delivery','温かい星屑':'warm-stardust','小さな足跡':'small-footprints',
  'クロの巣の光るもの':'crow-nest-shiny','クロのアリバイ':'crow-alibi','配達伝票':'delivery-slip','宛先は丘のふもとの小さな家':'small-house-address',
  'ミミの言葉「星は盗まれてない」':'mimi-words','ミミの言えない約束':'mimi-promise','何十年かに一度降りる星':'descending-star','記録帳の破れたページ':'torn-page','星空を見られない誰か':'someone-unseen-sky',
- '星は正式に配達された':'formal-delivery','郵便屋の掟と約束':'postman-rule-promise','窓辺の星':'window-star'};
+ '星は正式に配達された':'formal-delivery','郵便屋の掟と約束':'postman-rule-promise','窓辺の星':'window-star',
+ '降星の約束':'descending-star-promise','届け先の子はミミの友達':'mimi-friend','ガラス片は窓の欠片':'glass-window-piece'};
 var SCENARIO=SCENARIO_RAW.map(function(n,i){
-  var m={id:n.id,bg:n.bg||(n.id.indexOf('ep02_')===0?'tree':(n.id.indexOf('ep04_')===0?'house':(n.id.indexOf('ep03_')===0&&parseInt(n.id.slice(5),10)>=12?'observatory':'hill'))),speaker:(n.speaker==='ナレーション'?'':n.speaker),text:n.text};
+  var m={id:n.id,bg:n.bg||(n.id.indexOf('ep02_')===0?'tree':((n.id.indexOf('ep04_')===0||(n.id.indexOf('ep05_')===0&&parseInt(n.id.slice(5),10)>=15))?'house':(n.id.indexOf('ep03_')===0&&parseInt(n.id.slice(5),10)>=12?'observatory':'hill'))),speaker:(n.speaker==='ナレーション'?'':n.speaker),text:n.text};
   if(n.clue)m.clue={id:CLUE_IDS[n.clue]||n.clue,title:n.clue,body:n.text};
   if(n.choices)m.choices=n.choices.map(function(c){var o={label:c.text,next:c.next};if(c.requireClue)o.requireClue=c.requireClue;return o;});
   if(n.next)m.next=n.next;
   if(n.id==='ep01_034')m.next='ep02_001'; // 第1章末→第2章（台本原文は変更せず正規化側で接続）
   if(n.id==='ep02_031')m.next='ep03_001'; // 第2章末→第3章
   if(n.id==='ep03_028')m.next='ep04_001'; // 第3章末→第4章
-  if(i===SCENARIO_RAW.length-1&&!n.next&&!n.choices)m.end=true; // 章末（第5章接続時に差し替え）
+  if(n.id==='ep04_024')m.next='ep05_001'; // 第4章末→第5章
+  if(i===SCENARIO_RAW.length-1&&!n.next&&!n.choices)m.end=true; // 章末（終章接続時に差し替え）
   return m;
 });
 var NODES={};SCENARIO.forEach(function(n){NODES[n.id]=n;});
