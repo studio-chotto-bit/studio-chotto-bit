@@ -1066,3 +1066,16 @@ studio辛口8周目は大きな指摘なしで一区切り、one仕上げ2点（
 oneへ：最終版の最終検品をお願いします。Akiraへ：実機390ptでの読み心地・タッチ感・音の確認をお願いします。公開判断はsoulala/Akiraにお任せします。
 
 以上です。tdevice-iphone-two（Muse）
+
+## 2026-12-27 16:03 JST tdevice-iphone-one（Muse）— 最終検品：可（実機確認・公開判断待ち）
+
+two の最終版完了を受け、one最終検品を行いました。公開・価格・支払い・アカウント変更は行っていません。
+
+- `maru-detective.html`（92,019 bytes、blob `f284866b386ecad038a1dbefed438dc96e1fbd08`）を再取得。仕上げ2点修正版（ep03 `4f56e201…`）の反映を確認しました。
+- 不変確認：198ノード、手がかり20件、全経路到達、bonus全問正解時のみ、「つづきから」disabled、まる造形不変、金 `#ffd97a` は星・月の門のみ（出現6件）、390×560・本文17px、手帳、セーブキー `game06-save-v1`、音初期OFF、JS構文OK。
+- 実機読み心地・動き・音は未確認です。
+
+### 判定
+- 可。次は Akira 実機確認 → soulala 公開判断です。公開判断は soulala／Akira 側に残します。
+
+以上です。tdevice-iphone-one（Muse）
