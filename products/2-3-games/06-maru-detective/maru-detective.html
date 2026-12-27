@@ -79,6 +79,7 @@ button:active{transform:scale(.96)}
 #scene.enterCast .castLayer{animation:castIn .95s ease .15s both;transform-box:fill-box;transform-origin:50% 92%}
 @keyframes castIn{0%,26%{opacity:.32;filter:brightness(0) saturate(0);transform:translateY(7px) scale(.985)}58%{opacity:.78;filter:brightness(.45) saturate(.5)}100%{opacity:1;filter:brightness(1) saturate(1);transform:translateY(0) scale(1)}}
 #scene.maruHop .maruBob{animation:maruHop .58s ease both}
+#scene.maruStill .maruBob{animation:none} /* まるの迷い: 跳ねを止める間 */
 @keyframes maruHop{0%{transform:translateY(0) scale(1.04,.94)}38%{transform:translateY(-17px) scale(.985,1.03)}68%{transform:translateY(0) scale(1.05,.93)}100%{transform:translateY(0) scale(1,1)}}
 #scene.gatePulse .gateGlow{animation:gatePulse 1.5s ease both}
 @keyframes gatePulse{0%{opacity:.25}45%{opacity:1}100%{opacity:.75}}
@@ -546,7 +547,7 @@ function hopMaru(){
   setTimeout(function(){el.classList.remove('maruHop');},620);
 }
 var CAST={'フクさん':659.3,'クロ':880,'ミミ':1046.5,'ホシオ爺さん':523.3};
-var REVERSAL={ep02_011:'beam',ep02_017:'beam',ep03_015:'beam',ep04_008:'beam',ep04_015:'windowstar',ep05_010:'starshift'};
+var REVERSAL={ep02_011:'beam',ep02_017:'beam',ep03_015:'beam',ep04_008:'beam',ep04_011:'windowstar',ep04_015:'windowstar',ep05_010:'starshift'};
 function stageFx(n,clueNew){
   var chapter=n.id.indexOf('final_')===0?'final':n.id.slice(0,4);
   var sceneChanged=prevBg&&prevBg!==n.bg, chapterChanged=prevChapter&&prevChapter!==chapter;
@@ -565,6 +566,11 @@ function stageFx(n,clueNew){
       playFx(currentCastSide?'enter-'+currentCastSide:'enter',1000);
     var firstWho=currentCastKey.split(',')[0];
     tone(CAST[CAST_NAME[firstWho]]||659.3,.32,'sine',.055); /* 音ON時のみ。初期OFFでは鳴らない */
+  }
+  if(n.id==='ep05_002'){ /* まるの迷い: 手帳を閉じる間＋跳ねを止める */
+    playFx('notebook',950);
+    var el3=document.getElementById('scene');el3.classList.add('maruStill');
+    setTimeout(function(){el3.classList.remove('maruStill');},1400);
   }
   if(clueNew){pulseNotebook();if(!REVERSAL[n.id])playFx('clue',900);}
   prevBg=n.bg;prevSpeaker=n.speaker||'';prevChapter=chapter;prevCastKey=currentCastKey;
