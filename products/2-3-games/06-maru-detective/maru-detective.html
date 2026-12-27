@@ -76,16 +76,16 @@ button:active{transform:scale(.96)}
    セーブ: localStorage 'game06-save-v1' = {node, flags, clues, log}
    設定: localStorage 'game06-settings-v1' = {muted}（音は初期OFF、状態表示つき）
    ノード形式:
-   {id, bg:'hill|tree|office|observatory|town', speaker, text,
+   {id, bg:'hill|tree|office|observatory|town|house', speaker, text,
     clue:{id,title,body}?, set:{flag:value}?, choices:[{label,next,requireClue?}]?, next?, end?}
    ============================================================ */
 var SAVE_KEY='game06-save-v1',SETTINGS_KEY='game06-settings-v1';
 
-/* 第1章（37ノード）＋第2章（34ノード）＋第3章「言えない約束」（30ノード）
-   one納品 scenario-ep01〜03.json を原文保持で流し込み（累計101ノード）。
+/* 第1章（37ノード）＋第2章（34ノード）＋第3章「言えない約束」（30ノード）＋第4章「配達伝票の宛先」（26ノード）
+   one納品 scenario-ep01〜04.json を原文保持で流し込み（累計127ノード）。
    形式差は土台側で吸収：speaker「ナレーション」→話者名なし、clue文字列→手帳{id,title,body=本文}、
-   choices[].text→label、bg未指定→第1章'hill'／第2章'tree'／第3章前半'hill'・天文台以降'observatory'。
-   章末 ep01_034／ep02_031 は正規化側で次章へ接続し、第3章末は次章接続まで end 扱い。 */
+   choices[].text→label、bg未指定→第1章'hill'／第2章'tree'／第3章前半'hill'・天文台以降'observatory'／第4章'house'（丘のふもとの小さな家・窓辺）。
+   章末 ep01_034／ep02_031／ep03_028 は正規化側で次章へ接続し、第4章末は次章接続まで end 扱い。 */
 var SCENARIO_RAW=[
  {
   "id": "ep01_001",
@@ -764,19 +764,197 @@ var SCENARIO_RAW=[
  "id": "ep03_028",
  "speaker": "ナレーション",
  "text": "第3章「言えない約束」――おわり。次章「配達伝票の宛先」へ続く。"
+},
+{
+ "id": "ep04_001",
+ "speaker": "ナレーション",
+ "text": "第4章「配達伝票の宛先」。まる探偵は、丘のふもとの小さな家へ向かった。",
+ "next": "ep04_002"
+},
+{
+ "id": "ep04_002",
+ "speaker": "ナレーション",
+ "text": "家の窓には、淡い光が灯っていた。星の光に、よく似ていた。",
+ "next": "ep04_003"
+},
+{
+ "id": "ep04_003",
+ "speaker": "まる",
+ "text": "……温かい光だ。星屑と同じ温かさ。",
+ "next": "ep04_004"
+},
+{
+ "id": "ep04_004",
+ "speaker": "フクさん",
+ "text": "まる探偵、待ってください。",
+ "next": "ep04_005"
+},
+{
+ "id": "ep04_005",
+ "speaker": "ナレーション",
+ "text": "フクロウの郵便屋フクさんが、羽を広げて降りてきた。",
+ "next": "ep04_006"
+},
+{
+ "id": "ep04_006",
+ "speaker": "フクさん",
+ "text": "配達伝票、見つけたんですね。……もう、隠せません。",
+ "next": "ep04_007"
+},
+{
+ "id": "ep04_007",
+ "speaker": "まる",
+ "text": "星を運んだのは、フクさん？",
+ "next": "ep04_008"
+},
+{
+ "id": "ep04_008",
+ "speaker": "フクさん",
+ "text": "はい。正式な配達です。盗難ではありません。",
+ "next": "ep04_009",
+ "clue": "星は正式に配達された"
+},
+{
+ "id": "ep04_009",
+ "speaker": "まる",
+ "text": "なぜ、言えなかったの？",
+ "next": "ep04_010"
+},
+{
+ "id": "ep04_010",
+ "speaker": "フクさん",
+ "text": "配達先の秘密は郵便屋の掟。それに、約束もありました。",
+ "next": "ep04_011",
+ "clue": "郵便屋の掟と約束"
+},
+{
+ "id": "ep04_011",
+ "speaker": "ナレーション",
+ "text": "第三のどんでん返し。事件の前提そのものが、静かに崩れた。",
+ "next": "ep04_012"
+},
+{
+ "id": "ep04_012",
+ "speaker": "まる",
+ "text": "（推理：星はどうなった？）",
+ "choices": [
+  {
+   "text": "盗まれて、ここに隠された",
+   "next": "ep04_013a"
+  },
+  {
+   "text": "正式に配達されて、届いた",
+   "next": "ep04_013b"
+  }
+ ]
+},
+{
+ "id": "ep04_013a",
+ "speaker": "まる",
+ "text": "……違った。伝票があり、配達人が名乗り出た。隠す形じゃない。",
+ "next": "ep04_014"
+},
+{
+ "id": "ep04_013b",
+ "speaker": "まる",
+ "text": "そう。星は消えたんじゃない。届いたんだ。",
+ "next": "ep04_014"
+},
+{
+ "id": "ep04_014",
+ "speaker": "フクさん",
+ "text": "届け先は、この家の窓辺です。中を見れば、分かります。",
+ "next": "ep04_015"
+},
+{
+ "id": "ep04_015",
+ "speaker": "ナレーション",
+ "text": "窓の向こうで、小さな星が、眠る子どもの枕元を照らしていた。",
+ "next": "ep04_016",
+ "clue": "窓辺の星"
+},
+{
+ "id": "ep04_016",
+ "speaker": "まる",
+ "text": "……なるほど。これが、配達先。",
+ "next": "ep04_017"
+},
+{
+ "id": "ep04_017",
+ "speaker": "フクさん",
+ "text": "理由は、明日、みんなで話しましょう。約束した人たちが、そろいます。",
+ "next": "ep04_018"
+},
+{
+ "id": "ep04_018",
+ "speaker": "まる",
+ "text": "ミミと、ホシオ爺さんと、クロと。",
+ "next": "ep04_019"
+},
+{
+ "id": "ep04_019",
+ "speaker": "フクさん",
+ "text": "はい。最後の推理は、そのときです。",
+ "next": "ep04_020"
+},
+{
+ "id": "ep04_020",
+ "speaker": "まる",
+ "text": "（推理：最後に確かめるべきは？）",
+ "choices": [
+  {
+   "text": "星を届けた理由",
+   "next": "ep04_021a"
+  },
+  {
+   "text": "星の値段",
+   "next": "ep04_021b"
+  }
+ ]
+},
+{
+ "id": "ep04_021a",
+ "speaker": "まる",
+ "text": "そう。理由が分かれば、事件は本当に解決する。",
+ "next": "ep04_022"
+},
+{
+ "id": "ep04_021b",
+ "speaker": "まる",
+ "text": "……違った。星に値段はない。理由を確かめよう。",
+ "next": "ep04_022"
+},
+{
+ "id": "ep04_022",
+ "speaker": "ナレーション",
+ "text": "まる探偵は手帳を閉じた。手がかりは、ほぼそろった。",
+ "next": "ep04_023"
+},
+{
+ "id": "ep04_023",
+ "speaker": "まる",
+ "text": "星は嘘をつかない。明日、全部つながる。",
+ "next": "ep04_024"
+},
+{
+ "id": "ep04_024",
+ "speaker": "ナレーション",
+ "text": "第4章「配達伝票の宛先」――おわり。次章「消えた星の届け先」へ続く。"
 }
 ];
 var CLUE_IDS={'空席は寂しくない':'vacant-seat','フクさんは配達先を言わない':'fuku-delivery','温かい星屑':'warm-stardust','小さな足跡':'small-footprints',
  'クロの巣の光るもの':'crow-nest-shiny','クロのアリバイ':'crow-alibi','配達伝票':'delivery-slip','宛先は丘のふもとの小さな家':'small-house-address',
- 'ミミの言葉「星は盗まれてない」':'mimi-words','ミミの言えない約束':'mimi-promise','何十年かに一度降りる星':'descending-star','記録帳の破れたページ':'torn-page','星空を見られない誰か':'someone-unseen-sky'};
+ 'ミミの言葉「星は盗まれてない」':'mimi-words','ミミの言えない約束':'mimi-promise','何十年かに一度降りる星':'descending-star','記録帳の破れたページ':'torn-page','星空を見られない誰か':'someone-unseen-sky',
+ '星は正式に配達された':'formal-delivery','郵便屋の掟と約束':'postman-rule-promise','窓辺の星':'window-star'};
 var SCENARIO=SCENARIO_RAW.map(function(n,i){
-  var m={id:n.id,bg:n.bg||(n.id.indexOf('ep02_')===0?'tree':(n.id.indexOf('ep03_')===0&&parseInt(n.id.slice(5),10)>=12?'observatory':'hill')),speaker:(n.speaker==='ナレーション'?'':n.speaker),text:n.text};
+  var m={id:n.id,bg:n.bg||(n.id.indexOf('ep02_')===0?'tree':(n.id.indexOf('ep04_')===0?'house':(n.id.indexOf('ep03_')===0&&parseInt(n.id.slice(5),10)>=12?'observatory':'hill'))),speaker:(n.speaker==='ナレーション'?'':n.speaker),text:n.text};
   if(n.clue)m.clue={id:CLUE_IDS[n.clue]||n.clue,title:n.clue,body:n.text};
   if(n.choices)m.choices=n.choices.map(function(c){var o={label:c.text,next:c.next};if(c.requireClue)o.requireClue=c.requireClue;return o;});
   if(n.next)m.next=n.next;
   if(n.id==='ep01_034')m.next='ep02_001'; // 第1章末→第2章（台本原文は変更せず正規化側で接続）
   if(n.id==='ep02_031')m.next='ep03_001'; // 第2章末→第3章
-  if(i===SCENARIO_RAW.length-1&&!n.next&&!n.choices)m.end=true; // 章末（第4章接続時に差し替え）
+  if(n.id==='ep03_028')m.next='ep04_001'; // 第3章末→第4章
+  if(i===SCENARIO_RAW.length-1&&!n.next&&!n.choices)m.end=true; // 章末（第5章接続時に差し替え）
   return m;
 });
 var NODES={};SCENARIO.forEach(function(n){NODES[n.id]=n;});
@@ -872,6 +1050,17 @@ function sceneSVG(bg){
       +'<path d="M246 252 Q282 236 318 252 M254 262 Q282 250 310 262" stroke="#6b4a35" stroke-width="4" fill="none" stroke-linecap="round"/>'
       +'<g fill="#dfe6f5"><circle cx="264" cy="244" r="4"/><circle cx="292" cy="238" r="3"/><circle cx="308" cy="248" r="3.5"/></g>'
       +'<rect x="276" y="258" width="22" height="14" rx="2" fill="#f4f1e6" transform="rotate(-8 287 265)"/>';
+  }else if(bg==='house'){
+    body=hill+'<rect x="96" y="302" width="198" height="128" rx="6" fill="#26324f"/>'
+      +'<path d="M82 306 L195 238 L308 306 Z" fill="#1c2745"/>'
+      +'<rect x="250" y="252" width="22" height="42" fill="#1c2745"/>'
+      +'<rect x="126" y="336" width="62" height="62" rx="4" fill="#dfe6f5" opacity=".92"/>'
+      +'<path d="M157 336v62M126 367h62" stroke="#26324f" stroke-width="5"/>'
+      +'<path d="M157 348l4.5 9.5 10.5 1.2-7.8 7 2.2 10.3-9.4-5.4-9.4 5.4 2.2-10.3-7.8-7 10.5-1.2Z" fill="#f4f1e6"/>'
+      +'<rect x="218" y="348" width="44" height="82" rx="4" fill="#1d3329"/>'
+      +'<circle cx="252" cy="392" r="4" fill="#dfe6f5"/>'
+      +'<rect x="112" y="402" width="90" height="10" rx="5" fill="#3c5f4a"/>'
+      +'<g stroke="rgba(126,176,134,.85)" stroke-width="2" stroke-linecap="round"><path d="M66 430 q3 -16 10 -22M78 432 q0 -15 -7 -21M322 420 q3 -16 10 -22M334 422 q0 -15 -7 -21"/></g>';
   }else{
     body=hill+'<g fill="#f4f1e6"><circle cx="120" cy="96" r="3"/><circle cx="168" cy="72" r="3"/><circle cx="238" cy="70" r="3"/><circle cx="282" cy="104" r="3"/></g><path d="M120 96 L168 72 M238 70 L282 104" stroke="rgba(244,241,230,.35)" stroke-width="1.5"/><circle cx="204" cy="62" r="11" fill="none" stroke="rgba(244,241,230,.55)" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="204" cy="62" r="2" fill="#ffd97a" opacity=".35"/>'
       +'<g stroke="rgba(126,176,134,.85)" stroke-width="2" stroke-linecap="round">'
