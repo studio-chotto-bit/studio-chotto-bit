@@ -76,14 +76,16 @@ button:active{transform:scale(.96)}
    セーブ: localStorage 'game06-save-v1' = {node, flags, clues, log}
    設定: localStorage 'game06-settings-v1' = {muted}（音は初期OFF、状態表示つき）
    ノード形式:
-   {id, bg:'hill|office|observatory|town', speaker, text,
+   {id, bg:'hill|tree|office|observatory|town', speaker, text,
     clue:{id,title,body}?, set:{flag:value}?, choices:[{label,next,requireClue?}]?, next?, end?}
    ============================================================ */
 var SAVE_KEY='game06-save-v1',SETTINGS_KEY='game06-settings-v1';
 
-/* 第1章「星が、ひとつ足りない」 one納品 scenario-ep01.json（37ノード）を原文保持で流し込み。
+/* 第1章「星が、ひとつ足りない」（37ノード）＋第2章「光るものを集めるカラス」（34ノード）
+   one納品 scenario-ep01.json／scenario-ep02.json を原文保持で流し込み（累計71ノード）。
    形式差は土台側で吸収：speaker「ナレーション」→話者名なし、clue文字列→手帳{id,title,body=本文}、
-   choices[].text→label、bg未指定→'hill'（第1章は夜の丘）、章末ノードは次章接続まで end 扱い。 */
+   choices[].text→label、bg未指定→第1章'hill'（夜の丘）／第2章'tree'（クロの巣のある木）。
+   第1章末 ep01_034 は正規化側で ep02_001 へ接続し、第2章末は次章接続まで end 扱い。 */
 var SCENARIO_RAW=[
  {
   "id": "ep01_001",
@@ -331,15 +333,246 @@ var SCENARIO_RAW=[
   "id": "ep01_034",
   "speaker": "ナレーション",
   "text": "第1章「星が、ひとつ足りない」――おわり。次章「光るものを集めるカラス」へ続く。"
- }
+ },
+{
+ "id": "ep02_001",
+ "speaker": "ナレーション",
+ "text": "第2章「光るものを集めるカラス」。まる探偵は、丘の向こうの大きな木へ向かった。",
+ "next": "ep02_002"
+},
+{
+ "id": "ep02_002",
+ "speaker": "まる",
+ "text": "クロ、話を聞かせて。星がひとつ、消えたんだ。",
+ "next": "ep02_003"
+},
+{
+ "id": "ep02_003",
+ "speaker": "クロ",
+ "text": "知らねえよ。俺は光るものが好きなだけだ。",
+ "next": "ep02_004"
+},
+{
+ "id": "ep02_004",
+ "speaker": "ナレーション",
+ "text": "クロの巣には、ガラス片、ボタン、銀のスプーン。光るものばかりが、きれいに並んでいた。",
+ "next": "ep02_005",
+ "clue": "クロの巣の光るもの"
+},
+{
+ "id": "ep02_005",
+ "speaker": "まる",
+ "text": "星は、ないね。欠片もない。",
+ "next": "ep02_006"
+},
+{
+ "id": "ep02_006",
+ "speaker": "クロ",
+ "text": "星なんか盗んでねえ。あんなでかいもの、巣に入らねえよ。",
+ "next": "ep02_007"
+},
+{
+ "id": "ep02_007",
+ "speaker": "まる",
+ "text": "昨日の夜、どこにいたの？",
+ "next": "ep02_008"
+},
+{
+ "id": "ep02_008",
+ "speaker": "クロ",
+ "text": "遠くの森だ。雨が降って、木の下で雨宿りしてた。",
+ "next": "ep02_009"
+},
+{
+ "id": "ep02_009",
+ "speaker": "ナレーション",
+ "text": "そのとき、森のほうから蛍たちが、淡い光を点滅させながらやってきた。",
+ "next": "ep02_010"
+},
+{
+ "id": "ep02_010",
+ "speaker": "蛍たち",
+ "text": "（ぽっ、ぽっ、ぽっ）",
+ "next": "ep02_011"
+},
+{
+ "id": "ep02_011",
+ "speaker": "まる",
+ "text": "蛍の光の合図……「クロは森にいた」。証人がいたんだね。",
+ "next": "ep02_012",
+ "clue": "クロのアリバイ"
+},
+{
+ "id": "ep02_012",
+ "speaker": "クロ",
+ "text": "ほらな。俺じゃねえ。",
+ "next": "ep02_013"
+},
+{
+ "id": "ep02_013",
+ "speaker": "まる",
+ "text": "（推理：クロの疑いは？）",
+ "choices": [
+  {
+   "text": "まだ疑わしい。巣を壊して探す",
+   "next": "ep02_014a"
+  },
+  {
+   "text": "アリバイ成立。疑いは晴れた",
+   "next": "ep02_014b"
+  }
+ ]
+},
+{
+ "id": "ep02_014a",
+ "speaker": "まる",
+ "text": "……違った。証人がいる以上、決めつけは探偵の敵だ。",
+ "next": "ep02_015"
+},
+{
+ "id": "ep02_014b",
+ "speaker": "まる",
+ "text": "そう。疑いは、晴らすためにある。クロ、ありがとう。",
+ "next": "ep02_015"
+},
+{
+ "id": "ep02_015",
+ "speaker": "クロ",
+ "text": "……ふん。礼を言う探偵は、初めてだ。",
+ "next": "ep02_016"
+},
+{
+ "id": "ep02_016",
+ "speaker": "ナレーション",
+ "text": "そのとき、巣の端に挟まった紙切れが、風で揺れた。",
+ "next": "ep02_017"
+},
+{
+ "id": "ep02_017",
+ "speaker": "まる",
+ "text": "これは……配達伝票？",
+ "next": "ep02_018",
+ "clue": "配達伝票"
+},
+{
+ "id": "ep02_018",
+ "speaker": "クロ",
+ "text": "ああ、それ。昨日の夕方、丘の上で拾った。光ってたから。",
+ "next": "ep02_019"
+},
+{
+ "id": "ep02_019",
+ "speaker": "まる",
+ "text": "伝票が、光っていた？",
+ "next": "ep02_020"
+},
+{
+ "id": "ep02_020",
+ "speaker": "ナレーション",
+ "text": "伝票には、星屑が付着していた。触ると、まだ少し温かい。",
+ "next": "ep02_021"
+},
+{
+ "id": "ep02_021",
+ "speaker": "まる",
+ "text": "温かい星屑。現場と同じだ。",
+ "next": "ep02_022"
+},
+{
+ "id": "ep02_022",
+ "speaker": "クロ",
+ "text": "宛先の欄、読めるか？",
+ "next": "ep02_023"
+},
+{
+ "id": "ep02_023",
+ "speaker": "まる",
+ "text": "「丘のふもとの、小さな家」。……配達先は、そこだ。",
+ "next": "ep02_024",
+ "clue": "宛先は丘のふもとの小さな家"
+},
+{
+ "id": "ep02_024",
+ "speaker": "ナレーション",
+ "text": "フクさんが言えなかった配達先。その伝票が、クロの巣にあった。",
+ "next": "ep02_025"
+},
+{
+ "id": "ep02_025",
+ "speaker": "まる",
+ "text": "（推理：星はどうなった？）",
+ "choices": [
+  {
+   "text": "クロが伝票ごと盗んだ",
+   "next": "ep02_026a"
+  },
+  {
+   "text": "星は正式に配達された",
+   "next": "ep02_026b"
+  },
+  {
+   "text": "伝票は関係ない落とし物",
+   "next": "ep02_026c"
+  }
+ ]
+},
+{
+ "id": "ep02_026a",
+ "speaker": "まる",
+ "text": "……違った。クロは森にいた。伝票は拾っただけだ。",
+ "next": "ep02_027"
+},
+{
+ "id": "ep02_026b",
+ "speaker": "まる",
+ "text": "そう。盗難じゃない。星は、届けられたんだ。",
+ "next": "ep02_027"
+},
+{
+ "id": "ep02_026c",
+ "speaker": "まる",
+ "text": "……違った。星屑の温かさが、関係を証明している。",
+ "next": "ep02_027"
+},
+{
+ "id": "ep02_027",
+ "speaker": "クロ",
+ "text": "じゃあ、事件は解決か？",
+ "next": "ep02_028"
+},
+{
+ "id": "ep02_028",
+ "speaker": "まる",
+ "text": "まだだよ。なぜ星を配達するのか。誰が頼んだのか。",
+ "next": "ep02_029"
+},
+{
+ "id": "ep02_029",
+ "speaker": "ナレーション",
+ "text": "丘の下では、小さな足跡の主が、まだ何も言わずにいるはずだった。",
+ "next": "ep02_030"
+},
+{
+ "id": "ep02_030",
+ "speaker": "まる",
+ "text": "次は、足跡の主と、天文台だ。……なるほど、星は嘘をつかない。",
+ "next": "ep02_031"
+},
+{
+ "id": "ep02_031",
+ "speaker": "ナレーション",
+ "text": "第2章「光るものを集めるカラス」――おわり。次章「言えない約束」へ続く。"
+}
 ];
-var CLUE_IDS={'空席は寂しくない':'vacant-seat','フクさんは配達先を言わない':'fuku-delivery','温かい星屑':'warm-stardust','小さな足跡':'small-footprints'};
+var CLUE_IDS={'空席は寂しくない':'vacant-seat','フクさんは配達先を言わない':'fuku-delivery','温かい星屑':'warm-stardust','小さな足跡':'small-footprints',
+ 'クロの巣の光るもの':'crow-nest-shiny','クロのアリバイ':'crow-alibi','配達伝票':'delivery-slip','宛先は丘のふもとの小さな家':'small-house-address'};
 var SCENARIO=SCENARIO_RAW.map(function(n,i){
-  var m={id:n.id,bg:n.bg||'hill',speaker:(n.speaker==='ナレーション'?'':n.speaker),text:n.text};
+  var m={id:n.id,bg:n.bg||(n.id.indexOf('ep02_')===0?'tree':'hill'),speaker:(n.speaker==='ナレーション'?'':n.speaker),text:n.text};
   if(n.clue)m.clue={id:CLUE_IDS[n.clue]||n.clue,title:n.clue,body:n.text};
   if(n.choices)m.choices=n.choices.map(function(c){var o={label:c.text,next:c.next};if(c.requireClue)o.requireClue=c.requireClue;return o;});
   if(n.next)m.next=n.next;
-  if(i===SCENARIO_RAW.length-1&&!n.next&&!n.choices)m.end=true; // 章末（第2章接続時に差し替え）
+  if(n.id==='ep01_034')m.next='ep02_001'; // 第1章末→第2章（台本原文は変更せず正規化側で接続）
+  if(i===SCENARIO_RAW.length-1&&!n.next&&!n.choices)m.end=true; // 章末（第3章接続時に差し替え）
   return m;
 });
 var NODES={};SCENARIO.forEach(function(n){NODES[n.id]=n;});
@@ -427,6 +660,14 @@ function sceneSVG(bg){
       +'<rect x="192" y="318" width="66" height="107"/><rect x="268" y="282" width="92" height="143"/></g>'
       +'<g fill="#f4f1e6" opacity=".85"><rect x="38" y="330" width="13" height="16"/><rect x="122" y="300" width="13" height="16"/>'
       +'<rect x="214" y="348" width="13" height="16"/><rect x="296" y="318" width="13" height="16"/><rect x="326" y="356" width="13" height="16"/></g>'+hill;
+  }else if(bg==='tree'){
+    body=hill+'<path d="M286 430 C282 350 288 300 300 238 L316 238 C306 310 308 370 318 430 Z" fill="#1c2745"/>'
+      +'<path d="M300 262 C258 228 224 214 188 216 M306 244 C338 214 362 204 384 206 M298 292 C264 272 238 266 214 270" stroke="#1c2745" stroke-width="15" stroke-linecap="round" fill="none"/>'
+      +'<g fill="#22331f"><ellipse cx="300" cy="196" rx="104" ry="62"/><ellipse cx="222" cy="224" rx="66" ry="44"/><ellipse cx="364" cy="222" rx="58" ry="42"/></g>'
+      +'<path d="M238 252 Q282 228 326 252 Q312 276 282 276 Q252 276 238 252Z" fill="#3a2a26"/>'
+      +'<path d="M246 252 Q282 236 318 252 M254 262 Q282 250 310 262" stroke="#6b4a35" stroke-width="4" fill="none" stroke-linecap="round"/>'
+      +'<g fill="#dfe6f5"><circle cx="264" cy="244" r="4"/><circle cx="292" cy="238" r="3"/><circle cx="308" cy="248" r="3.5"/></g>'
+      +'<rect x="276" y="258" width="22" height="14" rx="2" fill="#f4f1e6" transform="rotate(-8 287 265)"/>';
   }else{
     body=hill+'<g fill="#f4f1e6"><circle cx="120" cy="96" r="3"/><circle cx="168" cy="72" r="3"/><circle cx="238" cy="70" r="3"/><circle cx="282" cy="104" r="3"/></g><path d="M120 96 L168 72 M238 70 L282 104" stroke="rgba(244,241,230,.35)" stroke-width="1.5"/><circle cx="204" cy="62" r="11" fill="none" stroke="rgba(244,241,230,.55)" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="204" cy="62" r="2" fill="#ffd97a" opacity=".35"/>'
       +'<g stroke="rgba(126,176,134,.85)" stroke-width="2" stroke-linecap="round">'
