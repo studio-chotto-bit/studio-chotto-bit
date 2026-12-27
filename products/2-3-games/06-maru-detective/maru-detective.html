@@ -36,6 +36,7 @@ button:active{transform:scale(.96)}
 #titleScreen p{line-height:1.8;opacity:.92}
 #titleScreen .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
 #titleScreen button{padding:11px 18px;font-size:15px}
+#continueBtn:disabled{opacity:.38;filter:grayscale(.55);cursor:not-allowed;box-shadow:none}
 #hint{text-align:center;opacity:.88;font-size:13px;padding:10px 4px 2px;line-height:1.65}
 .clueNew{color:#dfe6f5;font-weight:700}
 </style>
@@ -55,7 +56,7 @@ button:active{transform:scale(.96)}
     <div id="titleScreen">
       <h1>まる探偵と<br>消えた星</h1>
       <p>星がひとつ、夜空から消えた。<br>まる探偵の、伏線回収の事件簿。</p>
-      <div class="row"><button id="startBtn">はじめから</button><button id="continueBtn">つづきから</button></div>
+      <div class="row"><button id="startBtn">はじめから</button><button id="continueBtn" disabled aria-disabled="true">つづきから</button></div>
     </div>
     <div id="overlay"><div class="card"><h2 id="ovTitle"></h2><div class="body" id="ovBody"></div>
       <div class="row"><button id="ovClose">閉じる</button><button id="ovRestart">最初から</button></div></div></div>
@@ -122,7 +123,7 @@ var SCENARIO_RAW=[
  {
   "id": "ep01_006",
   "speaker": "フクさん",
-  "text": "まる探偵！大変です、星が盗まれました！",
+  "text": "まる探偵！大変です、星がひとつ、空からいなくなっています！",
   "next": "ep01_007"
  },
  {
@@ -140,7 +141,7 @@ var SCENARIO_RAW=[
  {
   "id": "ep01_009",
   "speaker": "フクさん",
-  "text": "私は配達の途中でした。丘の上を通ったら、あの星だけ、なかったんです。",
+  "text": "私は配達の途中でした。丘の上を通ったら、あの星だけ、そこにいなかったんです。",
   "next": "ep01_010"
  },
  {
@@ -356,14 +357,14 @@ var SCENARIO_RAW=[
 {
  "id": "ep02_004",
  "speaker": "ナレーション",
- "text": "クロの巣には、ガラス片、ボタン、銀のスプーン。光るものばかりが、きれいに並んでいた。",
+ "text": "クロの巣には、ガラス片、ボタン、銀のスプーン。ガラス片だけ、窓の欠片みたいに薄く光っていた。",
  "next": "ep02_005",
  "clue": "クロの巣の光るもの"
 },
 {
  "id": "ep02_005",
  "speaker": "まる",
- "text": "星は、ないね。欠片もない。",
+ "text": "星は、ないね。欠片もない。……このガラス、どこかで見た光り方だ。",
  "next": "ep02_006"
 },
 {
@@ -831,7 +832,7 @@ var SCENARIO_RAW=[
 {
  "id": "ep04_011",
  "speaker": "ナレーション",
- "text": "第三のどんでん返し。事件の前提そのものが、静かに崩れた。",
+ "text": "事件の見え方が、静かに変わった。盗難ではなかったのだ。",
  "next": "ep04_012"
 },
 {
@@ -1390,7 +1391,11 @@ function advance(){
   if(n.choices||n.end)return;
   if(n.next)showNode(n.next);
 }
-function showTitle(){started=false;clearInterval(typing);typing=null;typingDone=null;
+function updateContinueBtn(){var saved=loadJSON(SAVE_KEY),b=document.getElementById('continueBtn'),ok=!!(saved&&NODES[saved.node]);
+  b.disabled=!ok;b.setAttribute('aria-disabled',ok?'false':'true');
+  b.title=ok?'セーブデータから再開します':'セーブデータがありません';
+  b.setAttribute('aria-label',ok?'つづきから':'つづきから（セーブデータがありません）');}
+function showTitle(){started=false;updateContinueBtn();clearInterval(typing);typing=null;typingDone=null;
   document.getElementById('overlay').style.display='none';
   document.getElementById('choices').style.display='none';
   document.getElementById('scene').innerHTML=sceneSVG('hill');
@@ -1409,7 +1414,7 @@ function showOverlay(title,body){
 document.getElementById('stage').addEventListener('click',advance);
 document.getElementById('startBtn').onclick=function(ev){ev.stopPropagation();startGame(true);};
 document.getElementById('continueBtn').onclick=function(ev){ev.stopPropagation();
-  var saved=loadJSON(SAVE_KEY);if(saved&&NODES[saved.node])state=saved;else state={node:SCENARIO[0].id,flags:{},clues:[],log:[]};startGame(false);};
+  var saved=loadJSON(SAVE_KEY);if(!(saved&&NODES[saved.node])){updateContinueBtn();return;}state=saved;startGame(false);};
 document.getElementById('mute').onclick=function(ev){ev.stopPropagation();
   settings.muted=!settings.muted;storeSettings();updateMute();
   if(settings.muted)stopBgm();else{audio();startBgm();}};
@@ -1424,7 +1429,7 @@ document.getElementById('ovClose').onclick=function(ev){ev.stopPropagation();
 document.getElementById('ovRestart').onclick=function(ev){ev.stopPropagation();
   document.getElementById('overlay').style.display='none';startGame(true);};
 document.getElementById('scene').innerHTML=sceneSVG('hill');
-updateMute();
+updateMute();updateContinueBtn();
 
 /* 検証用フック（one検品・自動確認用） */
 window.__game06={SCENARIO:SCENARIO,validateScenario:validateScenario,SAVE_KEY:SAVE_KEY,
