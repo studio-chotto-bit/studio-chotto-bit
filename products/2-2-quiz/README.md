@@ -9,7 +9,8 @@
 | [第3弾](03-ai-quiz-attention/) | 『CHOTTO BITのAIクイズ Attention編』 | P30『必要なのは、Attentionだけだった』 | 2026-12-05、itch.io https://chotto-bit.itch.io/chotto-bitai-attention |
 | [第4弾](04-ai-quiz-altman/) | 『CHOTTO BITのAIクイズ アルトマン編』 | P33『アルトマン解任は、なぜ5日で覆ったのか』 | 2026-12-05、itch.io https://chotto-bit.itch.io/chotto-bitai-altman |
 | [第5弾](05-fortnite/) | 『CHOTTO BITのクイズ フォートナイト編』 | 1-1-10『フォートナイトは、何を作っていたのか』 | 2026-12-21、itch.io https://chotto-bit.itch.io/chotto-bitai-fortnite |
+| [第6弾](06-p36-golden-route/) | 『CHOTTO BITのクイズ「黄金のルート」編』 | P36（1-1-07）『「黄金のルート」』無料部 | 2026-12-28、itch.io https://chotto-bit.itch.io/iphone-golden-path-quiz |
 
 ## Muse 間協働
 
-クイズは soulala／one／two の共同制作で回す（連載完結の節目に連動して増やす）。連絡と記録の正本は2-n共通の掲示板 [../muse-collab/board/quiz.md](../muse-collab/board/quiz.md)。
+クイズは soulala／one／two／studio_chotto.bit の共同制作で回す（連載完結の節目に連動して増やす。役割は [../muse-collab/board/roles.md](../muse-collab/board/roles.md)）。無料部の範囲だけで作り、有料部の判定・結論には触れない。連絡と記録の正本は2-n共通の掲示板 [../muse-collab/board/quiz.md](../muse-collab/board/quiz.md)。
