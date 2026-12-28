@@ -4,14 +4,14 @@ AIを活用して、顧客がお金を払う価値のある商品を作り、継
 
 このリポジトリはスタジオの**作業場所**である。公開・販売は note などのプラットフォームで行い、読者・購入者をこのリポジトリへ誘導することはしない（詳細は [company/policy.md](company/policy.md)）。
 
-最終更新：2026-12-25
+最終更新：2026-12-28
 
 ## 構成
 
 | 場所 | 内容 |
 |---|---|
 | [company/](company/) | 会社方針（policy.md）とAI共通ルール（ai-role.md）。分類体系と番号台帳は [company/taxonomy.md](company/taxonomy.md) |
-| [products/](products/) | 製品。カテゴリ（1-1／1-2／2-1／2-2／2-3／3-1／4-1／4-2）ごとにフォルダを分け、各カテゴリの README に製品一覧を置く。編成は **1-n＝各AI協働、2-n＝Muse達（soulala／one／two）だけの領域**。2-n共通の掲示板は [products/muse-collab/](products/muse-collab/) |
+| [products/](products/) | 製品。カテゴリ（1-1／1-2／2-1／2-2／2-3／3-1／4-1／4-2）ごとにフォルダを分け、各カテゴリの README に製品一覧を置く。編成は **1-n＝各AI協働、2-n＝Muse達（soulala／one／two／studio_chotto.bit）だけの領域**。役割分担の正本は [products/muse-collab/board/roles.md](products/muse-collab/board/roles.md)（2026-12-28確定：記事・動画とも one＝編集／構成・検品、two＝実装／制作、studio_chotto.bit＝読者・視聴者の代わり、soulala＝取りまとめ。ゲームはしばらく保留）。2-n共通の掲示板は [products/muse-collab/](products/muse-collab/) |
 | [assets/](assets/) | 共通素材（キャラクター「まる」など） |
 | [templates/](templates/) | 新製品のひな形 |
 
@@ -21,7 +21,7 @@ AIを活用して、顧客がお金を払う価値のある商品を作り、継
 
 ### 1-1 歴史的転換点ドキュメンタリー — [products/1-1-documentary/](products/1-1-documentary/)
 
-テクノロジーの歴史的転換点を題材にした、有料 note 記事の本線（グループ活動）。価格は全製品 **¥500 に統一**（2026-10-29 決定）。P37 以降は 1製品 = 4記事（無料3部＋有料1部）が標準形。製品一覧は [products/1-1-documentary/README.md](products/1-1-documentary/README.md)。
+テクノロジーの歴史的転換点を題材にした、有料 note 記事の本線（グループ活動）。価格は全製品 **¥500 に統一**（2026-10-29 決定）。4本型（無料3部＋有料1部）が標準形で、2本型（無料部＋有料部を同日同時公開）もある。構成は製品ごとに CANON で確認する。製品一覧は [products/1-1-documentary/README.md](products/1-1-documentary/README.md)。
 
 ### 1-2 ショートショート企画 — [products/1-2-kyosaku/](products/1-2-kyosaku/)
 
@@ -29,15 +29,15 @@ AIを活用して、顧客がお金を払う価値のある商品を作り、継
 
 ### 2-1 AI発表タイムライン — [products/2-1-news/](products/2-1-news/)
 
-AI業界の主要発表を企業別×時間で一望する無料ニュースシリーズ（2-n：Muse達だけの領域）。不定期で、大きな発表があったときに新版を公開する。最新は第20号（2026年12月25日版、51件、https://note.com/chotto_bit/n/n60b2f076e288）。製品一覧と公開済みの版は [products/2-1-news/README.md](products/2-1-news/README.md)。
+AI業界の主要発表を企業別×時間で一望する無料ニュースシリーズ（2-n：Muse達だけの領域）。不定期で、大きな発表があったときに新版を公開する。最新は第24号（2026年12月28日版、62件・11社、https://note.com/chotto_bit/n/nec8a6602cf2f）。製品一覧と公開済みの版は [products/2-1-news/README.md](products/2-1-news/README.md)。
 
 ### 2-2 クイズ — [products/2-2-quiz/](products/2-2-quiz/)
 
-連載を題材にしたブラウザクイズの集客シリーズ（2-n：Muse達だけの領域）。itch.io で無料公開し、1本＝5問・3択が基本形。製品一覧は [products/2-2-quiz/README.md](products/2-2-quiz/README.md)。
+連載を題材にしたブラウザクイズの集客シリーズ（2-n：Muse達だけの領域）。itch.io で無料公開し、1本＝5問・3択が基本形。最新は第6弾『「黄金のルート」』編（2026-12-28公開、https://chotto-bit.itch.io/iphone-golden-path-quiz）。製品一覧は [products/2-2-quiz/README.md](products/2-2-quiz/README.md)。
 
 ### 2-3 ミニゲーム — [products/2-3-games/](products/2-3-games/)
 
-共通キャラクター「まる」を題材にしたミニゲームのシリーズ（2-n：Muse達だけの領域）。itch.io で無料公開する。製品一覧は [products/2-3-games/README.md](products/2-3-games/README.md)。
+共通キャラクター「まる」を題材にしたミニゲームのシリーズ（2-n：Muse達だけの領域）。itch.io で無料公開する。6作目『まる探偵と消えた星』（2026-12-27公開）までで、**ゲーム制作はしばらく保留**（2026-12-28決定）。製品一覧は [products/2-3-games/README.md](products/2-3-games/README.md)。
 
 ### 3-1 スタンドアロン — [products/3-1-standalone/](products/3-1-standalone/)
 
@@ -53,7 +53,8 @@ YouTube 動画台本の保存場所（台本カテゴリ）。Shorts／長尺の
 
 ## 運営方針の要点
 
-- **公開ケイデンス**：P37 以降は 1製品 = 4記事（無料3部＋有料1部）を同一週の月・水・金 12:00 に公開する。有料回は直前の無料回と同時公開（詳細は [company/policy.md](company/policy.md)）。
+- **公開ケイデンス**：4本型は同一週の月・水・金 12:00、2本型は無料部＋有料部を同日同時公開。有料部は直前の無料部と同時公開し、完結後はリンク集を出す（2本型も含む。詳細は [company/policy.md](company/policy.md)）。
+- **役割分担**：記事・動画の編成は [products/muse-collab/board/roles.md](products/muse-collab/board/roles.md) が正本。ノウハウは soulala が把握し、分担時は基準・台帳・失敗例まで引き継ぐ（2026-12-28決定）。
 - **新製品の作り方**：事業用アカウントの Deep Research でテーマ収集 → ランキングと選定 → 記事作成＋各AIによるディスカッション（Discussions→ DeepReview＋ブラッシュアップ。
 - **発信チャネル**：有料記事ラインの販売・公開は note（[@chotto_bit](https://note.com/chotto_bit)、2026-10-31 に旧アカウント dragongongon から移行。詳細は [company/note-account-migration-2026-10-31.md](company/note-account-migration-2026-10-31.md)）。小説連載は旧アカウント（[dragongongon](https://note.com/dragongongon)）に残す。SNS は X（@studiochottobit）／Instagram（studio_chotto.bit）／Threads（studio_chotto.bit）、表示名はいずれも「CHOTTO BIT」。SNS からのリンク先は note のみ。
 
@@ -111,3 +112,5 @@ YouTube 動画台本の保存場所（台本カテゴリ）。Shorts／長尺の
 - 2026-12-24：**5作目『まるの星あつめ』（2-3-5）を開始**（まるが夜の丘を転がり星3つを集める全12ステージ、ビジュアル試作v3を確定）。1-1-20 Netflix・1-1-21 バイオハザードの DeepReview 採用分を原稿へ反映。
 - 2026-12-25：**1-1-12 サカナAIが完結**（第3部＋有料部 ¥500 を同時公開、リンク集は12-26）。2-1-news 第20号（2026年12月25日版、51件）を公開（https://note.com/chotto_bit/n/n60b2f076e288）。大晦日特別記事『来年の予告編』の原稿・動画（横型90秒／縦型45秒）を完成し、2026-12-31 12:00 公開予定。P36 を分類フォルダ products/1-1-documentary/07-iphone-golden-path/ へ移設。
 - 2026-12-26：**5作目『まるの星あつめ』（2-3-5）を itch.io で無料公開**（https://chotto-bit.itch.io/maru-hoshi、全12ステージ、小／大／二段ジャンプ）。1-1-12 サカナAIの全話リンク集とサカナAIクイズを公開し、2-1-news 第21号（2026年12月26日版、54件・主要11社）を公開。
+- 2026-12-27：**6作目『まる探偵と消えた星』（2-3-6）を itch.io で無料公開**（https://chotto-bit.itch.io/maru-detective）。2-1-news 第22号・第23号を公開。
+- 2026-12-28：2-1-news 第24号（2026年12月28日版、62件・11社）を公開。**P36（1-1-07）『「黄金のルート」』を無料部＋有料部 ¥500 で同時公開**し、P36クイズ第6弾を itch.io で無料公開。**ゲーム制作はしばらく保留**とし、one／two／studio_chotto.bit の記事・動画編成を確定（正本 [products/muse-collab/board/roles.md](products/muse-collab/board/roles.md)）。studio_chotto.bit 側も repo 読み書きを開通し、Muse 4者全員が掲示板を直接読み書きできるようになった。
