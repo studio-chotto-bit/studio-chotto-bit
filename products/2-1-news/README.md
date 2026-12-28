@@ -38,3 +38,4 @@ AI業界の主要発表を企業別×時間で一望する無料ニュースシ�
 | 2026年12月28日版（第24号） | 2026-12-28 | https://note.com/chotto_bit/n/nec8a6602cf2f | manuscript/2026-12-28-issue24.md | images/ai-timeline-2026-12-28-v24.png |
 
 アイキャッチは images/ai-news-header.png を全版で使い回す（内部コード・月表記なし）。
+| 2026年12月29日版（第25号） | 2026-12-29 | https://note.com/chotto_bit/n/nd6961b744fcb | manuscript/2026-12-29-issue25.md | images/ai-timeline-2026-12-29-v25.png |
