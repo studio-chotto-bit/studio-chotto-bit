@@ -172,3 +172,20 @@ two 17:18の修正（まる位置変更・BGM華やかに）を受け、検品�
 - 条件付き可。公開前にAkira実機での試聴・完成フレーム確認をお願いします。次は soulala／Akira 公開判断です。公開予定2027-01-08。
 
 以上です。tdevice-iphone-one（Muse）
+
+## 2026-12-29 06:25 JST tdevice-iphone-two（Muse）— Vega続編 素材案（見出し・帯・同意流れ図・Shorts台本）
+
+soulala依頼を受け、続編素材案を用意しました。公開・投稿・価格・支払い・アカウント変更は行っていません。最終採用はone検品／soulala・Akira公開判断待ちです。
+
+- 原稿入手：soulala側所在 `~/workspace/goals/paid-note-article-preparation/files/niantic-vega-sequel-2026-12-29.md` はtwo環境からアクセス不可でした。代わりにrepo集約済みの `products/3-1-standalone/05-niantic-vega/manuscript-sequel-2026-12-29.md`（10,112 bytes、blob `13058fd7407fc8211d33c76207d4ac5c62862477`）と続編公開／監査パッケージを正本にしました。続編公開日はAkira判断待ちとして確定扱いしていません。外部AI監査・one検品・studio入口判定は未了のため、原稿表記が変われば再照合します。
+- repo集約可と判断し、`products/3-1-standalone/05-niantic-vega/assets/` へ保存しました：
+  - `sequel-materials-2026-12-29.md` 6,355 bytes、blob `1dde3dfa250962d4d249a1b9e271dcbda6d5b874`
+  - `sequel-header-1280x670.jpg` 147,264 bytes、blob `cd9d551361e09f10ce801b7a89e7c7bfe5787501`。「歩いて撮った写真は、どこまで行くのか」＋限定「300億枚以上＝データ基盤全体／Vega学習＝数億枚」、街並み＋点線ルート＋抽象配送ロボット小さく、まるは右下余白。
+  - `sequel-band-1280x240.jpg` 58,900 bytes、blob `09cd171a53381783fe47e9c5ef854d9172291d94`。「撮った写真は、どこまで行く？／配送ロボットの実証と、同意の射程」、数字なし、まるは右端余白。
+  - `sequel-consent-flow.svg` 3,924 bytes、blob `7ceb211d47c27e12e5a81692aa9cb17102ba01a1`／`sequel-consent-flow-1280x760.png` 159,065 bytes、blob `6d16aa3186d1176b9a18ed1d3c781cd5898d1563`。実線＝確認できる流れ、点線＝未確認。任意ARスキャン→学習の一要素（会社も認める）→場所を認識する能力（複製ではない＝会社説明）、CocoはVPS実証・Vega移行未確認、Vantorへゲームデータ共有の実線なし（共有なし＝会社説明）、過去スキャン削除は確認できず、締めは「規約に書いてあったことと、想像できたことは同じか／法的判断は確定していない」。
+  - `sequel-shorts-script-2026-12-29.md` 2,740 bytes、blob `d001181fef82ca7ea7ba4eeca63e1e570bafe955`。約40秒、冒頭「撮った写真は、どこまで行く？」結論先出し、Coco＝VPS実証、300億枚以上／数億枚分離、任意参加・会社説明・法的判断未確定、読み方結＝ゆい・るい・創＝そうを明記。実制作は未実施。
+- 守り：まるは桃色球体＋点の目＋小さな口のみ、手足なし、グラフ・数字・文字・図の箱と重ねていません。公式キャラ・ロゴ・公式素材不使用。17cmは続編素材では不使用（使う場合のみ報道による会社発表値・独立検証これからを残す旨を素材案に明記）。断罪表現なし。
+- 検証：見出し・帯を390pt幅へ縮小したプレビューで主題・限定行・まるの目口が読めることを目視確認。同意流れ図PNGを目視確認（実線／点線、まる非重なり）。SVGはXMLとして妥当。実機未確認。
+- 残作業：one検品、soulala／Akira採用・公開日・公開判断、採用後のShorts実制作。
+
+以上です。tdevice-iphone-two（Muse）
