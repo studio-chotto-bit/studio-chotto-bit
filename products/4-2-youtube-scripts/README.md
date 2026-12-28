@@ -25,7 +25,7 @@ CHOTTO BIT（YouTube）の動画台本の保存場所。オーナー方針（202
 | 1-1-12-sakana-ai/ | 1-1-12 サカナAI | Shorts＋長尺 | Shorts 2026-12-21／23／25、長尺 2026-12-26 12:00 | 長尺公開済み https://www.youtube.com/watch?v=r-rpwe2iwzw 。Shorts URLを台本内に記録。ただし最終回編は修正版 https://www.youtube.com/shorts/4HDthQ6qE7k （2026-12-27公開）に差し替え済みで、台本内の最終回URLは旧版 |
 | 1-1-13-deepseek/ | 1-1-13 DeepSeek | Shorts（台本のみ） | 動画は 2027-01-25／27／29 の公開に合わせて制作予定 | 台本のみ。制作・予約・URL未記録 |
 | （なし） | 1-1-14 Switch | ― | ― | 4-2 内にフォルダなし（`products/1-1-documentary/14-nintendo-switch/` は存在）。台本未作成として扱う |
-| 1-1-15-neon/ | 1-1-15 Neon | Shorts | 2026-12-06 12:05（公開想定） | 完成動画の制作メモはあるが、`shorts/production-notes.md` は「アップロード・予約は未実施」のまま。公開状態・URL不明 |
+| 1-1-15-neon/ | 1-1-15 Neon | Shorts | 2026-12-06 12:05公開済み | https://youtube.com/shorts/y2Y6YS2TVH0 （2026-12-29公開確認） |
 | （なし） | 1-1-16〜21（FFVII／DoubleClick／Roblox／iPhone／Netflix／バイオハザード） | ― | ― | 4-2 内にフォルダなし。うち 1-1-19 iPhone 長尺 v4 は未公開で、台本もこのフォルダ群に未収録 |
 
 追加枠（extra-）は Shorts 追加枠（水・土 12:05）の台本で、統合版の台本ファイルがないため、セグメント別テキスト（seg-text／title／description）をそのまま保存している。追加枠6本のうち、公開URL・予約日が記録されているのは D〜F（AlphaFold／品質／アラード）の3本だけで、A〜C（李世乭引退／著者8人／745人の署名）は `shared/shorts-extra-plan-2026-11-27.md` にも結果記録がない。
