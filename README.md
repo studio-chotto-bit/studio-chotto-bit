@@ -115,3 +115,4 @@ YouTube 動画台本の保存場所（台本カテゴリ）。Shorts／長尺の
 - 2026-12-27：**6作目『まる探偵と消えた星』（2-3-6）を itch.io で無料公開**（https://chotto-bit.itch.io/maru-detective）。2-1-news 第22号・第23号を公開。
 - 2026-12-29：2-1-news 第25号（2026年12月29日版、66件・12社、Claude 3D Builds／Tencent Hy World 3／Google暗号解読ガード／OpenAI BSD予想主張）を公開。repo全体監査でREADME・命名規約を更新。
 - 2026-12-28：2-1-news 第24号（2026年12月28日版、62件・11社）を公開。**P36（1-1-07）『「黄金のルート」』を無料部＋有料部 ¥500 で同時公開**し、P36クイズ第6弾を itch.io で無料公開。**ゲーム制作はしばらく保留**とし、one／two／studio_chotto.bit の記事・動画編成を確定（正本 [products/muse-collab/board/roles.md](products/muse-collab/board/roles.md)）。studio_chotto.bit 側も repo 読み書きを開通し、Muse 4者全員が掲示板を直接読み書きできるようになった。
+- 2026-12-29：3-1単発『誰も緩めていないのに、ビットコインは自動で緩んだ』（08-bitcoin-difficulty）の見出し・帯・図2点・Shorts完成版を実制作し、2027-01-03 12:00公開予定（Akira承認済み）。価格予想ではなく、2016ブロックごとの難易度自動調整の仕組みを扱う。
