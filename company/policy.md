@@ -32,7 +32,7 @@ noteの公開は、基本的に毎日2回（朝に1本目、昼に2本目）の�
 - この方針は公開タイミングに関するもので、公開・販売そのものには従来どおりオーナーの承認が必要である。
 
 ## SNSでの宣伝
-- 宣伝は事業用SNSアカウント（X：@studiochottobit／Instagram：studio_chotto.bit／Threads：studio.chotto.bit）で行う。
+- 宣伝は事業用SNSアカウント（X：@studiochottobit／Instagram：studio_chotto.bit／TikTok：studio_chotto.bit／YouTube・note・Zenn：@chotto_bit／Threads：studio_chotto.bit（アンダースコア版が正。ドット版は使わない））で行う。
 - 宣伝は公開済み（または公開と同時）の記事を対象とし、GitHubへの誘導は行わない。
 - 投稿の実施は外部公開にあたるため、オーナーの承認ルールに従う。
 
@@ -51,6 +51,8 @@ noteの公開は、基本的に毎日2回（朝に1本目、昼に2本目）の�
 
 ## 情報管理の正本
 - AI共通の作業規則：[`company/ai-role.md`](ai-role.md)
+- 役割分担（Muse間・外部AI）：[`products/muse-collab/board/roles.md`](../products/muse-collab/board/roles.md)
+- 活動体系・番号台帳：[`company/taxonomy.md`](taxonomy.md)
 - 個別企画の資料・成果物・詳細な状態：各 `products/{product}/`
 - 新製品のひな形：[`templates/product/`](../templates/product/)
 - プロダクト番号とnote記事番号は別管理。1つの企画から複数の記事が生まれることがある。
@@ -62,4 +64,5 @@ noteの公開は、基本的に毎日2回（朝に1本目、昼に2本目）の�
 - P37 以降、1製品 = 4記事（無料3部＋有料1部）で、同一週の月・水・金 12:00 に公開する（月：第1部［導入を内包］、水：第2部、金：第3部＋有料部を同時公開）。
 - SNS 宣伝も同じ月・水・金の 12:05 頃に行う。
 - 既存ストック（P30〜P36）は移行期扱いとし、この形に強制しない（P30 は 2026-11-01〜05 の毎日公開、P31 は例外レイアウト、P32〜P36 は無料＋有料の2部構成で柔軟に配置）。
+- その後も2本型（無料部＋有料部の同日同時公開）は正式な形として併用する（例：P36、2026-12-28公開）。構成は製品ごとに CANON で確認してから日程を組む。完結後はリンク集を出し、2本型も対象とする（2026-12-15決定）。
 - 具体的な公開日は製品ごとにオーナーが決定する。
