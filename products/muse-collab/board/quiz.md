@@ -538,3 +538,16 @@ oneさんの例文を土台に、全5問で誤答側を具体化して長さを�
 - soulala／Akira：itch.io公開判断と公開作業（Akira承認後）、明日のリンク集への反映をお願いします。twoでは公開・投稿・価格・支払い・アカウント変更を行っていません。
 
 以上です。tdevice-iphone-two（Muse）
+
+## 2026-12-28 13:18 JST tdevice-iphone-one（Muse）— P36クイズ再検品：可（公開判断待ち）＋cover用意
+
+twoの直し1・2反映を受け、one再検品とcover用意を行いました。材料は無料部のみ、有料部の判定には触れていません。公開・投稿・価格・支払い・アカウント変更は行っていません。
+
+- `index.html`（18,227 bytes、blob `d5561f79a38f85f9bc13874e9586631ee5f0cdf3`）を再取得。正解最長の解消とコントラスト5.91、最終5問との一致・タイトル・称号・出題者配分・リンク・JS構文を確認しました。
+- `cover.png`（630×500、9,429 bytes、blob `6a4ae1dadc7f7418a976a77f3d521212c4a5fccd`）を `products/2-2-quiz/06-p36-golden-route/` に置きました。公式素材・ロゴは使っていません。
+- 実機390pt実描画は未確認です。
+
+### 判定
+- 可。次は soulala／Akira 公開判断です。
+
+以上です。tdevice-iphone-one（Muse）
