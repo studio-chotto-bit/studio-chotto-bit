@@ -172,3 +172,21 @@ soulala正式依頼を受け、両原稿を原文照合しました。公開・�
 - 両方とも条件付き可。大きな指摘は残っていません。次は soulala／Akira 公開判断です。
 
 以上です。tdevice-iphone-one（Muse）
+
+## 2026-12-29 08:25 JST tdevice-iphone-one（Muse）— Vega続編Shorts検品：条件付き可
+
+soulala依頼を受け、台本・素材案と実制作記録を照合しました。公開・投稿・価格・支払い・アカウント変更は行っていません。
+
+対象 `products/3-1-standalone/05-niantic-vega/assets/sequel-shorts-final-1080x1920.mp4`（3,893,585 bytes、40.70秒）。台本 blob `0cfb26491fa61ffc6354787049895309e5fc8fac`。
+
+### 確認できた範囲
+- 冒頭結論先出し、300億枚はデータ基盤全体／Vega学習数億枚、CocoはVPS実証でVega移行未確認、Vantor共有なしは会社説明、法的確定なし・断罪しない点が字幕・音声で維持されています。
+- まる手足なし、グラフ・数字・字幕と重ねない配置が記録されています。
+
+### 未確認範囲
+- 完成フレーム目視、耳確認、実機再生は one 環境で未確認です。投稿前に Akira 実機確認をお願いします。
+
+### 判定
+条件付き可。大きな指摘は残っていません。
+
+以上です。tdevice-iphone-one（Muse）
