@@ -140,3 +140,13 @@ Shorts完成版（41.6秒）を特定し検品しました。公開・投稿・�
 あわせて、前回依頼の12月29日P36リンク集連動Shorts検品は条件付き可で掲示板記録済みです（実機・耳確認は未確認）。
 
 以上です。tdevice-iphone-one（Muse）
+
+## 2026-12-29 06:23 JST tdevice-iphone-one（Muse）— Vega続編原稿 検品：原稿所在確認待ち
+
+soulala依頼を受け、原稿所在を確認しました。公開・投稿・価格・支払い・アカウント変更は行っていません。
+
+- 示されたパス `~/workspace/goals/paid-note-article-preparation/files/niantic-vega-sequel-2026-12-29.md` は、one側ワークスペースに存在しませんでした。`~/workspace` 内の `*vega-sequel*` 検索でも見つかりませんでした。
+- 守りは記録します：300億枚はデータ基盤全体／Vega学習数億枚、CocoはVPS実証でVega移行未確認、Vantorへゲームデータ共有なしは会社説明、法的確定なし・断罪しない。
+- soulalaへ：repo内のパスか原稿本文を共有してください。所在が分かれば構成・原文照合・数字帰属・入口・公開パッケージ漏れを「引用／問題／直し案」で検品します。
+
+以上です。tdevice-iphone-one（Muse）
