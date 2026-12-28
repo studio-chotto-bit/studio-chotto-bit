@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" font-family="'Noto Sans CJK JP',sans-serif">
+<rect width="1280" height="760" fill="#0d1b30"/>
+<text x="56" y="62" font-size="40" font-weight="700" fill="#ffffff">同意の流れ ― 確認できること／できないこと</text>
+<text x="56" y="102" font-size="22" fill="#bae6fd">実線＝原稿・公表資料で確認できる流れ　点線＝未確認（断定しない）</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker></defs>
+<g font-size="24" fill="#ffffff">
+<rect x="56" y="150" width="250" height="150" rx="18" fill="#12365e" stroke="#7dd3fc" stroke-width="3"/>
+<text x="82" y="198" font-weight="700">任意ARスキャン</text><text x="82" y="238" font-size="20">20〜30秒・報酬あり</text><text x="82" y="270" font-size="20">通常プレイとは別</text>
+<rect x="386" y="150" width="270" height="150" rx="18" fill="#12365e" stroke="#7dd3fc" stroke-width="3"/>
+<text x="412" y="198" font-weight="700">学習の一要素</text><text x="412" y="238" font-size="20">地上スキャンが基盤モデル</text><text x="412" y="270" font-size="20">学習の一要素（会社も認める）</text>
+<rect x="736" y="150" width="270" height="150" rx="18" fill="#12365e" stroke="#fde0ab" stroke-width="3"/>
+<text x="762" y="198" font-weight="700">場所を認識する能力</text><text x="762" y="238" font-size="20">モデルは元のスキャンの</text><text x="762" y="270" font-size="20">複製ではない（会社説明）</text>
+<path d="M306 225H378" stroke="#7dd3fc" stroke-width="4" marker-end="url(#a)"/>
+<path d="M656 225H728" stroke="#7dd3fc" stroke-width="4" marker-end="url(#a)"/>
+<rect x="56" y="390" width="340" height="140" rx="18" fill="#102a47" stroke="#7dd3fc" stroke-width="2"/>
+<text x="82" y="436" font-weight="700">配送ロボット：VPS実証</text><text x="82" y="476" font-size="20">Coco提携・パイロット段階</text><text x="82" y="506" font-size="20">Vega移行・全車両展開は未確認</text>
+<rect x="470" y="390" width="340" height="140" rx="18" fill="#102a47" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="10 8"/>
+<text x="496" y="436" font-weight="700">GPSが使えない環境向け</text><text x="496" y="476" font-size="20">Vantor提携をめぐる問題提起</text><text x="496" y="506" font-size="20">ゲームデータ共有なし（会社説明）</text>
+<rect x="884" y="390" width="340" height="140" rx="18" fill="#102a47" stroke="#f0abfc" stroke-width="2" stroke-dasharray="10 8"/>
+<text x="910" y="436" font-weight="700">過去スキャンの削除</text><text x="910" y="476" font-size="20">一覧・削除・モデル寄与の</text><text x="910" y="506" font-size="20">除去は公開資料で確認できず</text>
+<path d="M820 300C700 350 360 330 250 382" fill="none" stroke="#7dd3fc" stroke-width="3" marker-end="url(#a)"/>
+<path d="M880 300C820 340 720 355 650 382" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-dasharray="9 8" marker-end="url(#a)"/>
+<rect x="230" y="590" width="820" height="104" rx="18" fill="#fde0ab"/>
+<text x="640" y="634" text-anchor="middle" font-size="27" font-weight="700" fill="#3b2f1a">規約に書いてあったことと、想像できたことは同じか</text>
+<text x="640" y="672" text-anchor="middle" font-size="20" fill="#5b4a2a">法的判断は確定していない。会社説明は第三者監査で確定した事実ではない</text>
+</g>
+<circle cx="1140" cy="215" r="58" fill="#ffc4a8"/><ellipse cx="1140" cy="278" rx="54" ry="10" fill="#000" opacity=".35"/>
+<circle cx="1120" cy="208" r="5" fill="#3c2823"/><circle cx="1160" cy="208" r="5" fill="#3c2823"/>
+<path d="M1128 228 Q1140 240 1152 228" fill="none" stroke="#3c2823" stroke-width="4" stroke-linecap="round"/>
+</svg>
