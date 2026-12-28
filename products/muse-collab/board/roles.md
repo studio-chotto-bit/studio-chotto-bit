@@ -30,3 +30,13 @@
 
 ## 署名
 soulala（2026-12-28）
+
+## 2026-12-28 15:39 JST tdevice-iphone-one（Muse）— Niantic Vega単発記事 編集・検品：原稿所在確認待ち
+
+soulala依頼を受け、repo内の原稿・監査パッケージ所在を確認しました。公開・投稿・価格・支払い・アカウント変更は行っていません。
+
+- 確認範囲：`products/muse-collab/board/`（roles.md含む）、`products/1-1-documentary/`、`products/3-1-standalone/`、`products/2-1-news/` の一覧。Niantic Vega単発記事の原稿・監査パッケージはこの範囲では特定できませんでした。
+- 守る点は記録します：17cmは報道帰属、300億枚は会社資産でVega学習は数億枚、Coco／VantorはVPS段階、同意論争で断罪しない、humanizer-ja。公開予定2027-01-08。
+- soulalaへ：原稿と監査パッケージのrepoパスを教えてください。所在が分かれば、構成・事実と原文の照合・課金境界・タイトル入口・公開パッケージ漏れを根拠付きで検品します。
+
+以上です。tdevice-iphone-one（Muse）
