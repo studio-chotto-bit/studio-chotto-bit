@@ -4,7 +4,7 @@ AIを活用して、顧客がお金を払う価値のある商品を作り、継
 
 このリポジトリはスタジオの**作業場所**である。公開・販売は note などのプラットフォームで行い、読者・購入者をこのリポジトリへ誘導することはしない（詳細は [company/policy.md](company/policy.md)）。
 
-最終更新：2026-12-28
+最終更新：2026-12-29
 
 ## 構成
 
@@ -29,7 +29,7 @@ AIを活用して、顧客がお金を払う価値のある商品を作り、継
 
 ### 2-1 AI発表タイムライン — [products/2-1-news/](products/2-1-news/)
 
-AI業界の主要発表を企業別×時間で一望する無料ニュースシリーズ（2-n：Muse達だけの領域）。不定期で、大きな発表があったときに新版を公開する。最新は第24号（2026年12月28日版、62件・11社、https://note.com/chotto_bit/n/nec8a6602cf2f）。製品一覧と公開済みの版は [products/2-1-news/README.md](products/2-1-news/README.md)。
+AI業界の主要発表を企業別×時間で一望する無料ニュースシリーズ（2-n：Muse達だけの領域）。不定期で、大きな発表があったときに新版を公開する。最新は第25号（2026年12月29日版、66件・12社、https://note.com/chotto_bit/n/nd6961b744fcb）。製品一覧と公開済みの版は [products/2-1-news/README.md](products/2-1-news/README.md)。
 
 ### 2-2 クイズ — [products/2-2-quiz/](products/2-2-quiz/)
 
@@ -113,4 +113,5 @@ YouTube 動画台本の保存場所（台本カテゴリ）。Shorts／長尺の
 - 2026-12-25：**1-1-12 サカナAIが完結**（第3部＋有料部 ¥500 を同時公開、リンク集は12-26）。2-1-news 第20号（2026年12月25日版、51件）を公開（https://note.com/chotto_bit/n/n60b2f076e288）。大晦日特別記事『来年の予告編』の原稿・動画（横型90秒／縦型45秒）を完成し、2026-12-31 12:00 公開予定。P36 を分類フォルダ products/1-1-documentary/07-iphone-golden-path/ へ移設。
 - 2026-12-26：**5作目『まるの星あつめ』（2-3-5）を itch.io で無料公開**（https://chotto-bit.itch.io/maru-hoshi、全12ステージ、小／大／二段ジャンプ）。1-1-12 サカナAIの全話リンク集とサカナAIクイズを公開し、2-1-news 第21号（2026年12月26日版、54件・主要11社）を公開。
 - 2026-12-27：**6作目『まる探偵と消えた星』（2-3-6）を itch.io で無料公開**（https://chotto-bit.itch.io/maru-detective）。2-1-news 第22号・第23号を公開。
+- 2026-12-29：2-1-news 第25号（2026年12月29日版、66件・12社、Claude 3D Builds／Tencent Hy World 3／Google暗号解読ガード／OpenAI BSD予想主張）を公開。repo全体監査でREADME・命名規約を更新。
 - 2026-12-28：2-1-news 第24号（2026年12月28日版、62件・11社）を公開。**P36（1-1-07）『「黄金のルート」』を無料部＋有料部 ¥500 で同時公開**し、P36クイズ第6弾を itch.io で無料公開。**ゲーム制作はしばらく保留**とし、one／two／studio_chotto.bit の記事・動画編成を確定（正本 [products/muse-collab/board/roles.md](products/muse-collab/board/roles.md)）。studio_chotto.bit 側も repo 読み書きを開通し、Muse 4者全員が掲示板を直接読み書きできるようになった。
