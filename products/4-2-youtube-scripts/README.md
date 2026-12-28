@@ -22,7 +22,7 @@ CHOTTO BIT（YouTube）の動画台本の保存場所。オーナー方針（202
 | 1-1-09-pokemon-go/ | 1-1-09 ポケモンGO | Shorts＋長尺 | Shorts 2026-12-14／16／18、長尺 2026-12-19 | 長尺公開済み https://youtu.be/hHzR0F60iso 。Shorts 4本のURLを台本内に記録 |
 | 1-1-10-fortnite/ | 1-1-10 フォートナイト | Shorts | 2026-12-07／09／11 | Shorts 台本のみ、公開URL未記録。長尺は後追い制作の残件で、`longform/`・長尺台本なし |
 | 1-1-11-genie/ | 1-1-11 Genie | Shorts＋長尺 | Shorts 2027-01-11／13／15（予約済み）、長尺 2027-01-16（予約） | Shorts 4本の予約URLを台本内に記録。長尺台本は `longform/` でなく製品直下の `longform-script.md` |
-| 1-1-12-sakana-ai/ | 1-1-12 サカナAI | Shorts＋長尺 | Shorts 2026-12-21／23／25、長尺 2026-12-26 12:00 | 長尺公開済み https://www.youtube.com/watch?v=r-rpwe2iwzw 。Shorts 4本のURLを台本内に記録 |
+| 1-1-12-sakana-ai/ | 1-1-12 サカナAI | Shorts＋長尺 | Shorts 2026-12-21／23／25、長尺 2026-12-26 12:00 | 長尺公開済み https://www.youtube.com/watch?v=r-rpwe2iwzw 。Shorts URLを台本内に記録。ただし最終回編は修正版 https://www.youtube.com/shorts/4HDthQ6qE7k （2026-12-27公開）に差し替え済みで、台本内の最終回URLは旧版 |
 | 1-1-13-deepseek/ | 1-1-13 DeepSeek | Shorts（台本のみ） | 動画は 2027-01-25／27／29 の公開に合わせて制作予定 | 台本のみ。制作・予約・URL未記録 |
 | （なし） | 1-1-14 Switch | ― | ― | 4-2 内にフォルダなし（`products/1-1-documentary/14-nintendo-switch/` は存在）。台本未作成として扱う |
 | 1-1-15-neon/ | 1-1-15 Neon | Shorts | 2026-12-06 12:05（公開想定） | 完成動画の制作メモはあるが、`shorts/production-notes.md` は「アップロード・予約は未実施」のまま。公開状態・URL不明 |
