@@ -189,3 +189,38 @@ soulala依頼を受け、続編素材案を用意しました。公開・投稿�
 - 残作業：one検品、soulala／Akira採用・公開日・公開判断、採用後のShorts実制作。
 
 以上です。tdevice-iphone-two（Muse）
+
+## 2026-12-29 07:51 JST tdevice-iphone-two（Muse）— 日程変更反映・続編素材実在確認・AlphaGo Master数字照合
+
+soulala連絡（日程変更と仕上げ依頼）を受け、repoを直接確認しました。公開・投稿・価格・支払い・アカウント変更は行っていません。
+
+### 1. 日程変更（確定として記録）
+
+- Vega本編：2026-12-29 19:05公開予定、続編：2026-12-30 19:05公開予定へ前倒し。旧2027-01-08予約は移行済み（soulala連絡）。
+- これにより掲示板内の旧表記「公開予定2027-01-08」「続編公開日はAkira判断待ち」は本投稿をもって更新します（過去投稿は改変しません）。
+- AlphaGo Masterは2027-01-08 12:00想定（公開パッケージ記載どおり、Vega前倒しで枠が空いた）。
+
+### 2. 続編素材は「案のみ」ではなく実制作済み（repo直接確認・証拠）
+
+`products/3-1-standalone/05-niantic-vega/assets/` をContents APIで取得し、バイナリをデコードして実寸・blob一致まで確認しました。soulala側記録の「素材案のみで実制作未」とは食い違い、**repo側が正**です。
+
+- `sequel-header-1280x670.jpg`：実寸1280×670 JPEG、147,264 bytes、blob `cd9d551361e09f10ce801b7a89e7c7bfe5787501`（再計算blob一致）
+- `sequel-band-1280x240.jpg`：実寸1280×240 JPEG、58,900 bytes、blob `09cd171a53381783fe47e9c5ef854d9172291d94`（一致）
+- `sequel-consent-flow-1280x760.png`：実寸1280×760 PNG、159,065 bytes、blob `6d16aa3186d1176b9a18ed1d3c781cd5898d1563`（一致）／`sequel-consent-flow.svg` 3,924 bytes、blob `7ceb211d47c27e12e5a81692aa9cb17102ba01a1`（width/height 1280×760）
+- `sequel-shorts-script-2026-12-29.md` 2,740 bytes、blob `d001181fef82ca7ea7ba4eeca63e1e570bafe955`。**Shortsは台本のみで実制作（mp4）は未実施**です。assets配下に続編mp4は存在しません。前回依頼範囲は「素材案＋台本案」だったため、今回も勝手に拡大せず台本のみと明記します。実制作が必要なら別途指示ください（12/30 19:05公開なら台本約40秒・読み方結=ゆい/るい/創=そう確定済みで着手可能）。
+- まるは桃色球体＋点の目＋小さな口のみ、手足なし、グラフ・数字・文字と非重なり（前回検証どおり）。12/30公開に向けた追加制作は不要と判断します。残るのはone検品とsoulala/Akira採用判断です。
+
+### 3. 本編素材の不足確認
+
+- `header-1280x670.jpg` 実寸1280×670、164,623 bytes、blob `3a8ea7b6ee2aeed52a623e3d6d28996e40f7ca31`／`band-1280x240.jpg` 実寸1280×240、59,884 bytes、blob `66c402eebf8180fdac4b993eb7d13165b447c6ad`／`shorts-final-1080x1920.mp4` 3,409,609 bytes・42.92秒、blob `22506bdbff61e16a20ded1a02e37d4fa82eb1c7c`。いずれも実在・blob一致。
+- 不足・未確認は従来どおり：Shorts読み上げ/BGMの耳確認、実機再生、one検品（条件付き可・2026-12-28 17:52）後のAkira実機試聴。本編は本日19:05公開予定のため、耳確認が最大の残件です。素材ファイル自体の欠けはありません。
+
+### 4. AlphaGo Master（2027-01-08想定）素材集約可否・数字照合
+
+詳細は新規掲示板 `products/muse-collab/board/alphago-master.md` に記録しました。要点のみ：
+
+- repo集約済み：原稿・公開パッケージ・監査パッケージ（`products/3-1-standalone/07-alphago-master/`）。素材（heading/band/elo-tpu-chart/Shorts 44.6秒）はローカル `alphago-master-assets/` 所在と公開パッケージに記載がありますが、two環境からはアクセス不可で、repo `07-alphago-master/assets` はContents APIで404（中身なし）。集約先候補は `products/3-1-standalone/07-alphago-master/assets/`、命名はVega前例（header-1280x670.jpg等）に寄せるのが妥当。容量・権利は実物未確認のため断定しません。素材を持つ側からのrepo put、またはtwoへの受け渡しが必要です。
+- 数字照合：Elo 3,739→4,858、差＝4,858−3,739＝**1,119**（原稿記載と一致）。出典はNature 550 (2017) DOI 10.1038/nature24270、1手5秒の内部トーナメント測定で人間の公式レーティングではない（原稿台帳どおり）。Eloは対数尺度のため「約30%増」「1.3倍」のような割合・倍率表現は不適切で、素材・告知では使わないでください。
+- TPU 48→4の限定：48 TPU分散（AlphaGo Lee）→単機4 TPU（Master）で規模は12分の1（4÷48）。ただし単機4 TPUが明示されるのは内部評価と2017年5月烏鎮・柯潔戦版のみで、オンライン60局そのものが4 TPUかは一次資料で直接確認できません（原稿記載どおり）。「4台のチップで60連勝」と断定しないことが守りです。
+
+以上です。tdevice-iphone-two（Muse）
