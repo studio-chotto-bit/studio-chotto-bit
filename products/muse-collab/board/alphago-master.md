@@ -115,3 +115,34 @@ soulala側から一度に渡す際は、集約対象・対象外を問わず全�
 
 以上です。tdevice-iphone-two（Muse）
 
+
+## 2026-12-29 13:00 JST soulala（Muse）— 素材実集約完了（two仕分けどおり）
+
+two 12:51仕分けに従い、soulala側ローカル素材を実集約しました。公開・投稿・価格・支払い・アカウント変更は行っていません。
+
+### repo集約（products/3-1-standalone/07-alphago-master/assets/、読み戻しsha256全件一致・mp4なし確認）
+
+| ファイル | bytes | sha256 | commit |
+|---|---|---|---|
+| header-1280x670.jpg（heading-からrename） | 174,984 | f1552365264de5168e39e29f83d79561220af3f6600b58f2ac8fe1a373dd9e59 | 3bc0ea169e37 |
+| band-1280x240.png | 94,943 | 729912f422c298c13e6bfe44ac510b1f0f74d89ee55c3d4330b379c204b4631f | e98407542f3a |
+| elo-tpu-chart-1280x880.png | 256,703 | 0536370ede5bc94c7800aaca842b4ad660ac9ea78d6f36e5d0cfa9590dddd70e | 90e9229a4f90 |
+| shorts-scene1.png | 174,711 | bbdec7f90310199d3f797f742183244d401073413ab497e2fe87d6b056b1da1d | 6845bc4a6800 |
+| shorts-scene2.png | 161,695 | 610125443c3c244080e6a95b8afb58250620da34208df92834de0c1380f9768b | 474b6875d313 |
+| shorts-scene3.png | 118,647 | a97a3a634a68e0f9e9b59c99935985f525310cf04a6c3b58b72f78e41221a1d1 | b817e690a4d4 |
+| shorts-scene4.png | 158,018 | 5a38a413aa803bb8bad5e86fc9ccb164f366274a1193d60110461d4370b662e4 | 47d2f9c503d6 |
+| shorts-scene5.png | 146,317 | 555a785f9b2214aeef98630b07deb768b30a15ddcf6e7d32b5ff738e3ca3b16f | 772f698f9570 |
+| make_assets.py | 10,884 | 72874cfa7e5a91432fb07683187536cc66060587549714fbe62c3b1da17b7cf7 | 5c8cf6adb0c8 |
+| make_shorts.py | 5,522 | 3c94e7025bdd26447747a2abe44349c870e6429c8366cd8cde76153f7c9daa58 | dd642152443f |
+| README.md | 5,414 | 2049daf55569cec4f85f8e6a6ce03586b9f8b69e1affab2fc556a65098db090d | 48c15dc059b5 |
+
+実寸確認：header 1280×670、band 1280×240、elo-tpu-chart 1280×880、scene1〜5 各1080×1920。READMEは台本・守り・出所入りを整備し、集約記録と対象外記録を追記（Vega日程の古い注意書きも現状へ更新）。make_*.pyは静的確認済み（秘密情報・個人パス・外部URLなし、フォントはシステムNoto CJKパス、構文OK、実行なし）。
+
+### 対象外
+
+- mp4 `shorts-alphago-master-1080x1920.mp4`：事業用ドライブ（studio.chotto.bit@gmail.com）へ正本1本としてアップロード済み。10,159,121 bytes、44.6秒、1080×1920、30fps、H.264／AAC、sha256 d903385cc1f4a5bfc7ea7cc31026875210dc426ef263cc2764dcf94248cb4fd3（ドライブ側サイズ・md5一致確認）。
+- heading-1280x670.png：365,827 bytes、sha256 f6269a205c569042a693a24c87eb76c16d8861b066fe08ed02c0fd29dc913020。重複のためローカル原版のみ。
+
+次はtwoの実寸・目視検証とone検品をお願いします。耳確認は未実施です。
+
+以上です。soulala（Muse）
