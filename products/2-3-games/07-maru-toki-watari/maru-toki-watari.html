@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>まるの時渡り 第1・2章試作</title>
+<title>まるの時渡り 第1〜3章試作</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#1c2433;color:#fff7e8;font-family:"Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;display:flex;justify-content:center}
@@ -48,14 +48,14 @@ button{font-family:inherit}
 </head>
 <body>
 <main>
-<h1>まるの時渡り<small>第1・2章試作</small></h1>
+<h1>まるの時渡り<small>第1〜3章試作</small></h1>
 <div class="stage">
 <canvas id="cv" width="780" height="904" aria-label="まるの時渡り 見下ろしマップ"></canvas>
 <div class="era" id="eraLabel">今の町</div>
 <div class="objective" id="objective"></div>
 <div class="title on" id="title">
 <h2>まるの時渡り</h2>
-<p>宛先の時代が分からない手紙をめぐる、<br>まるたちの小さな時渡り。<br>第1章「井戸の向こう」・第2章「昔の町、星が降る夜」（15分ほど）</p>
+<p>宛先の時代が分からない手紙をめぐる、<br>まるたちの小さな時渡り。<br>第1章「井戸の向こう」・第2章「昔の町、星が降る夜」・第3章「先の町、宛先が分かる」（22分ほど）</p>
 <button class="bigbtn" id="startBtn">はじめる</button>
 <button class="bigbtn" id="continueBtn" style="display:none">つづきから</button>
 </div>
@@ -87,6 +87,7 @@ button{font-family:inherit}
 <div class="actions">
 <button id="skillBtn" disabled>てがみをよむ</button>
 <button id="mimiBtn" disabled>足跡みつけ</button>
+<button id="kuroBtn" disabled>ひかるもの集め</button>
 <button id="saveBtn">セーブ</button>
 <button id="soundBtn" aria-pressed="false">♪ OFF</button>
 </div>
@@ -100,7 +101,8 @@ const W=390,H=452;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ERAS=[
  {name:'昔の町',sky:['#f4c99b','#f7e3bd'],hill:'#8aa583',hill2:'#6f8f74',grass:'#9db877',grass2:'#8cab67',path:'#d8bd8d',roof:'#8a5a44',wall:'#e8d3ae',wood:'#7a5638',leaf:'#6f9a52',shadow:'rgba(90,60,30,.28)',sun:'#fff0c0',sunX:62,sunY:58,light:'rgba(255,190,110,.16)'},
- {name:'今の町',sky:['#8fc7e8','#dff3f2'],hill:'#6fae7d',hill2:'#4f9168',grass:'#79bd6d',grass2:'#67ad5f',path:'#e4cf9f',roof:'#b5543f',wall:'#fff0d2',wood:'#8a623e',leaf:'#3f9150',shadow:'rgba(35,80,45,.25)',sun:'#fff7c8',sunX:322,sunY:48,light:'rgba(255,255,210,.10)'}
+ {name:'今の町',sky:['#8fc7e8','#dff3f2'],hill:'#6fae7d',hill2:'#4f9168',grass:'#79bd6d',grass2:'#67ad5f',path:'#e4cf9f',roof:'#b5543f',wall:'#fff0d2',wood:'#8a623e',leaf:'#3f9150',shadow:'rgba(35,80,45,.25)',sun:'#fff7c8',sunX:322,sunY:48,light:'rgba(255,255,210,.10)'},
+ {name:'先の町',sky:['#7fb6d9','#f7d9c4'],hill:'#5f9a7d',hill2:'#3f7f63',grass:'#6fb56a',grass2:'#5aa45e',path:'#ecd3a4',roof:'#7a5aa0',wall:'#fff4dc',wood:'#7a5638',leaf:'#2f8a4e',shadow:'rgba(50,60,90,.28)',sun:'#ffe9b8',sunX:70,sunY:46,light:'rgba(255,200,160,.14)'}
 ];
 /* シナリオ原文（one確定・掲示板game-07.md 2026-12-30 05:40） */
 const NODES={
@@ -143,11 +145,33 @@ const NODES={
  c2_17:{who:'フクさん',text:'時計塔の鐘が鳴っとる。帰る時間じゃ。',next:null,phase:'toClock'},
  c2_18:{who:'',text:'針が、ゆっくり逆に回っている。ふれる？',choices:[['針にふれる','c2_19'],['まだ星をみる','c2_17']],stayChoice:'c2_17',stayPhase:'toClock'},
  c2_19:{who:'',text:'鐘の音が溶けて、景色が入れ替わった。――今の町、夕暮れ。',next:null,phase:'toTreeNow',flag:'era_now'},
- c2_20:{who:'',text:'育った木の下に、手紙の続きがあった。『星は返せました。店は今日も開いています』。ミミが、空を見上げた。――第2章おわり',next:null,phase:'end2'}
+ c2_20:{who:'',text:'育った木の下に、手紙の続きがあった。『星は返せました。店は今日も開いています』。ミミが、空を見上げた。――第2章おわり',next:'c3_01'},
+ /* 第3章（one企画確定 2026-12-30 05:59 を正本にtwo実装。会話文は企画要素から構成、ミミの理由はここで静かに明かす） */
+ c3_01:{who:'',text:'夕暮れの丘の上が、ほのかに光っている。',next:'c3_02'},
+ c3_02:{who:'フクさん',text:'手紙はまだ、届け先が残っとる気がするんじゃ。丘へ行ってみよう。',next:null,phase:'toHill'},
+ c3_03:{who:'',text:'丘の光の中に、知らない祭りの音がする。のぼる？',choices:[['のぼる','c3_04'],['まだやめておく','c3_02']],stayChoice:'c3_02',stayPhase:'toHill'},
+ c3_04:{who:'',text:'光が溶けて、景色が入れ替わった。――先の町。',next:'c3_05',flag:'era_future'},
+ c3_05:{who:'フクさん',text:'店がまた開いとる。木も、こんなに大きく……。',next:null,phase:'toShopFuture'},
+ c3_06:{who:'店の人',text:'いらっしゃい。祭りの日は、窓辺に星を飾るんですよ。',next:'c3_07'},
+ c3_07:{who:'',text:'大きな木の根元で、何かが光っている。',choices:[['ひかるものをみる','c3_08'],['くろい羽根をみる','c3_09']]},
+ c3_08:{who:'クロ',text:'それ、ぼくの宝物。……窓の欠片なんだ。',next:'c3_10'},
+ c3_09:{who:'クロ',text:'羽根はぼくの。光るもの、集めてるんだ。窓の欠片もね。',next:'c3_10'},
+ c3_10:{who:'',text:'クロが仲間になった！　得意技『ひかるもの集め』を覚えた。',next:null,phase:'toGlass',flag:'kuro_join'},
+ c3_11:{who:'',text:'窓辺への道に、迷い雲が降りてきた。',next:null,phase:'battle3'},
+ c3_12:{who:'',text:'カーテンが、揺れた。ガラス片が、窓の欠けと重なって光る。',next:'c3_13'},
+ c3_13:{who:'ミミ',text:'あの子は、わたしの友達。星が見えないから、代わりに探してたの。……やっと言えた。',next:'c3_14'},
+ c3_14:{who:'フクさん',text:'手紙の宛先は、あの子じゃったんじゃな。窓辺へ届けよう。',next:null,phase:'toWindow'},
+ c3_15:{who:'',text:'どうする？',choices:[['てがみを窓辺へ','c3_16'],['ガラス片を添える','c3_17']]},
+ c3_16:{who:'',text:'手紙を置くと、カーテンが小さく揺れた。',next:'c3_18'},
+ c3_17:{who:'クロ',text:'欠片、ここだよ。星みたいに光るはず。',next:'c3_18'},
+ c3_18:{who:'',text:'窓辺の星が、光った。',next:null,phase:'toWellFuture',flag:'window_star'},
+ c3_19:{who:'',text:'井戸の水面に、夕暮れの町が映っている。のぞきこむ？',choices:[['のぞきこむ','c3_20'],['まだ星をみる','c3_18']],stayChoice:'c3_18',stayPhase:'toWellFuture'},
+ c3_20:{who:'',text:'水面が溶けて、景色が入れ替わった。――今の町、夕暮れ。',next:'c3_21',flag:'era_now2'},
+ c3_21:{who:'',text:'ミミが空を見上げ、クロのガラス片が小さく光った。手紙は、届いた。――第3章おわり',next:null,phase:'end3'}
 };
 const SAVE_KEY='game07-save-v1';
 let state=null;
-function freshState(){return{v:1,phase:'intro',era:1,px:195,py:318,joined:false,mimiJoined:false,flags:{},node:null,battle:null,cleared:false,chapter:1}}
+function freshState(){return{v:1,phase:'intro',era:1,px:195,py:318,joined:false,mimiJoined:false,kuroJoined:false,flags:{},node:null,battle:null,cleared:false,chapter:1}}
 state=freshState();
 let mode='title'; /* title | dialog | walk | battle | end */
 let keys={},hop=0,fade=0,trail=[],skillReturn=null;
@@ -163,7 +187,7 @@ function drawHouse(c,e,x,y,w,h,shop,eraIdx){
  c.strokeStyle='rgba(0,0,0,.18)';c.lineWidth=1.4;
  for(let i=0;i<6;i++){c.beginPath();c.moveTo(x+6+i*(w-12)/5,y+31);c.lineTo(x+w/2+(i-2.5)*7,y+2);c.stroke()}
  c.fillStyle='rgba(255,255,255,.22)';c.beginPath();c.moveTo(x-10,y+34);c.lineTo(x+w/2,y-8);c.lineTo(x+w/2,y+34);c.closePath();c.fill();
- const lit=(state.flags.night||state.flags.dusk)?'#ffd97a':(eraIdx===1?'#ffe9a8':'#cfe0da');
+ const lit=(state.flags.night||state.flags.dusk||eraIdx===2)?'#ffd97a':(eraIdx===1?'#ffe9a8':'#cfe0da');
  c.fillStyle=e.wood;rr(c,x+w/2-13,y+h-44,26,44,10);c.fill();
  c.fillStyle='#ffd97a';c.beginPath();c.arc(x+w/2+7,y+h-22,2.4,0,7);c.fill();
  [[x+13,y+48],[x+w-35,y+48]].forEach(([wx,wy])=>{
@@ -181,11 +205,12 @@ function drawHouse(c,e,x,y,w,h,shop,eraIdx){
      for(let i=0;i<6;i++){c.fillStyle=i%2?'#fff3dc':'#c95f4a';c.beginPath();c.moveTo(x+8+i*(w-16)/6,y+h-48);c.lineTo(x+8+(i+1)*(w-16)/6,y+h-48);c.lineTo(x+14+(i+1)*(w-16)/6,y+h-34);c.lineTo(x+14+i*(w-16)/6,y+h-34);c.fill()}
      c.fillStyle='#fff7e8';rr(c,x+w/2-30,y+36,60,19,4);c.fill();
      c.fillStyle='#6b4a2f';c.font='bold 11px sans-serif';c.textAlign='center';c.fillText('よろず屋',x+w/2,y+50);
+     if(eraIdx===2){[x+16,x+w/2,x+w-16].forEach(lx=>{ellipse(c,lx,y+h-26,11,13,'rgba(255,190,90,.30)');ellipse(c,lx,y+h-26,6,9,'#ffca7a')})}
    }
  }
 }
 function drawTree(c,e,x,y,eraIdx,t){
- const s=eraIdx===0?(state.flags.shop_open?.55:.45):(state.flags.dusk?1.02:.8);
+ const s=eraIdx===0?(state.flags.shop_open?.55:.45):(eraIdx===2?1.28:(state.flags.dusk?1.02:.8));
  ellipse(c,x+14*s,y+8,42*s,9,e.shadow);
  c.strokeStyle=e.wood;c.lineWidth=9*s;c.lineCap='round';
  c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+3*s,y-34*s,x-4*s,y-58*s);c.stroke();
@@ -304,6 +329,7 @@ function drawScene(c,eraIdx,t){
  drawHouse(c,e,262,142,108,96,true,eraIdx);
  const sway=reduced?0:Math.sin(t/650)*2;
  c.strokeStyle='rgba(80,60,40,.65)';c.lineWidth=1.4;c.beginPath();c.moveTo(128,176);c.quadraticCurveTo(196,190,262,170);c.stroke();
+ if(eraIdx===2){for(let i=0;i<7;i++){const lx=136+i*20,ly=182+Math.sin(i)*3+sway*.4;ellipse(c,lx,ly,10,12,'rgba(255,190,90,.28)');ellipse(c,lx,ly,5.5,8,['#ffca7a','#ffb3c8','#b8e6ff'][i%3])}}
  if(eraIdx===1){['#fff','#ffd9d9','#cfe6ff','#fff3c8'].forEach((col,i)=>{const x=142+i*28;c.fillStyle=col;c.beginPath();c.moveTo(x,180+i%2*2);c.lineTo(x+18,178+i%2*2);c.lineTo(x+16+sway,202);c.lineTo(x+2+sway,204);c.fill()})}
  [[132,232],[148,240],[246,238]].forEach(([x,y])=>{ellipse(c,x+10,y+18,14,4,e.shadow);c.fillStyle=e.wood;c.fillRect(x,y,20,18);c.strokeStyle='rgba(0,0,0,.25)';c.strokeRect(x,y,20,18);c.beginPath();c.moveTo(x,y);c.lineTo(x+20,y+18);c.moveTo(x+20,y);c.lineTo(x,y+18);c.stroke()});
  /* 町の看板：時代の証拠として読める大きさ（one検品指摘反映 12px） */
@@ -311,6 +337,20 @@ function drawScene(c,eraIdx,t){
  drawTree(c,e,318,342,eraIdx,t);
  drawWell(c,e,t,state.phase==='toWell'||state.phase==='battleWait');
  drawFootprints(c,t);
+ if(state.phase==='toHill'&&!reduced)ellipse(c,140,238,44,26,'rgba(255,230,170,'+(0.18+0.10*Math.sin(t/460))+')');
+ if(eraIdx===2){ /* 窓辺の星：カーテンの揺れとガラスの光だけ（姿・声なし） */
+   const cx=44,cy=211,sw=reduced?0:Math.sin(t/900)*2;
+   c.fillStyle='rgba(255,247,232,.92)';c.beginPath();c.moveTo(cx-10,cy-13);c.quadraticCurveTo(cx-2+sw,cy,cx-10,cy+13);c.lineTo(cx-16,cy+13);c.lineTo(cx-16,cy-13);c.fill();
+   c.beginPath();c.moveTo(cx+10,cy-13);c.quadraticCurveTo(cx+2-sw,cy,cx+10,cy+13);c.lineTo(cx+16,cy+13);c.lineTo(cx+16,cy-13);c.fill();
+   if(state.flags.window_star||state.phase==='toWindow'||state.phase==='toWellFuture'){
+     const tw=reduced?1:.75+.25*Math.sin(t/500);
+     ellipse(c,cx,cy,20*tw,20*tw,'rgba(255,217,122,.30)');
+     c.fillStyle='#ffd97a';c.beginPath();
+     for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?4.5:11;const px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;i?c.lineTo(px,py):c.moveTo(px,py)}
+     c.closePath();c.fill();
+   } else {c.fillStyle='rgba(190,230,255,.9)';c.beginPath();c.moveTo(cx,cy-6);c.lineTo(cx+5,cy+4);c.lineTo(cx-5,cy+4);c.fill()}
+ }
+ if(eraIdx===2&&!state.kuroJoined){ellipse(c,292,318,7,3,'rgba(40,40,60,.8)');c.fillStyle='#cfeaff';c.beginPath();c.arc(304,312,3,0,7);c.fill()}
  if(state.flags.dusk){c.fillStyle='#fff7e8';rr(c,292,356,30,20,3);c.fill();c.strokeStyle='#c95f4a';c.lineWidth=1.6;c.beginPath();c.moveTo(292,358);c.lineTo(307,368);c.lineTo(322,358);c.stroke();ellipse(c,307,380,22,5,e.shadow)}
  if(state.flags.child_letter){c.fillStyle='rgba(40,35,60,.85)';ellipse(c,44,210,8,10,'rgba(40,35,60,.85)');c.beginPath();c.arc(44,196,7,0,7);c.fill()}
  for(let i=0;i<90;i++){const x=R()*W,y=300+R()*140;c.strokeStyle=e.hill2;c.lineWidth=1.4;c.beginPath();c.moveTo(x,y);c.lineTo(x-3,y-7-R()*5);c.moveTo(x,y);c.lineTo(x+3,y-8-R()*5);c.stroke();
@@ -352,6 +392,21 @@ function drawTurtle(c,x,y,young){
  if(young){c.fillStyle='#e88ca0';c.beginPath();c.arc(x+17,y-10,7.5,Math.PI,0);c.fill();c.fillRect(x+9,y-12,16,3)}
  else{c.strokeStyle='#fff';c.lineWidth=1.4;c.beginPath();c.arc(x+19,y-8,4,0,7);c.stroke();c.fillStyle='#e8e2d2';ellipse(c,x-4,y-15,9,6,'#e8e2d2')}
 }
+function drawKuro(c,x,y,t){
+ const bob=reduced?0:Math.sin(t/420)*1.6;
+ ellipse(c,x,y+14,15,4.5,'rgba(30,40,30,.28)');
+ c.fillStyle='#2c2c3e';
+ c.beginPath();c.moveTo(x-12,y+4+bob);c.lineTo(x-26,y+14+bob);c.lineTo(x-10,y+12+bob);c.fill();
+ ellipse(c,x,y+2+bob,15,12,'#34344a');
+ ellipse(c,x+11,y-9+bob,9,8,'#2c2c3e');
+ c.fillStyle='#e8a13c';c.beginPath();c.moveTo(x+18,y-10+bob);c.lineTo(x+27,y-7+bob);c.lineTo(x+18,y-4+bob);c.fill();
+ c.fillStyle='#fff';c.beginPath();c.arc(x+13,y-11+bob,2.6,0,7);c.fill();
+ c.fillStyle='#1c1c28';c.beginPath();c.arc(x+13.6,y-11+bob,1.3,0,7);c.fill();
+ ellipse(c,x-3,y+3+bob,10,7,'#45455e');
+ c.strokeStyle='rgba(255,255,255,.18)';c.lineWidth=1.4;c.beginPath();c.arc(x-3,y+3+bob,7,.4,2.4);c.stroke();
+ c.fillStyle='#cfeaff';c.beginPath();c.moveTo(x+22,y-2+bob);c.lineTo(x+26,y+4+bob);c.lineTo(x+18,y+4+bob);c.fill();
+ c.strokeStyle='#e8a13c';c.lineWidth=2;c.beginPath();c.moveTo(x-3,y+13);c.lineTo(x-3,y+17);c.moveTo(x+5,y+13);c.lineTo(x+5,y+17);c.stroke();
+}
 function drawCloud(c,x,y,t,scale){
  const drift=reduced?0:Math.sin(t/700)*5;
  ellipse(c,x+drift,y+34*scale,44*scale,9*scale,'rgba(40,45,70,.25)');
@@ -363,12 +418,12 @@ function drawCloud(c,x,y,t,scale){
 }
 /* ---- 進行・会話 ---- */
 const $=id=>document.getElementById(id);
-const OBJECTIVES={intro:'',toWell:'光る井戸へ行こう',toShop:'板張りの店の人とはなそう',battle:'',battleWait:'迷い雲のところへ戻ろう',toFootprints:'光る足跡をたどろう',toTower:'ミミの隠し道で時計塔へ',battle2:'',battle2Wait:'迷い雲のところへ戻ろう',toClock:'時計塔へ行こう',toTreeNow:'育った木の下へ行こう',end2:'第2章おわり'};
+const OBJECTIVES={intro:'',toWell:'光る井戸へ行こう',toShop:'板張りの店の人とはなそう',battle:'',battleWait:'迷い雲のところへ戻ろう',toFootprints:'光る足跡をたどろう',toTower:'ミミの隠し道で時計塔へ',battle2:'',battle2Wait:'迷い雲のところへ戻ろう',toClock:'時計塔へ行こう',toTreeNow:'育った木の下へ行こう',toHill:'光る丘へ行こう',toShopFuture:'先の店へ行こう',toGlass:'クロと窓辺へ行こう',battle3:'',battle3Wait:'迷い雲のところへ戻ろう',toWindow:'窓辺へ手紙を届けよう',toWellFuture:'井戸へ行こう',end3:'第3章おわり'};
 function setObjective(){$('objective').textContent=OBJECTIVES[state.phase]||'';$('objective').style.display=$('objective').textContent?'block':'none'}
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(state))}catch(e){}}
 function loadSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));if(!s||s.v!==1||typeof s.px!=='number')return null;
- const d=freshState();Object.assign(d,s);d.flags=s.flags||{};d.mimiJoined=!!(s.mimiJoined||d.flags.mimi_join);if(d.battle&&!d.battle.id)d.battle.id=1;return d}catch(e){return null}}
-function eraLabelText(){return state.flags.dusk?'今の町・夕暮れ':(state.flags.night&&state.era===0?'昔の町・星降る夜':ERAS[state.era].name)}
+ const d=freshState();Object.assign(d,s);d.flags=s.flags||{};d.mimiJoined=!!(s.mimiJoined||d.flags.mimi_join);d.kuroJoined=!!(s.kuroJoined||d.flags.kuro_join);if(d.battle&&!d.battle.id)d.battle.id=1;return d}catch(e){return null}}
+function eraLabelText(){return state.era===2?(state.flags.window_star?'先の町・窓辺の星':'先の町'):(state.flags.dusk?'今の町・夕暮れ':(state.flags.night&&state.era===0?'昔の町・星降る夜':ERAS[state.era].name))}
 function showNode(id){
  const n=NODES[id];if(!n)return;
  state.node=id;mode='dialog';
@@ -378,6 +433,10 @@ function showNode(id){
  if(n.flag==='mimi_join'){state.flags.mimi_join=true;state.mimiJoined=true;$('mimiBtn').disabled=false}
  if(n.flag==='starfall'){state.flags.starfall=true;state.flags.shop_open=true;state.flags.child_letter=true;beep(880)}
  if(n.flag==='era_now'&&state.era!==1){state.flags.night=false;state.flags.starfall=false;state.flags.dusk=true;switchEra(1)}
+ if(n.flag==='era_future'){state.chapter=3;state.flags.dusk=false;state.flags.night=false;if(state.era!==2)switchEra(2);$('eraLabel').textContent=eraLabelText()}
+ if(n.flag==='kuro_join'){state.flags.kuro_join=true;state.kuroJoined=true;$('kuroBtn').disabled=false}
+ if(n.flag==='window_star'){state.flags.window_star=true;beep(990);$('eraLabel').textContent=eraLabelText()}
+ if(n.flag==='era_now2'&&state.era!==1){state.flags.dusk=true;switchEra(1)}
  $('speaker').textContent=n.who||'';
  $('dialogText').textContent=n.text;
  const ch=$('choices');ch.innerHTML='';
@@ -399,14 +458,15 @@ $('dialog').addEventListener('click',e=>{
  closeDialog();
  if(n.phase==='battle'){startBattle(1);return}
  if(n.phase==='battle2'){startBattle(2);return}
- if(n.phase==='end2'){state.phase='end2';state.cleared=true;mode='end';showEnd();setObjective();save();return}
+ if(n.phase==='battle3'){startBattle(3);return}
+ if(n.phase==='end3'){state.phase='end3';state.cleared=true;mode='end';showEnd();setObjective();save();return}
  if(n.phase)state.phase=n.phase;
  setObjective();save();
 });
 function showEnd(){
  $('title').classList.add('on');
- document.querySelector('#title h2').textContent='第2章おわり';
- document.querySelector('#title p').innerHTML='星が降る夜、店が開きました。<br>育った木の下で、手紙の続きを受け取りました。<br>（第1・2章試作はここまで）';
+ document.querySelector('#title h2').textContent='第3章おわり';
+ document.querySelector('#title p').innerHTML='先の町で、宛先が分かりました。<br>窓辺の星が、静かに光っています。<br>（第1〜3章試作はここまで）';
  $('startBtn').textContent='さいしょから';
  $('continueBtn').style.display='none';mode='end';
 }
@@ -419,6 +479,7 @@ function switchEra(to){
  $('eraLabel').textContent=eraLabelText();
 }
 function npcPositions(){
+ if(state.era===2)return{fuku:null,turtle:{x:300,y:262,young:true}};
  if(state.era===1)return{fuku:state.joined?null:{x:238,y:300},turtle:{x:300,y:262,young:false}};
  return{fuku:null,turtle:{x:296,y:264,young:true}};
 }
@@ -432,8 +493,12 @@ function drawActors(c,t,moving){
  if(state.mimiJoined){const p=trail[Math.min(trail.length-1,28)]||{x:state.px+26,y:state.py+10};
    actors.push({y:p.y,f:()=>drawMimi(c,p.x,p.y,t)})}
  else if(state.flags.night&&state.era===0)actors.push({y:352,f:()=>drawMimi(c,286,352,t)});
+ if(state.kuroJoined){const p=trail[Math.min(trail.length-1,42)]||{x:state.px-26,y:state.py+12};
+   actors.push({y:p.y,f:()=>drawKuro(c,p.x,p.y,t)})}
+ else if(state.era===2)actors.push({y:308,f:()=>drawKuro(c,282,308,t)});
  if(state.phase==='battle'||state.phase==='battleWait')actors.push({y:300,f:()=>drawCloud(c,246,292,t,.85)});
  if(state.phase==='battle2'||state.phase==='battle2Wait')actors.push({y:272,f:()=>drawCloud(c,226,264,t,.8)});
+ if(state.phase==='battle3'||state.phase==='battle3Wait')actors.push({y:262,f:()=>drawCloud(c,150,254,t,.8)});
  actors.push({y:state.py,f:()=>drawMaru(c,state.px,state.py,t,moving)});
  actors.sort((a,b)=>a.y-b.y).forEach(a=>a.f());
 }
@@ -449,14 +514,20 @@ function checkTriggers(now){
  else if(state.phase==='battle2Wait'&&near(226,292,52)){triggerCooldown=now+600;startBattle(2)}
  else if(state.phase==='toClock'&&near(203,292,54)){triggerCooldown=now+600;showNode('c2_18')}
  else if(state.phase==='toTreeNow'&&near(310,362,52)){triggerCooldown=now+600;showNode('c2_20')}
+ else if(state.phase==='toHill'&&near(140,252,48)){triggerCooldown=now+600;showNode('c3_03')}
+ else if(state.phase==='toShopFuture'&&near(296,282,46)){triggerCooldown=now+600;showNode('c3_06')}
+ else if(state.phase==='toGlass'&&near(150,282,50)){triggerCooldown=now+600;showNode('c3_11')}
+ else if(state.phase==='battle3Wait'&&near(150,282,52)){triggerCooldown=now+600;startBattle(3)}
+ else if(state.phase==='toWindow'&&near(70,262,52)){triggerCooldown=now+600;showNode('c3_15')}
+ else if(state.phase==='toWellFuture'&&near(203,306,42)){triggerCooldown=now+600;showNode('c3_19')}
 }
 /* ---- 戦闘：迷い雲1回（詰みなし） ---- */
 function startBattle(id){
  id=id||(state.battle&&state.battle.id)||1;
- mode='battle';state.phase=id===2?'battle2':'battle';
- if(!state.battle||state.battle.id!==id)state.battle={id:id,cloudHp:id===2?4:3,maxHp:id===2?4:3,talk:0,maruHp:10,guard:false};
+ mode='battle';state.phase=id===3?'battle3':(id===2?'battle2':'battle');
+ if(!state.battle||state.battle.id!==id)state.battle={id:id,cloudHp:id===1?3:4,maxHp:id===1?3:4,talk:0,maruHp:10,guard:false};
  $('battle').classList.add('on');
- battleLog(id===2?'迷い雲が隠し道をふさいでいる。ミミが足跡を見ている。どうする？':'迷い雲が道をふさいでいる。どうする？');
+ battleLog(id===3?'迷い雲が窓辺への道をふさいでいる。クロのガラス片が光っている。どうする？':(id===2?'迷い雲が隠し道をふさいでいる。ミミが足跡を見ている。どうする？':'迷い雲が道をふさいでいる。どうする？'));
  updateHp();setObjective();save();
 }
 function battleLog(s){$('battleLog').textContent=s}
@@ -464,7 +535,8 @@ function updateHp(){const b=state.battle;if(b)$('hpLabel').textContent='まる H
 function endBattle(win){
  const id=state.battle?state.battle.id:1;
  $('battle').classList.remove('on');state.battle=null;
- if(win){state.phase='afterBattle';showNode(id===2?'c2_10':'c1_18')}
+ if(win){state.phase='afterBattle';showNode(id===3?'c3_12':(id===2?'c2_10':'c1_18'))}
+ else if(id===3){state.phase='battle3Wait';mode='walk';state.px=196;state.py=330;trail=[];setObjective()}
  else if(id===2){state.phase='battle2Wait';mode='walk';state.px=268;state.py=344;trail=[];setObjective()}
  else{state.phase='battleWait';mode='walk';state.px=203;state.py=330;trail=[];setObjective()}
  save();
@@ -472,12 +544,12 @@ function endBattle(win){
 document.querySelectorAll('[data-cmd]').forEach(btn=>btn.onclick=()=>{
  if(mode!=='battle')return;
  const b=state.battle,cmd=btn.dataset.cmd;beep(cmd==='fight'?300:560);
- if(cmd==='run'){battleLog(b.id===2?'足跡のところまで戻った。雲はまだ隠し道をふさいでいる。':'井戸の前まで戻った。雲はまだ道をふさいでいる。');
+ if(cmd==='run'){battleLog(b.id===3?'少し戻った。雲はまだ窓辺への道をふさいでいる。':(b.id===2?'足跡のところまで戻った。雲はまだ隠し道をふさいでいる。':'井戸の前まで戻った。雲はまだ道をふさいでいる。'));
    setTimeout(()=>endBattle(false),650);return}
  let msg='';
  if(cmd==='fight'){b.cloudHp--;msg='まるの体当たり！　雲が少し薄くなった。'}
  else if(cmd==='talk'){b.talk++;
-   msg=b.id===2?(b.talk===1?'まる「迷ってるの？」　ミミ「雲の足跡、時計塔の方へ続いてるよ。もう一度声をかけてみて。」':'まる「時計塔の鐘の音がする方だよ」　雲が、ほっとしたようにほどけていく。'):(b.talk===1?'まる「迷ってるの？」　フクさん「雲は、帰り道を忘れとるんじゃ。もう一度声をかけてみい。」':'まる「井戸の水の音がする方だよ」　雲が、ほっとしたようにほどけていく。')}
+   msg=b.id===3?(b.talk===1?'まる「迷ってるの？」　クロ「ガラス片の光、窓の方を指してる。もう一度声をかけてみて。」':'まる「窓辺の星の光だよ」　雲が、ほっとしたようにほどけていく。'):(b.id===2?(b.talk===1?'まる「迷ってるの？」　ミミ「雲の足跡、時計塔の方へ続いてるよ。もう一度声をかけてみて。」':'まる「時計塔の鐘の音がする方だよ」　雲が、ほっとしたようにほどけていく。'):(b.talk===1?'まる「迷ってるの？」　フクさん「雲は、帰り道を忘れとるんじゃ。もう一度声をかけてみい。」':'まる「井戸の水の音がする方だよ」　雲が、ほっとしたようにほどけていく。'))}
  else if(cmd==='guard'){b.guard=true;msg='まるは身を守った。フクさんが羽で雨をはらう。'}
  if(b.cloudHp<=0||b.talk>=2){battleLog(msg+'　迷い雲は晴れて、道が開けた！');updateHp();
    setTimeout(()=>endBattle(true),900);return}
@@ -509,7 +581,7 @@ $('skillBtn').onclick=()=>{
  if(!state.joined||mode!=='walk')return;
  skillReturn=true;mode='dialog';
  $('speaker').textContent='フクさん（てがみをよむ）';
- $('dialogText').textContent=state.flags.dusk?'木の下の手紙の続きじゃ。『星は返せました』――配達は、時を越えて届いたんじゃな。':(state.flags.night?'宛先は言えん手紙じゃ。星が降る夜、時計塔の鐘が帰り道を教えてくれるはずじゃ。':(state.era===1?'手紙の宛先は『店を開く日のわたしへ』。井戸の水面が光っとる。のぞいてみる価値はありそうじゃ。':'手紙は若い店主へ。星が降る日、苗木に水をやって店を開ける約束じゃったな。'));
+ $('dialogText').textContent=state.era===2?'宛先が分かったんじゃ。窓辺の星と、カーテンの揺れが答えじゃな。':(state.flags.dusk?'木の下の手紙の続きじゃ。『星は返せました』――配達は、時を越えて届いたんじゃな。':(state.flags.night?'宛先は言えん手紙じゃ。星が降る夜、時計塔の鐘が帰り道を教えてくれるはずじゃ。':(state.era===1?'手紙の宛先は『店を開く日のわたしへ』。井戸の水面が光っとる。のぞいてみる価値はありそうじゃ。':'手紙は若い店主へ。星が降る日、苗木に水をやって店を開ける約束じゃったな。')));
  $('choices').innerHTML='';$('nextHint').style.display='block';
  $('dialogWrap').classList.add('on');
 };
@@ -517,7 +589,15 @@ $('mimiBtn').onclick=()=>{
  if(!state.mimiJoined||mode!=='walk')return;
  skillReturn=true;mode='dialog';
  $('speaker').textContent='ミミ（足跡みつけ）';
- $('dialogText').textContent=state.flags.dusk?'木の根元に、古い足跡と新しい足跡が重なってる。手紙はここだよ。':(state.phase==='toTower'||state.phase==='battle2Wait'?'足跡は時計塔の裏へ。光る点線が隠し道だよ。':'光る足跡をたどって。星を避けて曲がってるところが、隠し道の入口だよ。');
+ $('dialogText').textContent=state.era===2?'窓辺の星、光ってる。あの子に届いた気がする。':(state.flags.dusk?'木の根元に、古い足跡と新しい足跡が重なってる。手紙はここだよ。':(state.phase==='toTower'||state.phase==='battle2Wait'?'足跡は時計塔の裏へ。光る点線が隠し道だよ。':'光る足跡をたどって。星を避けて曲がってるところが、隠し道の入口だよ。'));
+ $('choices').innerHTML='';$('nextHint').style.display='block';
+ $('dialogWrap').classList.add('on');
+};
+$('kuroBtn').onclick=()=>{
+ if(!state.kuroJoined||mode!=='walk')return;
+ skillReturn=true;mode='dialog';
+ $('speaker').textContent='クロ（ひかるもの集め）';
+ $('dialogText').textContent=state.flags.window_star?'窓辺の星、きらきらしてる。ぼくの宝物も、役に立ったね。':(state.phase==='toWindow'||state.phase==='battle3Wait'?'ガラス片は窓の欠けと合うはず。光の強い方へ行こう。':'光るものは窓辺に集まってる。カーテンの揺れる家だよ。');
  $('choices').innerHTML='';$('nextHint').style.display='block';
  $('dialogWrap').classList.add('on');
 };
@@ -529,13 +609,15 @@ function begin(fromSave){
  $('eraLabel').textContent=eraLabelText();
  $('skillBtn').disabled=!state.joined;
  $('mimiBtn').disabled=!state.mimiJoined;
+ $('kuroBtn').disabled=!state.kuroJoined;
  setObjective();
- if(state.phase==='end2'){showEnd();return}
+ if(state.phase==='end3'){showEnd();return}
+ if(state.phase==='end2'){state.phase='c3intro';state.cleared=false;showNode('c3_01');return}
  if(state.phase==='end'&&!state.flags.night){state.phase='c2intro';state.cleared=false;showNode('c2_01');return}
- if(state.phase==='battle'||state.phase==='battle2'){startBattle(state.phase==='battle2'?2:1);return}
+ if(state.phase==='battle'||state.phase==='battle2'||state.phase==='battle3'){startBattle(state.phase==='battle3'?3:(state.phase==='battle2'?2:1));return}
  if(state.phase==='intro'){showNode('c1_01');return}
  if(state.phase==='afterBattle'&&state.node){showNode(state.node);return}
- if(state.node&&NODES[state.node]&&['intro','c2intro'].includes(state.phase)){showNode(state.node);return}
+ if(state.node&&NODES[state.node]&&['intro','c2intro','c3intro'].includes(state.phase)){showNode(state.node);return}
  mode='walk';save();
 }
 $('startBtn').onclick=()=>{if(state.cleared||loadSave()){if(!confirm('さいしょから始めますか？（セーブは上書きされます）'))return}begin(false)};
@@ -556,7 +638,7 @@ function frame(t){
   if(dx||dy){const nx=Math.max(24,Math.min(W-24,state.px+dx*2.1)),ny=Math.max(212,Math.min(H-42,state.py+dy*2.1));
    if(!solids.some(s=>nx>s.x-14&&nx<s.x+s.w+14&&ny>s.y-8&&ny<s.y+s.h+14)){
      state.px=nx;state.py=ny;hop+=.28;moving=true;
-     trail.unshift({x:nx,y:ny});if(trail.length>40)trail.pop();
+     trail.unshift({x:nx,y:ny});if(trail.length>60)trail.pop();
    }}
   checkTriggers(t);
  }
