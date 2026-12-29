@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>まるの時渡り 第1〜3章試作</title>
+<title>まるの時渡り 第1〜4章（最終章）</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#1c2433;color:#fff7e8;font-family:"Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;display:flex;justify-content:center}
@@ -48,14 +48,14 @@ button{font-family:inherit}
 </head>
 <body>
 <main>
-<h1>まるの時渡り<small>第1〜3章試作</small></h1>
+<h1>まるの時渡り<small>第1〜4章・最終章</small></h1>
 <div class="stage">
 <canvas id="cv" width="780" height="904" aria-label="まるの時渡り 見下ろしマップ"></canvas>
 <div class="era" id="eraLabel">今の町</div>
 <div class="objective" id="objective"></div>
 <div class="title on" id="title">
 <h2>まるの時渡り</h2>
-<p>宛先の時代が分からない手紙をめぐる、<br>まるたちの小さな時渡り。<br>第1章「井戸の向こう」・第2章「昔の町、星が降る夜」・第3章「先の町、宛先が分かる」（22分ほど）</p>
+<p>宛先の時代が分からない手紙をめぐる、<br>まるたちの小さな時渡り。<br>第1章「井戸の向こう」・第2章「昔の町、星が降る夜」・第3章「先の町、宛先が分かる」・最終章「祭りの夜、星は増えていた」（30分ほど）</p>
 <button class="bigbtn" id="startBtn">はじめる</button>
 <button class="bigbtn" id="continueBtn" style="display:none">つづきから</button>
 </div>
@@ -167,7 +167,33 @@ const NODES={
  c3_18:{who:'',text:'窓辺に、星。',next:null,phase:'toWellFuture',flag:'window_star'},
  c3_19:{who:'',text:'井戸の水面に、夕暮れの町が映っている。のぞきこむ？',choices:[['のぞきこむ','c3_20'],['まだ星をみる','c3_18']],stayChoice:'c3_18',stayPhase:'toWellFuture'},
  c3_20:{who:'',text:'水面が溶けて、景色が入れ替わった。――今の町、夕暮れ。',next:'c3_21',flag:'era_now2'},
- c3_21:{who:'',text:'手紙は、届いた。――第3章おわり',next:null,phase:'end3'}
+ c3_21:{who:'',text:'手紙は、届いた。――そして、祭りの朝が来た。',next:'c4_01'},
+ /* 最終章（one企画確定 2026-12-30 06:50 を正本にtwo実装。会話文は企画要素から構成） */
+ c4_01:{who:'',text:'祭りの朝。提灯はあるのに、店はまだ閉じている。',next:'c4_02'},
+ c4_02:{who:'フクさん',text:'祭りは、三つの時代で完成するんじゃ。昔で苗を守り、今で店を開き、先で見る。',next:'c4_03'},
+ c4_03:{who:'',text:'どうする？',choices:[['てがみをみる','c4_04'],['あしあとをみる','c4_05']]},
+ c4_04:{who:'フクさん',text:'手紙は届けた。あとは、約束の続きじゃな。',next:'c4_06'},
+ c4_05:{who:'ミミ',text:'足跡、井戸へ続いてる。昔の苗のところだよ。',next:'c4_06'},
+ c4_06:{who:'クロ',text:'ガラス片も光ってる。井戸の向こうだね。',next:null,phase:'toWellFestival'},
+ c4_07:{who:'',text:'井戸の水面に、苗木と提灯が映っている。のぞきこむ？',choices:[['のぞきこむ','c4_08'],['まだやめておく','c4_06']],stayChoice:'c4_06',stayPhase:'toWellFestival'},
+ c4_08:{who:'',text:'水面が溶けて、景色が入れ替わった。――昔の町、祭りの前。',next:null,phase:'toSeedling',flag:'era_past_festival'},
+ c4_09:{who:'若い店主',text:'風が強いね。苗木が倒れないか、心配で。',next:'c4_10'},
+ c4_10:{who:'',text:'どうする？',choices:[['苗に水をやる','c4_11'],['支えを直す','c4_11']]},
+ c4_11:{who:'',text:'苗木の葉が、提灯の明かりを受けて光った。',next:null,phase:'toTowerFestival',flag:'seedling_protected'},
+ c4_12:{who:'',text:'時計塔の針が、今を指している。ふれる？',choices:[['針にふれる','c4_13'],['まだ苗をみる','c4_11']],stayChoice:'c4_11',stayPhase:'toTowerFestival'},
+ c4_13:{who:'',text:'鐘の音が溶けて、景色が入れ替わった。――今の町、祭りの朝。',next:null,phase:'toShopFestival',flag:'era_now_festival'},
+ c4_14:{who:'店主（カメのおばあさん）',text:'あら、みんな揃って。祭りなのに、店を開ける勇気がなくてね。',next:'c4_15'},
+ c4_15:{who:'',text:'どうする？',choices:[['暖簾をかける','c4_16'],['提灯に火を入れる','c4_16']]},
+ c4_16:{who:'',text:'暖簾が揺れて、店が開いた。町の人が、笑って集まってくる。',next:null,phase:'toHillFestival',flag:'shop_open_now'},
+ c4_17:{who:'',text:'丘の光の中に、祭りの太鼓が聞こえる。のぼる？',choices:[['のぼる','c4_18'],['まだ店をみる','c4_16']],stayChoice:'c4_16',stayPhase:'toHillFestival'},
+ c4_18:{who:'',text:'光が溶けて、景色が入れ替わった。――先の町、祭りの夜。',next:'c4_19',flag:'era_future_festival'},
+ c4_19:{who:'フクさん',text:'みんな、揃っとる。手紙も、足跡も、光もじゃ。',next:'c4_20'},
+ c4_20:{who:'',text:'祭りの空に、最後の迷い雲が降りてきた。',next:null,phase:'battle4'},
+ c4_21:{who:'フクさん',text:'手紙は、届けたよ。',next:'c4_22'},
+ c4_22:{who:'ミミ',text:'道は、開けたよ。',next:'c4_23'},
+ c4_23:{who:'クロ',text:'光は、集めたよ。',next:'c4_24'},
+ c4_24:{who:'まる',text:'星、増えた。',next:null,phase:'toFestivalTree',flag:'new_star'},
+ c4_25:{who:'',text:'約束は、時代を越えて届く。星は盗まれていなかった。届けられていた。――祭りの夜、星は増えていた。おわり',next:null,phase:'end'}
 };
 const SAVE_KEY='game07-save-v1';
 let state=null;
@@ -199,13 +225,13 @@ function drawHouse(c,e,x,y,w,h,shop,eraIdx){
  });
  if(shop){
    if(eraIdx===0&&!state.flags.shop_open){c.fillStyle='#9a7a52';for(let i=0;i<3;i++){c.save();c.translate(x+18,y+h-34+i*11);c.rotate(-.05);c.fillRect(0,0,w-36,8);c.restore()}}
-   else if(eraIdx===1&&state.flags.dusk){c.fillStyle='#8d99a6';for(let i=0;i<4;i++)c.fillRect(x+14,y+h-46+i*9,w-28,6);
+   else if(eraIdx===1&&state.flags.dusk&&!state.flags.shop_open_now){c.fillStyle='#8d99a6';for(let i=0;i<4;i++)c.fillRect(x+14,y+h-46+i*9,w-28,6);
      c.fillStyle='#fff7e8';rr(c,x+w/2-30,y+36,60,19,4);c.fill();c.fillStyle='#6b4a2f';c.font='bold 11px sans-serif';c.textAlign='center';c.fillText('よろず屋',x+w/2,y+50)}
    else{
      for(let i=0;i<6;i++){c.fillStyle=i%2?'#fff3dc':'#c95f4a';c.beginPath();c.moveTo(x+8+i*(w-16)/6,y+h-48);c.lineTo(x+8+(i+1)*(w-16)/6,y+h-48);c.lineTo(x+14+(i+1)*(w-16)/6,y+h-34);c.lineTo(x+14+i*(w-16)/6,y+h-34);c.fill()}
      c.fillStyle='#fff7e8';rr(c,x+w/2-30,y+36,60,19,4);c.fill();
      c.fillStyle='#6b4a2f';c.font='bold 11px sans-serif';c.textAlign='center';c.fillText('よろず屋',x+w/2,y+50);
-     if(eraIdx===2){[x+16,x+w/2,x+w-16].forEach(lx=>{ellipse(c,lx,y+h-26,11,13,'rgba(255,190,90,.30)');ellipse(c,lx,y+h-26,6,9,'#ffca7a')})}
+     if(eraIdx===2||state.flags.festival){[x+16,x+w/2,x+w-16].forEach(lx=>{ellipse(c,lx,y+h-26,11,13,'rgba(255,190,90,.30)');ellipse(c,lx,y+h-26,6,9,'#ffca7a')})}
    }
  }
 }
@@ -269,7 +295,7 @@ function drawNight(c,t){
    let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(70,45,110,.34)');g.addColorStop(.45,'rgba(240,130,80,.20)');g.addColorStop(1,'rgba(40,35,80,.24)');
    c.fillStyle=g;c.fillRect(0,0,W,H);
  }
- if(!state.flags.night)return;
+ if(!state.flags.night&&!state.flags.festival_night)return;
  let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(18,24,64,.62)');g.addColorStop(.5,'rgba(30,38,88,.34)');g.addColorStop(1,'rgba(20,26,60,.30)');
  c.fillStyle=g;c.fillRect(0,0,W,H);
  const R=rnd(777);
@@ -278,6 +304,14 @@ function drawNight(c,t){
    c.beginPath();c.arc(x,y,r,0,7);c.fill()}
  c.globalAlpha=1;
  ellipse(c,336,52,20,20,'#fff3c8');ellipse(c,328,46,17,17,'rgba(30,38,88,.85)');
+ if(state.flags.festival_night){ /* 空席と新しい星：説明せず光で見せる */
+   const sx=250,sy=58,tw=reduced?1:.8+.2*Math.sin(t/520);
+   c.strokeStyle='rgba(255,246,216,.45)';c.lineWidth=1.6;c.beginPath();c.arc(sx,sy,13,0,7);c.stroke();
+   if(state.flags.new_star){ellipse(c,sx,sy,30*tw,30*tw,'rgba(255,217,122,.32)');
+     c.fillStyle='#ffd97a';c.beginPath();
+     for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?7:17;const px=sx+Math.cos(a)*r,py=sy+Math.sin(a)*r;i?c.lineTo(px,py):c.moveTo(px,py)}
+     c.closePath();c.fill();c.fillStyle='#fff6d8';c.beginPath();c.arc(sx,sy,4,0,7);c.fill()}
+ }
  if(state.flags.starfall){
    for(let i=0;i<16;i++){
      const speed=reduced?0:t/14, sx=((i*67+speed*(1+i%3))%470)-40, sy=((i*43+speed*1.6)%250)-20;
@@ -356,6 +390,19 @@ function drawScene(c,eraIdx,t){
  for(let i=0;i<90;i++){const x=R()*W,y=300+R()*140;c.strokeStyle=e.hill2;c.lineWidth=1.4;c.beginPath();c.moveTo(x,y);c.lineTo(x-3,y-7-R()*5);c.moveTo(x,y);c.lineTo(x+3,y-8-R()*5);c.stroke();
   if(i%4===0){c.fillStyle=['#fff','#ffd1dc','#ffe28a','#c9b8ff'][i%4];c.beginPath();c.arc(x,y-8,2.4,0,7);c.fill()}}
  c.fillStyle=e.wood;for(let x=-6;x<W;x+=34){rr(c,x,H-30,9,34,4);c.fill()}c.fillRect(0,H-22,W,6);c.fillRect(0,H-10,W,5);
+ if(state.flags.festival){ /* 祭りの灯り：提灯の列・屋台・のぼり（オリジナル造形） */
+   const cols=['#ffca7a','#ffb3c8','#b8e6ff','#c9f0c0'];
+   for(let row=0;row<2;row++){const y0=row?252:206;c.strokeStyle='rgba(80,60,40,.7)';c.lineWidth=1.5;
+     c.beginPath();c.moveTo(8,y0);c.quadraticCurveTo(195,y0+20,382,y0);c.stroke();
+     for(let i=0;i<11;i++){const lx=22+i*35,ly=y0+4+Math.sin(i/10*Math.PI)*13+(reduced?0:Math.sin(t/700+i)*1.5);
+       ellipse(c,lx,ly,13,15,'rgba(255,190,90,.26)');ellipse(c,lx,ly,7,10,cols[(i+row)%4]);
+       c.strokeStyle='rgba(120,80,40,.6)';c.beginPath();c.moveTo(lx-5,ly-6);c.lineTo(lx+5,ly-6);c.moveTo(lx-5,ly+6);c.lineTo(lx+5,ly+6);c.stroke()}}
+   [[26,356],[300,366]].forEach(([x,y],si)=>{ellipse(c,x+34,y+52,42,8,e.shadow);
+     c.fillStyle='#fff0d2';c.fillRect(x,y+18,68,34);c.fillStyle=si?'#5a8ab0':'#c95f4a';
+     for(let i=0;i<6;i++){if(i%2)continue;c.beginPath();c.moveTo(x-4+i*13,y+20);c.lineTo(x+3+i*13,y);c.lineTo(x+10+i*13,y+20);c.fill()}
+     c.fillStyle='#6b4a2f';c.font='bold 11px sans-serif';c.textAlign='center';c.fillText(si?'ほしあめ':'まるもち',x+34,y+40)});
+   if(state.flags.seedling_protected&&eraIdx===0){ellipse(c,318,306,34,26,'rgba(255,230,170,.28)')}
+ }
  c.fillStyle=e.light;c.fillRect(0,0,W,H);
  drawNight(c,t);
 }
@@ -418,12 +465,12 @@ function drawCloud(c,x,y,t,scale){
 }
 /* ---- 進行・会話 ---- */
 const $=id=>document.getElementById(id);
-const OBJECTIVES={intro:'',toWell:'光る井戸へ行こう',toShop:'板張りの店の人とはなそう',battle:'',battleWait:'迷い雲のところへ戻ろう',toFootprints:'光る足跡をたどろう',toTower:'ミミの隠し道で時計塔へ',battle2:'',battle2Wait:'迷い雲のところへ戻ろう',toClock:'時計塔へ行こう',toTreeNow:'育った木の下へ行こう',toHill:'光る丘へ行こう',toShopFuture:'先の店へ行こう',toGlass:'クロと窓辺へ行こう',battle3:'',battle3Wait:'迷い雲のところへ戻ろう',toWindow:'窓辺へ手紙を届けよう',toWellFuture:'井戸へ行こう',end3:'第3章おわり'};
+const OBJECTIVES={intro:'',toWell:'光る井戸へ行こう',toShop:'板張りの店の人とはなそう',battle:'',battleWait:'迷い雲のところへ戻ろう',toFootprints:'光る足跡をたどろう',toTower:'ミミの隠し道で時計塔へ',battle2:'',battle2Wait:'迷い雲のところへ戻ろう',toClock:'時計塔へ行こう',toTreeNow:'育った木の下へ行こう',toHill:'光る丘へ行こう',toShopFuture:'先の店へ行こう',toGlass:'クロと窓辺へ行こう',battle3:'',battle3Wait:'迷い雲のところへ戻ろう',toWindow:'窓辺へ手紙を届けよう',toWellFuture:'井戸へ行こう',toWellFestival:'井戸へ行こう',toSeedling:'苗木のところへ行こう',toTowerFestival:'時計塔へ行こう',toShopFestival:'店の人とはなそう',toHillFestival:'光る丘へ行こう',battle4:'',battle4Wait:'迷い雲のところへ戻ろう',toFestivalTree:'大きな木の下へ行こう',end:'おわり'};
 function setObjective(){$('objective').textContent=OBJECTIVES[state.phase]||'';$('objective').style.display=$('objective').textContent?'block':'none'}
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(state))}catch(e){}}
 function loadSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));if(!s||s.v!==1||typeof s.px!=='number')return null;
  const d=freshState();Object.assign(d,s);d.flags=s.flags||{};d.mimiJoined=!!(s.mimiJoined||d.flags.mimi_join);d.kuroJoined=!!(s.kuroJoined||d.flags.kuro_join);if(d.battle&&!d.battle.id)d.battle.id=1;return d}catch(e){return null}}
-function eraLabelText(){return state.era===2?(state.flags.window_star?'先の町・窓辺の星':'先の町'):(state.flags.dusk?'今の町・夕暮れ':(state.flags.night&&state.era===0?'昔の町・星降る夜':ERAS[state.era].name))}
+function eraLabelText(){if(state.flags.festival_night)return'先の町・祭りの夜';if(state.flags.festival&&state.era===0)return'昔の町・祭りの前';if(state.flags.shop_open_now)return'今の町・祭りの朝';return state.era===2?(state.flags.window_star?'先の町・窓辺の星':'先の町'):(state.flags.dusk?'今の町・夕暮れ':(state.flags.night&&state.era===0?'昔の町・星降る夜':ERAS[state.era].name))}
 function showNode(id){
  const n=NODES[id];if(!n)return;
  state.node=id;mode='dialog';
@@ -437,6 +484,12 @@ function showNode(id){
  if(n.flag==='kuro_join'){state.flags.kuro_join=true;state.kuroJoined=true;$('kuroBtn').disabled=false}
  if(n.flag==='window_star'){state.flags.window_star=true;beep(990);$('eraLabel').textContent=eraLabelText()}
  if(n.flag==='era_now2'&&state.era!==1){state.flags.dusk=true;switchEra(1)}
+ if(n.flag==='era_past_festival'){state.chapter=4;state.flags.festival=true;state.flags.dusk=false;state.flags.night=false;state.flags.festival_night=false;if(state.era!==0)switchEra(0);$('eraLabel').textContent=eraLabelText()}
+ if(n.flag==='seedling_protected'){state.flags.seedling_protected=true;beep(880)}
+ if(n.flag==='era_now_festival'){state.flags.night=false;state.flags.dusk=true;if(state.era!==1)switchEra(1);$('eraLabel').textContent=eraLabelText()}
+ if(n.flag==='shop_open_now'){state.flags.shop_open_now=true;state.flags.dusk=false;beep(740);$('eraLabel').textContent=eraLabelText()}
+ if(n.flag==='era_future_festival'){state.flags.festival_night=true;state.flags.dusk=false;if(state.era!==2)switchEra(2);$('eraLabel').textContent=eraLabelText()}
+ if(n.flag==='new_star'){state.flags.new_star=true;beep(1180)}
  $('speaker').textContent=n.who||'';
  $('dialogText').textContent=n.text;
  const ch=$('choices');ch.innerHTML='';
@@ -459,14 +512,16 @@ $('dialog').addEventListener('click',e=>{
  if(n.phase==='battle'){startBattle(1);return}
  if(n.phase==='battle2'){startBattle(2);return}
  if(n.phase==='battle3'){startBattle(3);return}
+ if(n.phase==='battle4'){startBattle(4);return}
+ if(n.phase==='end'){state.phase='end';state.cleared=true;mode='end';showEnd();setObjective();save();return}
  if(n.phase==='end3'){state.phase='end3';state.cleared=true;mode='end';showEnd();setObjective();save();return}
  if(n.phase)state.phase=n.phase;
  setObjective();save();
 });
 function showEnd(){
  $('title').classList.add('on');
- document.querySelector('#title h2').textContent='第3章おわり';
- document.querySelector('#title p').innerHTML='先の町で、宛先が分かりました。<br>窓辺の星が、静かに光っています。<br>（第1〜3章試作はここまで）';
+ document.querySelector('#title h2').textContent='おわり';
+ document.querySelector('#title p').innerHTML='約束は、時代を越えて届く。<br>祭りの夜、星は増えていた。<br>まるたちと町の、小さな時渡りでした。';
  $('startBtn').textContent='さいしょから';
  $('continueBtn').style.display='none';mode='end';
 }
@@ -499,6 +554,7 @@ function drawActors(c,t,moving){
  if(state.phase==='battle'||state.phase==='battleWait')actors.push({y:300,f:()=>drawCloud(c,246,292,t,.85)});
  if(state.phase==='battle2'||state.phase==='battle2Wait')actors.push({y:272,f:()=>drawCloud(c,226,264,t,.8)});
  if(state.phase==='battle3'||state.phase==='battle3Wait')actors.push({y:262,f:()=>drawCloud(c,150,254,t,.8)});
+ if(state.phase==='battle4'||state.phase==='battle4Wait')actors.push({y:272,f:()=>drawCloud(c,195,264,t,.95)});
  actors.push({y:state.py,f:()=>drawMaru(c,state.px,state.py,t,moving)});
  actors.sort((a,b)=>a.y-b.y).forEach(a=>a.f());
 }
@@ -520,14 +576,21 @@ function checkTriggers(now){
  else if(state.phase==='battle3Wait'&&near(150,282,52)){triggerCooldown=now+600;startBattle(3)}
  else if(state.phase==='toWindow'&&near(70,262,52)){triggerCooldown=now+600;showNode('c3_15')}
  else if(state.phase==='toWellFuture'&&near(203,306,42)){triggerCooldown=now+600;showNode('c3_19')}
+ else if(state.phase==='toWellFestival'&&near(203,306,42)){triggerCooldown=now+600;showNode('c4_07')}
+ else if(state.phase==='toSeedling'&&near(310,362,52)){triggerCooldown=now+600;showNode('c4_09')}
+ else if(state.phase==='toTowerFestival'&&near(203,292,54)){triggerCooldown=now+600;showNode('c4_12')}
+ else if(state.phase==='toShopFestival'&&near(296,282,46)){triggerCooldown=now+600;showNode('c4_14')}
+ else if(state.phase==='toHillFestival'&&near(140,252,48)){triggerCooldown=now+600;showNode('c4_17')}
+ else if(state.phase==='battle4Wait'&&near(195,292,54)){triggerCooldown=now+600;startBattle(4)}
+ else if(state.phase==='toFestivalTree'&&near(310,362,52)){triggerCooldown=now+600;showNode('c4_25')}
 }
 /* ---- 戦闘：迷い雲1回（詰みなし） ---- */
 function startBattle(id){
  id=id||(state.battle&&state.battle.id)||1;
- mode='battle';state.phase=id===3?'battle3':(id===2?'battle2':'battle');
- if(!state.battle||state.battle.id!==id)state.battle={id:id,cloudHp:id===1?3:4,maxHp:id===1?3:4,talk:0,maruHp:10,guard:false};
+ mode='battle';state.phase=id===4?'battle4':(id===3?'battle3':(id===2?'battle2':'battle'));
+ if(!state.battle||state.battle.id!==id)state.battle={id:id,cloudHp:id===1?3:(id===4?5:4),maxHp:id===1?3:(id===4?5:4),talk:0,maruHp:10,guard:false};
  $('battle').classList.add('on');
- battleLog(id===3?'迷い雲が窓辺への道をふさいでいる。クロのガラス片が光っている。どうする？':(id===2?'迷い雲が隠し道をふさいでいる。ミミが足跡を見ている。どうする？':'迷い雲が道をふさいでいる。どうする？'));
+ battleLog(id===4?'最後の迷い雲が祭りの空をふさいでいる。フクさん・ミミ・クロ、みんなの得意技が光っている。どうする？':(id===3?'迷い雲が窓辺への道をふさいでいる。クロのガラス片が光っている。どうする？':(id===2?'迷い雲が隠し道をふさいでいる。ミミが足跡を見ている。どうする？':'迷い雲が道をふさいでいる。どうする？')));
  updateHp();setObjective();save();
 }
 function battleLog(s){$('battleLog').textContent=s}
@@ -535,7 +598,8 @@ function updateHp(){const b=state.battle;if(b)$('hpLabel').textContent='まる H
 function endBattle(win){
  const id=state.battle?state.battle.id:1;
  $('battle').classList.remove('on');state.battle=null;
- if(win){state.phase='afterBattle';showNode(id===3?'c3_12':(id===2?'c2_10':'c1_18'))}
+ if(win){state.phase='afterBattle';showNode(id===4?'c4_21':(id===3?'c3_12':(id===2?'c2_10':'c1_18')))}
+ else if(id===4){state.phase='battle4Wait';mode='walk';state.px=195;state.py=344;trail=[];setObjective()}
  else if(id===3){state.phase='battle3Wait';mode='walk';state.px=196;state.py=330;trail=[];setObjective()}
  else if(id===2){state.phase='battle2Wait';mode='walk';state.px=268;state.py=344;trail=[];setObjective()}
  else{state.phase='battleWait';mode='walk';state.px=203;state.py=330;trail=[];setObjective()}
@@ -544,13 +608,13 @@ function endBattle(win){
 document.querySelectorAll('[data-cmd]').forEach(btn=>btn.onclick=()=>{
  if(mode!=='battle')return;
  const b=state.battle,cmd=btn.dataset.cmd;beep(cmd==='fight'?300:560);
- if(cmd==='run'){battleLog(b.id===3?'少し戻った。雲はまだ窓辺への道をふさいでいる。':(b.id===2?'足跡のところまで戻った。雲はまだ隠し道をふさいでいる。':'井戸の前まで戻った。雲はまだ道をふさいでいる。'));
+ if(cmd==='run'){battleLog(b.id===4?'祭りの灯りの下まで戻った。雲はまだ空をふさいでいる。':(b.id===3?'少し戻った。雲はまだ窓辺への道をふさいでいる。':(b.id===2?'足跡のところまで戻った。雲はまだ隠し道をふさいでいる。':'井戸の前まで戻った。雲はまだ道をふさいでいる。')));
    setTimeout(()=>endBattle(false),650);return}
  let msg='';
  if(cmd==='fight'){b.cloudHp--;msg='まるの体当たり！　雲が少し薄くなった。'}
  else if(cmd==='talk'){b.talk++;
-   msg=b.id===3?(b.talk===1?'まる「迷ってるの？」　クロ「ガラス片の光、窓の方を指してる。もう一度声をかけてみて。」':'まる「窓辺の星の光だよ」　雲が、ほっとしたようにほどけていく。'):(b.id===2?(b.talk===1?'まる「迷ってるの？」　ミミ「雲の足跡、時計塔の方へ続いてるよ。もう一度声をかけてみて。」':'まる「時計塔の鐘の音がする方だよ」　雲が、ほっとしたようにほどけていく。'):(b.talk===1?'まる「迷ってるの？」　フクさん「雲は、帰り道を忘れとるんじゃ。もう一度声をかけてみい。」':'まる「井戸の水の音がする方だよ」　雲が、ほっとしたようにほどけていく。'))}
- else if(cmd==='guard'){b.guard=true;msg='まるは身を守った。フクさんが羽で雨をはらう。'}
+   msg=b.id===4?(b.talk===1?'まる「迷ってるの？」　フクさん「手紙の宛先は、空じゃ」　ミミ「足跡は星へ続いてる」　クロ「ガラス片の光を集めるね」':'まる「星は、届けられたんだよ」　雲が、祭りの灯りにほどけていく。'):(b.id===3?(b.talk===1?'まる「迷ってるの？」　クロ「ガラス片の光、窓の方を指してる。もう一度声をかけてみて。」':'まる「窓辺の星の光だよ」　雲が、ほっとしたようにほどけていく。'):(b.id===2?(b.talk===1?'まる「迷ってるの？」　ミミ「雲の足跡、時計塔の方へ続いてるよ。もう一度声をかけてみて。」':'まる「時計塔の鐘の音がする方だよ」　雲が、ほっとしたようにほどけていく。'):(b.talk===1?'まる「迷ってるの？」　フクさん「雲は、帰り道を忘れとるんじゃ。もう一度声をかけてみい。」':'まる「井戸の水の音がする方だよ」　雲が、ほっとしたようにほどけていく。')))}
+ else if(cmd==='guard'){b.guard=true;msg=b.id===4?'まるは身を守った。フクさんが羽で雨をはらい、ミミとクロが寄り添う。':'まるは身を守った。フクさんが羽で雨をはらう。'}
  if(b.cloudHp<=0||b.talk>=2){battleLog(msg+'　迷い雲は晴れて、道が開けた！');updateHp();
    setTimeout(()=>endBattle(true),900);return}
  const dmg=b.guard?0:2;b.guard=false;b.maruHp-=dmg;
@@ -581,7 +645,7 @@ $('skillBtn').onclick=()=>{
  if(!state.joined||mode!=='walk')return;
  skillReturn=true;mode='dialog';
  $('speaker').textContent='フクさん（てがみをよむ）';
- $('dialogText').textContent=state.era===2?'窓辺の星が、光っとるな。':(state.flags.dusk?'木の下の手紙の続きじゃ。『星は返せました』――配達は、時を越えて届いたんじゃな。':(state.flags.night?'宛先は言えん手紙じゃ。星が降る夜、時計塔の鐘が帰り道を教えてくれるはずじゃ。':(state.era===1?'手紙の宛先は『店を開く日のわたしへ』。井戸の水面が光っとる。のぞいてみる価値はありそうじゃ。':'手紙は若い店主へ。星が降る日、苗木に水をやって店を開ける約束じゃったな。')));
+ $('dialogText').textContent=state.flags.festival_night?'約束は、時代を越えて届くんじゃ。':(state.era===2?'窓辺の星が、光っとるな。':(state.flags.dusk?'木の下の手紙の続きじゃ。『星は返せました』――配達は、時を越えて届いたんじゃな。':(state.flags.night?'宛先は言えん手紙じゃ。星が降る夜、時計塔の鐘が帰り道を教えてくれるはずじゃ。':(state.era===1?'手紙の宛先は『店を開く日のわたしへ』。井戸の水面が光っとる。のぞいてみる価値はありそうじゃ。':'手紙は若い店主へ。星が降る日、苗木に水をやって店を開ける約束じゃったな。'))));
  $('choices').innerHTML='';$('nextHint').style.display='block';
  $('dialogWrap').classList.add('on');
 };
@@ -589,7 +653,7 @@ $('mimiBtn').onclick=()=>{
  if(!state.mimiJoined||mode!=='walk')return;
  skillReturn=true;mode='dialog';
  $('speaker').textContent='ミミ（足跡みつけ）';
- $('dialogText').textContent=state.era===2?'窓辺の星、光ってる。あの子に届いた気がする。':(state.flags.dusk?'木の根元に、古い足跡と新しい足跡が重なってる。手紙はここだよ。':(state.phase==='toTower'||state.phase==='battle2Wait'?'足跡は時計塔の裏へ。光る点線が隠し道だよ。':'光る足跡をたどって。星を避けて曲がってるところが、隠し道の入口だよ。'));
+ $('dialogText').textContent=state.flags.festival_night?'足跡は、祭りの灯りへ続いてるよ。':(state.era===2?'窓辺の星、光ってる。あの子に届いた気がする。':(state.flags.dusk?'木の根元に、古い足跡と新しい足跡が重なってる。手紙はここだよ。':(state.phase==='toTower'||state.phase==='battle2Wait'?'足跡は時計塔の裏へ。光る点線が隠し道だよ。':'光る足跡をたどって。星を避けて曲がってるところが、隠し道の入口だよ。')));
  $('choices').innerHTML='';$('nextHint').style.display='block';
  $('dialogWrap').classList.add('on');
 };
@@ -597,7 +661,7 @@ $('kuroBtn').onclick=()=>{
  if(!state.kuroJoined||mode!=='walk')return;
  skillReturn=true;mode='dialog';
  $('speaker').textContent='クロ（ひかるもの集め）';
- $('dialogText').textContent=state.flags.window_star?'窓辺の星、きらきらしてる。ぼくの宝物も、役に立ったね。':(state.phase==='toWindow'||state.phase==='battle3Wait'?'ガラス片は窓の欠けと合うはず。光の強い方へ行こう。':'光るものは窓辺に集まってる。カーテンの揺れる家だよ。');
+ $('dialogText').textContent=state.flags.festival_night?'ガラス片の光、星とつながってる。':(state.flags.window_star?'窓辺の星、きらきらしてる。ぼくの宝物も、役に立ったね。':(state.phase==='toWindow'||state.phase==='battle3Wait'?'ガラス片は窓の欠けと合うはず。光の強い方へ行こう。':'光るものは窓辺に集まってる。カーテンの揺れる家だよ。'));
  $('choices').innerHTML='';$('nextHint').style.display='block';
  $('dialogWrap').classList.add('on');
 };
@@ -611,13 +675,14 @@ function begin(fromSave){
  $('mimiBtn').disabled=!state.mimiJoined;
  $('kuroBtn').disabled=!state.kuroJoined;
  setObjective();
- if(state.phase==='end3'){showEnd();return}
+ if(state.phase==='end'&&state.flags.new_star){showEnd();return}
+ if(state.phase==='end3'){state.phase='c4intro';state.cleared=false;state.joined=true;state.mimiJoined=true;state.kuroJoined=true;$('skillBtn').disabled=false;$('mimiBtn').disabled=false;$('kuroBtn').disabled=false;showNode('c4_01');return}
  if(state.phase==='end2'){state.phase='c3intro';state.cleared=false;showNode('c3_01');return}
  if(state.phase==='end'&&!state.flags.night){state.phase='c2intro';state.cleared=false;showNode('c2_01');return}
- if(state.phase==='battle'||state.phase==='battle2'||state.phase==='battle3'){startBattle(state.phase==='battle3'?3:(state.phase==='battle2'?2:1));return}
+ if(state.phase==='battle'||state.phase==='battle2'||state.phase==='battle3'||state.phase==='battle4'){startBattle(state.phase==='battle4'?4:(state.phase==='battle3'?3:(state.phase==='battle2'?2:1)));return}
  if(state.phase==='intro'){showNode('c1_01');return}
  if(state.phase==='afterBattle'&&state.node){showNode(state.node);return}
- if(state.node&&NODES[state.node]&&['intro','c2intro','c3intro'].includes(state.phase)){showNode(state.node);return}
+ if(state.node&&NODES[state.node]&&['intro','c2intro','c3intro','c4intro'].includes(state.phase)){showNode(state.node);return}
  mode='walk';save();
 }
 $('startBtn').onclick=()=>{if(state.cleared||loadSave()){if(!confirm('さいしょから始めますか？（セーブは上書きされます）'))return}begin(false)};
