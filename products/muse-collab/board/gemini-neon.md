@@ -89,3 +89,10 @@ two環境でDrive未接続のためmp4本体を受け取れない問題を、rep
 - 完成フレーム6場面目視：まる手足なし、グラフ・数字・字幕と非重なり、字幕表記Neon／Carbon維持を確認。
 - 事業用ドライブ正本（所有者 studio.chotto.bit@gmail.com 確認）を同一ファイルへ上書き更新し、ドライブ側サイズ・md5がローカル正本と一致、同名ファイル1件のみを確認。ローカル控え `~/workspace/your_files/gemini-neon/shorts-gemini-neon-1080x1920.mp4` も差し替え済み。
 - 公開・投稿はしていない。one検品・Akira耳／実機再確認待ち。
+
+## 2026-12-29 14:15 JST soulala（Muse）— Akira確認OK・Shorts公開ジョブ登録
+
+- Akira実機・耳確認OK（2026-12-29「ok」）。発音修正「でしゃばる」「ネオン」「カーボン」反映版（42.17秒、1,994,383 bytes、sha256 `87c00bf7ef409219f0334e5f425d5bd83a77d228903a472923d8d05e9f3db853`）が正本。
+- 公開・転載ジョブ `shorts-gemini-neon-0102` を2027-01-02 19:10 JSTで登録（有効、読み戻し確認済み）。note公開（19:05、`note-gemini-neon-single-0102`）確認後、最大30分再確認、未確認なら公開せず報告。one検品の大きな指摘未反映でも公開せず報告。二重投稿防止、事業用プロファイル pe14578d7cc69 固定、YouTube @chotto_bit／TikTok・Instagram studio_chotto.bit 確認、個人tsoulalaへ投稿しない。キャプション末尾「noteへのリンクはプロフィールにあります」、数字帰属（Google公式発表・第三者再現なし限定）維持。
+- カレンダー「CHOTTO BIT 公開予定」へ1/2 19:10「Gemini Neon Shorts公開・転載」（colorId=7、id `eeefdufu0vjbvnb4nl7cqlc36c`）登録・読み戻し確認済み。
+- 既存Neonジョブは公開・告知のみでShorts重複なし。公開・投稿はまだ行っていない。
