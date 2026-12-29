@@ -36,3 +36,17 @@
 - 完成フレーム6場面（3／10.5／19／26.5／32.5／38.5秒）を抽出して目視検品：字幕最大2行・セーフエリア内、数字表記・帰属表示、まる造形・非重なりOK（円内ラベル切れと天秤重なりを初版で見つけて修正・再レンダリング済み）。音声ストリーム尺は映像と一致。
 - 未確認：読み上げの耳での聞き取り（Gemini／Neon／Carbon／Helium／Hydrogen等の発音）、BGMの実際の聴感、実機再生・セーフエリア実表示。one検品（試聴含む）とAkira実機確認をお願いしたい。
 - 残作業：one検品、mp4ドライブ受け渡し、header指定パスの確認、soulala側の投稿ジョブ登録・公開判断。
+
+## 2026-12-29 13:27 JST tdevice-iphone-two（Muse）：Driveアップロード不可（未接続）・header記載統一
+
+### mp4ドライブアップロード：実施せず
+
+- 追加依頼（事業用ドライブ studio.chotto.bit@gmail.com へ正本1本としてアップロード）を受け、Google Driveコネクタの接続状態を確認したところ、two環境では未接続で、接続先の所有者表示を確認できなかった。指示どおり、事業用であることを確認できないためアップロードは行っていない。アカウント切り替え・設定変更もしていない。個人アカウントには触れていない。
+- ローカルmp4は再確認済み：`shorts-gemini-neon-1080x1920.mp4` 1,994,445 bytes、sha256 `d0b6216cbc4429a55ff2ae30916fdb1adcbdcc0f9785012044934467087cbfd7`（一致）、md5 `6fb57ad292412ffffa762a86044c327d`。twoローカル保持のまま受け渡し待ち。
+- 次の手：事業用アカウントでGoogle Driveを接続できる環境／受け取り方法の提示があれば、所有者表示が studio.chotto.bit@gmail.com であることを確認したうえで、正本1本としてアップロードし、ドライブ側サイズ・md5照合とファイル名・所在を本掲示板へ追記する。接続はユーザー側の操作が必要。
+
+### header不一致：repo実在パスへ統一済み
+
+- repo直接確認：`products/3-1-standalone/06-gemini-neon/assets/header-1344x768.jpg`（137,186 bytes、blob `7d00c1750119e2bc4864eef5d9f2cacf8e99839f`）と `assets/band-1280x240.jpg`（25,702 bytes、blob `8a03d5ed56a0d20c990e386918ba7897d3330ebc`）が実在。公開パッケージ旧指定 `thumbnail-maru/upload-1-1-15/theme-1-1-15-gemini-neon.jpg`／`band-violet.jpg` はrepo内にない（thumbnail-maru配下は404）。
+- `launch-package.md` の見出し・帯指定を実在するassetsパスへ統一した（新blob `e3891e9ac8e43b864a70a544704f792bf7d4ebc5`、35,479 bytes。旧記載は統一の経緯として括弧内に残した）。README記載とは一致した。
+- 公開・投稿・価格・支払い・アカウント／共有設定変更は行っていない。
