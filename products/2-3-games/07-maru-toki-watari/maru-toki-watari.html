@@ -199,7 +199,7 @@ state=freshState();
 let mode='title'; /* title | dialog | walk | battle | end */
 let hop=0,fade=0,trail=[],skillReturn=null,moveTarget=null,smoothTarget=null,velX=0,velY=0,lastFrameT=0,lastSaveT=0,uiMode='',toastText='',toastUntil=0,lastProxBeep=0;
 /* 周回4：余韻演出（星が届く・祭り）と仲間登場演出の状態。進行は止めない */
-let lingering=null,entrance=null;
+let lingering=null,entrance=null,battleFx=null,eraShift=null;
 const solids=[{x:20,y:168,w:110,h:74},{x:262,y:160,w:108,h:78},{x:166,y:244,w:74,h:44},{x:306,y:316,w:24,h:28},{x:132,y:232,w:20,h:18},{x:148,y:240,w:20,h:18},{x:246,y:238,w:20,h:18}];
 function activeSolids(){const a=solids.slice();if(state&&state.flags.festival){a.push({x:26,y:374,w:68,h:34},{x:300,y:384,w:68,h:34})}return a}
 function isFree(x,y){return x>=24&&x<=W-24&&y>=212&&y<=H-42&&!activeSolids().some(s=>x>s.x-13&&x<s.x+s.w+13&&y>s.y-6&&y<s.y+s.h+12)}
@@ -482,21 +482,21 @@ function drawScene(c,eraIdx,t){
 
 /* 周回4：短くした文面の余韻を演出で補う。星が届く場面・祭りの場面で、
    光の輪・立ちのぼる粒・ゆっくり流れる星で「間」を作る（タップでいつでも進める） */
-function startLingering(kind){lingering={kind:kind,start:performance.now()}}
+function startLingering(kind,cx,cy,dur){lingering={kind:kind,start:performance.now(),cx:cx,cy:cy,dur:dur||7}}
 function drawLingering(c,t){
  if(!lingering)return;
- const age=(t-lingering.start)/1000;
- if(age>7){lingering=null;return}
- const fadeIn=Math.min(1,age/.8),fadeOut=age>5.5?Math.max(0,(7-age)/1.5):1,a=fadeIn*fadeOut;
- const cx=lingering.kind==='window'?44:(lingering.kind==='festival'?195:250);
- const cy=lingering.kind==='window'?211:(lingering.kind==='festival'?300:58);
+ const age=(t-lingering.start)/1000,dur=lingering.dur||7;
+ if(age>dur){lingering=null;return}
+ const fadeIn=Math.min(1,age/.8),fadeOut=age>dur-2.5?Math.max(0,(dur-age)/2.5):1,a=fadeIn*fadeOut;
+ const cx=lingering.cx!=null?lingering.cx:(lingering.kind==='window'?44:(lingering.kind==='festival'?195:250));
+ const cy=lingering.cy!=null?lingering.cy:(lingering.kind==='window'?211:(lingering.kind==='festival'?300:58));
  c.save();
  /* 温かい光のにじみ */
  let g=c.createRadialGradient(cx,cy,4,cx,cy,lingering.kind==='festival'?210:120);
  g.addColorStop(0,'rgba(255,225,160,'+(.30*a)+')');g.addColorStop(1,'rgba(255,225,160,0)');
  c.fillStyle=g;c.fillRect(0,0,W,H);
  /* ゆっくり広がる輪（reduced-motion時は静止した一つの輪） */
- const rings=reduced?[0.45]:[0,1,2].map(i=>((age/2.6)+i/3)%1);
+ const rings=reduced?[0.45]:[0,1,2].map(i=>((age/(dur>8?4.2:2.6))+i/3)%1);
  rings.forEach(ph=>{
    c.strokeStyle='rgba(255,240,190,'+(.38*a*(1-ph))+')';c.lineWidth=2;
    c.beginPath();c.ellipse(cx,cy+16,26+ph*96,(26+ph*96)*.34,0,0,7);c.stroke();
@@ -504,7 +504,7 @@ function drawLingering(c,t){
  /* 立ちのぼる光の粒：窓辺・大きな木・祭りの灯りから */
  const n=lingering.kind==='festival'?26:16;
  for(let i=0;i<n;i++){
-   const ph=reduced?((i*37)%10)/10:((age*.14)+(i/n))%1;
+   const ph=reduced?((i*37)%10)/10:((age*(dur>8?.085:.14))+(i/n))%1;
    const sx=cx+Math.sin(i*2.7+age*.7)*(30+ph*70)+(lingering.kind==='festival'?((i*53)%300)-150:0);
    const sy=cy+30-ph*(lingering.kind==='festival'?190:110);
    c.globalAlpha=a*(1-ph)*.85;c.fillStyle=i%3?'#fff3c8':'#ffd97a';
@@ -513,13 +513,32 @@ function drawLingering(c,t){
  c.globalAlpha=1;
  /* 星が届く瞬間：ゆっくり弧を描く一つの星（説明せず光で） */
  if(lingering.kind!=='festival'&&!reduced){
-   const ph=Math.min(1,age/3.2);
+   const ph=Math.min(1,age/(dur>8?5.2:3.2));
    const sx=330-(330-cx)*ph,sy=44+(cy-44)*ph-Math.sin(ph*Math.PI)*36;
    const grad=c.createLinearGradient(sx,sy,sx+44,sy-18);
    grad.addColorStop(0,'rgba(255,246,216,'+(.95*a)+')');grad.addColorStop(1,'rgba(255,217,122,0)');
    c.strokeStyle=grad;c.lineWidth=3;c.lineCap='round';
    c.beginPath();c.moveTo(sx,sy);c.lineTo(sx+44,sy-18);c.stroke();
    c.fillStyle='#fff6d8';c.beginPath();c.arc(sx,sy,3,0,7);c.fill();
+ }
+ /* 周回5：約束回収は余韻を長めに。手紙の光へ、仲間の署名（羽根・足跡・ガラス片）がゆっくり集まる */
+ if(lingering.kind==='promise'){
+   const rise=reduced?0:Math.min(18,age*3),lx=cx,ly=cy+34-rise;
+   c.globalAlpha=a*.95;c.fillStyle='#fff7e8';rr(c,lx-15,ly-10,30,20,3);c.fill();
+   c.strokeStyle='#c95f4a';c.lineWidth=1.8;c.beginPath();c.moveTo(lx-15,ly-8);c.lineTo(lx,ly+3);c.lineTo(lx+15,ly-8);c.stroke();
+   const gather=reduced?.65:Math.min(1,age/4.5);
+   [['fuku',-92,54],['mimi',0,78],['kuro',92,54]].forEach(([who,ox,oy],wi)=>{
+     for(let i=0;i<5;i++){
+       const ph=reduced?i/5:((age*.10)+(i/5)+(wi*.17))%1;
+       const sx=lx+ox*(1-gather*.72)+Math.sin(i*2.2+age*.5)*10;
+       const sy=ly+oy*(1-gather*.72)-ph*26;
+       c.globalAlpha=a*(1-ph)*.85;
+       if(who==='fuku'){c.fillStyle='#f3e2c2';c.beginPath();c.ellipse(sx,sy,6,2.6,i,0,7);c.fill()}
+       else if(who==='mimi'){c.fillStyle='#fff0be';c.beginPath();c.ellipse(sx,sy,4.4,3,i,0,7);c.fill()}
+       else{c.fillStyle='#cfeaff';c.beginPath();c.moveTo(sx,sy-5);c.lineTo(sx+3.6,sy+3.4);c.lineTo(sx-3.6,sy+3.4);c.fill()}
+     }
+   });
+   c.globalAlpha=1;
  }
  c.restore();
 }
@@ -649,6 +668,104 @@ function drawCloud(c,x,y,t,scale){
  c.strokeStyle='rgba(120,160,210,.8)';c.lineWidth=2*scale;
  for(let i=-2;i<=2;i++){c.beginPath();c.moveTo(x+(i*16+drift)*scale,y+26*scale);c.lineTo(x+(i*16-4+drift)*scale,y+40*scale);c.stroke()}
 }
+
+/* 周回5：戦闘演出。仲間の得意技が目に見える形で迷い雲へ届く。
+   フクさん=手紙と羽根、ミミ=光る足跡、クロ=ガラス片。最終戦は三人そろって。 */
+function cloudPos(id){return id===4?{x:195,y:264}:id===3?{x:150,y:254}:id===2?{x:226,y:264}:{x:246,y:292}}
+function battleCompanions(id){return id===4?['fuku','mimi','kuro']:id===3?['kuro']:id===2?['mimi']:['fuku']}
+function startBattleFx(kind){
+ const id=state.battle?state.battle.id:1;
+ battleFx={kind:kind,id:id,start:performance.now()};
+ if(soundOn){
+   if(kind==='talk'||kind==='clear')battleCompanions(id).forEach((who,i)=>{
+     const base=who==='fuku'?660:(who==='mimi'?880:1040);
+     setTimeout(()=>beep(base),i*140);setTimeout(()=>beep(base*1.25),i*140+130)});
+   else if(kind==='guard'){beep(520);setTimeout(()=>beep(780),140)}
+   else if(kind==='fight'){beep(240);setTimeout(()=>beep(420),90)}
+ }
+}
+function drawSignature(c,who,x,y,ang,scale){
+ c.save();c.translate(x,y);c.rotate(ang);c.scale(scale,scale);
+ if(who==='fuku'){c.fillStyle='#fff7e8';rr(c,-11,-7,22,14,2);c.fill();
+   c.strokeStyle='#c95f4a';c.lineWidth=1.6;c.beginPath();c.moveTo(-11,-5);c.lineTo(0,3);c.lineTo(11,-5);c.stroke();
+   c.fillStyle='#f3e2c2';c.beginPath();c.ellipse(-14,8,7,2.8,.6,0,7);c.fill();
+   c.beginPath();c.ellipse(14,8,7,2.8,-.6,0,7);c.fill()}
+ else if(who==='mimi'){c.fillStyle='#fff0be';
+   c.beginPath();c.ellipse(-5,2,5.2,3.6,-.5,0,7);c.fill();
+   c.beginPath();c.ellipse(6,7,4,2.8,-.5,0,7);c.fill();
+   c.fillStyle='#ffd97a';c.beginPath();c.arc(0,-8,3.2,0,7);c.fill()}
+ else{c.fillStyle='#cfeaff';
+   c.beginPath();c.moveTo(0,-11);c.lineTo(7,7);c.lineTo(-7,7);c.closePath();c.fill();
+   c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=1.4;c.beginPath();c.moveTo(0,-11);c.lineTo(0,7);c.stroke()}
+ c.restore();
+}
+function drawBattleFx(c,t){
+ if(!battleFx||mode!=='battle'&&battleFx.kind!=='clear')return;
+ const age=(t-battleFx.start)/1000,dur=battleFx.kind==='clear'?1.5:1.15;
+ if(age>dur){battleFx=null;return}
+ const cp=cloudPos(battleFx.id),a=Math.min(1,age/.12)*Math.max(0,1-Math.max(0,age-dur+.35)/.35);
+ c.save();
+ if(battleFx.kind==='fight'){
+   /* まるの体当たり：速い線と雲の衝撃の星 */
+   const ph=reduced?.7:Math.min(1,age/.38);
+   const sx=state.px+(cp.x-state.px)*ph,sy=(state.py-8)+(cp.y-(state.py-8))*ph;
+   c.strokeStyle='rgba(255,217,122,'+(.75*a)+')';c.lineWidth=3;c.lineCap='round';
+   for(let i=-2;i<=2;i++){c.beginPath();c.moveTo(sx-26,sy+i*7);c.lineTo(sx-4,sy+i*4);c.stroke()}
+   if(ph>.75){const q=(ph-.75)/.25;
+     c.strokeStyle='rgba(255,240,190,'+(a*(1-q))+')';c.lineWidth=2.6;
+     c.beginPath();c.ellipse(cp.x,cp.y,24+q*44,(24+q*44)*.55,0,0,7);c.stroke();
+     for(let i=0;i<8;i++){const ang=i*Math.PI/4;
+       c.beginPath();c.moveTo(cp.x+Math.cos(ang)*(18+q*20),cp.y+Math.sin(ang)*(12+q*14));
+       c.lineTo(cp.x+Math.cos(ang)*(30+q*34),cp.y+Math.sin(ang)*(20+q*24));c.stroke()}}
+ }else if(battleFx.kind==='talk'||battleFx.kind==='clear'){
+   /* 得意技の署名が仲間から雲へ弧を描いて届き、雲の周りにやわらかい輪 */
+   battleCompanions(battleFx.id).forEach((who,wi)=>{
+     const from=companionPos(who);
+     const localAge=Math.max(0,age-wi*.16),ph=reduced?.75:Math.min(1,localAge/.72);
+     const sx=from.x+(cp.x-from.x)*ph;
+     const sy=(from.y-14)+(cp.y-(from.y-14))*ph-Math.sin(ph*Math.PI)*34;
+     c.strokeStyle='rgba(255,240,190,'+(.45*a)+')';c.lineWidth=2;c.setLineDash([2,6]);
+     c.beginPath();c.moveTo(from.x,from.y-14);
+     c.quadraticCurveTo((from.x+cp.x)/2,Math.min(from.y,cp.y)-58,cp.x,cp.y);c.stroke();c.setLineDash([]);
+     c.globalAlpha=a;drawSignature(c,who,sx,sy,Math.sin(ph*6+wi)*.25,.9+.35*ph);c.globalAlpha=1;
+     for(let i=0;i<4;i++){const q=Math.max(0,ph-i*.09);
+       const px=from.x+(cp.x-from.x)*q,py=(from.y-14)+(cp.y-(from.y-14))*q-Math.sin(q*Math.PI)*34;
+       c.globalAlpha=a*(.55-i*.11);c.fillStyle='#fff3c8';
+       c.beginPath();c.arc(px,py,2.4-i*.35,0,7);c.fill()}
+     c.globalAlpha=1;
+   });
+   const ringPh=reduced?.5:((age/.9)%1);
+   c.strokeStyle='rgba(255,225,160,'+(.55*a*(1-ringPh))+')';c.lineWidth=2.4;
+   c.beginPath();c.ellipse(cp.x,cp.y,34+ringPh*42,(34+ringPh*42)*.58,0,0,7);c.stroke();
+   if(battleFx.kind==='clear'){
+     /* 晴れる瞬間：雨が光の粒になってのぼり、雲の向こうが明るくなる */
+     let g=c.createRadialGradient(cp.x,cp.y,4,cp.x,cp.y,150);
+     g.addColorStop(0,'rgba(255,240,190,'+(.42*a)+')');g.addColorStop(1,'rgba(255,240,190,0)');
+     c.fillStyle=g;c.fillRect(0,0,W,H);
+     for(let i=0;i<22;i++){const ph=reduced?((i*37)%10)/10:((age*.55)+(i/22))%1;
+       const sx=cp.x+Math.sin(i*2.6)*(18+ph*58),sy=cp.y+28-ph*104;
+       c.globalAlpha=a*(1-ph)*.9;c.fillStyle=i%3?'#fff3c8':'#ffd97a';
+       c.beginPath();c.arc(sx,sy,1.8+1.6*(1-ph),0,7);c.fill()}
+     c.globalAlpha=1;
+   }
+ }else if(battleFx.kind==='guard'){
+   /* まもる：まるを中心に光のドーム、仲間の署名が盾の縁に並ぶ */
+   const ph=reduced?.8:Math.min(1,age/.4);
+   c.strokeStyle='rgba(190,230,255,'+(.75*a)+')';c.lineWidth=3;
+   c.beginPath();c.arc(state.px,state.py+8,52*ph,Math.PI,0);c.stroke();
+   c.strokeStyle='rgba(255,240,190,'+(.4*a)+')';c.lineWidth=2;
+   c.beginPath();c.arc(state.px,state.py+8,62*ph,Math.PI,0);c.stroke();
+   battleCompanions(battleFx.id).forEach((who,i,arr)=>{
+     const ang=Math.PI+(arr.length===1?.5:(i/(arr.length-1)))*Math.PI;
+     c.globalAlpha=a;drawSignature(c,who,state.px+Math.cos(ang)*56*ph,state.py+8+Math.sin(ang)*56*ph,0,.78);c.globalAlpha=1;
+   });
+ }else if(battleFx.kind==='hurt'){
+   c.strokeStyle='rgba(120,160,210,'+(.8*a)+')';c.lineWidth=2.2;c.lineCap='round';
+   for(let i=0;i<14;i++){const x=state.px-44+((i*29)%88),y=state.py-58+((reduced?i*7:age*190+i*23)%76);
+     c.beginPath();c.moveTo(x,y);c.lineTo(x-4,y+13);c.stroke()}
+ }
+ c.restore();
+}
 /* ---- 進行・会話 ---- */
 const $=id=>document.getElementById(id);
 const OBJECTIVES={intro:'',toWell:'同じ道を歩いて、光る井戸へ',toShop:'店先へ歩いて、店の人の顔を見よう',battle:'',battleWait:'迷い雲のところへ歩いて戻ろう',toFootprints:'光る足跡をたどって歩こう',toTower:'足跡の隠し道を歩いて時計塔へ',battle2:'',battle2Wait:'足跡をたどって迷い雲へ戻ろう',toClock:'鐘の音の方へ歩いて時計塔へ',toTreeNow:'育った木の下へ歩こう',toHill:'光る丘へ歩いてのぼろう',toShopFuture:'提灯の道を歩いて先の店へ',toGlass:'ガラス片の光をたどって窓辺へ',battle3:'',battle3Wait:'光をたどって迷い雲へ戻ろう',toWindow:'窓辺まで歩いて手紙を届けよう',toWellFuture:'井戸まで歩いて戻ろう',toWellFestival:'祭りの道を歩いて井戸へ',toSeedling:'苗木のそばまで歩こう',toTowerFestival:'時計塔まで歩こう',toShopFestival:'店先まで歩いて店の人とはなそう',toHillFestival:'太鼓の音の方へ歩いて丘へ',battle4:'',battle4Wait:'祭りの灯りの下へ歩いて戻ろう',toFestivalTree:'大きな木の下まで歩こう',end:'おわり'};
@@ -677,10 +794,12 @@ function showNode(id){
  if(n.flag==='era_future_festival'){state.flags.festival_night=true;state.flags.dusk=false;if(state.era!==2)switchEra(2);$('eraLabel').textContent=eraLabelText()}
  if(n.flag==='new_star'){state.flags.new_star=true;beep(1180)}
  /* 周回4：余韻の場面は演出で間を作る（進行は止めない） */
- if(id==='c3_18'||id==='c3_16'||id==='c3_17')startLingering('window');
+ if(id==='c3_16'||id==='c3_17')startLingering('window');
+ if(id==='c3_18')startLingering('promise',44,211,11);
  if(id==='c2_15')startLingering('star');
- if(id==='c4_16'||id==='c4_18'||id==='c4_19'||id==='c4_25')startLingering('festival');
- if(id==='c4_24')startLingering('star');
+ if(id==='c4_16'||id==='c4_18'||id==='c4_19')startLingering('festival');
+ if(id==='c4_25')startLingering('festival',195,300,10);
+ if(id==='c4_24')startLingering('promise',318,300,11);
  $('speaker').textContent=n.who||'';
  $('dialogText').textContent=n.text;
  const ch=$('choices');ch.innerHTML='';
@@ -718,11 +837,94 @@ function showEnd(){
 }
 const off=document.createElement('canvas');off.width=780;off.height=904;
 function switchEra(to){
+ const from=state.era;
  const o=off.getContext('2d');o.setTransform(2,0,0,2,0,0);
  drawScene(o,state.era,performance.now());drawActors(o,performance.now(),false);
+ const tg=TARGETS[state.phase];
+ const focus=tg?{x:tg.x,y:tg.y-24}:(to===0?{x:203,y:282}:to===2?{x:140,y:228}:{x:203,y:268});
  state.era=to;state.flags.era_past=(to===0);resolvePosition();trail=[];clearInput();
+ eraShift=reduced?null:{from:from,to:to,start:performance.now(),focus:focus};
  fade=reduced?0:1;
+ if(soundOn){beep(660);setTimeout(()=>beep(880),180);setTimeout(()=>beep(1180),380)}
  $('eraLabel').textContent=eraLabelText();
+}
+
+/* 周回5：時代移動の景色変化を歩行中から分かるように。
+   ランドマークへ近づくと行き先の時代の色と景色の気配がにじみ、
+   切り替わる瞬間はランドマークから新しい景色が輪になって広がる。 */
+const ERA_DEST={toWell:0,toClock:1,toHill:2,toWellFuture:1,toWellFestival:0,toTowerFestival:1,toHillFestival:2};
+function drawEraPreview(c,t){
+ if(mode!=='walk')return;
+ const dest=ERA_DEST[state.phase];if(dest==null||dest===state.era)return;
+ const tg=TARGETS[state.phase];if(!tg)return;
+ const d=targetDist(),prox=Math.max(0,Math.min(1,1-d/240));
+ if(prox<=.08)return;
+ const cols=['rgba(255,170,80,','rgba(110,205,255,','rgba(255,150,190,'];
+ c.save();
+ let g=c.createRadialGradient(tg.x,tg.y,8,tg.x,tg.y,70+110*prox);
+ g.addColorStop(0,cols[dest]+(.30*prox)+')');g.addColorStop(1,cols[dest]+'0)');
+ c.fillStyle=g;c.fillRect(0,0,W,H);
+ /* 行き先の景色の気配：昔=板張りと苗木、今=洗濯物と育った木、先=提灯と大きな木の灯り */
+ c.globalAlpha=.16+.5*prox;
+ if(dest===0){
+   c.fillStyle='#9a7a52';for(let i=0;i<3;i++)c.fillRect(tg.x+34,tg.y-58+i*11,54,7);
+   c.strokeStyle='#7a5a34';c.lineWidth=2.4;c.beginPath();c.moveTo(tg.x-52,tg.y+8);c.lineTo(tg.x-52,tg.y-26);c.stroke();
+   ellipse(c,tg.x-52,tg.y-34,15,12,'rgba(111,154,82,.9)');
+ }else if(dest===1){
+   c.strokeStyle='rgba(90,70,50,.8)';c.lineWidth=1.6;
+   c.beginPath();c.moveTo(tg.x-64,tg.y-64);c.lineTo(tg.x+64,tg.y-58);c.stroke();
+   ['#ffffff','#ffd9d9','#cfe6ff','#fff3c8'].forEach((col,i)=>{
+     const x=tg.x-52+i*30;c.fillStyle=col;
+     c.beginPath();c.moveTo(x,tg.y-62+i%2*2);c.lineTo(x+18,tg.y-61+i%2*2);
+     c.lineTo(x+16,tg.y-38);c.lineTo(x+2,tg.y-36);c.fill()});
+   ellipse(c,tg.x+58,tg.y-30,22,18,'rgba(63,145,80,.85)');
+ }else{
+   for(let i=0;i<5;i++){const lx=tg.x-56+i*28,ly=tg.y-58+Math.sin(i)*4;
+     ellipse(c,lx,ly,11,13,'rgba(255,190,90,.35)');
+     ellipse(c,lx,ly,5.5,8,['#ffca7a','#ffb3c8','#b8e6ff'][i%3])}
+   ellipse(c,tg.x+58,tg.y-36,27,22,'rgba(47,138,78,.9)');
+   c.fillStyle='#ffd97a';c.beginPath();c.arc(tg.x+50,tg.y-42,2.6,0,7);c.arc(tg.x+66,tg.y-30,2.6,0,7);c.fill();
+ }
+ c.globalAlpha=1;
+ /* 時代の粒がランドマークへ吸い込まれる */
+ if(!reduced)for(let i=0;i<10;i++){
+   const ph=((t/1500)+(i/10))%1,ang=i*2.4+ph*2.2,r=(1-ph)*(54+50*prox);
+   c.globalAlpha=prox*(1-ph)*.8;c.fillStyle='#fff3c8';
+   c.beginPath();c.arc(tg.x+Math.cos(ang)*r,tg.y-18+Math.sin(ang)*r*.55,1.8,0,7);c.fill();
+ }
+ c.globalAlpha=1;c.restore();
+}
+function drawEraShift(c,t){
+ if(!eraShift)return;
+ const age=(t-eraShift.start)/1000,dur=2.8;
+ if(reduced||age>dur){eraShift=null;fade=0;return}
+ const raw=Math.min(1,age/dur),prog=1-Math.pow(1-raw,3);
+ const fx=eraShift.focus.x,fy=eraShift.focus.y,r=24+prog*560;
+ c.save();
+ /* 古い景色は、広がる輪の外側にだけ残る。輪の中は新しい時代 */
+ c.beginPath();c.rect(0,0,W,H);c.arc(fx,fy,r,0,7);
+ c.clip('evenodd');c.globalAlpha=1-raw*.35;
+ c.drawImage(off,0,0,W,H);
+ c.restore();
+ c.save();
+ /* 景色が入れ替わる境目の光の輪と粒 */
+ c.strokeStyle='rgba(255,240,190,'+(.85*(1-raw))+')';c.lineWidth=3;
+ c.beginPath();c.arc(fx,fy,r,0,7);c.stroke();
+ c.strokeStyle='rgba(255,217,122,'+(.45*(1-raw))+')';c.lineWidth=8;
+ c.beginPath();c.arc(fx,fy,Math.max(4,r-9),0,7);c.stroke();
+ for(let i=0;i<26;i++){
+   const ang=i/26*Math.PI*2+age*.7;
+   const sx=fx+Math.cos(ang)*r,sy=fy+Math.sin(ang)*r;
+   if(sx<-8||sx>W+8||sy<-8||sy>H+8)continue;
+   c.globalAlpha=(1-raw)*.9;c.fillStyle=i%3?'#fff3c8':'#ffd97a';
+   c.beginPath();c.arc(sx,sy,2+1.4*Math.sin(age*5+i),0,7);c.fill();
+ }
+ c.globalAlpha=1;
+ /* 最後に色調が溶けて落ち着く */
+ const cols=['rgba(255,170,80,','rgba(110,205,255,','rgba(255,150,190,'];
+ c.fillStyle=cols[eraShift.to]+(.16*(1-raw))+')';c.fillRect(0,0,W,H);
+ c.restore();
+ fade=0;
 }
 function npcPositions(){
  if(state.era===2)return{fuku:null,turtle:{x:300,y:262,young:true}};
@@ -963,7 +1165,7 @@ function endBattle(win){
 }
 document.querySelectorAll('[data-cmd]').forEach(btn=>btn.onclick=()=>{
  if(mode!=='battle')return;
- const b=state.battle,cmd=btn.dataset.cmd;beep(cmd==='fight'?300:560);
+ const b=state.battle,cmd=btn.dataset.cmd;beep(cmd==='fight'?300:560);startBattleFx(cmd==='run'?'guard':cmd);
  if(cmd==='run'){battleLog(b.id===4?'祭りの灯りの下まで戻った。雲はまだ空をふさいでいる。':(b.id===3?'少し戻った。雲はまだ窓辺への道をふさいでいる。':(b.id===2?'足跡のところまで戻った。雲はまだ隠し道をふさいでいる。':'井戸の前まで戻った。雲はまだ道をふさいでいる。')));
    setTimeout(()=>endBattle(false),650);return}
  let msg='';
@@ -971,10 +1173,10 @@ document.querySelectorAll('[data-cmd]').forEach(btn=>btn.onclick=()=>{
  else if(cmd==='talk'){b.talk++;
    msg=b.id===4?(b.talk===1?'まる「迷ってるの？」　フクさん「手紙の宛先は、空じゃ」　ミミ「足跡は星へ続いてる」　クロ「ガラス片の光を集めるね」':'まる「星は、届けられたんだよ」　雲が、祭りの灯りにほどけていく。'):(b.id===3?(b.talk===1?'まる「迷ってるの？」　クロ「ガラス片の光、窓の方を指してる。もう一度声をかけてみて。」':'まる「窓辺の星の光だよ」　雲が、ほっとしたようにほどけていく。'):(b.id===2?(b.talk===1?'まる「迷ってるの？」　ミミ「雲の足跡、時計塔の方へ続いてるよ。もう一度声をかけてみて。」':'まる「時計塔の鐘の音がする方だよ」　雲が、ほっとしたようにほどけていく。'):(b.talk===1?'まる「迷ってるの？」　フクさん「雲は、帰り道を忘れとるんじゃ。もう一度声をかけてみい。」':'まる「井戸の水の音がする方だよ」　雲が、ほっとしたようにほどけていく。')))}
  else if(cmd==='guard'){b.guard=true;msg=b.id===4?'まるは身を守った。フクさんが羽で雨をはらい、ミミとクロが寄り添う。':'まるは身を守った。フクさんが羽で雨をはらう。'}
- if(b.cloudHp<=0||b.talk>=2){battleLog(msg+'　迷い雲は晴れて、道が開けた！');updateHp();
+ if(b.cloudHp<=0||b.talk>=2){startBattleFx('clear');battleLog(msg+'　迷い雲は晴れて、道が開けた！');updateHp();
    setTimeout(()=>endBattle(true),900);return}
  const dmg=b.guard?0:2;b.guard=false;b.maruHp-=dmg;
- msg+=dmg?'　雲の雨が降ってきた（HP -'+dmg+'）。':'　雨ははじかれた。';
+ msg+=dmg?'　雲の雨が降ってきた（HP -'+dmg+'）。':'　雨ははじかれた。';if(dmg)setTimeout(()=>startBattleFx('hurt'),420);
  if(b.maruHp<=0){battleLog(msg+'　雲に押し戻された……。少し休んで、もう一度挑戦しよう。');
    b.maruHp=10;b.cloudHp=b.maxHp||3;b.talk=0;updateHp();save();
    setTimeout(()=>endBattle(false),1100);return}
@@ -1180,14 +1382,17 @@ function frame(t){
   checkTriggers(t);
  }
  drawScene(ctx,state.era,t);
+ drawEraPreview(ctx,t);
  drawGuidance(ctx,t);
  if(moveTarget&&mode==='walk'){const mt=smoothTarget||moveTarget;ctx.save();ctx.strokeStyle='rgba(255,217,122,.95)';ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(mt.x,mt.y,reduced?9:8+Math.sin(t/180)*2,0,7);ctx.stroke();ctx.fillStyle='#ffd97a';ctx.beginPath();ctx.arc(mt.x,mt.y,2.6,0,7);ctx.fill();ctx.restore()}
  drawPreJoinHints(ctx,t);
  drawActors(ctx,t,moving);
+ drawBattleFx(ctx,t);
  drawEntrance(ctx,t);
  drawLingering(ctx,t);
  drawTargetMark(ctx,t);
- if(fade>0){ctx.save();ctx.globalAlpha=fade;ctx.drawImage(off,0,0,W,H);ctx.restore();fade=Math.max(0,fade-(reduced?1:.03))}
+ drawEraShift(ctx,t);
+ if(fade>0&&!eraShift){ctx.save();ctx.globalAlpha=fade;ctx.drawImage(off,0,0,W,H);ctx.restore();fade=Math.max(0,fade-(reduced?1:.03))}
  requestAnimationFrame(frame);
 }
 setObjective();
