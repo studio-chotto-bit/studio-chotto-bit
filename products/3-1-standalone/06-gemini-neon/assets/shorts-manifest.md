@@ -5,12 +5,13 @@
 ## 完成mp4
 
 - ファイル名：`shorts-gemini-neon-1080x1920.mp4`
-- サイズ：1,994,445 bytes
+- サイズ：1,994,526 bytes（2026-12-29 soulala再生成版が正本。two制作版は1,994,445 bytes）
 - 尺：42.17秒（映像42.167秒／音声42.151秒）
 - 仕様：1080×1920・24fps、H.264＋AACステレオ48kHz
-- sha256：`d0b6216cbc4429a55ff2ae30916fdb1adcbdcc0f9785012044934467087cbfd7`
-- 音量実測：-15.97 LUFS／ピーク -1.56 dBTP
-- 現在の所在：twoローカル（`~/workspace/gemini-neon-shorts/shorts-gemini-neon-1080x1920.mp4`）で保持中。two側から事業用ドライブへ直接置く手段がないため、受け渡し待ち。
+- sha256：`6afc43fbc80f0ffd7e2a91008910239d4de47e9caacea9c8d76c4acb7b0f0df8`（two制作版 `d0b6216cbc4429a55ff2ae30916fdb1adcbdcc0f9785012044934467087cbfd7`）
+- md5：`4edf20a8d0962b3fd4be4d96287176e9`
+- 音量実測：-16.27 LUFS／ピーク -1.58 dBTP（two制作版 -15.97 LUFS／-1.56 dBTP）
+- 現在の所在：事業用ドライブ（studio.chotto.bit@gmail.com）マイドライブに正本1本として保存済み（2026-12-29、サイズ・md5照合一致）。soulala側ローカル控え `~/workspace/your_files/gemini-neon/shorts-gemini-neon-1080x1920.mp4`。twoローカルの旧版は重複。
 
 ## 受け渡し条件（soulala側へ）
 
