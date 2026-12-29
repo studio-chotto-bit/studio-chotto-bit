@@ -293,21 +293,62 @@ function drawFootprints(c,t){
    c.beginPath();c.moveTo(312,372);c.quadraticCurveTo(240,330,202,252);c.stroke();c.setLineDash([]);
  }
 }
-function drawNight(c,t){
- if(state.flags.dusk){
+/* 周回6：星と月の光を場面ごとに。昼は淡い月、夕暮れは一番星、
+   星降る夜は冷たい銀の月、祭りの夜は金の縁の月と暖かい星。
+   新しい星（金の星）とは色と形で区別する。場面を隠さない強さに抑える */
+function drawMoon(c,x,y,r,body,shade,halo){
+ if(halo)ellipse(c,x,y,r*2.1,r*2.1,halo);
+ ellipse(c,x,y,r,r,body);
+ c.save();c.beginPath();c.arc(x,y,r,0,7);c.clip();
+ ellipse(c,x-r*.42,y-r*.30,r*.86,r*.86,shade);c.restore();
+ ellipse(c,x+r*.28,y+r*.34,r*.13,r*.10,'rgba(190,170,130,.35)');
+}
+function drawSparkle(c,x,y,r,col,a){
+ c.save();c.globalAlpha=a;c.fillStyle=col;c.beginPath();
+ c.moveTo(x,y-r);c.quadraticCurveTo(x,y,x+r,y);c.quadraticCurveTo(x,y,x,y+r);
+ c.quadraticCurveTo(x,y,x-r,y);c.quadraticCurveTo(x,y,x,y-r);c.fill();c.restore();
+}
+function drawNight(c,t,eraIdx){
+ if(eraIdx==null)eraIdx=state.era;
+ const night=state.flags.night,festNight=state.flags.festival_night,dusk=state.flags.dusk;
+ if(dusk){
    let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(70,45,110,.34)');g.addColorStop(.45,'rgba(240,130,80,.20)');g.addColorStop(1,'rgba(40,35,80,.24)');
    c.fillStyle=g;c.fillRect(0,0,W,H);
+   /* 夕暮れ：昇りたての月と、一番星が数えるほど */
+   drawMoon(c,332,62,15,'rgba(255,240,205,.95)','rgba(96,72,110,.88)','rgba(255,210,150,.20)');
+   const R=rnd(4242);
+   for(let i=0;i<14;i++){const x=R()*W,y=R()*120;
+     drawSparkle(c,x,y,3.4,'#ffe9c0',reduced?.8:.45+.4*Math.sin(t/700+i*2.1))}
+   return;
  }
- if(!state.flags.night&&!state.flags.festival_night)return;
+ if(!night&&!festNight){
+   /* 昼・夕方の空にも、時代で違う淡い月。星はまだ見えない */
+   if(eraIdx===0)drawMoon(c,328,54,13,'rgba(255,238,200,.72)','rgba(232,165,107,.82)',null);
+   else if(eraIdx===1)drawMoon(c,52,46,11,'rgba(255,255,245,.55)','rgba(79,168,224,.78)',null);
+   else{ /* 先の町は桃紫の夕暮れ：一番星が少しだけ */
+     drawMoon(c,330,50,16,'rgba(255,244,220,.92)','rgba(111,127,201,.86)','rgba(255,190,210,.22)');
+     const R=rnd(3131);
+     for(let i=0;i<20;i++){const x=R()*W,y=R()*130;
+       drawSparkle(c,x,y,3,'#ffe4ee',reduced?.75:.4+.4*Math.sin(t/760+i*1.9))}
+   }
+   return;
+ }
  let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(18,24,64,.62)');g.addColorStop(.5,'rgba(30,38,88,.34)');g.addColorStop(1,'rgba(20,26,60,.30)');
  c.fillStyle=g;c.fillRect(0,0,W,H);
  const R=rnd(777);
+ const starCol=festNight?'#ffe9b8':'#e8f1ff';
  for(let i=0;i<110;i++){const x=R()*W,y=R()*190,r=R()*1.6+.6;
-   c.globalAlpha=reduced?.9:.55+.45*Math.sin(t/600+i*1.7);c.fillStyle='#fff6d8';
-   c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+   c.globalAlpha=reduced?.9:.55+.45*Math.sin(t/600+i*1.7);c.fillStyle=starCol;
+   c.beginPath();c.arc(x,y,r,0,7);c.fill();
+   if(i%9===0)drawSparkle(c,x,y,4.6,starCol,reduced?.8:.35+.45*Math.sin(t/540+i))}
  c.globalAlpha=1;
- ellipse(c,336,52,20,20,'#fff3c8');ellipse(c,328,46,17,17,'rgba(30,38,88,.85)');
- if(state.flags.festival_night){ /* 空席と新しい星：説明せず光で見せる */
+ /* 月：星降る夜は冷たい銀、祭りの夜は金の縁と暖かい halo */
+ if(festNight)drawMoon(c,336,52,20,'#fff0c4','rgba(30,38,88,.88)','rgba(255,202,122,.30)');
+ else drawMoon(c,336,52,19,'#eef3ff','rgba(30,38,88,.88)','rgba(190,215,255,.22)');
+ /* 月明かりの池：井戸と道に、冷たい／暖かい光が落ちる */
+ const pool=festNight?'rgba(255,214,140,.13)':'rgba(190,215,255,.15)';
+ ellipse(c,203,318,58,15,pool);ellipse(c,318,366,46,12,pool);
+ if(festNight){ /* 空席と新しい星：説明せず光で見せる */
    const sx=250,sy=58,tw=reduced?1:.8+.2*Math.sin(t/520);
    c.strokeStyle='rgba(255,246,216,.45)';c.lineWidth=1.6;c.beginPath();c.arc(sx,sy,13,0,7);c.stroke();
    if(state.flags.new_star){ellipse(c,sx,sy,30*tw,30*tw,'rgba(255,217,122,.32)');
@@ -477,7 +518,7 @@ function drawScene(c,eraIdx,t){
    if(state.flags.seedling_protected&&eraIdx===0){ellipse(c,318,306,34,26,'rgba(255,230,170,.28)')}
  }
  c.fillStyle=e.light;c.fillRect(0,0,W,H);
- drawNight(c,t);
+ drawNight(c,t,eraIdx);
 }
 
 /* 周回4：短くした文面の余韻を演出で補う。星が届く場面・祭りの場面で、
@@ -931,9 +972,113 @@ function npcPositions(){
  if(state.era===1)return{fuku:state.joined?null:{x:238,y:300},turtle:{x:300,y:262,young:false}};
  return{fuku:null,turtle:{x:296,y:264,young:true}};
 }
+/* 周回6：住人の生活感。歩行で近づくと小さな動きと一言が見える。
+   目的地・会話対象を隠さない位置と大きさにし、当たり判定は持たせない。
+   まる造形とは違う、町で暮らす人々のオリジナル造形 */
+function residentLine(kind){
+ const f=state.flags.festival,festNight=state.flags.festival_night;
+ if(festNight)return{carrier:'提灯、きれいだね',sweeper:'祭りの道、歩きやすいよ',task:'月が明るいね',dancer:'太鼓に合わせて'}[kind];
+ if(f)return{carrier:'祭りの品、運んでるよ',sweeper:'祭りの前は、道をきれいに',task:'提灯、磨いておこう',dancer:'もうすぐ始まるよ'}[kind];
+ return[
+  {carrier:'星が降る日は、水を運ぶよ',sweeper:'店が開く日を、待ってるの',task:'洗濯物、乾くかな'},
+  {carrier:'配達、もうすぐだよ',sweeper:'暖簾、今日も元気',task:'洗濯日和だね'},
+  {carrier:'提灯の道、明るいね',sweeper:'店先、きれいだよ',task:'提灯、磨いておこう'}
+ ][state.era][kind];
+}
+function residents(t){
+ const list=[];
+ const tt=reduced?0:t;
+ /* 運ぶ人：道を行き来する。祭りでは屋台の前を通る */
+ const span=210,ph=((tt/26000)%1),tri=ph<.5?ph*2:2-ph*2;
+ list.push({kind:'carrier',x:82+tri*span,y:390,dir:ph<.5?1:-1,coat:'#5a8ab0',hat:'#e8c98a',skin:'#f2c49b',walk:1});
+ /* 掃く人：店先の少し手前で、ほうきを左右へ */
+ list.push({kind:'sweeper',x:242+(reduced?0:Math.sin(t/2400)*7),y:324,dir:1,coat:'#c97a5a',hat:'#fff3dc',skin:'#e8b08a',walk:0});
+ /* 暮らしの手仕事：昔は洗濯、今は洗濯かご、先・祭りは提灯磨き */
+ list.push({kind:'task',x:112,y:292,dir:1,coat:'#7a9a6a',hat:'#f3e2c2',skin:'#f2c49b',walk:0});
+ if(state.flags.festival){
+  list.push({kind:'dancer',x:152,y:388,dir:1,coat:'#c95f7a',hat:'#ffd97a',skin:'#e8b08a',walk:0});
+  list.push({kind:'dancer',x:238,y:396,dir:-1,coat:'#6a7fc9',hat:'#ffb3c8',skin:'#f2c49b',walk:0});
+ }
+ list.forEach(r=>r.line=residentLine(r.kind));
+ return list;
+}
+function drawResident(c,r,t){
+ const bob=reduced?0:Math.abs(Math.sin(t/300+r.x))*1.6;
+ const sway=reduced?0:Math.sin(t/520+r.x)*2.2;
+ ellipse(c,r.x,r.y+17,13,4,'rgba(30,40,30,.26)');
+ c.strokeStyle='#5b4a3a';c.lineWidth=3.4;c.lineCap='round';
+ const step=r.walk&&!reduced?Math.sin(t/260)*5:2;
+ c.beginPath();c.moveTo(r.x-3,r.y+8);c.lineTo(r.x-3+step,r.y+17);
+ c.moveTo(r.x+3,r.y+8);c.lineTo(r.x+3-step,r.y+17);c.stroke();
+ /* 体と頭 */
+ c.fillStyle=r.coat;rr(c,r.x-9,r.y-10-bob,18,20,7);c.fill();
+ c.fillStyle='rgba(255,255,255,.28)';c.fillRect(r.x-9,r.y+2-bob,18,3);
+ ellipse(c,r.x,r.y-17-bob,8,8,r.skin);
+ c.fillStyle=r.hat;c.beginPath();c.arc(r.x,r.y-19-bob,8.4,Math.PI,0);c.fill();
+ c.fillRect(r.x-10,r.y-20-bob,20,3);
+ c.fillStyle='#33241d';c.beginPath();
+ c.arc(r.x-3+r.dir*1.6,r.y-16-bob,1.3,0,7);c.arc(r.x+3+r.dir*1.6,r.y-16-bob,1.3,0,7);c.fill();
+ c.strokeStyle='#33241d';c.lineWidth=1.2;c.beginPath();c.arc(r.x+r.dir*1.6,r.y-13-bob,2.6,.3,Math.PI-.3);c.stroke();
+ /* 腕と小物：仕事が見える形に */
+ c.strokeStyle=r.skin;c.lineWidth=3.2;
+ if(r.kind==='carrier'){
+  const bx=r.x+r.dir*15,by=r.y-2-bob+(reduced?0:Math.sin(t/300)*1.2);
+  c.beginPath();c.moveTo(r.x+r.dir*7,r.y-4-bob);c.lineTo(bx,by-6);c.stroke();
+  c.beginPath();c.moveTo(r.x-r.dir*7,r.y-4-bob);c.lineTo(r.x-r.dir*12,r.y+4-bob+sway*.4);c.stroke();
+  c.fillStyle='#b98a52';c.beginPath();c.moveTo(bx-9,by-4);c.lineTo(bx+9,by-4);c.lineTo(bx+6,by+9);c.lineTo(bx-6,by+9);c.fill();
+  c.strokeStyle='#8a623e';c.lineWidth=1.6;c.beginPath();c.moveTo(bx-8,by-4);c.quadraticCurveTo(bx,by-14,bx+8,by-4);c.stroke();
+  ellipse(c,bx,by-5,7,3,state.flags.festival?'#ffb3c8':'#cfe6ff');
+ }else if(r.kind==='sweeper'){
+  const hx=r.x+14+sway*2.4,hy=r.y+14;
+  c.beginPath();c.moveTo(r.x+6,r.y-4-bob);c.lineTo(hx-4,hy-14);c.stroke();
+  c.beginPath();c.moveTo(r.x-6,r.y-4-bob);c.lineTo(hx-10,hy-18);c.stroke();
+  c.strokeStyle='#8a623e';c.lineWidth=2.6;c.beginPath();c.moveTo(hx-10,hy-20);c.lineTo(hx,hy);c.stroke();
+  c.strokeStyle='#d9b96a';c.lineWidth=2;
+  for(let i=-2;i<=2;i++){c.beginPath();c.moveTo(hx,hy);c.lineTo(hx+i*4+sway,hy+7);c.stroke()}
+  ellipse(c,hx+16,hy+7,7,2.6,'rgba(150,124,88,.45)');
+ }else if(r.kind==='task'){
+  const lift=reduced?0:Math.sin(t/620)*3;
+  c.beginPath();c.moveTo(r.x+7,r.y-4-bob);c.lineTo(r.x+15,r.y-8-bob+lift);c.stroke();
+  c.beginPath();c.moveTo(r.x-7,r.y-4-bob);c.lineTo(r.x-13,r.y+3-bob);c.stroke();
+  if(state.era===2||state.flags.festival){
+   ellipse(c,r.x+19,r.y-6-bob+lift,10,12,'rgba(255,190,90,.30)');
+   ellipse(c,r.x+19,r.y-6-bob+lift,5.5,8,'#ffca7a');
+  }else{
+   c.fillStyle='#fff7e8';c.beginPath();
+   c.moveTo(r.x+10,r.y-16-bob+lift);c.lineTo(r.x+26,r.y-14-bob+lift);
+   c.lineTo(r.x+24,r.y+2-bob+lift);c.lineTo(r.x+12,r.y-bob+lift);c.fill();
+   c.strokeStyle='rgba(120,160,190,.6)';c.lineWidth=1.2;c.stroke();
+   ellipse(c,r.x+18,r.y+13,10,4,'#8a6a48');
+  }
+ }else{ /* dancer：扇を左右へ。祭りの高揚を足元から */
+  const lift=reduced?0:Math.sin(t/340+r.x)*4;
+  c.beginPath();c.moveTo(r.x+7,r.y-5-bob);c.lineTo(r.x+16,r.y-14-bob+lift);c.stroke();
+  c.beginPath();c.moveTo(r.x-7,r.y-5-bob);c.lineTo(r.x-16,r.y-12-bob-lift);c.stroke();
+  [[r.x+19,r.y-16-bob+lift],[r.x-19,r.y-14-bob-lift]].forEach(([fx,fy],i)=>{
+   c.fillStyle=i?'#ffb3c8':'#ffd97a';c.beginPath();c.moveTo(fx,fy);
+   c.arc(fx,fy,9,Math.PI*1.15,Math.PI*1.85);c.closePath();c.fill()});
+ }
+}
+function drawResidentBubble(c,t){
+ if(mode!=='walk')return;
+ let best=null,bd=1e9;
+ for(const r of residents(t)){const d=Math.hypot(state.px-r.x,state.py-r.y);if(d<bd){bd=d;best=r}}
+ if(!best||bd>82)return;
+ const a=Math.max(0,Math.min(1,(82-bd)/26));
+ c.save();c.globalAlpha=a;
+ c.font='bold 11px sans-serif';
+ const w=c.measureText(best.line).width+18;
+ const bx=Math.max(6,Math.min(W-w-6,best.x-w/2)),by=Math.max(196,best.y-58);
+ c.fillStyle='rgba(255,250,238,.94)';c.strokeStyle='rgba(120,90,60,.45)';c.lineWidth=1.2;
+ rr(c,bx,by,w,21,9);c.fill();c.stroke();
+ c.beginPath();c.moveTo(best.x-4,by+20);c.lineTo(best.x+4,by+20);c.lineTo(best.x,by+27);c.closePath();c.fill();
+ c.fillStyle='#5b4632';c.textAlign='center';c.fillText(best.line,bx+w/2,by+14.5);
+ c.restore();
+}
 function drawActors(c,t,moving){
  const npc=npcPositions();
  const actors=[];
+ residents(t).forEach(r=>actors.push({y:r.y,f:()=>drawResident(c,r,t)}));
  if(npc.turtle)actors.push({y:npc.turtle.y,f:()=>drawTurtle(c,npc.turtle.x,npc.turtle.y,npc.turtle.young)});
  if(npc.fuku)actors.push({y:npc.fuku.y,f:()=>drawFuku(c,npc.fuku.x,npc.fuku.y,t)});
  if(state.joined){const p=trail[Math.min(trail.length-1,7)]||{x:state.px-26,y:state.py+8};
@@ -1199,7 +1344,7 @@ function beep(freq){if(!soundOn||!audio||!masterGain)return;const o=audio.create
 /* 場面キー：戦闘／祭りの夜／星降る夜／昔／先／今（タイトル・おわりは今のアレンジを静かに） */
 function bgmScene(){
  if(mode==='battle')return'battle';
- if(state.flags.festival_night)return'festival';
+ if(state.flags.festival_night||(state.flags.festival&&state.flags.shop_open_now))return'festival';
  if(state.flags.night||state.flags.starfall)return'night';
  if(state.era===0)return'past';
  if(state.era===2)return'future';
@@ -1213,7 +1358,7 @@ const BGM={
  past:    {bpm:120,wave:'sine',    bassWave:'sine',   leadWave:'sine',    arp:[1,-1,2,-1,3,-1,2,-1],hat:.005,kick:[0],clap:[],    chords:[[45,52,57,60],[41,48,53,57],[48,55,60,64],[43,50,55,59]],lead:[76,74,72,74,79,76,74,72]},
  future:  {bpm:138,wave:'triangle',bassWave:'triangle',leadWave:'triangle',arp:[1,2,3,3,2,3,1,3],hat:.017,kick:[0,4,7],clap:[],    chords:[[50,57,62,66],[47,54,59,62],[43,50,55,59],[45,52,57,64]],lead:[76,74,72,74,79,76,74,72]},
  night:   {bpm:116,wave:'sine',    bassWave:'sine',   leadWave:'sine',    arp:[1,-1,-1,2,-1,-1,3,-1],hat:0,kick:[0],  clap:[],    chords:[[45,52,57,64],[41,48,53,60],[43,50,55,62],[40,47,52,59]],lead:[76,74,72,74,79,76,74,72]},
- festival:{bpm:142,wave:'triangle',bassWave:'triangle',leadWave:'triangle',arp:[1,2,3,2,3,2,1,3],hat:.015,kick:[0,3,4,6],clap:[2,6],chords:[[48,55,60,64],[43,50,55,62],[45,52,57,60],[43,50,59,62]],lead:[76,74,72,74,79,76,74,72]},
+ festival:{bpm:146,wave:'triangle',bassWave:'triangle',leadWave:'triangle',arp:[1,2,3,3,2,3,1,3],hat:.017,kick:[0,2,3,4,6],clap:[2,6],taiko:[0,3,6],chords:[[48,55,60,64],[43,50,55,62],[45,52,57,60],[43,50,59,62]],lead:[76,74,72,74,79,76,74,72]},
  battle:  {bpm:148,wave:'square',  bassWave:'triangle',leadWave:'square', arp:[1,1,2,2,3,3,2,1],hat:.018,kick:[0,2,4,6],clap:[2,6],chords:[[45,52,57,60],[45,52,57,60],[41,48,53,57],[43,50,55,59]],lead:[76,74,72,74,79,76,74,71]}
 };
 let lastBgmScene=null;
@@ -1238,6 +1383,14 @@ function bgmKick(t,vol){
  o.type='sine';o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(48,t+.11);
  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.13);
  o.connect(g).connect(bgmGain||masterGain);o.start(t);o.stop(t+.15);
+}
+/* 周回6：祭りの太鼓。低く丸い一打で高揚を作る（自作合成、音量上限は維持） */
+function bgmTaiko(t,vol){
+ const o=audio.createOscillator(),g=audio.createGain();
+ o.type='sine';o.frequency.setValueAtTime(96,t);o.frequency.exponentialRampToValueAtTime(52,t+.16);
+ g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.20);
+ o.connect(g).connect(bgmGain||masterGain);o.start(t);o.stop(t+.22);
+ bgmNoise(t,.05,vol*.35,false);
 }
 /* 8分音符ステップを先読みスケジュール。場面が変わってもステップは途切れず、次の小節から自然に切り替わる */
 function bgmSchedule(){
@@ -1266,6 +1419,13 @@ function bgmSchedule(){
    if(cfg.kick.includes(s8))bgmKick(bgmNextT,(soft?.065:.10)*quiet);
    if(cfg.hat>0&&s8%2===1)bgmNoise(bgmNextT,.045,cfg.hat*quiet,true);
    if(cfg.clap.includes(s8))bgmNoise(bgmNextT,.09,.026*quiet,false);
+   /* 周回6：祭りだけ少し高揚。太鼓・鈴のきらめき・合いの手拍子（音量上限は維持） */
+   if(scene==='festival'){
+     if(cfg.taiko&&cfg.taiko.includes(s8))bgmTaiko(bgmNextT,.10*quiet);
+     if(bar%2===1&&s8===6)bgmNote(cfg.lead[7]+12,bgmNextT,stepDur*1.1,'sine',.018*quiet);
+     if(bar===3&&(s8===4||s8===7))bgmNoise(bgmNextT,.07,.020*quiet,false);
+     if(s8===4)bgmNote(root+7,bgmNextT,stepDur*.9,cfg.bassWave,.075*quiet);
+   }
    bgmStep++;bgmNextT+=stepDur;
  }
 }
@@ -1387,6 +1547,7 @@ function frame(t){
  if(moveTarget&&mode==='walk'){const mt=smoothTarget||moveTarget;ctx.save();ctx.strokeStyle='rgba(255,217,122,.95)';ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(mt.x,mt.y,reduced?9:8+Math.sin(t/180)*2,0,7);ctx.stroke();ctx.fillStyle='#ffd97a';ctx.beginPath();ctx.arc(mt.x,mt.y,2.6,0,7);ctx.fill();ctx.restore()}
  drawPreJoinHints(ctx,t);
  drawActors(ctx,t,moving);
+ drawResidentBubble(ctx,t);
  drawBattleFx(ctx,t);
  drawEntrance(ctx,t);
  drawLingering(ctx,t);
