@@ -4,8 +4,8 @@ Akira承認2026-12-28「両方出す」、2026-12-29「Gemini Neon単発は1月2
 
 - タイトル：強いモデルより、諦めない・出しゃばらないモデル　Gemini Neonの数字が面白い
 - 原稿：gemini-neon-single-2026-12-26.md（タイトル案の節を除く本文、情報時点2027年1月2日、目次・固定記事リンク・出典入り、humanizer-ja適用済み）
-- 見出し画像：thumbnail-maru/upload-1-1-15/theme-1-1-15-gemini-neon.jpg（まる ネオンバイオレット、実在確認済み）
-- 帯画像：thumbnail-maru/upload-1-1-15/band-violet.jpg（目次直後・最初の大見出し直前。アップロード不具合時は画像なしで進めて報告）
+- 見出し画像：assets/header-1344x768.jpg（まる ネオンバイオレット、1344×768・137,186 bytes、repo実在確認済み。旧記載 thumbnail-maru/upload-1-1-15/theme-1-1-15-gemini-neon.jpg はrepo内にないため2026-12-29に実在パスへ統一）
+- 帯画像：assets/band-1280x240.jpg（目次直後・最初の大見出し直前。アップロード不具合時は画像なしで進めて報告。旧記載 thumbnail-maru/upload-1-1-15/band-violet.jpg はrepo内にないため2026-12-29に実在パスへ統一）
 - 価格：無料単発。マガジン追加なし
 - ハッシュタグ：生成AI／AI／Gemini／Google（下書きで保持されないため公開時に再入力）
 - 末尾導線：固定記事リンク＋出典（原稿末尾に入り済み）
