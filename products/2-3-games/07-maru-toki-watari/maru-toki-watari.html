@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>まるの時渡り 第1章試作</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#1c2433;color:#fff7e8;font-family:"Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;display:flex;justify-content:center}
+main{width:min(100vw,430px);min-height:100dvh;padding:10px 10px 14px;background:linear-gradient(#26324a,#171e2c)}
+h1{font-size:17px;margin:2px 2px 8px;letter-spacing:.04em}
+h1 small{font-size:11px;color:#cbd6ea;font-weight:400;margin-left:6px}
+.stage{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 10px 28px #0008,0 0 0 1px #ffffff22}
+canvas{display:block;width:100%;height:auto;aspect-ratio:390/452;background:#87b7d9}
+.era{position:absolute;top:10px;left:10px;background:#101827b8;border:1px solid #ffffff33;border-radius:999px;padding:5px 11px;font-size:13px}
+.objective{position:absolute;top:10px;right:10px;max-width:62%;background:#101827b8;border:1px solid #ffffff33;border-radius:12px;padding:5px 10px;font-size:12px;line-height:1.4;text-align:right}
+.overlay{position:absolute;inset:0;display:none;flex-direction:column;justify-content:flex-end;padding:12px;background:linear-gradient(transparent 42%,rgba(10,14,24,.45))}
+.overlay.on{display:flex}
+.dialog{background:rgba(16,22,36,.94);border:1px solid #ffffff38;border-radius:16px;padding:12px 14px 10px;box-shadow:0 8px 24px #0009}
+.speaker{font-size:12px;color:#ffd97a;font-weight:700;margin-bottom:4px}
+.text{font-size:16px;line-height:1.65;min-height:52px}
+.choices{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.choices button,.bigbtn{border:1px solid #ffffff38;background:#33456b;color:#fff7e8;border-radius:12px;font-size:15px;min-height:46px;padding:8px 12px;font-family:inherit}
+.choices button:active,.bigbtn:active{background:#4a628f}
+.next{text-align:right;font-size:12px;color:#cbd6ea;margin-top:4px}
+.title{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(12,17,30,.55);text-align:center;padding:20px}
+.title.on{display:flex}
+.title h2{font-size:30px;margin:0;text-shadow:0 3px 14px #000}
+.title p{font-size:13px;line-height:1.7;color:#e8eefb;margin:0}
+.title .bigbtn{width:min(280px,86%)}
+.battle{position:absolute;inset:auto 12px 12px 12px;display:none;background:rgba(16,22,36,.95);border:1px solid #ffffff38;border-radius:16px;padding:12px 14px;box-shadow:0 8px 24px #0009}
+.battle.on{display:block}
+.battle .log{font-size:15px;line-height:1.6;min-height:48px}
+.hp{font-size:12px;color:#cbd6ea;margin:4px 0 8px}
+.cmds{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cmds button{border:1px solid #ffffff38;background:#33456b;color:#fff7e8;border-radius:12px;font-size:15px;min-height:48px;font-family:inherit}
+.note{font-size:12px;line-height:1.55;color:#dbe4f5;margin:9px 2px}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:4px}
+.pad{display:grid;grid-template-columns:48px 48px 48px;grid-template-rows:48px 48px 48px;gap:4px}
+button{font-family:inherit}
+.pad button,.actions button{border:1px solid #ffffff2e;background:#2e3c58;color:#fff7e8;border-radius:14px;font-size:18px;min-height:48px;touch-action:none;user-select:none}
+.pad button:active,.actions button:active{background:#465b82}
+.up{grid-column:2}.left{grid-column:1;grid-row:2}.right{grid-column:3;grid-row:2}.down{grid-column:2;grid-row:3}
+.actions{display:flex;flex-direction:column;gap:8px;flex:1}
+.actions button{font-size:14px;padding:0 12px}
+.actions button:disabled{opacity:.45}
+</style>
+</head>
+<body>
+<main>
+<h1>まるの時渡り<small>第1章試作</small></h1>
+<div class="stage">
+<canvas id="cv" width="780" height="904" aria-label="まるの時渡り 見下ろしマップ"></canvas>
+<div class="era" id="eraLabel">今の町</div>
+<div class="objective" id="objective"></div>
+<div class="title on" id="title">
+<h2>まるの時渡り</h2>
+<p>宛先の時代が分からない手紙をめぐる、<br>まるとフクさんの小さな時渡り。<br>第1章試作（10分ほど）</p>
+<button class="bigbtn" id="startBtn">はじめる</button>
+<button class="bigbtn" id="continueBtn" style="display:none">つづきから</button>
+</div>
+<div class="overlay" id="dialogWrap"><div class="dialog" id="dialog">
+<div class="speaker" id="speaker"></div>
+<div class="text" id="dialogText"></div>
+<div class="choices" id="choices"></div>
+<div class="next" id="nextHint">タップですすむ ▼</div>
+</div></div>
+<div class="battle" id="battle">
+<div class="log" id="battleLog"></div>
+<div class="hp" id="hpLabel"></div>
+<div class="cmds">
+<button data-cmd="fight">たたかう</button>
+<button data-cmd="talk">はなす</button>
+<button data-cmd="guard">まもる</button>
+<button data-cmd="run">にげる</button>
+</div>
+</div>
+</div>
+<p class="note">移動は下のパッド（キーボードの矢印・WASDも可）。光る場所に近づくと物語がすすみます。セーブは自動＋ボタンでも保存できます。</p>
+<div class="controls">
+<div class="pad" aria-label="移動">
+<button class="up" data-dir="up" aria-label="上">▲</button>
+<button class="left" data-dir="left" aria-label="左">◀</button>
+<button class="right" data-dir="right" aria-label="右">▶</button>
+<button class="down" data-dir="down" aria-label="下">▼</button>
+</div>
+<div class="actions">
+<button id="skillBtn" disabled>てがみをよむ</button>
+<button id="saveBtn">セーブ</button>
+<button id="soundBtn" aria-pressed="false">♪ OFF</button>
+</div>
+</div>
+</main>
+<script>
+"use strict";
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+ctx.scale(2,2);
+const W=390,H=452;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ERAS=[
+ {name:'昔の町',sky:['#f4c99b','#f7e3bd'],hill:'#8aa583',hill2:'#6f8f74',grass:'#9db877',grass2:'#8cab67',path:'#d8bd8d',roof:'#8a5a44',wall:'#e8d3ae',wood:'#7a5638',leaf:'#6f9a52',shadow:'rgba(90,60,30,.28)',sun:'#fff0c0',sunX:62,sunY:58,light:'rgba(255,190,110,.16)'},
+ {name:'今の町',sky:['#8fc7e8','#dff3f2'],hill:'#6fae7d',hill2:'#4f9168',grass:'#79bd6d',grass2:'#67ad5f',path:'#e4cf9f',roof:'#b5543f',wall:'#fff0d2',wood:'#8a623e',leaf:'#3f9150',shadow:'rgba(35,80,45,.25)',sun:'#fff7c8',sunX:322,sunY:48,light:'rgba(255,255,210,.10)'}
+];
+/* シナリオ原文（one確定・掲示板game-07.md 2026-12-30 05:40） */
+const NODES={
+ c1_01:{who:'',text:'まるの町は、祭りの朝。よろず屋の暖簾が、風にゆれている。',next:'c1_02'},
+ c1_02:{who:'フクさん',text:'困った、困った。この手紙、宛先が『店を開く日のわたしへ』なんじゃ。',next:'c1_03'},
+ c1_03:{who:'',text:'どうする？',choices:[['てがみをみる','c1_04'],['よろず屋にきく','c1_05']]},
+ c1_04:{who:'フクさん',text:'差出人も同じ字じゃ。何十年も前の消印でな。',next:'c1_06'},
+ c1_05:{who:'店主（カメのおばあさん）',text:'あら、その字……若い頃の私の字だよ。でも、書いた覚えがないんだ。',next:'c1_06'},
+ c1_06:{who:'フクさん',text:'井戸の水面が、朝から妙に光っとる。まる、一緒に来てくれんか。',next:'c1_07',flag:'fuku_join'},
+ c1_07:{who:'',text:'フクさんが仲間になった！　得意技『てがみをよむ』を覚えた。',next:null,phase:'toWell'},
+ c1_08:{who:'フクさん',text:'水面に映っとるのは……板張りの店と、苗木じゃ。ここは同じ場所のはずじゃが。',next:'c1_09'},
+ c1_09:{who:'',text:'井戸の水面に、知らない町が映っている。のぞきこむ？',choices:[['のぞきこむ','c1_10'],['まだやめておく','c1_08']],stayChoice:'c1_08'},
+ c1_10:{who:'',text:'水面が溶けて、景色が入れ替わった。――昔の町。',next:'c1_11',flag:'era_past'},
+ c1_11:{who:'フクさん',text:'看板が『ほしくず』じゃ。店は板張り、木は苗木……本当に昔じゃ。',next:null,phase:'toShop'},
+ c1_12:{who:'若い店主',text:'あんたたち、旅の人？　この店はまだ開いてないの。開くのは、星が降る日って決めてるから。',next:'c1_13'},
+ c1_13:{who:'',text:'どうする？',choices:[['てがみをわたす','c1_14'],['ほしのはなしをきく','c1_15']]},
+ c1_14:{who:'若い店主',text:'『店を開く日のわたしへ』……これ、私が書くはずの手紙？　まだ書いてないのに。',next:'c1_16'},
+ c1_15:{who:'若い店主',text:'星が降ったら、苗木に水をやって、店を開けるの。約束なの。',next:'c1_14'},
+ c1_16:{who:'フクさん',text:'手紙は、未来のあんたから届いたんじゃな。配達完了じゃ。',next:'c1_17'},
+ c1_17:{who:'',text:'井戸への道に、迷い雲が降りてきた。',next:null,phase:'battle'},
+ c1_18:{who:'若い店主',text:'ありがとう。星が降る日、また会えるかな。',next:'c1_19'},
+ c1_19:{who:'',text:'苗木の葉が、小さく光った。――第1章おわり（試作はここまで）',next:null,phase:'end'}
+};
+const SAVE_KEY='game07-save-v1';
+let state=null;
+function freshState(){return{v:1,phase:'intro',era:1,px:195,py:318,joined:false,flags:{},node:null,battle:null,cleared:false}}
+state=freshState();
+let mode='title'; /* title | dialog | walk | battle | end */
+let keys={},hop=0,fade=0,trail=[],skillReturn=null;
+const solids=[{x:18,y:150,w:112,h:92},{x:262,y:142,w:110,h:96},{x:164,y:238,w:62,h:48},{x:292,y:286,w:54,h:54}];
+function rnd(seed){let s=seed;return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function ellipse(c,x,y,rx,ry,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,0,0,7);c.fill()}
+function drawHouse(c,e,x,y,w,h,shop,eraIdx){
+ ellipse(c,x+w/2+8,y+h+8,w*.56,10,e.shadow);
+ c.fillStyle=e.wall;c.fillRect(x,y+28,w,h-28);
+ c.fillStyle='rgba(0,0,0,.08)';for(let i=0;i<4;i++)c.fillRect(x,y+48+i*20,w,2);
+ c.fillStyle=e.roof;c.beginPath();c.moveTo(x-10,y+34);c.lineTo(x+w/2,y-8);c.lineTo(x+w+10,y+34);c.closePath();c.fill();
+ c.strokeStyle='rgba(0,0,0,.18)';c.lineWidth=1.4;
+ for(let i=0;i<6;i++){c.beginPath();c.moveTo(x+6+i*(w-12)/5,y+31);c.lineTo(x+w/2+(i-2.5)*7,y+2);c.stroke()}
+ c.fillStyle='rgba(255,255,255,.22)';c.beginPath();c.moveTo(x-10,y+34);c.lineTo(x+w/2,y-8);c.lineTo(x+w/2,y+34);c.closePath();c.fill();
+ const lit=eraIdx===1?'#ffe9a8':'#cfe0da';
+ c.fillStyle=e.wood;rr(c,x+w/2-13,y+h-44,26,44,10);c.fill();
+ c.fillStyle='#ffd97a';c.beginPath();c.arc(x+w/2+7,y+h-22,2.4,0,7);c.fill();
+ [[x+13,y+48],[x+w-35,y+48]].forEach(([wx,wy])=>{
+   c.fillStyle=e.wood;c.fillRect(wx-2,wy-2,26,30);
+   c.fillStyle=lit;c.fillRect(wx,wy,22,26);
+   c.strokeStyle=e.wood;c.beginPath();c.moveTo(wx+11,wy);c.lineTo(wx+11,wy+26);c.moveTo(wx,wy+13);c.lineTo(wx+22,wy+13);c.stroke();
+   c.fillStyle='#c95f6d';c.fillRect(wx-1,wy+28,24,5);
+   c.fillStyle='#fff';[4,11,18].forEach(o=>{c.beginPath();c.arc(wx+o,wy+27,2.4,0,7);c.fill()});
+ });
+ if(shop){
+   if(eraIdx===0){c.fillStyle='#9a7a52';for(let i=0;i<3;i++){c.save();c.translate(x+18,y+h-34+i*11);c.rotate(-.05);c.fillRect(0,0,w-36,8);c.restore()}}
+   else{
+     for(let i=0;i<6;i++){c.fillStyle=i%2?'#fff3dc':'#c95f4a';c.beginPath();c.moveTo(x+8+i*(w-16)/6,y+h-48);c.lineTo(x+8+(i+1)*(w-16)/6,y+h-48);c.lineTo(x+14+(i+1)*(w-16)/6,y+h-34);c.lineTo(x+14+i*(w-16)/6,y+h-34);c.fill()}
+     c.fillStyle='#fff7e8';rr(c,x+w/2-30,y+36,60,19,4);c.fill();
+     c.fillStyle='#6b4a2f';c.font='bold 11px sans-serif';c.textAlign='center';c.fillText('よろず屋',x+w/2,y+50);
+   }
+ }
+}
+function drawTree(c,e,x,y,eraIdx,t){
+ const s=eraIdx===0?.45:.8;
+ ellipse(c,x+14*s,y+8,42*s,9,e.shadow);
+ c.strokeStyle=e.wood;c.lineWidth=9*s;c.lineCap='round';
+ c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+3*s,y-34*s,x-4*s,y-58*s);c.stroke();
+ c.lineWidth=5*s;c.beginPath();c.moveTo(x,y-38*s);c.quadraticCurveTo(x-24*s,y-52*s,x-34*s,y-72*s);c.moveTo(x,y-44*s);c.quadraticCurveTo(x+24*s,y-56*s,x+36*s,y-78*s);c.stroke();
+ const sway=reduced?0:Math.sin(t/900+x)*2;
+ [[0,-86,38],[-34,-70,27],[34,-76,29],[-14,-102,28],[18,-104,26]].forEach(([ox,oy,r],i)=>{
+   ellipse(c,x+ox*s+sway,y+oy*s,r*s,r*.82*s,i%2?e.leaf:e.hill2);
+   ellipse(c,x+(ox-8)*s+sway,y+(oy-8)*s,r*.55*s,r*.4*s,'rgba(255,255,255,.16)');
+ });
+ if(eraIdx===0){c.strokeStyle=e.wood;c.lineWidth=2;c.beginPath();c.moveTo(x-20,y+2);c.lineTo(x-20,y-22);c.moveTo(x+20,y+2);c.lineTo(x+20,y-22);c.stroke();
+   if(state.cleared&&!reduced){c.fillStyle='#fff3c8';for(let i=0;i<5;i++){c.beginPath();c.arc(x-14+i*7,y-38+Math.sin(t/500+i)*2,2,0,7);c.fill()}}}
+}
+function drawWell(c,e,t,glow){
+ ellipse(c,203,292,42,10,e.shadow);
+ if(glow&&!reduced){ellipse(c,203,262,52,34,'rgba(160,225,255,'+(0.16+0.08*Math.sin(t/420))+')')}
+ c.fillStyle='#8d99a6';rr(c,166,246,74,42,10);c.fill();
+ c.fillStyle='#aeb9c4';rr(c,166,246,74,14,8);c.fill();
+ ellipse(c,203,253,29,9,'#42566b');
+ ellipse(c,203,252,24,6.5,glow?'#aee6f5':'#7fc4d8');
+ if(!reduced){c.fillStyle='rgba(255,255,255,.8)';[188,205,218].forEach((x,i)=>{const a=(t/700+i)%1;c.globalAlpha=1-a;c.fillRect(x,249+Math.sin(t/300+i)*1.5,7,1.6)});c.globalAlpha=1}
+ c.strokeStyle=e.wood;c.lineWidth=5;c.beginPath();c.moveTo(174,248);c.lineTo(174,214);c.moveTo(232,248);c.lineTo(232,214);c.stroke();
+ c.fillStyle=e.roof;c.beginPath();c.moveTo(162,218);c.lineTo(203,196);c.lineTo(244,218);c.closePath();c.fill();
+ c.strokeStyle='#5b4632';c.lineWidth=1.6;c.beginPath();c.moveTo(203,214);c.lineTo(203,238);c.stroke();
+ c.fillStyle=e.wood;rr(c,195,236,16,13,3);c.fill();
+}
+function drawScene(c,eraIdx,t){
+ const e=ERAS[eraIdx],R=rnd(1234+eraIdx*99);
+ let g=c.createLinearGradient(0,0,0,190);g.addColorStop(0,e.sky[0]);g.addColorStop(1,e.sky[1]);c.fillStyle=g;c.fillRect(0,0,W,190);
+ ellipse(c,e.sunX,e.sunY,26,26,e.sun);ellipse(c,e.sunX,e.sunY,38,38,'rgba(255,240,190,.22)');
+ if(eraIdx===0){c.strokeStyle='rgba(90,70,50,.55)';c.lineWidth=1.6;for(let i=0;i<4;i++){const bx=60+i*34+((t/60+i*17)%18),by=44+i*9;c.beginPath();c.arc(bx-5,by,5,3.4,5.8);c.arc(bx+5,by,5,3.4,5.8);c.stroke()}}
+ c.fillStyle=e.hill;c.beginPath();c.moveTo(0,150);c.quadraticCurveTo(70,92,150,132);c.quadraticCurveTo(235,82,320,126);c.quadraticCurveTo(365,104,390,128);c.lineTo(390,190);c.lineTo(0,190);c.fill();
+ c.fillStyle=e.hill2;c.beginPath();c.moveTo(0,176);c.quadraticCurveTo(110,132,210,166);c.quadraticCurveTo(310,134,390,168);c.lineTo(390,210);c.lineTo(0,210);c.fill();
+ c.globalAlpha=.5;c.fillStyle=e.roof;[[38,142],[112,128],[286,132],[338,146]].forEach(([x,y])=>{c.beginPath();c.moveTo(x-16,y);c.lineTo(x,y-13);c.lineTo(x+16,y);c.fill();c.fillStyle=e.wall;c.fillRect(x-11,y,22,13);c.fillStyle=e.roof});c.globalAlpha=1;
+ c.fillStyle=e.grass;c.fillRect(0,184,W,H-184);
+ for(let y=184;y<H;y+=26)for(let x=0;x<W;x+=26)if(((x+y)/26)%2===0){c.fillStyle=e.grass2;c.globalAlpha=.30;c.fillRect(x,y,26,26);c.globalAlpha=1}
+ for(let i=0;i<260;i++){c.fillStyle=R()>.5?'rgba(255,255,255,.10)':'rgba(0,60,20,.10)';c.fillRect(R()*W,190+R()*(H-200),2,2)}
+ c.fillStyle=e.path;c.beginPath();c.moveTo(168,H);c.quadraticCurveTo(178,360,188,292);c.lineTo(220,292);c.quadraticCurveTo(226,366,238,H);c.closePath();c.fill();
+ c.beginPath();c.moveTo(0,318);c.quadraticCurveTo(90,300,176,292);c.lineTo(178,310);c.quadraticCurveTo(88,322,0,340);c.fill();
+ c.beginPath();c.moveTo(390,306);c.quadraticCurveTo(310,292,228,290);c.lineTo(230,308);c.quadraticCurveTo(314,314,390,326);c.fill();
+ for(let i=0;i<46;i++){const x=150+R()*110,y=292+R()*150;ellipse(c,x,y,5+R()*7,3+R()*3,'rgba(120,95,60,.22)')}
+ drawHouse(c,e,20,150,110,92,false,eraIdx);
+ drawHouse(c,e,262,142,108,96,true,eraIdx);
+ const sway=reduced?0:Math.sin(t/650)*2;
+ c.strokeStyle='rgba(80,60,40,.65)';c.lineWidth=1.4;c.beginPath();c.moveTo(128,176);c.quadraticCurveTo(196,190,262,170);c.stroke();
+ if(eraIdx===1){['#fff','#ffd9d9','#cfe6ff','#fff3c8'].forEach((col,i)=>{const x=142+i*28;c.fillStyle=col;c.beginPath();c.moveTo(x,180+i%2*2);c.lineTo(x+18,178+i%2*2);c.lineTo(x+16+sway,202);c.lineTo(x+2+sway,204);c.fill()})}
+ [[132,232],[148,240],[246,238]].forEach(([x,y])=>{ellipse(c,x+10,y+18,14,4,e.shadow);c.fillStyle=e.wood;c.fillRect(x,y,20,18);c.strokeStyle='rgba(0,0,0,.25)';c.strokeRect(x,y,20,18);c.beginPath();c.moveTo(x,y);c.lineTo(x+20,y+18);c.moveTo(x+20,y);c.lineTo(x,y+18);c.stroke()});
+ /* 町の看板：時代の証拠として読める大きさ（one検品指摘反映 12px） */
+ c.fillStyle=e.wood;c.fillRect(52,262,5,34);rr(c,30,250,50,22,4);c.fill();c.fillStyle='#fff7e8';c.font='bold 12px sans-serif';c.textAlign='center';c.fillText(eraIdx===0?'ほしくず':'まる町',55,266);
+ drawTree(c,e,318,342,eraIdx,t);
+ drawWell(c,e,t,state.phase==='toWell'||state.phase==='battleWait');
+ for(let i=0;i<90;i++){const x=R()*W,y=300+R()*140;c.strokeStyle=e.hill2;c.lineWidth=1.4;c.beginPath();c.moveTo(x,y);c.lineTo(x-3,y-7-R()*5);c.moveTo(x,y);c.lineTo(x+3,y-8-R()*5);c.stroke();
+  if(i%4===0){c.fillStyle=['#fff','#ffd1dc','#ffe28a','#c9b8ff'][i%4];c.beginPath();c.arc(x,y-8,2.4,0,7);c.fill()}}
+ c.fillStyle=e.wood;for(let x=-6;x<W;x+=34){rr(c,x,H-30,9,34,4);c.fill()}c.fillRect(0,H-22,W,6);c.fillRect(0,H-10,W,5);
+ c.fillStyle=e.light;c.fillRect(0,0,W,H);
+}
+function drawMaru(c,x,y,t,moving){
+ const bounce=(reduced||!moving)?0:Math.abs(Math.sin(hop))*4;
+ ellipse(c,x,y+17,17,5,'rgba(30,40,30,.30)');
+ let g=c.createRadialGradient(x-7,y-12-bounce,4,x,y-bounce,24);
+ g.addColorStop(0,'#ffe3cf');g.addColorStop(.55,'#ffc4a3');g.addColorStop(1,'#f29b78');
+ c.fillStyle=g;c.beginPath();c.arc(x,y-bounce,19,0,7);c.fill();
+ ellipse(c,x-7,y-11-bounce,6,4,'rgba(255,255,255,.5)');
+ c.fillStyle='#33241d';c.beginPath();c.arc(x-6,y-3-bounce,2.1,0,7);c.arc(x+6,y-3-bounce,2.1,0,7);c.fill();
+ c.strokeStyle='#33241d';c.lineWidth=1.7;c.lineCap='round';c.beginPath();c.arc(x,y+2-bounce,4,0.25,Math.PI-0.25);c.stroke();
+}
+function drawFuku(c,x,y,t){
+ const bob=reduced?0:Math.sin(t/480)*1.6;
+ ellipse(c,x,y+15,15,4.5,'rgba(30,40,30,.28)');
+ c.fillStyle='#8a623e';ellipse(c,x,y+bob,16,18,'#8a623e');
+ ellipse(c,x,y+6+bob,10,11,'#f3e2c2');
+ c.fillStyle='#6f4c2c';ellipse(c,x-15,y+2+bob,6,12,'#6f4c2c');ellipse(c,x+15,y+2+bob,6,12,'#6f4c2c');
+ c.fillStyle='#fff';c.beginPath();c.arc(x-6,y-7+bob,5.4,0,7);c.arc(x+6,y-7+bob,5.4,0,7);c.fill();
+ c.fillStyle='#33241d';c.beginPath();c.arc(x-6,y-7+bob,2.4,0,7);c.arc(x+6,y-7+bob,2.4,0,7);c.fill();
+ c.fillStyle='#e8a13c';c.beginPath();c.moveTo(x-3,y-2+bob);c.lineTo(x+3,y-2+bob);c.lineTo(x,y+2+bob);c.fill();
+ c.strokeStyle='#5b4632';c.lineWidth=2;c.beginPath();c.moveTo(x-12,y-6+bob);c.lineTo(x+12,y+10+bob);c.stroke();
+ c.fillStyle='#c95f4a';rr(c,x+6,y+6+bob,13,10,2);c.fill();c.fillStyle='#fff7e8';c.fillRect(x+8,y+8+bob,9,6);
+ c.strokeStyle='#e8a13c';c.lineWidth=2;c.beginPath();c.moveTo(x-5,y+17);c.lineTo(x-5,y+20);c.moveTo(x+5,y+17);c.lineTo(x+5,y+20);c.stroke();
+}
+function drawTurtle(c,x,y,young){
+ ellipse(c,x,y+14,17,5,'rgba(30,40,30,.28)');
+ c.fillStyle='#5f9a5e';ellipse(c,x,y,19,14,'#5f9a5e');
+ c.fillStyle='#487a49';ellipse(c,x,y-3,14,10,'#487a49');
+ c.strokeStyle='rgba(0,0,0,.2)';c.lineWidth=1.2;c.beginPath();c.arc(x,y-3,8,0,7);c.stroke();
+ c.fillStyle='#a8c69a';c.beginPath();c.arc(x+17,y-6,7,0,7);c.fill();
+ c.fillStyle='#33241d';c.beginPath();c.arc(x+19,y-8,1.5,0,7);c.fill();
+ if(young){c.fillStyle='#e88ca0';c.beginPath();c.arc(x+17,y-10,7.5,Math.PI,0);c.fill();c.fillRect(x+9,y-12,16,3)}
+ else{c.strokeStyle='#fff';c.lineWidth=1.4;c.beginPath();c.arc(x+19,y-8,4,0,7);c.stroke();c.fillStyle='#e8e2d2';ellipse(c,x-4,y-15,9,6,'#e8e2d2')}
+}
+function drawCloud(c,x,y,t,scale){
+ const drift=reduced?0:Math.sin(t/700)*5;
+ ellipse(c,x+drift,y+34*scale,44*scale,9*scale,'rgba(40,45,70,.25)');
+ [[0,0,42],[-34,10,30],[34,10,32],[-14,-18,30],[16,-16,28]].forEach(([ox,oy,r])=>ellipse(c,x+(ox+drift)*scale,y+oy*scale,r*scale,r*.72*scale,'#cfd6e4'));
+ [[-12,-6],[14,-6]].forEach(([ox,oy])=>{c.fillStyle='#3c445c';c.beginPath();c.arc(x+(ox+drift)*scale,y+oy*scale,3.4*scale,0,7);c.fill()});
+ c.strokeStyle='#3c445c';c.lineWidth=2.4*scale;c.lineCap='round';c.beginPath();c.arc(x+drift*scale,y+14*scale,7*scale,Math.PI*1.15,Math.PI*1.85);c.stroke();
+ c.strokeStyle='rgba(120,160,210,.8)';c.lineWidth=2*scale;
+ for(let i=-2;i<=2;i++){c.beginPath();c.moveTo(x+(i*16+drift)*scale,y+26*scale);c.lineTo(x+(i*16-4+drift)*scale,y+40*scale);c.stroke()}
+}
+/* ---- 進行・会話 ---- */
+const $=id=>document.getElementById(id);
+const OBJECTIVES={intro:'',toWell:'光る井戸へ行こう',toShop:'板張りの店の人とはなそう',battle:'',battleWait:'迷い雲のところへ戻ろう',end:'第1章おわり'};
+function setObjective(){$('objective').textContent=OBJECTIVES[state.phase]||'';$('objective').style.display=$('objective').textContent?'block':'none'}
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(state))}catch(e){}}
+function loadSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));if(!s||s.v!==1||typeof s.px!=='number')return null;
+ const d=freshState();Object.assign(d,s);d.flags=s.flags||{};return d}catch(e){return null}}
+function showNode(id){
+ const n=NODES[id];if(!n)return;
+ state.node=id;mode='dialog';
+ if(n.flag==='fuku_join'){state.flags.fuku_join=true;state.joined=true;$('skillBtn').disabled=false}
+ if(n.flag==='era_past'&&state.era!==0){switchEra(0)}
+ $('speaker').textContent=n.who||'';
+ $('dialogText').textContent=n.text;
+ const ch=$('choices');ch.innerHTML='';
+ if(n.choices){$('nextHint').style.display='none';
+  n.choices.forEach(([label,to])=>{const b=document.createElement('button');b.textContent=label;
+   b.onclick=()=>{beep(660);
+     if(n.stayChoice&&to===n.stayChoice){state.phase='toWell';closeDialog();setObjective();save();return}
+     showNode(to)};ch.appendChild(b)});
+ }else{$('nextHint').style.display='block'}
+ $('dialogWrap').classList.add('on');
+ save();
+}
+function closeDialog(){$('dialogWrap').classList.remove('on');mode='walk'}
+$('dialog').addEventListener('click',e=>{
+ if(mode!=='dialog'||e.target.tagName==='BUTTON')return;
+ const n=NODES[state.node];if(!n||n.choices)return;beep(520);
+ if(skillReturn){const r=skillReturn;skillReturn=null;closeDialog();return}
+ if(n.next){showNode(n.next);return}
+ closeDialog();
+ if(n.phase==='toWell'){state.phase='toWell'}
+ else if(n.phase==='toShop'){state.phase='toShop'}
+ else if(n.phase==='battle'){startBattle();return}
+ else if(n.phase==='end'){state.phase='end';state.cleared=true;mode='end';showEnd()}
+ setObjective();save();
+});
+function showEnd(){
+ $('title').classList.add('on');
+ document.querySelector('#title h2').textContent='第1章おわり';
+ document.querySelector('#title p').innerHTML='手紙は、未来の店主へ届きました。<br>苗木の葉が、小さく光っています。<br>（試作はここまで）';
+ $('startBtn').textContent='さいしょから';
+ $('continueBtn').style.display='none';mode='end';
+}
+const off=document.createElement('canvas');off.width=780;off.height=904;
+function switchEra(to){
+ const o=off.getContext('2d');o.setTransform(2,0,0,2,0,0);
+ drawScene(o,state.era,performance.now());drawActors(o,performance.now(),false);
+ state.era=to;state.flags.era_past=(to===0);
+ fade=reduced?0:1;
+ $('eraLabel').textContent=ERAS[to].name;
+}
+function npcPositions(){
+ if(state.era===1)return{fuku:state.joined?null:{x:238,y:300},turtle:{x:300,y:262,young:false}};
+ return{fuku:null,turtle:{x:296,y:264,young:true}};
+}
+function drawActors(c,t,moving){
+ const npc=npcPositions();
+ const actors=[];
+ if(npc.turtle)actors.push({y:npc.turtle.y,f:()=>drawTurtle(c,npc.turtle.x,npc.turtle.y,npc.turtle.young)});
+ if(npc.fuku)actors.push({y:npc.fuku.y,f:()=>drawFuku(c,npc.fuku.x,npc.fuku.y,t)});
+ if(state.joined){const p=trail[Math.min(trail.length-1,14)]||{x:state.px-26,y:state.py+8};
+   actors.push({y:p.y,f:()=>drawFuku(c,p.x,p.y,t)})}
+ if(state.phase==='battle'||state.phase==='battleWait')actors.push({y:300,f:()=>drawCloud(c,246,292,t,.85)});
+ actors.push({y:state.py,f:()=>drawMaru(c,state.px,state.py,t,moving)});
+ actors.sort((a,b)=>a.y-b.y).forEach(a=>a.f());
+}
+function near(x,y,r){return Math.hypot(state.px-x,state.py-y)<r}
+let triggerCooldown=0;
+function checkTriggers(now){
+ if(mode!=='walk'||now<triggerCooldown)return;
+ if(state.phase==='toWell'&&near(203,306,42)){triggerCooldown=now+600;showNode('c1_08')}
+ else if(state.phase==='toShop'&&near(296,282,46)){triggerCooldown=now+600;showNode('c1_12')}
+ else if(state.phase==='battleWait'&&near(246,318,52)){triggerCooldown=now+600;startBattle()}
+}
+/* ---- 戦闘：迷い雲1回（詰みなし） ---- */
+function startBattle(){
+ mode='battle';state.phase='battle';
+ if(!state.battle)state.battle={cloudHp:3,talk:0,maruHp:10,guard:false};
+ $('battle').classList.add('on');
+ battleLog('迷い雲が道をふさいでいる。どうする？');
+ updateHp();setObjective();save();
+}
+function battleLog(s){$('battleLog').textContent=s}
+function updateHp(){const b=state.battle;if(b)$('hpLabel').textContent='まる HP '+b.maruHp+' / 10　・　迷い雲 HP '+b.cloudHp+' / 3'}
+function endBattle(win){
+ $('battle').classList.remove('on');state.battle=null;
+ if(win){state.phase='afterBattle';showNode('c1_18')}
+ else{state.phase='battleWait';mode='walk';state.px=203;state.py=330;trail=[];setObjective()}
+ save();
+}
+document.querySelectorAll('[data-cmd]').forEach(btn=>btn.onclick=()=>{
+ if(mode!=='battle')return;
+ const b=state.battle,cmd=btn.dataset.cmd;beep(cmd==='fight'?300:560);
+ if(cmd==='run'){battleLog('井戸の前まで戻った。雲はまだ道をふさいでいる。');
+   setTimeout(()=>endBattle(false),650);return}
+ let msg='';
+ if(cmd==='fight'){b.cloudHp--;msg='まるの体当たり！　雲が少し薄くなった。'}
+ else if(cmd==='talk'){b.talk++;
+   msg=b.talk===1?'まる「迷ってるの？」　フクさん「雲は、帰り道を忘れとるんじゃ。もう一度声をかけてみい。」':'まる「井戸の水の音がする方だよ」　雲が、ほっとしたようにほどけていく。'}
+ else if(cmd==='guard'){b.guard=true;msg='まるは身を守った。フクさんが羽で雨をはらう。'}
+ if(b.cloudHp<=0||b.talk>=2){battleLog(msg+'　迷い雲は晴れて、道が開けた！');updateHp();
+   setTimeout(()=>endBattle(true),900);return}
+ const dmg=b.guard?0:2;b.guard=false;b.maruHp-=dmg;
+ msg+=dmg?'　雲の雨が降ってきた（HP -'+dmg+'）。':'　雨ははじかれた。';
+ if(b.maruHp<=0){battleLog(msg+'　雲に押し戻された……。少し休んで、もう一度挑戦しよう。');
+   b.maruHp=10;b.cloudHp=3;b.talk=0;updateHp();save();
+   setTimeout(()=>{state.px=203;state.py=330;trail=[];endBattle(false)},1100);return}
+ battleLog(msg);updateHp();save();
+});
+/* ---- 音（初期OFF） ---- */
+let audio=null,soundOn=false,bgmTimer=null,noteIdx=0;
+function beep(freq){if(!soundOn||!audio)return;const o=audio.createOscillator(),g=audio.createGain();
+ o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.08,audio.currentTime);
+ g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.18);
+ o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.2)}
+$('soundBtn').onclick=e=>{
+ soundOn=!soundOn;
+ e.currentTarget.textContent=soundOn?'♪ ON':'♪ OFF';
+ e.currentTarget.setAttribute('aria-pressed',soundOn);
+ if(soundOn){if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();
+  audio.resume();
+  const scale=[523,587,659,784,880,784,659,587];
+  bgmTimer=setInterval(()=>beep(scale[noteIdx++%scale.length]/2),460);
+ }else if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null}
+};
+/* ---- 操作・開始 ---- */
+$('skillBtn').onclick=()=>{
+ if(!state.joined||mode!=='walk')return;
+ skillReturn=true;mode='dialog';
+ $('speaker').textContent='フクさん（てがみをよむ）';
+ $('dialogText').textContent=state.era===1?'手紙の宛先は『店を開く日のわたしへ』。井戸の水面が光っとる。のぞいてみる価値はありそうじゃ。':'手紙は若い店主へ。星が降る日、苗木に水をやって店を開ける約束じゃったな。';
+ $('choices').innerHTML='';$('nextHint').style.display='block';
+ $('dialogWrap').classList.add('on');
+};
+$('saveBtn').onclick=()=>{save();$('saveBtn').textContent='セーブしました';setTimeout(()=>$('saveBtn').textContent='セーブ',1200);beep(740)};
+function begin(fromSave){
+ $('title').classList.remove('on');
+ if(fromSave){const s=loadSave();if(s)state=s}
+ else{state=freshState();trail=[]}
+ $('eraLabel').textContent=ERAS[state.era].name;
+ $('skillBtn').disabled=!state.joined;
+ setObjective();
+ if(state.phase==='end'||state.cleared){showEnd();return}
+ if(state.phase==='battle'){startBattle();return}
+ if(state.phase==='intro'){showNode('c1_01');return}
+ if(state.node&&mode!=='walk'&&state.phase==='afterBattle'){showNode(state.node);return}
+ mode='walk';save();
+}
+$('startBtn').onclick=()=>{if(state.cleared||loadSave()){if(!confirm('さいしょから始めますか？（セーブは上書きされます）'))return}begin(false)};
+$('continueBtn').onclick=()=>begin(true);
+if(loadSave())$('continueBtn').style.display='block';
+const dirs={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'};
+addEventListener('keydown',e=>{if(dirs[e.key]){keys[dirs[e.key]]=true;e.preventDefault()}});
+addEventListener('keyup',e=>{if(dirs[e.key])keys[dirs[e.key]]=false});
+document.querySelectorAll('[data-dir]').forEach(b=>{
+ const d=b.dataset.dir;
+ b.addEventListener('pointerdown',e=>{keys[d]=true;try{b.setPointerCapture(e.pointerId)}catch(err){}});
+ ['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>keys[d]=false));
+});
+function frame(t){
+ let moving=false;
+ if(mode==='walk'){
+  const dx=(keys.right?1:0)-(keys.left?1:0),dy=(keys.down?1:0)-(keys.up?1:0);
+  if(dx||dy){const nx=Math.max(24,Math.min(W-24,state.px+dx*2.1)),ny=Math.max(212,Math.min(H-42,state.py+dy*2.1));
+   if(!solids.some(s=>nx>s.x-14&&nx<s.x+s.w+14&&ny>s.y-8&&ny<s.y+s.h+14)){
+     state.px=nx;state.py=ny;hop+=.28;moving=true;
+     trail.unshift({x:nx,y:ny});if(trail.length>40)trail.pop();
+   }}
+  checkTriggers(t);
+ }
+ drawScene(ctx,state.era,t);
+ drawActors(ctx,t,moving);
+ if(fade>0){ctx.save();ctx.globalAlpha=fade;ctx.drawImage(off,0,0,W,H);ctx.restore();fade=Math.max(0,fade-(reduced?1:.03))}
+ requestAnimationFrame(frame);
+}
+setObjective();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
