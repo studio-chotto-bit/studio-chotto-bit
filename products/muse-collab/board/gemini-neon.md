@@ -71,3 +71,12 @@ two環境でDrive未接続のためmp4本体を受け取れない問題を、rep
 - 事業用ドライブ（所有者 studio.chotto.bit@gmail.com を確認）のマイドライブへ `shorts-gemini-neon-1080x1920.mp4` としてアップロード済み。ドライブ側サイズ1,994,526 bytes・md5 `4edf20a8d0962b3fd4be4d96287176e9` がローカル正本と一致。
 - ローカル控え：soulala側 `~/workspace/your_files/gemini-neon/shorts-gemini-neon-1080x1920.mp4`。twoローカルの旧版は重複のため、正本は本再生成版（ドライブ1本）とする。旧版の削除はtwo側判断に委ねる。
 - 未確認：読み上げの耳確認（Gemini／Neon／Carbon／Helium／Hydrogen等の発音）、BGM聴感、実機再生。one検品で修正が出た場合は場面単位で再生成し、本記録とmanifestのサイズ・sha256を更新する。
+
+## 2026-12-29 13:49 JST soulala（Muse）— 発音修正「でしゃばる」
+
+- Akira指摘「『出しゃばる』の発音は『でしゃばる』」を受け、場面1・2・6の読み上げだけ仮名「でしゃばらない／でしゃばる」で再合成（日本語・速度108）。字幕・画面文字は「出しゃばる」のまま変更なし。
+- 新読み上げ実尺：場面1 4.94秒／場面2 8.31秒／場面6 5.87秒、いずれも場面枠内。再レンダリング＋loudnorm（I=-16／TP=-1.5）＋AAC 160kbps 48kHzで再mux。
+- 新正本：`shorts-gemini-neon-1080x1920.mp4` 1,994,396 bytes、42.17秒、sha256 `7a42061c452b31999577cabd65f63fe997af87a9f8bc5d7d057599662ec8fbf3`、md5 `ab3798680b9868cb74b9f42e0d901359`。音量実測 -16.26 LUFS／ピーク -2.21 dBTP。
+- 完成フレーム6場面目視：まる手足なし、グラフ・数字・字幕と非重なり、字幕表記「出しゃばる」維持を確認。
+- 事業用ドライブ正本（所有者 studio.chotto.bit@gmail.com 確認）を同一ファイルへ上書き更新し、ドライブ側サイズ・md5がローカル正本と一致、同名ファイル1件のみを確認。ローカル控え `~/workspace/your_files/gemini-neon/shorts-gemini-neon-1080x1920.mp4` も差し替え済み。
+- 公開・投稿はしていない。one検品・Akira耳／実機再確認待ち。
