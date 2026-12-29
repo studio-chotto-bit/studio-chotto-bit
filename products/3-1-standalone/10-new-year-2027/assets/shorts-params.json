@@ -1,0 +1,6 @@
+{
+  "status": "provisional",
+  "status_note": "原稿未入手・数字未確定。原稿・公開パッケージがrepo集約され数字が確定したら、値を差し替えstatusをfinalにして再生成すること。provisionalの間は数字場面に確定前バッジを焼き込み完成扱いにしない。",
+  "publish": "2027-01-01 12:05",
+  "numbers": {}
+}
