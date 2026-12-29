@@ -97,62 +97,62 @@ ctx.scale(2,2);
 const W=390,H=452;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ERAS=[
- {name:'昔の町',sky:['#f4c99b','#f7e3bd'],hill:'#8aa583',hill2:'#6f8f74',grass:'#9db877',grass2:'#8cab67',path:'#d8bd8d',roof:'#8a5a44',wall:'#e8d3ae',wood:'#7a5638',leaf:'#6f9a52',shadow:'rgba(90,60,30,.28)',sun:'#fff0c0',sunX:62,sunY:58,light:'rgba(255,190,110,.16)'},
- {name:'今の町',sky:['#8fc7e8','#dff3f2'],hill:'#6fae7d',hill2:'#4f9168',grass:'#79bd6d',grass2:'#67ad5f',path:'#e4cf9f',roof:'#b5543f',wall:'#fff0d2',wood:'#8a623e',leaf:'#3f9150',shadow:'rgba(35,80,45,.25)',sun:'#fff7c8',sunX:322,sunY:48,light:'rgba(255,255,210,.10)'},
- {name:'先の町',sky:['#7fb6d9','#f7d9c4'],hill:'#5f9a7d',hill2:'#3f7f63',grass:'#6fb56a',grass2:'#5aa45e',path:'#ecd3a4',roof:'#7a5aa0',wall:'#fff4dc',wood:'#7a5638',leaf:'#2f8a4e',shadow:'rgba(50,60,90,.28)',sun:'#ffe9b8',sunX:70,sunY:46,light:'rgba(255,200,160,.14)'}
+ {name:'昔の町',sky:['#e8a56b','#f6d9a8'],hill:'#7d8f66',hill2:'#5f7a58',grass:'#a8a763',grass2:'#949457',path:'#cfa96f',roof:'#7c4a34',wall:'#e3c491',wood:'#6e4a2c',leaf:'#7d8f4a',shadow:'rgba(110,60,20,.34)',sun:'#ffdf9e',sunX:62,sunY:64,light:'rgba(255,165,80,.20)'},
+ {name:'今の町',sky:['#4fa8e0','#c9f0ee'],hill:'#4da873',hill2:'#2f8a5c',grass:'#5fbd62',grass2:'#48a852',path:'#ecd9a3',roof:'#c24a36',wall:'#fff6da',wood:'#8a623e',leaf:'#2e9e4f',shadow:'rgba(20,80,50,.26)',sun:'#fffbd0',sunX:322,sunY:44,light:'rgba(190,240,255,.10)'},
+ {name:'先の町',sky:['#6f7fc9','#f2b8c6'],hill:'#4a7f78',hill2:'#33665f',grass:'#4fae7d',grass2:'#3d9a6c',path:'#e8cfa0',roof:'#6a4a9e',wall:'#fff0dc',wood:'#6e4a5c',leaf:'#1f8a5e',shadow:'rgba(50,40,100,.34)',sun:'#ffd9a8',sunX:70,sunY:52,light:'rgba(255,170,190,.16)'}
 ];
 /* シナリオ原文（one確定・掲示板game-07.md 2026-12-30 05:40） */
 const NODES={
- c1_01:{who:'',text:'まるの町は、祭りの朝。よろず屋の暖簾が、風にゆれている。',next:'c1_02'},
- c1_02:{who:'フクさん',text:'困った、困った。この手紙、宛先が『店を開く日のわたしへ』なんじゃ。',next:'c1_03'},
+ c1_01:{who:'',text:'祭りの朝。暖簾が、ゆれている。',next:'c1_02'},
+ c1_02:{who:'フクさん',text:'困った。この手紙、宛先が『店を開く日のわたしへ』じゃ。',next:'c1_03'},
  c1_03:{who:'',text:'どうする？',choices:[['てがみをみる','c1_04'],['よろず屋にきく','c1_05']]},
  c1_04:{who:'フクさん',text:'差出人も同じ字じゃ。何十年も前の消印でな。',next:'c1_06'},
- c1_05:{who:'店主（カメのおばあさん）',text:'あら、その字……若い頃の私の字だよ。でも、書いた覚えがないんだ。',next:'c1_06'},
- c1_06:{who:'フクさん',text:'井戸の水面が、朝から妙に光っとる。まる、一緒に来てくれんか。',next:'c1_07',flag:'fuku_join'},
+ c1_05:{who:'店主（カメのおばあさん）',text:'あら、その字……若い頃の私の字。でも、覚えがないんだ。',next:'c1_06'},
+ c1_06:{who:'フクさん',text:'井戸が光っとる。まる、一緒に来てくれんか。',next:'c1_07',flag:'fuku_join'},
  c1_07:{who:'',text:'フクさんが仲間になった！　得意技『てがみをよむ』を覚えた。',next:null,phase:'toWell'},
- c1_08:{who:'フクさん',text:'水面に映っとるのは……板張りの店と、苗木じゃ。ここは同じ場所のはずじゃが。',next:'c1_09'},
- c1_09:{who:'',text:'井戸の水面に、知らない町が映っている。のぞきこむ？',choices:[['のぞきこむ','c1_10'],['まだやめておく','c1_08']],stayChoice:'c1_08'},
- c1_10:{who:'',text:'水面が溶けて、景色が入れ替わった。――昔の町。',next:'c1_11',flag:'era_past'},
- c1_11:{who:'フクさん',text:'看板が『ほしくず』じゃ。店は板張り、木は苗木……本当に昔じゃ。',next:null,phase:'toShop'},
- c1_12:{who:'若い店主',text:'あんたたち、旅の人？　この店はまだ開いてないの。開くのは、星が降る日って決めてるから。',next:'c1_13'},
+ c1_08:{who:'フクさん',text:'板張りの店と、苗木……同じ場所のはずじゃが。',next:'c1_09'},
+ c1_09:{who:'',text:'知らない町が、映っている。のぞきこむ？',choices:[['のぞきこむ','c1_10'],['まだやめておく','c1_08']],stayChoice:'c1_08'},
+ c1_10:{who:'',text:'――昔の町。',next:'c1_11',flag:'era_past'},
+ c1_11:{who:'フクさん',text:'『ほしくず』。板張りの店、苗木……昔じゃ。',next:null,phase:'toShop'},
+ c1_12:{who:'若い店主',text:'旅の人？　店はまだ開いてないの。星が降る日、って決めてるから。',next:'c1_13'},
  c1_13:{who:'',text:'どうする？',choices:[['てがみをわたす','c1_14'],['ほしのはなしをきく','c1_15']]},
- c1_14:{who:'若い店主',text:'『店を開く日のわたしへ』……これ、私が書くはずの手紙？　まだ書いてないのに。',next:'c1_16'},
- c1_15:{who:'若い店主',text:'星が降ったら、苗木に水をやって、店を開けるの。約束なの。',next:'c1_14'},
- c1_16:{who:'フクさん',text:'手紙は、未来のあんたから届いたんじゃな。配達完了じゃ。',next:'c1_17'},
+ c1_14:{who:'若い店主',text:'『店を開く日のわたしへ』……私が書くはずの手紙？',next:'c1_16'},
+ c1_15:{who:'若い店主',text:'星が降ったら、苗に水をやって店を開ける。約束なの。',next:'c1_14'},
+ c1_16:{who:'フクさん',text:'未来のあんたから、届いたんじゃな。配達完了じゃ。',next:'c1_17'},
  c1_17:{who:'',text:'井戸への道に、迷い雲が降りてきた。',next:null,phase:'battle'},
- c1_18:{who:'若い店主',text:'ありがとう。星が降る日、また会えるかな。',next:'c1_19'},
- c1_19:{who:'',text:'苗木の葉が、小さく光った。――第1章おわり',next:'c2_01'},
+ c1_18:{who:'若い店主',text:'ありがとう。また、会えるかな。',next:'c1_19'},
+ c1_19:{who:'',text:'苗木が、小さく光った。――第1章おわり',next:'c2_01'},
  /* 第2章（one企画確定 2026-12-30 05:54 を正本にtwo実装。会話文は企画要素から構成） */
  c2_01:{who:'',text:'――光が、降りはじめた。',next:'c2_02',flag:'night'},
- c2_02:{who:'フクさん',text:'星が降る日じゃ。……おや、苗木の根元に小さな足跡があるぞ。',next:'c2_03'},
+ c2_02:{who:'フクさん',text:'星が降る日じゃ。……苗木の根元に、足跡。',next:'c2_03'},
  c2_03:{who:'',text:'どうする？',choices:[['あしあとをみる','c2_04'],['店主にはなす','c2_05']]},
- c2_04:{who:'',text:'足跡は、時計塔の裏へ。途中で、くねっと曲がっている。',next:'c2_06'},
- c2_05:{who:'若い店主',text:'星が降ったら、苗木に水をやって店を開けるの。……あの足跡、また来てるんだね。',next:'c2_06'},
- c2_06:{who:'ミミ',text:'わたし、ミミ。へへ、この足跡、わたしのだよ。理由は……まだ内緒。ついてきて。',next:'c2_07',flag:'mimi_join'},
+ c2_04:{who:'',text:'足跡は時計塔の裏へ。くねっと、曲がっている。',next:'c2_06'},
+ c2_05:{who:'若い店主',text:'約束の日だね。……あの足跡、また来てる。',next:'c2_06'},
+ c2_06:{who:'ミミ',text:'わたし、ミミ。この足跡、わたしの。理由は……内緒。ついてきて。',next:'c2_07',flag:'mimi_join'},
  c2_07:{who:'',text:'ミミが仲間になった！　得意技『足跡みつけ』を覚えた。',next:null,phase:'toFootprints'},
- c2_08:{who:'ミミ',text:'足跡はこっち。時計塔の裏に、草で隠れた道があるよ。',next:null,phase:'toTower'},
+ c2_08:{who:'ミミ',text:'こっち。時計塔の裏に、隠れた道があるよ。',next:null,phase:'toTower'},
  c2_09:{who:'',text:'時計塔への隠し道に、迷い雲が降りてきた。',next:null,phase:'battle2'},
- c2_10:{who:'窓の向こうの子',text:'ミミ？　星、降ってる？　ぼくには見えないけど、音は聞こえる気がする。',next:'c2_11'},
+ c2_10:{who:'窓の向こうの子',text:'ミミ？　星、降ってる？　音だけ、聞こえる気がする。',next:'c2_11'},
  c2_11:{who:'',text:'どうする？',choices:[['こえをかける','c2_12'],['てがみをまつ','c2_13']]},
- c2_12:{who:'',text:'まるが窓辺で小さく跳ねると、ミミの鈴がちりんと鳴った。',next:'c2_13'},
- c2_13:{who:'窓の向こうの子',text:'じゃあ、手紙を書くね。――『いつか星を返します』。',next:'c2_14'},
- c2_14:{who:'フクさん',text:'宛先は……言えんのじゃ。配達は、時が来たらじゃな。',next:'c2_15'},
+ c2_12:{who:'',text:'窓辺で跳ねる。鈴が、ちりん。',next:'c2_13'},
+ c2_13:{who:'窓の向こうの子',text:'手紙を書くね。――『いつか星を返します』。',next:'c2_14'},
+ c2_14:{who:'フクさん',text:'宛先は……言えん。時が来たら、じゃな。',next:'c2_15'},
  c2_15:{who:'',text:'星が降る。――窓に、明かり。',next:'c2_16',flag:'starfall'},
- c2_16:{who:'若い店主',text:'約束どおり、苗木に水をやって、店を開けるね。ありがとう。',next:'c2_17'},
- c2_17:{who:'フクさん',text:'時計塔の鐘が鳴っとる。帰る時間じゃ。',next:null,phase:'toClock'},
- c2_18:{who:'',text:'針が、ゆっくり逆に回っている。ふれる？',choices:[['針にふれる','c2_19'],['まだ星をみる','c2_17']],stayChoice:'c2_17',stayPhase:'toClock'},
- c2_19:{who:'',text:'鐘の音が溶けて、景色が入れ替わった。――今の町、夕暮れ。',next:null,phase:'toTreeNow',flag:'era_now'},
- c2_20:{who:'',text:'育った木の下に、手紙の続きがあった。『星は返せました。店は今日も開いています』。ミミが、空を見上げた。――第2章おわり',next:'c3_01'},
+ c2_16:{who:'若い店主',text:'苗に水をやって、店を開けるね。ありがとう。',next:'c2_17'},
+ c2_17:{who:'フクさん',text:'鐘が鳴っとる。帰る時間じゃ。',next:null,phase:'toClock'},
+ c2_18:{who:'',text:'針が、逆に回っている。ふれる？',choices:[['針にふれる','c2_19'],['まだ星をみる','c2_17']],stayChoice:'c2_17',stayPhase:'toClock'},
+ c2_19:{who:'',text:'――今の町、夕暮れ。',next:null,phase:'toTreeNow',flag:'era_now'},
+ c2_20:{who:'',text:'木の下に、手紙の続き。『星は返せました』。ミミが空を見上げた。――第2章おわり',next:'c3_01'},
  /* 第3章（one企画確定 2026-12-30 05:59 を正本にtwo実装。会話文は企画要素から構成、ミミの理由はここで静かに明かす） */
- c3_01:{who:'',text:'夕暮れの丘の上が、ほのかに光っている。',next:'c3_02'},
- c3_02:{who:'フクさん',text:'手紙はまだ、届け先が残っとる気がするんじゃ。丘へ行ってみよう。',next:null,phase:'toHill'},
- c3_03:{who:'',text:'丘の光の中に、知らない祭りの音がする。のぼる？',choices:[['のぼる','c3_04'],['まだやめておく','c3_02']],stayChoice:'c3_02',stayPhase:'toHill'},
- c3_04:{who:'',text:'光が溶けて、景色が入れ替わった。――先の町。',next:'c3_05',flag:'era_future'},
- c3_05:{who:'フクさん',text:'店がまた開いとる。木も、こんなに大きく……。',next:null,phase:'toShopFuture'},
- c3_06:{who:'店の人',text:'いらっしゃい。今日は、祭りの日ですよ。',next:'c3_07'},
- c3_07:{who:'',text:'大きな木の根元で、何かが光っている。',choices:[['ひかるものをみる','c3_08'],['くろい羽根をみる','c3_09']]},
+ c3_01:{who:'',text:'丘の上が、光っている。',next:'c3_02'},
+ c3_02:{who:'フクさん',text:'手紙の届け先が、まだ残っとる。丘へ行こう。',next:null,phase:'toHill'},
+ c3_03:{who:'',text:'光の中に、祭りの音。のぼる？',choices:[['のぼる','c3_04'],['まだやめておく','c3_02']],stayChoice:'c3_02',stayPhase:'toHill'},
+ c3_04:{who:'',text:'――先の町。',next:'c3_05',flag:'era_future'},
+ c3_05:{who:'フクさん',text:'店が開いとる。木も、こんなに大きく。',next:null,phase:'toShopFuture'},
+ c3_06:{who:'店の人',text:'いらっしゃい。祭りの日ですよ。',next:'c3_07'},
+ c3_07:{who:'',text:'木の根元で、何かが光っている。',choices:[['ひかるものをみる','c3_08'],['くろい羽根をみる','c3_09']]},
  c3_08:{who:'クロ',text:'それ、ぼくの宝物。……窓の欠片なんだ。',next:'c3_10'},
- c3_09:{who:'クロ',text:'羽根はぼくの。光るもの、集めてるんだ。窓の欠片もね。',next:'c3_10'},
+ c3_09:{who:'クロ',text:'羽根はぼくの。光るもの、集めてるんだ。',next:'c3_10'},
  c3_10:{who:'',text:'クロが仲間になった！　得意技『ひかるもの集め』を覚えた。',next:null,phase:'toGlass',flag:'kuro_join'},
  c3_11:{who:'',text:'窓辺への道に、迷い雲が降りてきた。',next:null,phase:'battle3'},
  c3_12:{who:'',text:'カーテンが、揺れた。――光。',next:'c3_13'},
@@ -162,30 +162,30 @@ const NODES={
  c3_16:{who:'',text:'――カーテンが、揺れた。',next:'c3_18'},
  c3_17:{who:'クロ',text:'欠片、ここだよ。',next:'c3_18'},
  c3_18:{who:'',text:'窓辺に、星。',next:null,phase:'toWellFuture',flag:'window_star'},
- c3_19:{who:'',text:'井戸の水面に、夕暮れの町が映っている。のぞきこむ？',choices:[['のぞきこむ','c3_20'],['まだ星をみる','c3_18']],stayChoice:'c3_18',stayPhase:'toWellFuture'},
+ c3_19:{who:'',text:'夕暮れの町が、映っている。のぞきこむ？',choices:[['のぞきこむ','c3_20'],['まだ星をみる','c3_18']],stayChoice:'c3_18',stayPhase:'toWellFuture'},
  c3_20:{who:'',text:'水面が溶けて、景色が入れ替わった。――今の町、夕暮れ。',next:'c3_21',flag:'era_now2'},
- c3_21:{who:'',text:'手紙は、届いた。――そして、祭りの朝が来た。',next:'c4_01'},
+ c3_21:{who:'',text:'手紙は、届いた。――祭りの朝。',next:'c4_01'},
  /* 最終章（one企画確定 2026-12-30 06:50 を正本にtwo実装。会話文は企画要素から構成） */
- c4_01:{who:'',text:'祭りの朝。提灯はあるのに、店はまだ閉じている。',next:'c4_02'},
- c4_02:{who:'フクさん',text:'祭りは、三つの時代で完成するんじゃ。昔で苗を守り、今で店を開き、先で見る。',next:'c4_03'},
+ c4_01:{who:'',text:'祭りの朝。店は、まだ閉じている。',next:'c4_02'},
+ c4_02:{who:'フクさん',text:'昔で苗を守り、今で店を開き、先で見る。それで祭りじゃ。',next:'c4_03'},
  c4_03:{who:'',text:'どうする？',choices:[['てがみをみる','c4_04'],['あしあとをみる','c4_05']]},
- c4_04:{who:'フクさん',text:'手紙は届けた。あとは、約束の続きじゃな。',next:'c4_06'},
- c4_05:{who:'ミミ',text:'足跡、井戸へ続いてる。昔の苗のところだよ。',next:'c4_06'},
+ c4_04:{who:'フクさん',text:'手紙は届けた。あとは、約束の続きじゃ。',next:'c4_06'},
+ c4_05:{who:'ミミ',text:'足跡、井戸へ。昔の苗のところだよ。',next:'c4_06'},
  c4_06:{who:'クロ',text:'ガラス片も光ってる。井戸の向こうだね。',next:null,phase:'toWellFestival'},
- c4_07:{who:'',text:'井戸の水面に、苗木と提灯が映っている。のぞきこむ？',choices:[['のぞきこむ','c4_08'],['まだやめておく','c4_06']],stayChoice:'c4_06',stayPhase:'toWellFestival'},
- c4_08:{who:'',text:'水面が溶けて、景色が入れ替わった。――昔の町、祭りの前。',next:null,phase:'toSeedling',flag:'era_past_festival'},
- c4_09:{who:'若い店主',text:'風が強いね。苗木が倒れないか、心配で。',next:'c4_10'},
+ c4_07:{who:'',text:'苗木と提灯が、映っている。のぞきこむ？',choices:[['のぞきこむ','c4_08'],['まだやめておく','c4_06']],stayChoice:'c4_06',stayPhase:'toWellFestival'},
+ c4_08:{who:'',text:'――昔の町、祭りの前。',next:null,phase:'toSeedling',flag:'era_past_festival'},
+ c4_09:{who:'若い店主',text:'風が強いね。苗木が、心配で。',next:'c4_10'},
  c4_10:{who:'',text:'どうする？',choices:[['苗に水をやる','c4_11'],['支えを直す','c4_11']]},
- c4_11:{who:'',text:'苗木の葉が、提灯の明かりを受けて光った。',next:null,phase:'toTowerFestival',flag:'seedling_protected'},
- c4_12:{who:'',text:'時計塔の針が、今を指している。ふれる？',choices:[['針にふれる','c4_13'],['まだ苗をみる','c4_11']],stayChoice:'c4_11',stayPhase:'toTowerFestival'},
- c4_13:{who:'',text:'鐘の音が溶けて、景色が入れ替わった。――今の町、祭りの朝。',next:null,phase:'toShopFestival',flag:'era_now_festival'},
- c4_14:{who:'店主（カメのおばあさん）',text:'あら、みんな揃って。祭りなのに、店を開ける勇気がなくてね。',next:'c4_15'},
+ c4_11:{who:'',text:'苗木が、提灯の明かりで光った。',next:null,phase:'toTowerFestival',flag:'seedling_protected'},
+ c4_12:{who:'',text:'針が、今を指している。ふれる？',choices:[['針にふれる','c4_13'],['まだ苗をみる','c4_11']],stayChoice:'c4_11',stayPhase:'toTowerFestival'},
+ c4_13:{who:'',text:'――今の町、祭りの朝。',next:null,phase:'toShopFestival',flag:'era_now_festival'},
+ c4_14:{who:'店主（カメのおばあさん）',text:'あら、みんな揃って。店を開ける勇気が、なくてね。',next:'c4_15'},
  c4_15:{who:'',text:'どうする？',choices:[['暖簾をかける','c4_16'],['提灯に火を入れる','c4_16']]},
- c4_16:{who:'',text:'暖簾が揺れて、店が開いた。町の人が、笑って集まってくる。',next:null,phase:'toHillFestival',flag:'shop_open_now'},
- c4_17:{who:'',text:'丘の光の中に、祭りの太鼓が聞こえる。のぼる？',choices:[['のぼる','c4_18'],['まだ店をみる','c4_16']],stayChoice:'c4_16',stayPhase:'toHillFestival'},
- c4_18:{who:'',text:'光が溶けて、景色が入れ替わった。――先の町、祭りの夜。',next:'c4_19',flag:'era_future_festival'},
+ c4_16:{who:'',text:'暖簾が揺れた。店が開いた。笑い声が、集まってくる。',next:null,phase:'toHillFestival',flag:'shop_open_now'},
+ c4_17:{who:'',text:'光の中に、太鼓の音。のぼる？',choices:[['のぼる','c4_18'],['まだ店をみる','c4_16']],stayChoice:'c4_16',stayPhase:'toHillFestival'},
+ c4_18:{who:'',text:'――先の町、祭りの夜。',next:'c4_19',flag:'era_future_festival'},
  c4_19:{who:'フクさん',text:'みんな、揃っとる。',next:'c4_20'},
- c4_20:{who:'',text:'祭りの空に、最後の迷い雲が降りてきた。',next:null,phase:'battle4'},
+ c4_20:{who:'',text:'最後の迷い雲が、降りてきた。',next:null,phase:'battle4'},
  c4_21:{who:'フクさん',text:'手紙は、届けたよ。',next:'c4_22'},
  c4_22:{who:'ミミ',text:'道は、開けたよ。',next:'c4_23'},
  c4_23:{who:'クロ',text:'光は、集めたよ。',next:'c4_24'},
@@ -197,12 +197,12 @@ let state=null;
 function freshState(){return{v:1,phase:'intro',era:1,px:195,py:318,joined:false,mimiJoined:false,kuroJoined:false,flags:{},node:null,battle:null,cleared:false,chapter:1}}
 state=freshState();
 let mode='title'; /* title | dialog | walk | battle | end */
-let hop=0,fade=0,trail=[],skillReturn=null,moveTarget=null,lastFrameT=0,lastSaveT=0,uiMode='',toastText='',toastUntil=0,lastProxBeep=0;
+let hop=0,fade=0,trail=[],skillReturn=null,moveTarget=null,smoothTarget=null,velX=0,velY=0,lastFrameT=0,lastSaveT=0,uiMode='',toastText='',toastUntil=0,lastProxBeep=0;
 const solids=[{x:20,y:168,w:110,h:74},{x:262,y:160,w:108,h:78},{x:166,y:244,w:74,h:44},{x:306,y:316,w:24,h:28},{x:132,y:232,w:20,h:18},{x:148,y:240,w:20,h:18},{x:246,y:238,w:20,h:18}];
 function activeSolids(){const a=solids.slice();if(state&&state.flags.festival){a.push({x:26,y:374,w:68,h:34},{x:300,y:384,w:68,h:34})}return a}
 function isFree(x,y){return x>=24&&x<=W-24&&y>=212&&y<=H-42&&!activeSolids().some(s=>x>s.x-13&&x<s.x+s.w+13&&y>s.y-6&&y<s.y+s.h+12)}
 function resolvePosition(){state.px=Math.max(24,Math.min(W-24,state.px));state.py=Math.max(212,Math.min(H-42,state.py));if(isFree(state.px,state.py))return;for(let r=4;r<180;r+=4){for(let a=0;a<16;a++){const x=state.px+Math.cos(a/16*6.283)*r,y=state.py+Math.sin(a/16*6.283)*r;if(isFree(x,y)){state.px=x;state.py=y;return}}}state.px=195;state.py=344}
-function clearInput(){moveTarget=null;canvasPointer=null}
+function clearInput(){moveTarget=null;smoothTarget=null;velX=0;velY=0;canvasPointer=null}
 function rnd(seed){let s=seed;return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
 function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
 function ellipse(c,x,y,rx,ry,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,0,0,7);c.fill()}
@@ -350,7 +350,7 @@ function drawEraSky(c,eraIdx,t){
  const clouds=eraIdx===0?[[70,42,1],[250,30,.8]]:(eraIdx===1?[[64,40,1.15],[210,28,.9],[330,66,.75]]:[[80,36,1],[268,44,.9]]);
  clouds.forEach(([x,y,sc],i)=>{
   const cx=((x+drift*(0.4+i*.25))%470)-40;
-  c.fillStyle=eraIdx===0?'rgba(255,238,214,.55)':(eraIdx===1?'rgba(255,255,255,.85)':'rgba(255,230,232,.8)');
+  c.fillStyle=eraIdx===0?'rgba(255,220,180,.62)':(eraIdx===1?'rgba(255,255,255,.92)':'rgba(255,205,220,.85)');
   ellipse(c,cx,y,26*sc,10*sc,c.fillStyle);ellipse(c,cx-16*sc,y+4*sc,17*sc,8*sc,c.fillStyle);ellipse(c,cx+17*sc,y+4*sc,18*sc,8*sc,c.fillStyle);
  });
 }
@@ -402,14 +402,19 @@ function drawEraGround(c,eraIdx,t){
    c.fillStyle='#7a5638';c.fillRect(x-1,y+8,2,10);
   });
  }
- /* 時代の色調：昔は夕方の暖かさ、今は澄んだ昼、先は夕暮れの桃色。強くしすぎない */
- c.fillStyle=eraIdx===0?'rgba(255,170,90,.07)':(eraIdx===1?'rgba(190,235,255,.045)':'rgba(255,170,170,.06)');
+ /* 周回3：時代の色と光の差を強く。昔は夕方の琥珀、今は澄んだ昼の青、先は夕暮れの桃と紫 */
+ c.fillStyle=eraIdx===0?'rgba(255,150,60,.13)':(eraIdx===1?'rgba(120,210,255,.07)':'rgba(255,140,190,.11)');
  c.fillRect(0,0,W,H);
+ const lg=c.createLinearGradient(0,0,W,H);
+ if(eraIdx===0){lg.addColorStop(0,'rgba(255,190,100,.16)');lg.addColorStop(1,'rgba(120,70,30,.10)')}
+ else if(eraIdx===1){lg.addColorStop(0,'rgba(255,255,220,.12)');lg.addColorStop(1,'rgba(60,160,220,.05)')}
+ else{lg.addColorStop(0,'rgba(150,130,255,.12)');lg.addColorStop(1,'rgba(255,160,140,.14)')}
+ c.fillStyle=lg;c.fillRect(0,0,W,H);
 }
 function drawScene(c,eraIdx,t){
  const e=ERAS[eraIdx],R=rnd(1234+eraIdx*99);
  let g=c.createLinearGradient(0,0,0,190);g.addColorStop(0,e.sky[0]);g.addColorStop(1,e.sky[1]);c.fillStyle=g;c.fillRect(0,0,W,190);
- ellipse(c,e.sunX,e.sunY,26,26,e.sun);ellipse(c,e.sunX,e.sunY,38,38,'rgba(255,240,190,.22)');
+ ellipse(c,e.sunX,e.sunY,eraIdx===0?30:26,eraIdx===0?30:26,e.sun);ellipse(c,e.sunX,e.sunY,eraIdx===0?58:(eraIdx===2?50:42),eraIdx===0?58:(eraIdx===2?50:42),eraIdx===0?'rgba(255,180,90,.30)':(eraIdx===2?'rgba(255,170,190,.26)':'rgba(255,248,190,.24)'));
  drawEraSky(c,eraIdx,t);
  if(eraIdx===0){c.strokeStyle='rgba(90,70,50,.55)';c.lineWidth=1.6;for(let i=0;i<4;i++){const bx=60+i*34+((t/60+i*17)%18),by=44+i*9;c.beginPath();c.arc(bx-5,by,5,3.4,5.8);c.arc(bx+5,by,5,3.4,5.8);c.stroke()}}
  c.fillStyle=e.hill;c.beginPath();c.moveTo(0,150);c.quadraticCurveTo(70,92,150,132);c.quadraticCurveTo(235,82,320,126);c.quadraticCurveTo(365,104,390,128);c.lineTo(390,190);c.lineTo(0,190);c.fill();
@@ -821,7 +826,7 @@ function startBattle(id){
  mode='battle';state.phase=id===4?'battle4':(id===3?'battle3':(id===2?'battle2':'battle'));
  if(!state.battle||state.battle.id!==id)state.battle={id:id,cloudHp:id===1?3:(id===4?5:4),maxHp:id===1?3:(id===4?5:4),talk:0,maruHp:10,guard:false};
  $('battle').classList.add('on');
- battleLog(id===4?'最後の迷い雲が祭りの空をふさいでいる。フクさん・ミミ・クロ、みんなの得意技が光っている。どうする？':(id===3?'迷い雲が窓辺への道をふさいでいる。クロのガラス片が光っている。どうする？':(id===2?'迷い雲が隠し道をふさいでいる。ミミが足跡を見ている。どうする？':'迷い雲が道をふさいでいる。どうする？')));
+ battleLog(id===4?'最後の迷い雲。みんなの得意技が、光っている。どうする？':(id===3?'迷い雲が道をふさいでいる。ガラス片が、光っている。どうする？':(id===2?'迷い雲が隠し道をふさいでいる。どうする？':'迷い雲が道をふさいでいる。どうする？')));
  updateHp();setObjective();save();
 }
 function battleLog(s){$('battleLog').textContent=s}
@@ -952,7 +957,7 @@ $('skillBtn').onclick=()=>{
  if(!state.joined||mode!=='walk')return;
  skillReturn=true;mode='dialog';
  $('speaker').textContent='フクさん（てがみをよむ）';
- $('dialogText').textContent=state.flags.festival_night?'約束は、時代を越えて届くんじゃ。':(state.era===2?'窓辺の星が、光っとるな。':(state.flags.dusk?'木の下の手紙の続きじゃ。『星は返せました』――配達は、時を越えて届いたんじゃな。':(state.flags.night?'宛先は言えん手紙じゃ。星が降る夜、時計塔の鐘が帰り道を教えてくれるはずじゃ。':(state.era===1?'手紙の宛先は『店を開く日のわたしへ』。井戸の水面が光っとる。のぞいてみる価値はありそうじゃ。':'手紙は若い店主へ。星が降る日、苗木に水をやって店を開ける約束じゃったな。'))));
+ $('dialogText').textContent=state.flags.festival_night?'約束は、時代を越えて届くんじゃ。':(state.era===2?'窓辺の星が、光っとるな。':(state.flags.dusk?'手紙の続きじゃ。『星は返せました』。時を越えて、届いたんじゃな。':(state.flags.night?'宛先は言えん。鐘の音が、帰り道を教えてくれるはずじゃ。':(state.era===1?'宛先は『店を開く日のわたしへ』。井戸が光っとる。のぞいてみい。':'手紙は若い店主へ。苗に水をやって、店を開ける約束じゃ。'))));
  $('choices').innerHTML='';$('nextHint').style.display='block';
  $('dialogWrap').classList.add('on');
 };
@@ -960,7 +965,7 @@ $('mimiBtn').onclick=()=>{
  if(!state.mimiJoined||mode!=='walk')return;
  skillReturn=true;mode='dialog';
  $('speaker').textContent='ミミ（足跡みつけ）';
- $('dialogText').textContent=state.flags.festival_night?'足跡は、祭りの灯りへ続いてるよ。':(state.era===2?'窓辺の星、光ってる。あの子に届いた気がする。':(state.flags.dusk?'木の根元に、古い足跡と新しい足跡が重なってる。手紙はここだよ。':(state.phase==='toTower'||state.phase==='battle2Wait'?'足跡は時計塔の裏へ。光る点線が隠し道だよ。':'光る足跡をたどって。星を避けて曲がってるところが、隠し道の入口だよ。')));
+ $('dialogText').textContent=state.flags.festival_night?'足跡は、祭りの灯りへ続いてるよ。':(state.era===2?'窓辺の星、光ってる。あの子に届いた気がする。':(state.flags.dusk?'古い足跡と新しい足跡。手紙はここだよ。':(state.phase==='toTower'||state.phase==='battle2Wait'?'足跡は時計塔の裏へ。光る点線が隠し道だよ。':'足跡をたどって。曲がるところが、隠し道の入口だよ。')));
  $('choices').innerHTML='';$('nextHint').style.display='block';
  $('dialogWrap').classList.add('on');
 };
@@ -1008,37 +1013,46 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInput(
 /* マップをタップ／ドラッグして目的地へ歩く */
 let canvasPointer=null;
 function canvasPoint(e){const r=cv.getBoundingClientRect();return{x:Math.max(24,Math.min(W-24,(e.clientX-r.left)/r.width*W)),y:Math.max(212,Math.min(H-42,(e.clientY-r.top)/r.height*H))}}
-cv.addEventListener('pointerdown',e=>{if(mode!=='walk')return;e.preventDefault();canvasPointer=e.pointerId;moveTarget=canvasPoint(e);try{cv.setPointerCapture(e.pointerId)}catch(err){}});
+cv.addEventListener('pointerdown',e=>{if(mode!=='walk')return;e.preventDefault();canvasPointer=e.pointerId;moveTarget=canvasPoint(e);smoothTarget={x:moveTarget.x,y:moveTarget.y};try{cv.setPointerCapture(e.pointerId)}catch(err){}});
 cv.addEventListener('pointermove',e=>{if(canvasPointer===e.pointerId&&mode==='walk')moveTarget=canvasPoint(e)});
 ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>cv.addEventListener(ev,e=>{if(canvasPointer===e.pointerId)canvasPointer=null}));
 cv.addEventListener('contextmenu',e=>e.preventDefault());
-function inputVector(){
- if(!moveTarget)return{x:0,y:0};
- const tx=moveTarget.x-state.px,ty=moveTarget.y-state.py,dist=Math.hypot(tx,ty);
- if(dist<5){moveTarget=null;save();return{x:0,y:0}}
- return{x:tx/dist,y:ty/dist};
+/* 周回3：追従を滑らかに。目的地を平滑化し、速度に慣性を持たせ、到達手前で減速して気持ちよく止まる */
+function desiredVelocity(dt){
+ if(!moveTarget)return{x:0,y:0,dist:0};
+ if(!smoothTarget)smoothTarget={x:moveTarget.x,y:moveTarget.y};
+ const k=reduced?1:Math.min(1,dt*16); /* ドラッグの小刻みな揺れを吸収 */
+ smoothTarget.x+=(moveTarget.x-smoothTarget.x)*k;
+ smoothTarget.y+=(moveTarget.y-smoothTarget.y)*k;
+ const tx=smoothTarget.x-state.px,ty=smoothTarget.y-state.py,dist=Math.hypot(tx,ty);
+ if(dist<1)return{x:0,y:0,dist:dist};
+ if(dist<4&&canvasPointer===null){moveTarget=null;smoothTarget=null;save();return{x:0,y:0,dist:dist}}
+ const speed=Math.min(148,Math.max(46,dist*2.6)); /* 遠くは速く、近くはそっと */
+ return{x:tx/dist*speed,y:ty/dist*speed,dist:dist};
 }
 function frame(t){
  const dt=Math.min(.05,Math.max(0,(t-lastFrameT)/1000||0));lastFrameT=t;
  if(uiMode!==mode){uiMode=mode;document.body.dataset.mode=mode;updatePrompt()}
  let moving=false;
  if(mode==='walk'){
-  const v=inputVector(),speed=128;
-  if(v.x||v.y){
+  const dv=desiredVelocity(dt);
+  const accel=reduced?1:Math.min(1,dt*9); /* 慣性：急に止まらず、急に走り出さない */
+  velX+=(dv.x-velX)*accel;velY+=(dv.y-velY)*accel;
+  if(Math.hypot(velX,velY)>4){
    const ox=state.px,oy=state.py;
-   const nx=state.px+v.x*speed*dt;if(isFree(nx,state.py))state.px=nx;
-   const ny=state.py+v.y*speed*dt;if(isFree(state.px,ny))state.py=ny;
+   const nx=state.px+velX*dt;if(isFree(nx,state.py))state.px=nx;else velX*=.25; /* 壁では滑って減速 */
+   const ny=state.py+velY*dt;if(isFree(state.px,ny))state.py=ny;else velY*=.25;
    const moved=Math.hypot(state.px-ox,state.py-oy);
    if(moved>.01){hop+=moved*.13;moving=true;
      if(!trail.length||Math.hypot(state.px-trail[0].x,state.py-trail[0].y)>=4){trail.unshift({x:state.px,y:state.py});if(trail.length>40)trail.pop()}
      if(t-lastSaveT>2500){lastSaveT=t;save()}
-   }else if(moveTarget&&canvasPointer===null){moveTarget=null}
+   }else if(moveTarget&&canvasPointer===null){moveTarget=null;smoothTarget=null;velX=0;velY=0}
   }
   checkTriggers(t);
  }
  drawScene(ctx,state.era,t);
  drawGuidance(ctx,t);
- if(moveTarget&&mode==='walk'){ctx.save();ctx.strokeStyle='rgba(255,217,122,.95)';ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(moveTarget.x,moveTarget.y,reduced?9:8+Math.sin(t/180)*2,0,7);ctx.stroke();ctx.fillStyle='#ffd97a';ctx.beginPath();ctx.arc(moveTarget.x,moveTarget.y,2.6,0,7);ctx.fill();ctx.restore()}
+ if(moveTarget&&mode==='walk'){const mt=smoothTarget||moveTarget;ctx.save();ctx.strokeStyle='rgba(255,217,122,.95)';ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(mt.x,mt.y,reduced?9:8+Math.sin(t/180)*2,0,7);ctx.stroke();ctx.fillStyle='#ffd97a';ctx.beginPath();ctx.arc(mt.x,mt.y,2.6,0,7);ctx.fill();ctx.restore()}
  drawActors(ctx,t,moving);
  drawTargetMark(ctx,t);
  if(fade>0){ctx.save();ctx.globalAlpha=fade;ctx.drawImage(off,0,0,W,H);ctx.restore();fade=Math.max(0,fade-(reduced?1:.03))}
