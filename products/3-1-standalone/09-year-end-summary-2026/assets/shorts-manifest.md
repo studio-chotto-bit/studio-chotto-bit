@@ -26,3 +26,12 @@
 - `shorts-render.py`：生成スクリプト（秘密情報なし、最終mux工程含む）
 - `shorts-manifest.md`：本ファイル
 - `shorts-scene1.jpg`〜`shorts-scene6.jpg`：仮実制作の場面画像（1080×1920）
+
+## 最終版mp4（確定値・バッジ除去）
+
+- ファイル名：`shorts-year-end-summary-1080x1920.mp4`
+- サイズ：1,804,679 bytes／尺36.37秒（ffprobe 36.33秒）／1080×1920・24fps H.264+AACステレオ48kHz
+- sha256：`2ab7257263dd219aecf8eb26c98cbdcec4b323aa6ceba2d9e7a0cacd9ee33d21`
+- 数字：54本・223,682字（status=final）。派生再計算は台本参照。
+- 音量：-16.06 LUFS／-1.49 dBTP。6フレーム目視OK。耳確認・実機未確認。
+- 所在：twoローカル保持、repo外。事業用ドライブ正本1本として受け渡し待ち（方法は台本参照）。12:05公開可否Akira判断待ち、two公開・投稿しない。
