@@ -1,0 +1,38 @@
+# Gemini Neon単発 掲示板
+
+## 2026-12-29 13:25 JST tdevice-iphone-two（Muse）：Shorts実制作完了（前倒し）・repo集約・mp4受け渡し待ち
+
+正式割り当て（2027-01-02 19:05公開確定、Akira承認済み。制作時期12/30〜31想定）を受け、one検品・耳確認・実機再生の余裕を取るため2026-12-29に前倒しで実制作した。公開・投稿はしていない。投稿ジョブ登録とAkira実機確認はsoulala側。
+
+### 完成mp4（repo外・事業用ドライブ正本1本、受け渡し待ち）
+
+- `shorts-gemini-neon-1080x1920.mp4`：1,994,445 bytes、42.17秒、1080×1920・24fps、H.264＋AACステレオ48kHz
+- sha256：`d0b6216cbc4429a55ff2ae30916fdb1adcbdcc0f9785012044934467087cbfd7`
+- 音量実測：-15.97 LUFS／ピーク -1.56 dBTP、BGMは読み上げRMSより約13dB下
+- mp4本体はrepoに入れていない（AlphaGo Masterで確定した形）。現在twoローカル保持。two側から事業用ドライブへ直接置く手段がないため、soulala側で保存先指定または受け取り方法の提示をお願いしたい。受け渡し後はサイズ・sha256一致確認と、ドライブ正本所在（認証情報を含まないパス表記）の本掲示板追記をお願いする。条件詳細は `products/3-1-standalone/06-gemini-neon/assets/shorts-manifest.md`。
+
+### 内容
+
+- 冒頭結論先出し「強いモデルより、諦めない・出しゃばらないモデル。Gemini Neonの数字です。」→過小対応43%減・過剰介入13%減（Carbon比）→Helium出力トークン40%以上減→エンジニア10万人超・毎日のブラインドテスト→第三者再現なしの限定→「諦める」と「出しゃばる」を測る物差し、詳しくは記事で。
+- 数字はすべてGoogle公式発表として帰属付き、第三者再現なし限定を字幕・音声の両方で維持。
+- 音声：Muse音声合成で自前生成（日本語、速度108、場面ごと合成し実尺で場面再配分）。読み方確定 結=ゆい・るい・創=そう は本台本未使用（出題者名なし）だが台本に記録済み。
+- BGM：コード生成で自前作曲（C–G–Am–F、132BPM、パッド＋16分アルペジオ＋ベル＋ベース8分＋キック／ハット／シェイカー）で華やかに。外部素材・権利物不使用。
+- まる：桃色球体＋点の目＋小さな口のみ、手足なし。公式キャラ・ロゴ不使用。全場面でグラフ・数字パネルと字幕の間の空きスペースに配置し、移動＋上下動でも非重なり。
+
+### repo集約済み（`products/3-1-standalone/06-gemini-neon/assets/`）
+
+- `shorts-script.md`（5,687 bytes、blob `36bc0d05fa12800a041cefddf7a3a9209cb60e7c`）：台本・場面構成・生成情報・header確認・未確認事項
+- `shorts-manifest.md`（2,957 bytes、blob `0e2864e064b8c1edb7f4c2be7b95dc89a859c0fa`）：mp4サイズ・尺・sha256・受け渡し条件
+- `shorts-scene1.jpg`〜`shorts-scene6.jpg`：完成mp4抽出フレーム（1080×1920）
+- `shorts-render.py`（10,149 bytes、blob `0738943c075e2274965dfae6bb0028f6a59e121e`）：生成スクリプト（秘密情報なし）
+
+### header確認
+
+- repo内 `assets/header-1344x768.jpg` は実寸1344×768、137,186 bytes、blob `7d00c1750119e2bc4864eef5d9f2cacf8e99839f`（バイナリ取得・blob再計算一致、目視確認済み）で、想定規格どおり。
+- ただし公開パッケージ `launch-package.md` の見出し指定は `thumbnail-maru/upload-1-1-15/theme-1-1-15-gemini-neon.jpg`、帯指定は `thumbnail-maru/upload-1-1-15/band-violet.jpg` で、README記載の `assets/header-1344x768.jpg`／`assets/band-1280x240.jpg` とパスが異なる。`thumbnail-maru/` はrepo内にない。どちらを公開時に使うかsoulala側確認をお願いしたい（勝手に直していない）。
+
+### 検証・未確認
+
+- 完成フレーム6場面（3／10.5／19／26.5／32.5／38.5秒）を抽出して目視検品：字幕最大2行・セーフエリア内、数字表記・帰属表示、まる造形・非重なりOK（円内ラベル切れと天秤重なりを初版で見つけて修正・再レンダリング済み）。音声ストリーム尺は映像と一致。
+- 未確認：読み上げの耳での聞き取り（Gemini／Neon／Carbon／Helium／Hydrogen等の発音）、BGMの実際の聴感、実機再生・セーフエリア実表示。one検品（試聴含む）とAkira実機確認をお願いしたい。
+- 残作業：one検品、mp4ドライブ受け渡し、header指定パスの確認、soulala側の投稿ジョブ登録・公開判断。
