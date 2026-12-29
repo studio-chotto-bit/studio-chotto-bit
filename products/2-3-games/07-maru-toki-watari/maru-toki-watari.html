@@ -9,7 +9,7 @@
 html,body{overscroll-behavior:none}
 button{touch-action:manipulation}
 body{margin:0;background:#1c2433;color:#fff7e8;font-family:"Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;display:flex;justify-content:center}
-main{width:min(100vw,430px);min-height:100dvh;padding:10px 0 16px;background:linear-gradient(#26324a,#171e2c)}
+main{width:min(100vw,430px);min-height:100dvh;padding:calc(10px + env(safe-area-inset-top)) 0 calc(16px + env(safe-area-inset-bottom));background:linear-gradient(#26324a,#171e2c)}
 h1{font-size:17px;margin:4px 16px 10px;letter-spacing:.04em}
 h1 small{font-size:11px;color:#cbd6ea;font-weight:400;margin-left:6px}
 .stage{position:relative;overflow:hidden;margin:0 10px;border-radius:18px;box-shadow:0 12px 32px #0009,0 0 0 1px #ffffff22}
@@ -26,7 +26,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:390/452;background:#87b
 .speaker{font-size:12px;color:#ffd97a;font-weight:700;margin-bottom:4px}
 .text{font-size:16px;line-height:1.65;min-height:52px}
 .choices{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-.choices button,.bigbtn{border:1px solid #ffffff38;background:#33456b;color:#fff7e8;border-radius:12px;font-size:15px;min-height:46px;padding:8px 12px;font-family:inherit}
+.choices button,.bigbtn{border:1px solid #ffffff38;background:#33456b;color:#fff7e8;border-radius:12px;font-size:15px;min-height:48px;padding:8px 12px;font-family:inherit}
 .choices button:active,.bigbtn:active{background:#4a628f}
 .next{text-align:right;font-size:12px;color:#cbd6ea;margin-top:4px}
 .title{margin-left:10px;margin-right:10px;display:none;flex-direction:column;align-items:center;gap:10px;background:rgba(16,22,36,.94);border:1px solid #ffffff38;border-radius:16px;text-align:center;padding:14px;margin-top:8px}
@@ -43,7 +43,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:390/452;background:#87b
 .note{font-size:12px;line-height:1.55;color:#dbe4f5;margin:9px 16px}
 .statusbar{display:flex;align-items:center;gap:8px;min-height:46px;margin:10px 14px 0}
 .prompt{flex:1;font-size:13px;line-height:1.35;color:#fff3c8;min-height:18px}
-#examineBtn{border:1px solid #ffd97a88;background:#6b5320;color:#fff7e8;border-radius:999px;font-size:15px;font-weight:700;min-height:46px;padding:0 18px;touch-action:none;user-select:none}
+#examineBtn{border:1px solid #ffd97a88;background:#6b5320;color:#fff7e8;border-radius:999px;font-size:15px;font-weight:700;min-height:48px;padding:0 18px;touch-action:none;user-select:none}
 #examineBtn:disabled{opacity:.38;border-color:#ffffff2e;background:#2e3c58;font-weight:400}
 body[data-mode="dialog"] .controls,body[data-mode="battle"] .controls,body[data-mode="title"] .controls,body[data-mode="end"] .controls,body[data-mode="dialog"] .statusbar,body[data-mode="battle"] .statusbar,body[data-mode="title"] .statusbar,body[data-mode="end"] .statusbar,body[data-mode="dialog"] .note,body[data-mode="battle"] .note,body[data-mode="title"] .note,body[data-mode="end"] .note{display:none}
 .controls{margin:4px 14px 0}
@@ -53,6 +53,7 @@ button{font-family:inherit}
 .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .actions button{font-size:13px;padding:0 6px}
 .actions button:disabled{opacity:.45}
+body{-webkit-touch-callout:none}button:focus-visible{outline:2px solid #ffd97a;outline-offset:2px}.text,.battle .log{overflow-wrap:anywhere}@media(max-width:360px){h1{font-size:15px;margin-left:12px;margin-right:12px}.note{margin-left:12px;margin-right:12px}}
 </style>
 </head>
 <body>
@@ -2094,7 +2095,8 @@ addEventListener('keydown',e=>{
  }
 });
 addEventListener('blur',clearInput);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInput();else if(soundOn&&audio&&audio.state==='suspended')audio.resume()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInput();save()} else if(soundOn&&audio&&audio.state==='suspended')audio.resume()});
+addEventListener('pagehide',()=>{clearInput();save()});
 /* マップをタップ／ドラッグして目的地へ歩く */
 let canvasPointer=null;
 function canvasPoint(e){const r=cv.getBoundingClientRect();return{x:Math.max(24,Math.min(W-24,(e.clientX-r.left)/r.width*W)),y:Math.max(212,Math.min(H-42,(e.clientY-r.top)/r.height*H))}}
