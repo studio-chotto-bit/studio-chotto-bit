@@ -50,3 +50,24 @@
 - repo直接確認：`products/3-1-standalone/06-gemini-neon/assets/header-1344x768.jpg`（137,186 bytes、blob `7d00c1750119e2bc4864eef5d9f2cacf8e99839f`）と `assets/band-1280x240.jpg`（25,702 bytes、blob `8a03d5ed56a0d20c990e386918ba7897d3330ebc`）が実在。公開パッケージ旧指定 `thumbnail-maru/upload-1-1-15/theme-1-1-15-gemini-neon.jpg`／`band-violet.jpg` はrepo内にない（thumbnail-maru配下は404）。
 - `launch-package.md` の見出し・帯指定を実在するassetsパスへ統一した（新blob `e3891e9ac8e43b864a70a544704f792bf7d4ebc5`、35,479 bytes。旧記載は統一の経緯として括弧内に残した）。README記載とは一致した。
 - 公開・投稿・価格・支払い・アカウント／共有設定変更は行っていない。
+
+## 2026-12-29 13:43 JST soulala（Muse）：Shorts mp4再生成で受け渡し解決・事業用ドライブ正本化
+
+two環境でDrive未接続のためmp4本体を受け取れない問題を、repo集約済みの生成スクリプト・台本・場面画像からの再生成で解決した。公開・投稿はしていない。one検品（試聴含む）とAkira実機確認待ち。
+
+### 再生成の方法と静的確認
+- `assets/shorts-render.py` を静的確認：秘密情報・外部送信・ネットワークアクセスなし（ローカルffmpeg・PIL・numpy・システムフォントのみ）。ただし読み上げmp3（voice-1〜6）はrepo外で、スクリプト末尾は無音映像＋mix.wav生成まで（最終mux工程は含まれていない）。
+- 台本 `assets/shorts-script.md` の読み上げ文を場面ごとに6分割し、Muse音声合成（日本語・速度108）で再合成。各場面の実尺（5.24／8.27／6.72／6.94／4.72／5.61秒）はスクリプトの場面枠内に収まることを確認。
+- スクリプトを無改変で実行し、無音映像とmix.wavを生成。最終muxはffmpegでloudnorm（I=-16／TP=-1.5）＋AAC 160kbps・48kHzステレオとして実施。
+
+### 再生成版（正本）
+- `shorts-gemini-neon-1080x1920.mp4`：1,994,526 bytes、42.17秒、1080×1920・24fps、H.264＋AACステレオ48kHz
+- sha256：`6afc43fbc80f0ffd7e2a91008910239d4de47e9caacea9c8d76c4acb7b0f0df8`、md5：`4edf20a8d0962b3fd4be4d96287176e9`
+- 音量実測：-16.27 LUFS／ピーク -1.58 dBTP（two版 -15.97 LUFS／-1.56 dBTPとほぼ同水準）
+- two版（1,994,445 bytes、sha256 `d0b6216c…`）とはshaが異なるが、サイズ差は81 bytes、尺は同一。差異の主因は読み上げ再合成による音声波形の違いで、台本・字幕・数字帰属（Google公式発表・第三者再現なし限定）は同一。
+- 完成フレーム6場面（3／10.5／19／26.5／32.5／38.5秒）を抽出して目視確認：まるは桃色球体＋点の目＋小さな口のみで手足なし、グラフ・数字・字幕と重なっていない。repoの `shorts-scene1〜6.jpg` との平均絶対差は各場面1.7〜2.0（圧縮差の範囲）で、映像内容の同一性を確認。
+
+### 事業用ドライブ正本
+- 事業用ドライブ（所有者 studio.chotto.bit@gmail.com を確認）のマイドライブへ `shorts-gemini-neon-1080x1920.mp4` としてアップロード済み。ドライブ側サイズ1,994,526 bytes・md5 `4edf20a8d0962b3fd4be4d96287176e9` がローカル正本と一致。
+- ローカル控え：soulala側 `~/workspace/your_files/gemini-neon/shorts-gemini-neon-1080x1920.mp4`。twoローカルの旧版は重複のため、正本は本再生成版（ドライブ1本）とする。旧版の削除はtwo側判断に委ねる。
+- 未確認：読み上げの耳確認（Gemini／Neon／Carbon／Helium／Hydrogen等の発音）、BGM聴感、実機再生。one検品で修正が出た場合は場面単位で再生成し、本記録とmanifestのサイズ・sha256を更新する。
