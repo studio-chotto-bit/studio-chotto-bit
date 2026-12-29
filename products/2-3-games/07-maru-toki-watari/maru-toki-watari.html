@@ -6,6 +6,8 @@
 <title>まるの時渡り 第1〜4章（最終章）</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior:none}
+button{touch-action:manipulation}
 body{margin:0;background:#1c2433;color:#fff7e8;font-family:"Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;display:flex;justify-content:center}
 main{width:min(100vw,430px);min-height:100dvh;padding:8px 0 12px;background:linear-gradient(#26324a,#171e2c)}
 h1{font-size:17px;margin:2px 10px 8px;letter-spacing:.04em}
@@ -16,7 +18,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:390/452;background:#87b
 .objective{display:none}
 .overlay{display:none;margin-top:8px}
 .overlay.on{display:block}
-.dialog{margin:0 8px;background:rgba(16,22,36,.94);border:1px solid #ffffff38;border-radius:16px;padding:12px 14px 10px;box-shadow:0 8px 24px #0009}
+.dialog{touch-action:manipulation;user-select:none;-webkit-user-select:none;margin:0 8px;background:rgba(16,22,36,.94);border:1px solid #ffffff38;border-radius:16px;padding:12px 14px 10px;box-shadow:0 8px 24px #0009}
 .speaker{font-size:12px;color:#ffd97a;font-weight:700;margin-bottom:4px}
 .text{font-size:16px;line-height:1.65;min-height:52px}
 .choices{display:flex;flex-direction:column;gap:8px;margin-top:8px}
@@ -200,6 +202,8 @@ let mode='title'; /* title | dialog | walk | battle | end */
 let hop=0,fade=0,trail=[],skillReturn=null,moveTarget=null,smoothTarget=null,velX=0,velY=0,lastFrameT=0,lastSaveT=0,uiMode='',toastText='',toastUntil=0,lastProxBeep=0;
 /* 周回4：余韻演出（星が届く・祭り）と仲間登場演出の状態。進行は止めない */
 let lingering=null,entrance=null,battleFx=null,eraShift=null;
+/* 周回8：タップの即時反応の波紋と、星が増えていく段階表示 */
+let tapFx=null,starReveal=null;
 const solids=[{x:20,y:168,w:110,h:74},{x:262,y:160,w:108,h:78},{x:166,y:244,w:74,h:44},{x:306,y:316,w:24,h:28},{x:132,y:232,w:20,h:18},{x:148,y:240,w:20,h:18},{x:246,y:238,w:20,h:18}];
 function activeSolids(){const a=solids.slice();if(state&&state.flags.festival){a.push({x:26,y:374,w:68,h:34},{x:300,y:384,w:68,h:34})}return a}
 function isFree(x,y){return x>=24&&x<=W-24&&y>=212&&y<=H-42&&!activeSolids().some(s=>x>s.x-13&&x<s.x+s.w+13&&y>s.y-6&&y<s.y+s.h+12)}
@@ -367,6 +371,27 @@ function drawSparkle(c,x,y,r,col,a){
  c.moveTo(x,y-r);c.quadraticCurveTo(x,y,x+r,y);c.quadraticCurveTo(x,y,x,y+r);
  c.quadraticCurveTo(x,y,x-r,y);c.quadraticCurveTo(x,y,x,y-r);c.fill();c.restore();
 }
+/* 周回8：星の増え方が分かる夜空。同じ星の並びのまま、物語の段階で数が増える。
+   一番星(先の町20)→窓辺の星(36)→夕暮れ(28)→夜(68)→星降る夜(118)→祭りの夜(150)→新しい星(190)。
+   段階が上がった直後は約2.6秒かけて新しい星が少しずつ増え、増えた分は少し明るい。 */
+function starTargetCount(){
+ if(state.flags.festival_night)return state.flags.new_star?190:150;
+ if(state.flags.starfall)return 118;
+ if(state.flags.night)return 68;
+ if(state.flags.dusk)return 28;
+ return state.era===2?(state.flags.window_star?36:20):0;
+}
+function beginStarReveal(from){
+ const to=starTargetCount();
+ if(to>from&&!reduced)starReveal={from:from,to:to,start:performance.now()};
+}
+function visibleStarCount(t,target){
+ if(!starReveal||reduced)return target;
+ const p=Math.min(1,Math.max(0,(t-starReveal.start)/2600));
+ if(p>=1){starReveal=null;return target}
+ const e=1-Math.pow(1-p,3);
+ return Math.round(starReveal.from+(Math.min(target,starReveal.to)-starReveal.from)*e);
+}
 function drawNight(c,t,eraIdx){
  if(eraIdx==null)eraIdx=state.era;
  const night=state.flags.night,festNight=state.flags.festival_night,dusk=state.flags.dusk;
@@ -375,9 +400,9 @@ function drawNight(c,t,eraIdx){
    c.fillStyle=g;c.fillRect(0,0,W,H);
    /* 夕暮れ：昇りたての月と、一番星が数えるほど */
    drawMoon(c,332,62,15,'rgba(255,240,205,.95)','rgba(96,72,110,.88)','rgba(255,210,150,.20)');
-   const R=rnd(4242);
-   for(let i=0;i<14;i++){const x=R()*W,y=R()*120;
-     drawSparkle(c,x,y,3.4,'#ffe9c0',reduced?.8:.45+.4*Math.sin(t/700+i*2.1))}
+   const R=rnd(4242),duskStars=visibleStarCount(t,starTargetCount());
+   for(let i=0;i<duskStars;i++){const x=R()*W,y=R()*120;
+     drawSparkle(c,x,y,i<14?3.4:2.8,'#ffe9c0',reduced?.8:.45+.4*Math.sin(t/700+i*2.1))}
    return;
  }
  if(!night&&!festNight){
@@ -386,9 +411,9 @@ function drawNight(c,t,eraIdx){
    else if(eraIdx===1)drawMoon(c,52,46,11,'rgba(255,255,245,.55)','rgba(79,168,224,.78)',null);
    else{ /* 先の町は桃紫の夕暮れ：一番星が少しだけ */
      drawMoon(c,330,50,16,'rgba(255,244,220,.92)','rgba(111,127,201,.86)','rgba(255,190,210,.22)');
-     const R=rnd(3131);
-     for(let i=0;i<20;i++){const x=R()*W,y=R()*130;
-       drawSparkle(c,x,y,3,'#ffe4ee',reduced?.75:.4+.4*Math.sin(t/760+i*1.9))}
+     const R=rnd(3131),futureStars=visibleStarCount(t,starTargetCount());
+     for(let i=0;i<futureStars;i++){const x=R()*W,y=R()*130;
+       drawSparkle(c,x,y,i<20?3:3.6,i<20?'#ffe4ee':'#fff3c8',reduced?.75:.4+.45*Math.sin(t/760+i*1.9))}
    }
    return;
  }
@@ -396,10 +421,11 @@ function drawNight(c,t,eraIdx){
  c.fillStyle=g;c.fillRect(0,0,W,H);
  const R=rnd(777);
  const starCol=festNight?'#ffe9b8':'#e8f1ff';
- for(let i=0;i<110;i++){const x=R()*W,y=R()*190,r=R()*1.6+.6;
+ const starCount=visibleStarCount(t,starTargetCount());
+ for(let i=0;i<starCount;i++){const x=R()*W,y=R()*190,r=(R()*1.6+.6)*(i>=68?1.18:1);
    c.globalAlpha=reduced?.9:.55+.45*Math.sin(t/600+i*1.7);c.fillStyle=starCol;
    c.beginPath();c.arc(x,y,r,0,7);c.fill();
-   if(i%9===0)drawSparkle(c,x,y,4.6,starCol,reduced?.8:.35+.45*Math.sin(t/540+i))}
+   if(i%9===0||(i>=118&&i%7===0))drawSparkle(c,x,y,i>=118?5.2:4.6,starCol,reduced?.8:.35+.45*Math.sin(t/540+i))}
  c.globalAlpha=1;
  /* 月：星降る夜は冷たい銀、祭りの夜は金の縁と暖かい halo */
  if(festNight)drawMoon(c,336,52,20,'#fff0c4','rgba(30,38,88,.88)','rgba(255,202,122,.30)');
@@ -407,8 +433,17 @@ function drawNight(c,t,eraIdx){
  /* 月明かりの池：井戸と道に、冷たい／暖かい光が落ちる */
  const pool=festNight?'rgba(255,214,140,.13)':'rgba(190,215,255,.15)';
  ellipse(c,203,318,58,15,pool);ellipse(c,318,366,46,12,pool);
- if(festNight){ /* 空席と新しい星：説明せず光で見せる */
+ if(festNight){ /* 空席と新しい星：説明せず光で見せる。周りの星が先にそろい、新しい星でつながる */
    const sx=250,sy=58,tw=reduced?1:.8+.2*Math.sin(t/520);
+   const mates=[[212,36],[230,82],[272,84],[290,40]];
+   c.save();
+   c.strokeStyle=state.flags.new_star?'rgba(255,233,184,.55)':'rgba(255,246,216,.28)';
+   c.lineWidth=1.3;if(!state.flags.new_star)c.setLineDash([3,5]);
+   c.beginPath();
+   mates.forEach(([mx,my],i)=>{if(state.flags.new_star){c.moveTo(mx,my);c.lineTo(sx,sy)}else if(i<3){c.moveTo(mx,my);c.lineTo(mates[i+1][0],mates[i+1][1])}});
+   c.stroke();c.setLineDash([]);
+   mates.forEach(([mx,my],i)=>drawSparkle(c,mx,my,5,'#fff3c8',reduced?.9:.55+.4*Math.sin(t/560+i*1.8)));
+   c.restore();
    c.strokeStyle='rgba(255,246,216,.45)';c.lineWidth=1.6;c.beginPath();c.arc(sx,sy,13,0,7);c.stroke();
    if(state.flags.new_star){ellipse(c,sx,sy,30*tw,30*tw,'rgba(255,217,122,.32)');
      c.fillStyle='#ffd97a';c.beginPath();
@@ -897,20 +932,20 @@ function showNode(id){
  clearInput();state.node=id;mode='dialog';
  if(n.flag==='fuku_join'){const was=state.joined;state.flags.fuku_join=true;state.joined=true;$('skillBtn').disabled=false;if(!was)startEntrance('fuku')}
  if(n.flag==='era_past'&&state.era!==0){switchEra(0)}
- if(n.flag==='night'){state.flags.night=true;state.chapter=2;$('eraLabel').textContent=eraLabelText()}
+ if(n.flag==='night'){const wasNight=state.flags.night;state.flags.night=true;if(!wasNight)beginStarReveal(0);state.chapter=2;$('eraLabel').textContent=eraLabelText()}
  if(n.flag==='mimi_join'){const was=state.mimiJoined;state.flags.mimi_join=true;state.mimiJoined=true;$('mimiBtn').disabled=false;if(!was)startEntrance('mimi')}
- if(n.flag==='starfall'){state.flags.starfall=true;state.flags.shop_open=true;state.flags.child_letter=true;beep(880)}
- if(n.flag==='era_now'&&state.era!==1){state.flags.night=false;state.flags.starfall=false;state.flags.dusk=true;switchEra(1)}
+ if(n.flag==='starfall'){const wasFall=state.flags.starfall;state.flags.starfall=true;if(!wasFall)beginStarReveal(68);state.flags.shop_open=true;state.flags.child_letter=true;beep(880)}
+ if(n.flag==='era_now'&&state.era!==1){state.flags.night=false;state.flags.starfall=false;state.flags.dusk=true;beginStarReveal(14);switchEra(1)}
  if(n.flag==='era_future'){state.chapter=3;state.flags.dusk=false;state.flags.night=false;if(state.era!==2)switchEra(2);$('eraLabel').textContent=eraLabelText()}
  if(n.flag==='kuro_join'){const was=state.kuroJoined;state.flags.kuro_join=true;state.kuroJoined=true;$('kuroBtn').disabled=false;if(!was)startEntrance('kuro')}
- if(n.flag==='window_star'){state.flags.window_star=true;beep(990);$('eraLabel').textContent=eraLabelText()}
+ if(n.flag==='window_star'){const wasWin=state.flags.window_star;state.flags.window_star=true;if(!wasWin)beginStarReveal(20);beep(990);$('eraLabel').textContent=eraLabelText()}
  if(n.flag==='era_now2'&&state.era!==1){state.flags.dusk=true;switchEra(1)}
  if(n.flag==='era_past_festival'){state.chapter=4;state.flags.festival=true;state.flags.dusk=false;state.flags.night=false;state.flags.festival_night=false;if(state.era!==0)switchEra(0);$('eraLabel').textContent=eraLabelText()}
  if(n.flag==='seedling_protected'){state.flags.seedling_protected=true;beep(880)}
  if(n.flag==='era_now_festival'){state.flags.night=false;state.flags.dusk=true;if(state.era!==1)switchEra(1);$('eraLabel').textContent=eraLabelText()}
  if(n.flag==='shop_open_now'){state.flags.shop_open_now=true;state.flags.dusk=false;beep(740);$('eraLabel').textContent=eraLabelText()}
- if(n.flag==='era_future_festival'){state.flags.festival_night=true;state.flags.dusk=false;if(state.era!==2)switchEra(2);$('eraLabel').textContent=eraLabelText()}
- if(n.flag==='new_star'){state.flags.new_star=true;beep(1180)}
+ if(n.flag==='era_future_festival'){const wasFest=state.flags.festival_night;state.flags.festival_night=true;if(!wasFest)beginStarReveal(28);state.flags.dusk=false;if(state.era!==2)switchEra(2);$('eraLabel').textContent=eraLabelText()}
+ if(n.flag==='new_star'){const wasNew=state.flags.new_star;state.flags.new_star=true;if(!wasNew)beginStarReveal(150);beep(1180)}
  /* 周回4：余韻の場面は演出で間を作る（進行は止めない） */
  if(id==='c3_16'||id==='c3_17')startLingering('window');
  if(id==='c3_18')startLingering('promise',44,211,11);
@@ -923,16 +958,17 @@ function showNode(id){
  const ch=$('choices');ch.innerHTML='';
  if(n.choices){$('nextHint').style.display='none';
   n.choices.forEach(([label,to])=>{const b=document.createElement('button');b.textContent=label;
-   b.onclick=()=>{beep(660);
+   let chosen=false;const choose=()=>{if(chosen)return;chosen=true;beep(660);
      if(n.stayChoice&&to===n.stayChoice){state.phase=n.stayPhase||'toWell';closeDialog();setObjective();save();return}
-     showNode(to)};ch.appendChild(b)});
+     showNode(to)};b.onpointerdown=choose;b.onclick=choose;ch.appendChild(b)});
  }else{$('nextHint').style.display='block'}
  $('dialogWrap').classList.add('on');
  save();
 }
 function closeDialog(){$('dialogWrap').classList.remove('on');mode='walk'}
-$('dialog').addEventListener('click',e=>{
- if(mode!=='dialog'||e.target.tagName==='BUTTON')return;
+/* 周回8：会話送りはpointerdownで即反応（click待ちをなくす） */
+function advanceDialog(e){
+ if(mode!=='dialog'||(e&&e.target&&e.target.tagName==='BUTTON'))return;
  const n=NODES[state.node];if(!n||n.choices)return;beep(520);
  if(skillReturn){const r=skillReturn;skillReturn=null;closeDialog();return}
  if(n.next){showNode(n.next);return}
@@ -945,7 +981,8 @@ $('dialog').addEventListener('click',e=>{
  if(n.phase==='end3'){state.phase='end3';state.cleared=true;mode='end';showEnd();setObjective();save();return}
  if(n.phase)state.phase=n.phase;
  setObjective();save();
-});
+}
+$('dialog').addEventListener('pointerdown',advanceDialog);
 function showEnd(){
  clearInput();$('title').classList.add('on');
  document.querySelector('#title h2').textContent='おわり';
@@ -1456,8 +1493,9 @@ function endBattle(win){
  else{state.phase='battleWait';mode='walk';state.px=203;state.py=330;trail=[];setObjective()}
  resolvePosition();save();
 }
-document.querySelectorAll('[data-cmd]').forEach(btn=>btn.onclick=()=>{
- if(mode!=='battle')return;
+let lastBattleCmdAt=0;
+document.querySelectorAll('[data-cmd]').forEach(btn=>{const runCmd=()=>{
+ const nowMs=performance.now();if(mode!=='battle'||nowMs-lastBattleCmdAt<350)return;lastBattleCmdAt=nowMs;
  const b=state.battle,cmd=btn.dataset.cmd;beep(cmd==='fight'?300:560);startBattleFx(cmd==='run'?'guard':cmd);
  if(cmd==='run'){battleLog(b.id===4?'祭りの灯りの下まで戻った。雲はまだ空をふさいでいる。':(b.id===3?'少し戻った。雲はまだ窓辺への道をふさいでいる。':(b.id===2?'足跡のところまで戻った。雲はまだ隠し道をふさいでいる。':'井戸の前まで戻った。雲はまだ道をふさいでいる。')));
    setTimeout(()=>endBattle(false),650);return}
@@ -1474,16 +1512,19 @@ document.querySelectorAll('[data-cmd]').forEach(btn=>btn.onclick=()=>{
    b.maruHp=10;b.cloudHp=b.maxHp||3;b.talk=0;updateHp();save();
    setTimeout(()=>endBattle(false),1100);return}
  battleLog(msg);updateHp();save();
-});
+};btn.onpointerdown=runCmd;btn.onclick=runCmd;});
 /* ---- 音（初期OFF）：自作WebAudio BGM。アップテンポで、時代・場面でアレンジが変わる ---- */
 let audio=null,soundOn=false,bgmTimer=null,bgmStep=0,bgmNextT=0,masterGain=null,bgmGain=null,noiseBuf=null;
+/* 周回8：場面転換で切れ目なく。編成は半小節の頭でだけ切り替え、テンポは半小節かけて滑らかに移る */
+let bgmActiveScene=null,bgmBpm=132,bgmBpmFrom=132,bgmQuiet=1;
 /* 周回4：会話中はBGMを少し抑える（ダッキング）。効果音はマスター直結のまま */
 function duckTarget(){return mode==='dialog'?.36:(mode==='battle'?.85:1)}
 function updateDuck(){
  if(!audio||!bgmGain)return;
  const now=audio.currentTime,target=duckTarget();
- try{bgmGain.gain.cancelScheduledValues(now);
-  bgmGain.gain.setTargetAtTime(target,now,.28)}catch(e){bgmGain.gain.value=target}
+ try{const cur=bgmGain.gain.value;bgmGain.gain.cancelScheduledValues(now);
+  bgmGain.gain.setValueAtTime(cur,now);
+  bgmGain.gain.setTargetAtTime(target,now,.22)}catch(e){bgmGain.gain.value=target}
 }
 function beep(freq,vol){if(!soundOn||!audio||!masterGain)return;const o=audio.createOscillator(),g=audio.createGain();
  o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(vol==null?.05:vol,audio.currentTime);
@@ -1540,34 +1581,40 @@ function bgmTaiko(t,vol){
  o.connect(g).connect(bgmGain||masterGain);o.start(t);o.stop(t+.22);
  bgmNoise(t,.05,vol*.35,false);
 }
-/* 8分音符ステップを先読みスケジュール。場面が変わってもステップは途切れず、次の小節から自然に切り替わる */
+/* 8分音符ステップを先読みスケジュール。周回8：場面が変わっても拍の途中で切らず、
+   次の半小節の頭から編成を切り替え、テンポは半小節かけて滑らかに移す（切れ目なし・反応も遅れない）。
+   先読みを広げ、処理落ち時は過去の音をためずに現在へ追いつく。 */
 function bgmSchedule(){
  if(!soundOn||!audio)return;
- while(bgmNextT<audio.currentTime+.14){
-   const scene=bgmScene(),cfg=BGM[scene],stepDur=60/cfg.bpm/2;
-   const bar=Math.floor(bgmStep/8)%4,s8=bgmStep%8,chord=cfg.chords[bar],root=chord[0];
-   const quiet=(mode==='title'||mode==='end')?.55:1;
-   /* 周回2：時代・場面が切り替わった小節頭で、小さな合図の音。変化に気づけるが邪魔しない */
-   if(lastBgmScene!==null&&scene!==lastBgmScene&&s8===0){
-     bgmNote(88,bgmNextT,stepDur*1.6,'sine',.030*quiet);
-     bgmNote(93,bgmNextT+stepDur,stepDur*1.8,'sine',.024*quiet);
+ if(bgmNextT<audio.currentTime-.02)bgmNextT=audio.currentTime+.03;
+ while(bgmNextT<audio.currentTime+.22){
+   const bar=Math.floor(bgmStep/8)%4,s8=bgmStep%8;
+   if(s8%4===0){
+     const nextScene=bgmScene();
+     if(bgmActiveScene!==null&&nextScene!==bgmActiveScene){
+       const cueDur=60/bgmBpmFrom/2;
+       bgmNote(88,bgmNextT,cueDur*1.6,'sine',.030*bgmQuiet);
+       bgmNote(93,bgmNextT+cueDur,cueDur*1.8,'sine',.024*bgmQuiet);
+     }
+     bgmBpmFrom=bgmBpm;bgmActiveScene=nextScene;lastBgmScene=nextScene;
    }
-   if(s8===0)lastBgmScene=scene;
-   /* ベース：シンコペーション。昔・夜は長く柔らかく、今・先・祭りは前へ */
+   const scene=bgmActiveScene||bgmScene(),cfg=BGM[scene];
+   const bpm=bgmBpmFrom+(cfg.bpm-bgmBpmFrom)*(((s8%4)+1)/4);
+   const stepDur=60/bpm/2;bgmBpm=bpm;
+   const chord=cfg.chords[bar],root=chord[0];
+   const quietTarget=(mode==='title'||mode==='end')?.55:1;
+   bgmQuiet+=(quietTarget-bgmQuiet)*.18;
+   const quiet=bgmQuiet;
    const soft=(scene==='past'||scene==='night');
    if(s8===0||s8===3||s8===6)bgmNote(root,bgmNextT,stepDur*(soft?2.4:1.7),cfg.bassWave,(soft?.085:.11)*quiet);
    if(s8===7&&!soft)bgmNote(root+7,bgmNextT,stepDur*.9,cfg.bassWave,.07*quiet);
-   /* アルペジオ：時代で密度が変わる（昔・夜は間を空け、先・祭りは駆ける） */
    const arp=cfg.arp[s8];
    if(arp>=0)bgmNote(chord[arp]+12,bgmNextT,stepDur*1.25,cfg.wave,.038*quiet);
    if(scene==='future'&&s8===7)bgmNote(chord[3]+24,bgmNextT,stepDur,'sine',.020*quiet);
-   /* メロディ：同じ核の旋律。音色だけ時代で変わる。昔・夜は少し長く */
    if(bar%2===0&&s8%2===0)bgmNote(cfg.lead[(bar/2)*4+s8/2],bgmNextT,stepDur*(soft?2.4:1.8),cfg.leadWave,(scene==='battle'?.032:.045)*quiet);
-   /* リズム：場面ごとのキック／ハット／手拍子。音量は控えめ上限を維持 */
    if(cfg.kick.includes(s8))bgmKick(bgmNextT,(soft?.065:.10)*quiet);
    if(cfg.hat>0&&s8%2===1)bgmNoise(bgmNextT,.045,cfg.hat*quiet,true);
    if(cfg.clap.includes(s8))bgmNoise(bgmNextT,.09,.026*quiet,false);
-   /* 周回6：祭りだけ少し高揚。太鼓・鈴のきらめき・合いの手拍子（音量上限は維持） */
    if(scene==='festival'){
      if(cfg.taiko&&cfg.taiko.includes(s8))bgmTaiko(bgmNextT,.10*quiet);
      if(bar%2===1&&s8===6)bgmNote(cfg.lead[7]+12,bgmNextT,stepDur*1.1,'sine',.018*quiet);
@@ -1584,12 +1631,14 @@ $('soundBtn').onclick=e=>{
  if(soundOn){
   if(!audio){audio=new (window.AudioContext||window.webkitAudioContext)();
    masterGain=audio.createGain();masterGain.gain.value=.5;masterGain.connect(audio.destination);
-   bgmGain=audio.createGain();bgmGain.gain.value=duckTarget();bgmGain.connect(masterGain)}
-  audio.resume();
-  bgmStep=0;bgmNextT=audio.currentTime+.06;lastBgmScene=null;
+   bgmGain=audio.createGain();bgmGain.gain.value=duckTarget();bgmGain.connect(masterGain);
+   bgmStep=0;bgmActiveScene=null;bgmBpm=bgmBpmFrom=BGM[bgmScene()].bpm;bgmQuiet=1}
+  audio.resume();updateDuck();
+  /* 再開時は小節の位置を保ち、頭からに戻さない */
+  bgmNextT=audio.currentTime+.06;
   if(bgmTimer)clearInterval(bgmTimer);
-  bgmTimer=setInterval(bgmSchedule,27);bgmSchedule();
- }else if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null}
+  bgmTimer=setInterval(bgmSchedule,25);bgmSchedule();
+ }else if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null} /* 予約済みの音は自然に鳴り終わる */
 };
 /* ---- 操作・開始 ---- */
 $('skillBtn').onclick=()=>{
@@ -1616,6 +1665,7 @@ $('kuroBtn').onclick=()=>{
  $('choices').innerHTML='';$('nextHint').style.display='block';
  $('dialogWrap').classList.add('on');
 };
+$('examineBtn').addEventListener('pointerdown',()=>examine(performance.now()));
 $('examineBtn').addEventListener('click',()=>examine(performance.now()));
 $('saveBtn').onclick=()=>{save();$('saveBtn').textContent='セーブしました';setTimeout(()=>$('saveBtn').textContent='セーブ',1200);beep(740)};
 function begin(fromSave){
@@ -1644,48 +1694,57 @@ if(loadSave())$('continueBtn').style.display='block';
 addEventListener('keydown',e=>{
  if(['Enter',' ','z','Z','x','X'].includes(e.key)){
    if(mode==='walk'&&examine(performance.now()))e.preventDefault();
-   else if(mode==='dialog'&&!NODES[state.node]?.choices){$('dialog').click();e.preventDefault()}
+   else if(mode==='dialog'&&!NODES[state.node]?.choices){advanceDialog();e.preventDefault()}
  }
 });
 addEventListener('blur',clearInput);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInput()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInput();else if(soundOn&&audio&&audio.state==='suspended')audio.resume()});
 /* マップをタップ／ドラッグして目的地へ歩く */
 let canvasPointer=null;
 function canvasPoint(e){const r=cv.getBoundingClientRect();return{x:Math.max(24,Math.min(W-24,(e.clientX-r.left)/r.width*W)),y:Math.max(212,Math.min(H-42,(e.clientY-r.top)/r.height*H))}}
-cv.addEventListener('pointerdown',e=>{if(mode!=='walk')return;e.preventDefault();canvasPointer=e.pointerId;moveTarget=canvasPoint(e);smoothTarget={x:moveTarget.x,y:moveTarget.y};try{cv.setPointerCapture(e.pointerId)}catch(err){}});
-cv.addEventListener('pointermove',e=>{if(canvasPointer===e.pointerId&&mode==='walk')moveTarget=canvasPoint(e)});
+cv.addEventListener('pointerdown',e=>{if(mode!=='walk')return;e.preventDefault();canvasPointer=e.pointerId;moveTarget=canvasPoint(e);smoothTarget={x:moveTarget.x,y:moveTarget.y};tapFx={x:moveTarget.x,y:moveTarget.y,start:performance.now()};
+ if(soundOn&&audio&&audio.state==='suspended')audio.resume();
+ /* 周回8：タップした瞬間に初速を与える。指を置いたその場から歩き出す */
+ const dx=moveTarget.x-state.px,dy=moveTarget.y-state.py,d=Math.hypot(dx,dy);
+ if(d>8){const sp=Math.min(108,44+d*.5);velX=velX*.2+dx/d*sp*.8;velY=velY*.2+dy/d*sp*.8}
+ try{cv.setPointerCapture(e.pointerId)}catch(err){}});
+cv.addEventListener('pointermove',e=>{if(canvasPointer===e.pointerId&&mode==='walk'){const evs=e.getCoalescedEvents?e.getCoalescedEvents():null;moveTarget=canvasPoint(evs&&evs.length?evs[evs.length-1]:e)}});
 ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>cv.addEventListener(ev,e=>{if(canvasPointer===e.pointerId)canvasPointer=null}));
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 /* 周回3：追従を滑らかに。目的地を平滑化し、速度に慣性を持たせ、到達手前で減速して気持ちよく止まる */
 function desiredVelocity(dt){
  if(!moveTarget)return{x:0,y:0,dist:0};
  if(!smoothTarget)smoothTarget={x:moveTarget.x,y:moveTarget.y};
- const k=reduced?1:Math.min(1,dt*16); /* ドラッグの小刻みな揺れを吸収 */
+ const k=reduced?1:Math.min(1,dt*24); /* 周回8：追従を速く。揺れは吸収しつつ指に遅れない */
  smoothTarget.x+=(moveTarget.x-smoothTarget.x)*k;
  smoothTarget.y+=(moveTarget.y-smoothTarget.y)*k;
  const tx=smoothTarget.x-state.px,ty=smoothTarget.y-state.py,dist=Math.hypot(tx,ty);
  if(dist<1)return{x:0,y:0,dist:dist};
- if(dist<4&&canvasPointer===null){moveTarget=null;smoothTarget=null;save();return{x:0,y:0,dist:dist}}
- const speed=Math.min(148,Math.max(46,dist*2.6)); /* 遠くは速く、近くはそっと */
+ if(dist<3.5&&canvasPointer===null){moveTarget=null;smoothTarget=null;save();return{x:0,y:0,dist:dist}}
+ const speed=Math.min(172,Math.max(58,dist*3.2)); /* 周回8：遠くは速く、近くはそっと。全体のテンポを上げる */
  return{x:tx/dist*speed,y:ty/dist*speed,dist:dist};
 }
 function frame(t){
- const dt=Math.min(.05,Math.max(0,(t-lastFrameT)/1000||0));lastFrameT=t;
+ const rawDt=Math.min(.1,Math.max(0,(t-lastFrameT)/1000||0));lastFrameT=t;
  if(uiMode!==mode){uiMode=mode;document.body.dataset.mode=mode;updatePrompt();updateDuck()}
  let moving=false;
  if(mode==='walk'){
-  const dv=desiredVelocity(dt);
-  const accel=reduced?1:Math.min(1,dt*9); /* 慣性：急に止まらず、急に走り出さない */
-  velX+=(dv.x-velX)*accel;velY+=(dv.y-velY)*accel;
-  if(Math.hypot(velX,velY)>4){
-   const ox=state.px,oy=state.py;
-   const nx=state.px+velX*dt;if(isFree(nx,state.py))state.px=nx;else velX*=.25; /* 壁では滑って減速 */
-   const ny=state.py+velY*dt;if(isFree(state.px,ny))state.py=ny;else velY*=.25;
-   const moved=Math.hypot(state.px-ox,state.py-oy);
-   if(moved>.01){hop+=moved*.13;moving=true;
-     if(!trail.length||Math.hypot(state.px-trail[0].x,state.py-trail[0].y)>=4){trail.unshift({x:state.px,y:state.py});if(trail.length>40)trail.pop()}
-     if(t-lastSaveT>2500){lastSaveT=t;save()}
-   }else if(moveTarget&&canvasPointer===null){moveTarget=null;smoothTarget=null;velX=0;velY=0}
+  /* 周回8：描画が遅い端末でも歩く速さが落ちないよう、移動を細かく分けて進める */
+  const steps=rawDt>.021?2:1,dt=rawDt/steps;
+  for(let si=0;si<steps;si++){
+   const dv=desiredVelocity(dt);
+   const accel=reduced?1:Math.min(1,dt*13.5); /* 反応は速く、止まり際だけ滑らかに */
+   velX+=(dv.x-velX)*accel;velY+=(dv.y-velY)*accel;
+   if(Math.hypot(velX,velY)>4){
+    const ox=state.px,oy=state.py;
+    const nx=state.px+velX*dt;if(isFree(nx,state.py))state.px=nx;else velX*=.25; /* 壁では滑って減速 */
+    const ny=state.py+velY*dt;if(isFree(state.px,ny))state.py=ny;else velY*=.25;
+    const moved=Math.hypot(state.px-ox,state.py-oy);
+    if(moved>.01){hop+=moved*.13;moving=true;
+      if(!trail.length||Math.hypot(state.px-trail[0].x,state.py-trail[0].y)>=4){trail.unshift({x:state.px,y:state.py});if(trail.length>40)trail.pop()}
+      if(t-lastSaveT>2500){lastSaveT=t;save()}
+    }else if(moveTarget&&canvasPointer===null){moveTarget=null;smoothTarget=null;velX=0;velY=0}
+   }
   }
   checkTriggers(t);
  }
@@ -1693,6 +1752,10 @@ function frame(t){
  drawEraPreview(ctx,t);
  drawGuidance(ctx,t);
  if(moveTarget&&mode==='walk'){const mt=smoothTarget||moveTarget;ctx.save();ctx.strokeStyle='rgba(255,217,122,.95)';ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(mt.x,mt.y,reduced?9:8+Math.sin(t/180)*2,0,7);ctx.stroke();ctx.fillStyle='#ffd97a';ctx.beginPath();ctx.arc(mt.x,mt.y,2.6,0,7);ctx.fill();ctx.restore()}
+ if(tapFx){const age=t-tapFx.start;if(age<340){ctx.save();const p=reduced?0:age/340;
+   ctx.globalAlpha=.85*(1-p);ctx.strokeStyle='#fff3c8';ctx.lineWidth=2.2;
+   ctx.beginPath();ctx.arc(tapFx.x,tapFx.y,6+p*20,0,7);ctx.stroke();
+   ctx.globalAlpha=.9*(1-p);ctx.fillStyle='#ffd97a';ctx.beginPath();ctx.arc(tapFx.x,tapFx.y,2.8,0,7);ctx.fill();ctx.restore()}else tapFx=null}
  drawPreJoinHints(ctx,t);
  drawActors(ctx,t,moving);
  drawResidentBubble(ctx,t);
