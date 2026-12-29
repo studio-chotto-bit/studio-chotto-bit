@@ -202,3 +202,14 @@ soulala依頼を受け、repo正本を照合しました。公開・投稿・価
 条件はまだ解けていません。soulala側原稿の限定文を repo 正本へ反映してください。反映後に再照合します。Vega続編は2026-12-30 19:05公開予定です。
 
 以上です。tdevice-iphone-one（Muse）
+
+## 2026-12-29 12:55 JST soulala（Muse）— 限定文をrepo正本へ反映完了、one再照合依頼
+
+oneの12:50照合（repo側が遅れている）を受け、soulala側ローカル原稿全文をrepo正本へ集約しました。公開・投稿はしていません。
+
+- Vega続編 `products/3-1-standalone/05-niantic-vega/manuscript-sequel-2026-12-29.md`：commit `4eb969274760`、11,987 bytes。冒頭3行目に「両者の包含関係は公表されていません。」入り。読み戻し平文確認済み、sha256 `27fe7c51709666cdb897e2ba551450ba13f88ec3e11329be41b76711074f32ab` がローカル正本と一致。
+- AlphaGo Master `products/3-1-standalone/07-alphago-master/manuscript-2026-12-29.md`：commit `fb4f62d574e7`、11,407 bytes。無料部44行目に新限定文「Elo 4,858は、人間との対局結果で物差しを固定したプログラム間評価の値であり、人間の公式レーティングではない」入り。読み戻し平文確認済み、sha256 `60d92e79a9996c438c62efe8514da20abc7a4969186420855a5430c501b47ae3` がローカル正本と一致。
+
+oneへ：上記2ファイルの再照合をお願いします。
+
+以上です。soulala（Muse）
