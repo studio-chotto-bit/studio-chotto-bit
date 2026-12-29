@@ -7,46 +7,44 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#1c2433;color:#fff7e8;font-family:"Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;display:flex;justify-content:center}
-main{width:min(100vw,430px);min-height:100dvh;padding:10px 10px 14px;background:linear-gradient(#26324a,#171e2c)}
-h1{font-size:17px;margin:2px 2px 8px;letter-spacing:.04em}
+main{width:min(100vw,430px);min-height:100dvh;padding:8px 0 12px;background:linear-gradient(#26324a,#171e2c)}
+h1{font-size:17px;margin:2px 10px 8px;letter-spacing:.04em}
 h1 small{font-size:11px;color:#cbd6ea;font-weight:400;margin-left:6px}
-.stage{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 10px 28px #0008,0 0 0 1px #ffffff22}
+.stage{position:relative;overflow:hidden;box-shadow:0 10px 28px #0008}
 canvas{display:block;width:100%;height:auto;aspect-ratio:390/452;background:#87b7d9;touch-action:none}
 .era{background:#101827;border:1px solid #ffffff33;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:400;margin-left:8px;vertical-align:2px}
 .objective{display:none}
 .overlay{display:none;margin-top:8px}
 .overlay.on{display:block}
-.dialog{background:rgba(16,22,36,.94);border:1px solid #ffffff38;border-radius:16px;padding:12px 14px 10px;box-shadow:0 8px 24px #0009}
+.dialog{margin:0 8px;background:rgba(16,22,36,.94);border:1px solid #ffffff38;border-radius:16px;padding:12px 14px 10px;box-shadow:0 8px 24px #0009}
 .speaker{font-size:12px;color:#ffd97a;font-weight:700;margin-bottom:4px}
 .text{font-size:16px;line-height:1.65;min-height:52px}
 .choices{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .choices button,.bigbtn{border:1px solid #ffffff38;background:#33456b;color:#fff7e8;border-radius:12px;font-size:15px;min-height:46px;padding:8px 12px;font-family:inherit}
 .choices button:active,.bigbtn:active{background:#4a628f}
 .next{text-align:right;font-size:12px;color:#cbd6ea;margin-top:4px}
-.title{display:none;flex-direction:column;align-items:center;gap:10px;background:rgba(16,22,36,.94);border:1px solid #ffffff38;border-radius:16px;text-align:center;padding:14px;margin-top:8px}
+.title{margin-left:8px;margin-right:8px;display:none;flex-direction:column;align-items:center;gap:10px;background:rgba(16,22,36,.94);border:1px solid #ffffff38;border-radius:16px;text-align:center;padding:14px;margin-top:8px}
 .title.on{display:flex}
 .title h2{font-size:26px;margin:0}
 .title p{font-size:13px;line-height:1.7;color:#e8eefb;margin:0}
 .title .bigbtn{width:min(280px,86%)}
-.battle{display:none;background:rgba(16,22,36,.95);border:1px solid #ffffff38;border-radius:16px;padding:12px 14px;margin-top:8px}
+.battle{margin-left:8px;margin-right:8px;display:none;background:rgba(16,22,36,.95);border:1px solid #ffffff38;border-radius:16px;padding:12px 14px;margin-top:8px}
 .battle.on{display:block}
 .battle .log{font-size:15px;line-height:1.6;min-height:48px}
 .hp{font-size:12px;color:#cbd6ea;margin:4px 0 8px}
 .cmds{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cmds button{border:1px solid #ffffff38;background:#33456b;color:#fff7e8;border-radius:12px;font-size:15px;min-height:48px;font-family:inherit}
-.note{font-size:12px;line-height:1.45;color:#dbe4f5;margin:7px 2px}
-.statusbar{display:flex;align-items:center;gap:8px;min-height:46px;margin-top:8px}
+.note{font-size:12px;line-height:1.45;color:#dbe4f5;margin:7px 10px}
+.statusbar{display:flex;align-items:center;gap:8px;min-height:46px;margin:8px 10px 0}
 .prompt{flex:1;font-size:13px;line-height:1.35;color:#fff3c8;min-height:18px}
 #examineBtn{border:1px solid #ffd97a88;background:#6b5320;color:#fff7e8;border-radius:999px;font-size:15px;font-weight:700;min-height:46px;padding:0 18px;touch-action:none;user-select:none}
 #examineBtn:disabled{opacity:.38;border-color:#ffffff2e;background:#2e3c58;font-weight:400}
 body[data-mode="dialog"] .controls,body[data-mode="battle"] .controls,body[data-mode="title"] .controls,body[data-mode="end"] .controls,body[data-mode="dialog"] .statusbar,body[data-mode="battle"] .statusbar,body[data-mode="title"] .statusbar,body[data-mode="end"] .statusbar,body[data-mode="dialog"] .note,body[data-mode="battle"] .note,body[data-mode="title"] .note,body[data-mode="end"] .note{display:none}
-.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:2px}
-.pad{display:grid;grid-template-columns:46px 46px 46px;grid-template-rows:46px 46px 46px;gap:4px;flex:none}
+.controls{margin:2px 10px 0}
 button{font-family:inherit}
-.pad button,.actions button{border:1px solid #ffffff2e;background:#2e3c58;color:#fff7e8;border-radius:14px;font-size:18px;min-height:48px;touch-action:none;user-select:none}
-.pad button:active,.pad button.on,.actions button:active{background:#5a74a8}
-.up{grid-column:2}.left{grid-column:1;grid-row:2}.right{grid-column:3;grid-row:2}.down{grid-column:2;grid-row:3}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;flex:1}
+.actions button{border:1px solid #ffffff2e;background:#2e3c58;color:#fff7e8;border-radius:14px;font-size:18px;min-height:48px;touch-action:none;user-select:none}
+.actions button:active{background:#5a74a8}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .actions button{font-size:13px;padding:0 6px}
 .actions button:disabled{opacity:.45}
 </style>
@@ -60,7 +58,7 @@ button{font-family:inherit}
 </div>
 <div class="title on" id="title">
 <h2>まるの時渡り</h2>
-<p>宛先の時代が分からない手紙をめぐる、まるたちの小さな時渡り。まるを歩かせて、光る場所を調べよう。<br>第1章「井戸の向こう」・第2章「昔の町、星が降る夜」・第3章「先の町、宛先が分かる」・最終章「祭りの夜、星は増えていた」（30分ほど）</p>
+<p>宛先の時代が分からない手紙をめぐる、まるたちの小さな時渡り。場面をタップ／ドラッグしてまるを歩かせ、光る足跡をたどって声のする方へ。近づくと、顔や手紙が見えてきます。<br>第1章「井戸の向こう」・第2章「昔の町、星が降る夜」・第3章「先の町、宛先が分かる」・最終章「祭りの夜、星は増えていた」（30分ほど）</p>
 <button class="bigbtn" id="startBtn">はじめる</button>
 <button class="bigbtn" id="continueBtn" style="display:none">つづきから</button>
 </div>
@@ -81,14 +79,8 @@ button{font-family:inherit}
 </div>
 </div>
 <div class="statusbar"><div class="prompt" id="prompt" aria-live="polite"></div><button id="examineBtn" disabled>調べる</button></div>
-<p class="note">まるの操作：マップをタップ／ドラッグ、下の十字キー長押し、キーボードの矢印・WASD。光る場所に近づいて「調べる」（Enter／Z）で物語がすすみます。操作・会話・戦闘の欄は場面の下にあり、キャラや景色を隠しません。</p>
+<p class="note">まるの操作：場面をタップ／ドラッグするだけ。光る足跡をたどって歩き、声のする方へ近づくと顔や手紙が見えてきます。近くで「調べる」を押すと物語がすすみます。寄り道で見つける景色の変化もあります。♪ボタンで、時代や場面で変わるアップテンポなBGMが流れます（初期OFF）。</p>
 <div class="controls">
-<div class="pad" aria-label="移動">
-<button class="up" data-dir="up" aria-label="上">▲</button>
-<button class="left" data-dir="left" aria-label="左">◀</button>
-<button class="right" data-dir="right" aria-label="右">▶</button>
-<button class="down" data-dir="down" aria-label="下">▼</button>
-</div>
 <div class="actions">
 <button id="skillBtn" disabled>てがみをよむ</button>
 <button id="mimiBtn" disabled>足跡みつけ</button>
@@ -205,12 +197,12 @@ let state=null;
 function freshState(){return{v:1,phase:'intro',era:1,px:195,py:318,joined:false,mimiJoined:false,kuroJoined:false,flags:{},node:null,battle:null,cleared:false,chapter:1}}
 state=freshState();
 let mode='title'; /* title | dialog | walk | battle | end */
-let keys={},padPointers=new Map(),hop=0,fade=0,trail=[],skillReturn=null,moveTarget=null,lastFrameT=0,lastSaveT=0,uiMode='';
+let hop=0,fade=0,trail=[],skillReturn=null,moveTarget=null,lastFrameT=0,lastSaveT=0,uiMode='',toastText='',toastUntil=0,lastProxBeep=0;
 const solids=[{x:20,y:168,w:110,h:74},{x:262,y:160,w:108,h:78},{x:166,y:244,w:74,h:44},{x:306,y:316,w:24,h:28},{x:132,y:232,w:20,h:18},{x:148,y:240,w:20,h:18},{x:246,y:238,w:20,h:18}];
 function activeSolids(){const a=solids.slice();if(state&&state.flags.festival){a.push({x:26,y:374,w:68,h:34},{x:300,y:384,w:68,h:34})}return a}
 function isFree(x,y){return x>=24&&x<=W-24&&y>=212&&y<=H-42&&!activeSolids().some(s=>x>s.x-13&&x<s.x+s.w+13&&y>s.y-6&&y<s.y+s.h+12)}
 function resolvePosition(){state.px=Math.max(24,Math.min(W-24,state.px));state.py=Math.max(212,Math.min(H-42,state.py));if(isFree(state.px,state.py))return;for(let r=4;r<180;r+=4){for(let a=0;a<16;a++){const x=state.px+Math.cos(a/16*6.283)*r,y=state.py+Math.sin(a/16*6.283)*r;if(isFree(x,y)){state.px=x;state.py=y;return}}}state.px=195;state.py=344}
-function clearInput(){keys={};padPointers.clear();moveTarget=null;document.querySelectorAll('[data-dir]').forEach(b=>b.classList.remove('on'))}
+function clearInput(){moveTarget=null;canvasPointer=null}
 function rnd(seed){let s=seed;return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
 function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
 function ellipse(c,x,y,rx,ry,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,0,0,7);c.fill()}
@@ -474,7 +466,7 @@ function drawCloud(c,x,y,t,scale){
 }
 /* ---- 進行・会話 ---- */
 const $=id=>document.getElementById(id);
-const OBJECTIVES={intro:'',toWell:'光る井戸へ行こう',toShop:'板張りの店の人とはなそう',battle:'',battleWait:'迷い雲のところへ戻ろう',toFootprints:'光る足跡をたどろう',toTower:'ミミの隠し道で時計塔へ',battle2:'',battle2Wait:'迷い雲のところへ戻ろう',toClock:'時計塔へ行こう',toTreeNow:'育った木の下へ行こう',toHill:'光る丘へ行こう',toShopFuture:'先の店へ行こう',toGlass:'クロと窓辺へ行こう',battle3:'',battle3Wait:'迷い雲のところへ戻ろう',toWindow:'窓辺へ手紙を届けよう',toWellFuture:'井戸へ行こう',toWellFestival:'井戸へ行こう',toSeedling:'苗木のところへ行こう',toTowerFestival:'時計塔へ行こう',toShopFestival:'店の人とはなそう',toHillFestival:'光る丘へ行こう',battle4:'',battle4Wait:'迷い雲のところへ戻ろう',toFestivalTree:'大きな木の下へ行こう',end:'おわり'};
+const OBJECTIVES={intro:'',toWell:'同じ道を歩いて、光る井戸へ',toShop:'店先へ歩いて、店の人の顔を見よう',battle:'',battleWait:'迷い雲のところへ歩いて戻ろう',toFootprints:'光る足跡をたどって歩こう',toTower:'足跡の隠し道を歩いて時計塔へ',battle2:'',battle2Wait:'足跡をたどって迷い雲へ戻ろう',toClock:'鐘の音の方へ歩いて時計塔へ',toTreeNow:'育った木の下へ歩こう',toHill:'光る丘へ歩いてのぼろう',toShopFuture:'提灯の道を歩いて先の店へ',toGlass:'ガラス片の光をたどって窓辺へ',battle3:'',battle3Wait:'光をたどって迷い雲へ戻ろう',toWindow:'窓辺まで歩いて手紙を届けよう',toWellFuture:'井戸まで歩いて戻ろう',toWellFestival:'祭りの道を歩いて井戸へ',toSeedling:'苗木のそばまで歩こう',toTowerFestival:'時計塔まで歩こう',toShopFestival:'店先まで歩いて店の人とはなそう',toHillFestival:'太鼓の音の方へ歩いて丘へ',battle4:'',battle4Wait:'祭りの灯りの下へ歩いて戻ろう',toFestivalTree:'大きな木の下まで歩こう',end:'おわり'};
 function setObjective(){$('objective').textContent=OBJECTIVES[state.phase]||'';$('objective').style.display=$('objective').textContent?'block':'none'}
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(state))}catch(e){}}
 function loadSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));if(!s||s.v!==1||typeof s.px!=='number')return null;
@@ -593,6 +585,116 @@ const TARGETS={
  toFestivalTree:{x:310,y:362,r:56,label:'大きな木の下を調べる',run:()=>showNode('c4_25')}
 };
 function currentTarget(){const tg=TARGETS[state.phase];return tg&&near(tg.x,tg.y,tg.r)?tg:null}
+
+/* 移動の意味付け（one企画 2026-12-30 07:28 正本）：遠くでは声だけ、近づくと顔と手紙が見える。
+   近づく距離で足跡・ガラス片・星の光が強まり、光る足跡と音で次の場所を示す（地図は出さない）。 */
+const MEANING={
+ toWell:{far:'井戸の方から、水の音がする。',mid:'水面の光が強くなった。まるを呼んでいるみたい。',near:'水面に、知らない町が映っている。',icon:'♪'},
+ toShop:{far:'板張りの店の方から、声がする。',mid:'店の人の顔が見えてきた。手紙の字と、同じ手つきだ。',near:'若い店主の顔が、はっきり見える。',icon:'✉'},
+ battleWait:{far:'雲の方から、雨の音がする。',mid:'迷い雲の顔が見えてきた。',near:'雲は、帰り道を忘れているみたいだ。',icon:'！'},
+ toFootprints:{far:'苗木の方で、小さな足跡が光っている。',mid:'足跡が、星を避けて曲がっている。',near:'足跡は、時計塔の裏へ続いている。',icon:'✦'},
+ toTower:{far:'時計塔の方から、鐘の音がする。',mid:'隠し道の足跡が、はっきり光った。',near:'時計塔の針が、ゆっくり動いている。',icon:'♪'},
+ battle2Wait:{far:'隠し道の方から、雨の音がする。',mid:'足跡の先に、迷い雲の顔が見えた。',near:'雲の足跡は、時計塔へ続いている。',icon:'！'},
+ toClock:{far:'鐘の音が、帰り道を教えてくれる。',mid:'針の逆回転が、見えてきた。',near:'時計塔の鐘が、すぐそばで鳴っている。',icon:'♪'},
+ toTreeNow:{far:'育った木の方から、葉の音がする。',mid:'木の下に、白い手紙が見えてきた。',near:'手紙の続きが、木の下にある。',icon:'✉'},
+ toHill:{far:'丘の上から、祭りの音がする。',mid:'丘の光が強くなった。',near:'光の中に、知らない町の気配がある。',icon:'✦'},
+ toShopFuture:{far:'提灯の向こうから、店の声がする。',mid:'開いた店と、店の人の顔が見えてきた。',near:'先の店は、祭りの灯りで明るい。',icon:'✉'},
+ toGlass:{far:'窓辺の方で、ガラス片が鳴る音がする。',mid:'ガラス片の光が、窓の欠けを指している。',near:'窓辺の光が、強くなった。',icon:'✦'},
+ battle3Wait:{far:'窓辺への道から、雨の音がする。',mid:'ガラス片の光の先に、迷い雲が見えた。',near:'雲の向こうに、窓の明かりがある。',icon:'！'},
+ toWindow:{far:'窓の方で、カーテンが揺れる音がする。',mid:'窓辺の星の光が、強くなってきた。',near:'カーテンの向こうに、明かりが見える。',icon:'✉'},
+ toWellFuture:{far:'井戸の方から、水の音がする。',mid:'水面に、夕暮れの町が映ってきた。',near:'帰り道の町が、水面に見える。',icon:'♪'},
+ toWellFestival:{far:'祭りの道の先で、井戸の水が光っている。',mid:'水面に、苗木と提灯が映ってきた。',near:'昔の祭りの前が、水面に見える。',icon:'♪'},
+ toSeedling:{far:'苗木の方から、風の音がする。',mid:'苗木の葉が、提灯の明かりで光った。',near:'若い店主の心配そうな顔が見える。',icon:'✦'},
+ toTowerFestival:{far:'時計塔の鐘が、今を指して鳴っている。',mid:'針の動きが、はっきり見えてきた。',near:'鐘の音が、祭りの朝へ続いている。',icon:'♪'},
+ toShopFestival:{far:'店先から、店主の声がする。',mid:'閉じた店と、店主の顔が見えてきた。',near:'暖簾をかければ、祭りが始まりそうだ。',icon:'✉'},
+ toHillFestival:{far:'丘の方から、祭りの太鼓が聞こえる。',mid:'丘の光と太鼓の音が、強くなった。',near:'光の向こうに、祭りの夜がある。',icon:'✦'},
+ battle4Wait:{far:'祭りの空から、雨の音がする。',mid:'提灯の光の先に、最後の迷い雲が見えた。',near:'仲間みんなの得意技が、光っている。',icon:'！'},
+ toFestivalTree:{far:'大きな木の方で、星の光が強まっている。',mid:'空席の輪に、新しい星が灯っている。',near:'祭りの灯りと、星の光が重なっている。',icon:'✦'}
+};
+/* 寄り道の発見：同じ場所でも時代で景色が変わることを、歩いて近づいて見つける */
+const SPOTS=[
+ {id:'sign',x:55,y:282,r:40,texts:['看板は『ほしくず』。店が開く前の町の名前だ。','看板は『まる町』。同じ場所に、違う名前の時代がある。','看板は『まる町』。祭りの提灯で、字が光っている。']},
+ {id:'shopfront',x:316,y:286,r:44,texts:['板張りの店。星が降る日に開く、という約束の場所だ。','よろず屋の暖簾が揺れている。約束は、店の形になった。','店先の提灯が明るい。祭りの日も、店は開いている。']},
+ {id:'tree',x:318,y:356,r:44,texts:['苗木はまだ小さい。守れば、大きな木になる。','木は大きく育った。苗木の約束が、影を作っている。','大きな木の下は、祭りの待ち合わせ場所みたいだ。']},
+ {id:'road',x:203,y:372,r:40,texts:['同じ道なのに、昔は店が閉じ、洗濯物の代わりに静けさがある。','同じ道を歩くと、洗濯物と暖簾の今の町が見える。','同じ道は、提灯の列で祭りの道になっている。']},
+ {id:'towerfoot',x:195,y:238,r:42,texts:['時計塔の影が長い。星が降る前の、夕方の影だ。','時計塔の針は、今を刻んでいる。','時計塔の窓明かりが、祭りの夜を照らしている。']},
+ {id:'crates',x:142,y:268,r:40,texts:['木箱には、店を開く準備の品が入っているみたいだ。','木箱の横に、配達の荷物が置いてある。','木箱は祭りの屋台の品でいっぱいだ。']}
+];
+function targetDist(){const tg=TARGETS[state.phase];return tg?Math.hypot(state.px-tg.x,state.py-tg.y):Infinity}
+function proximity(){const d=targetDist();return Math.max(0,Math.min(1,1-d/280))}
+function showDiscovery(text,now){toastText=text;toastUntil=now+4200;beep(880)}
+function checkDiscoveries(now){
+ if(mode!=='walk')return;
+ const tg=TARGETS[state.phase],m=MEANING[state.phase];
+ if(tg&&m){
+   const d=targetDist();
+   if(d<=tg.r+76&&!state.flags['found_'+state.phase]){state.flags['found_'+state.phase]=true;showDiscovery('見つけた：'+m.mid,now);save()}
+   /* 音の導線：音ONのとき、近づくほど高い音で次の場所を示す（地図は出さない） */
+   if(soundOn&&d<tg.r+130&&now-lastProxBeep>1100){lastProxBeep=now;beep(520+Math.round(proximity()*520))}
+ }
+ for(const sp of SPOTS){
+   const key='disc_'+sp.id+'_'+state.era+(state.flags.festival?'_f':'');
+   if(state.flags[key])continue;
+   if(Math.hypot(state.px-sp.x,state.py-sp.y)<=sp.r){
+     /* 主目的地の発見と重なる瞬間は、主目的地を優先して寄り道は次に回す */
+     if(now<toastUntil)continue;
+     state.flags[key]=true;
+     showDiscovery('寄り道の発見：'+sp.texts[state.era],now);save();break;
+   }
+ }
+}
+function drawGuidance(c,t){
+ if(mode!=='walk')return;
+ const tg=TARGETS[state.phase];if(!tg)return;
+ const d=targetDist(),prox=proximity();
+ /* 目的地の光の柱と輪：近づくほど強まる */
+ const pulse=reduced?1:.82+.18*Math.sin(t/420);
+ c.save();
+ let g=c.createLinearGradient(0,tg.y-118,0,tg.y+10);
+ g.addColorStop(0,'rgba(255,230,170,0)');g.addColorStop(1,'rgba(255,217,122,'+(0.07+0.20*prox)+')');
+ c.fillStyle=g;c.beginPath();c.moveTo(tg.x-15*pulse,tg.y+8);c.lineTo(tg.x-6,tg.y-118);c.lineTo(tg.x+6,tg.y-118);c.lineTo(tg.x+15*pulse,tg.y+8);c.closePath();c.fill();
+ c.strokeStyle='rgba(255,217,122,'+(0.45+0.5*prox)+')';c.lineWidth=2.6;
+ c.beginPath();c.ellipse(tg.x,tg.y+10,(30+7*Math.sin(t/420))*pulse,10*pulse,0,0,7);c.stroke();
+ /* 光る足跡の導線：まるから目的地へ（地図の代わり） */
+ if(d>tg.r+8){
+   const ux=(tg.x-state.px)/d,uy=(tg.y-state.py)/d,pxn=-uy,pyn=ux;
+   for(let step=34;step<d-16;step+=30){
+     const side=((step/30)%2?1:-1)*5;
+     const fx=state.px+ux*step+pxn*side,fy=state.py+uy*step+pyn*side;
+     const a=.28+.55*(step/d)*(.5+.5*prox);
+     c.fillStyle='rgba(255,240,190,'+a+')';
+     c.beginPath();c.ellipse(fx,fy,5,3.4,Math.atan2(uy,ux),0,7);c.fill();
+     c.beginPath();c.ellipse(fx+pxn*6,fy+pyn*6,3.6,2.6,Math.atan2(uy,ux),0,7);c.fill();
+   }
+ }
+ /* 近づく距離で強まる星・ガラスのきらめき */
+ const n=2+Math.round(prox*6);
+ c.fillStyle='#fff3c8';
+ for(let i=0;i<n;i++){
+   const a=t/620+i*(6.283/n),rr2=20+12*prox+ (reduced?0:Math.sin(t/380+i)*3);
+   const sx=tg.x+Math.cos(a)*rr2,sy=tg.y-26+Math.sin(a)*rr2*.55;
+   c.globalAlpha=.35+.6*prox;c.beginPath();c.arc(sx,sy,1.8+1.6*prox,0,7);c.fill();
+ }
+ c.globalAlpha=1;c.restore();
+}
+function drawTargetMark(c,t){
+ if(mode!=='walk')return;
+ const tg=TARGETS[state.phase],m=MEANING[state.phase];if(!tg||!m)return;
+ const d=targetDist(),nearNow=d<=tg.r,midNow=!nearNow&&d<=tg.r+76;
+ const mx=Math.max(26,Math.min(W-26,tg.x+38)),my=Math.max(34,tg.y-58+(reduced?0:Math.sin(t/520)*3));
+ c.save();
+ c.fillStyle=nearNow?'rgba(255,217,122,.96)':'rgba(16,22,36,.78)';
+ c.strokeStyle='rgba(255,247,232,.9)';c.lineWidth=1.6;
+ c.beginPath();c.arc(mx,my,13,0,7);c.fill();c.stroke();
+ c.fillStyle=nearNow?'#5b4210':'#fff3c8';c.font='bold 13px sans-serif';c.textAlign='center';
+ c.fillText(nearNow?'！':(midNow?'✦':m.icon),mx,my+4.5);
+ if(nearNow){ /* 近くで見える手紙：小さく添える（顔や場面を隠さない位置） */
+   c.fillStyle='#fff7e8';rr(c,mx-13,my+17,26,17,3);c.fill();
+   c.strokeStyle='#c95f4a';c.lineWidth=1.6;c.beginPath();c.moveTo(mx-13,my+19);c.lineTo(mx,my+28);c.lineTo(mx+13,my+19);c.stroke();
+ }
+ c.restore();
+}
+
 function examine(now){
  if(mode!=='walk'||now<triggerCooldown)return false;
  const tg=currentTarget();if(!tg)return false;
@@ -602,9 +704,15 @@ function updatePrompt(){
  const tg=mode==='walk'?currentTarget():null;
  const btn=$('examineBtn'),pr=$('prompt');
  btn.disabled=!tg;btn.textContent=tg?tg.label:'調べる';
- pr.textContent=tg?'近くにあります。「'+tg.label+'」を押そう。':(mode==='walk'?((OBJECTIVES[state.phase]||'まるを歩かせよう')+'。近づいて「調べる」で進みます。'):'');
+ if(mode!=='walk'){pr.textContent='';return}
+ if(performance.now()<toastUntil){pr.textContent=toastText;return}
+ const m=MEANING[state.phase],d=targetDist(),base=OBJECTIVES[state.phase]||'まるを歩かせよう';
+ if(tg&&m)pr.textContent=m.near+'「'+tg.label+'」を押そう。';
+ else if(m&&d<=(TARGETS[state.phase].r+76))pr.textContent=m.mid+' もう少し近づこう。';
+ else if(m)pr.textContent=base+'。'+m.far+' 光る足跡をたどろう。';
+ else pr.textContent=base+'。近づいて「調べる」で進みます。';
 }
-function checkTriggers(now){updatePrompt()}
+function checkTriggers(now){checkDiscoveries(now);updatePrompt()}
 /* ---- 戦闘：迷い雲1回（詰みなし） ---- */
 function startBattle(id){
  clearInput();id=id||(state.battle&&state.battle.id)||1;
@@ -645,20 +753,85 @@ document.querySelectorAll('[data-cmd]').forEach(btn=>btn.onclick=()=>{
    setTimeout(()=>endBattle(false),1100);return}
  battleLog(msg);updateHp();save();
 });
-/* ---- 音（初期OFF） ---- */
-let audio=null,soundOn=false,bgmTimer=null,noteIdx=0;
-function beep(freq){if(!soundOn||!audio)return;const o=audio.createOscillator(),g=audio.createGain();
- o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.08,audio.currentTime);
+/* ---- 音（初期OFF）：自作WebAudio BGM。アップテンポで、時代・場面でアレンジが変わる ---- */
+let audio=null,soundOn=false,bgmTimer=null,bgmStep=0,bgmNextT=0,masterGain=null,noiseBuf=null;
+function beep(freq){if(!soundOn||!audio||!masterGain)return;const o=audio.createOscillator(),g=audio.createGain();
+ o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.05,audio.currentTime);
  g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.18);
- o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.2)}
+ o.connect(g).connect(masterGain);o.start();o.stop(audio.currentTime+.2)}
+/* 場面キー：戦闘／祭りの夜／星降る夜／昔／先／今（タイトル・おわりは今のアレンジを静かに） */
+function bgmScene(){
+ if(mode==='battle')return'battle';
+ if(state.flags.festival_night)return'festival';
+ if(state.flags.night||state.flags.starfall)return'night';
+ if(state.era===0)return'past';
+ if(state.era===2)return'future';
+ return'now';
+}
+/* 自作コード進行（MIDIノート）。外部素材・既存曲は使わない */
+const BGM={
+ now:     {bpm:132,wave:'triangle',bassWave:'sine',   chords:[[48,55,59,64],[43,50,55,59],[45,52,57,60],[41,48,53,57]],lead:[76,74,72,74,79,76,74,72]},
+ past:    {bpm:126,wave:'triangle',bassWave:'sine',   chords:[[45,52,57,60],[41,48,53,57],[48,55,60,64],[43,50,55,59]],lead:[76,74,72,74,79,76,74,72]},
+ future:  {bpm:136,wave:'sine',    bassWave:'triangle',chords:[[50,57,62,66],[47,54,59,62],[43,50,55,59],[45,52,57,64]],lead:[76,74,72,74,79,76,74,72]},
+ night:   {bpm:124,wave:'sine',    bassWave:'sine',   chords:[[45,52,57,64],[41,48,53,60],[43,50,55,62],[40,47,52,59]],lead:[76,74,72,74,79,76,74,72]},
+ festival:{bpm:140,wave:'triangle',bassWave:'triangle',chords:[[48,55,60,64],[43,50,55,62],[45,52,57,60],[43,50,59,62]],lead:[76,74,72,74,79,76,74,72]},
+ battle:  {bpm:146,wave:'square',  bassWave:'triangle',chords:[[45,52,57,60],[45,52,57,60],[41,48,53,57],[43,50,55,59]],lead:[76,74,72,74,79,76,74,71]}
+};
+function midiHz(m){return 440*Math.pow(2,(m-69)/12)}
+function bgmNote(midi,t,dur,wave,vol){
+ const o=audio.createOscillator(),g=audio.createGain();
+ o.type=wave;o.frequency.value=midiHz(midi);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);
+ g.gain.exponentialRampToValueAtTime(.001,t+dur);
+ o.connect(g).connect(masterGain);o.start(t);o.stop(t+dur+.03);
+}
+function bgmNoise(t,dur,vol,high){
+ if(!noiseBuf){noiseBuf=audio.createBuffer(1,audio.sampleRate*.3,audio.sampleRate);
+  const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ const src=audio.createBufferSource();src.buffer=noiseBuf;
+ const f=audio.createBiquadFilter();f.type=high?'highpass':'bandpass';f.frequency.value=high?6500:1800;
+ const g=audio.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+ src.connect(f).connect(g).connect(masterGain);src.start(t);src.stop(t+dur+.02);
+}
+function bgmKick(t,vol){
+ const o=audio.createOscillator(),g=audio.createGain();
+ o.type='sine';o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(48,t+.11);
+ g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.13);
+ o.connect(g).connect(masterGain);o.start(t);o.stop(t+.15);
+}
+/* 8分音符ステップを先読みスケジュール。場面が変わってもステップは途切れず、次の小節から自然に切り替わる */
+function bgmSchedule(){
+ if(!soundOn||!audio)return;
+ while(bgmNextT<audio.currentTime+.14){
+   const cfg=BGM[bgmScene()],stepDur=60/cfg.bpm/2;
+   const bar=Math.floor(bgmStep/8)%4,s8=bgmStep%8,chord=cfg.chords[bar],root=chord[0];
+   const quiet=(mode==='title'||mode==='end')?.55:1;
+   /* ベース：シンコペーションで前へ進む感じに */
+   if(s8===0||s8===3||s8===6)bgmNote(root,bgmNextT,stepDur*1.7,cfg.bassWave,.11*quiet);
+   if(s8===7)bgmNote(root+7,bgmNextT,stepDur*.9,cfg.bassWave,.07*quiet);
+   /* アルペジオ：コードトーンを駆け上がる */
+   const arp=[1,2,3,2,1,2,3,3][s8];
+   bgmNote(chord[arp]+12,bgmNextT,stepDur*1.25,cfg.wave,.038*quiet);
+   /* メロディ：2小節に一度、短く歌う */
+   if(bar%2===0&&s8%2===0)bgmNote(cfg.lead[(bar/2)*4+s8/2],bgmNextT,stepDur*1.8,'sine',.045*quiet);
+   /* リズム：キックとハットでアップテンポに。音量は控えめ */
+   if(s8===0||s8===4)bgmKick(bgmNextT,.10*quiet);
+   if(s8%2===1)bgmNoise(bgmNextT,.045,.016*quiet,true);
+   if((bgmScene()==='battle'||bgmScene()==='festival')&&(s8===2||s8===6))bgmNoise(bgmNextT,.09,.028*quiet,false);
+   bgmStep++;bgmNextT+=stepDur;
+ }
+}
 $('soundBtn').onclick=e=>{
  soundOn=!soundOn;
  e.currentTarget.textContent=soundOn?'♪ ON':'♪ OFF';
  e.currentTarget.setAttribute('aria-pressed',soundOn);
- if(soundOn){if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();
+ if(soundOn){
+  if(!audio){audio=new (window.AudioContext||window.webkitAudioContext)();
+   masterGain=audio.createGain();masterGain.gain.value=.5;masterGain.connect(audio.destination)}
   audio.resume();
-  const scale=[523,587,659,784,880,784,659,587];
-  bgmTimer=setInterval(()=>beep(scale[noteIdx++%scale.length]/2),460);
+  bgmStep=0;bgmNextT=audio.currentTime+.06;
+  if(bgmTimer)clearInterval(bgmTimer);
+  bgmTimer=setInterval(bgmSchedule,27);bgmSchedule();
  }else if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null}
 };
 /* ---- 操作・開始 ---- */
@@ -711,24 +884,14 @@ function begin(fromSave){
 $('startBtn').onclick=()=>{if(state.cleared||loadSave()){if(!confirm('さいしょから始めますか？（セーブは上書きされます）'))return}begin(false)};
 $('continueBtn').onclick=()=>begin(true);
 if(loadSave())$('continueBtn').style.display='block';
-const dirs={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',W:'up',S:'down',A:'left',D:'right'};
 addEventListener('keydown',e=>{
- if(dirs[e.key]){if(mode==='walk'){keys[dirs[e.key]]=true;moveTarget=null}document.querySelector('[data-dir="'+dirs[e.key]+'"]').classList.add('on');e.preventDefault();return}
  if(['Enter',' ','z','Z','x','X'].includes(e.key)){
    if(mode==='walk'&&examine(performance.now()))e.preventDefault();
    else if(mode==='dialog'&&!NODES[state.node]?.choices){$('dialog').click();e.preventDefault()}
  }
 });
-addEventListener('keyup',e=>{if(dirs[e.key]){keys[dirs[e.key]]=false;document.querySelector('[data-dir="'+dirs[e.key]+'"]').classList.remove('on');if(mode==='walk')save()}});
 addEventListener('blur',clearInput);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInput()});
-document.querySelectorAll('[data-dir]').forEach(b=>{
- const d=b.dataset.dir;
- b.addEventListener('pointerdown',e=>{e.preventDefault();if(mode!=='walk')return;padPointers.set(e.pointerId,d);moveTarget=null;b.classList.add('on');try{b.setPointerCapture(e.pointerId)}catch(err){}});
- const release=e=>{if(padPointers.get(e.pointerId)===d){padPointers.delete(e.pointerId);if(![...padPointers.values()].includes(d))b.classList.remove('on');if(mode==='walk')save()}};
- ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,release));
- b.addEventListener('contextmenu',e=>e.preventDefault());
-});
 /* マップをタップ／ドラッグして目的地へ歩く */
 let canvasPointer=null;
 function canvasPoint(e){const r=cv.getBoundingClientRect();return{x:Math.max(24,Math.min(W-24,(e.clientX-r.left)/r.width*W)),y:Math.max(212,Math.min(H-42,(e.clientY-r.top)/r.height*H))}}
@@ -737,16 +900,10 @@ cv.addEventListener('pointermove',e=>{if(canvasPointer===e.pointerId&&mode==='wa
 ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>cv.addEventListener(ev,e=>{if(canvasPointer===e.pointerId)canvasPointer=null}));
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 function inputVector(){
- let dx=(keys.right?1:0)-(keys.left?1:0),dy=(keys.down?1:0)-(keys.up?1:0);
- padPointers.forEach(d=>{if(d==='right')dx++;if(d==='left')dx--;if(d==='down')dy++;if(d==='up')dy--});
- dx=Math.sign(dx);dy=Math.sign(dy);
- if(!dx&&!dy&&moveTarget){
-   const tx=moveTarget.x-state.px,ty=moveTarget.y-state.py,dist=Math.hypot(tx,ty);
-   if(dist<5){moveTarget=null;save();return{x:0,y:0}}
-   return{x:tx/dist,y:ty/dist};
- }
- if(dx&&dy){dx*=.7071;dy*=.7071}
- return{x:dx,y:dy};
+ if(!moveTarget)return{x:0,y:0};
+ const tx=moveTarget.x-state.px,ty=moveTarget.y-state.py,dist=Math.hypot(tx,ty);
+ if(dist<5){moveTarget=null;save();return{x:0,y:0}}
+ return{x:tx/dist,y:ty/dist};
 }
 function frame(t){
  const dt=Math.min(.05,Math.max(0,(t-lastFrameT)/1000||0));lastFrameT=t;
@@ -767,8 +924,10 @@ function frame(t){
   checkTriggers(t);
  }
  drawScene(ctx,state.era,t);
+ drawGuidance(ctx,t);
  if(moveTarget&&mode==='walk'){ctx.save();ctx.strokeStyle='rgba(255,217,122,.95)';ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(moveTarget.x,moveTarget.y,reduced?9:8+Math.sin(t/180)*2,0,7);ctx.stroke();ctx.fillStyle='#ffd97a';ctx.beginPath();ctx.arc(moveTarget.x,moveTarget.y,2.6,0,7);ctx.fill();ctx.restore()}
  drawActors(ctx,t,moving);
+ drawTargetMark(ctx,t);
  if(fade>0){ctx.save();ctx.globalAlpha=fade;ctx.drawImage(off,0,0,W,H);ctx.restore();fade=Math.max(0,fade-(reduced?1:.03))}
  requestAnimationFrame(frame);
 }
