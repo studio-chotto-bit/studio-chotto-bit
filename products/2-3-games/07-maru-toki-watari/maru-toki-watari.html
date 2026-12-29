@@ -344,14 +344,78 @@ function drawMimi(c,x,y,t){
  c.strokeStyle='#2c2438';c.lineWidth=1.3;c.beginPath();c.arc(x,y+1-bob,3.4,.3,Math.PI-.3);c.stroke();
  c.fillStyle='#ffd97a';c.beginPath();c.arc(x,y+11-bob,3,0,7);c.fill();
 }
+/* 周回2：景色変化を歩行で分かるように。空・丘・道・草花・生活の痕跡を時代で描き分ける */
+function drawEraSky(c,eraIdx,t){
+ const drift=reduced?0:(t/90)%460;
+ const clouds=eraIdx===0?[[70,42,1],[250,30,.8]]:(eraIdx===1?[[64,40,1.15],[210,28,.9],[330,66,.75]]:[[80,36,1],[268,44,.9]]);
+ clouds.forEach(([x,y,sc],i)=>{
+  const cx=((x+drift*(0.4+i*.25))%470)-40;
+  c.fillStyle=eraIdx===0?'rgba(255,238,214,.55)':(eraIdx===1?'rgba(255,255,255,.85)':'rgba(255,230,232,.8)');
+  ellipse(c,cx,y,26*sc,10*sc,c.fillStyle);ellipse(c,cx-16*sc,y+4*sc,17*sc,8*sc,c.fillStyle);ellipse(c,cx+17*sc,y+4*sc,18*sc,8*sc,c.fillStyle);
+ });
+}
+function drawHillTrees(c,eraIdx){
+ /* 丘の木：苗木→育った木→大きな木と灯り。同じ丘の時間経過が見える */
+ const hillTrees=[[42,138],[118,122],[300,124],[356,140]];
+ hillTrees.forEach(([x,y],i)=>{
+  const h=eraIdx===0?10:(eraIdx===1?17:23),w=eraIdx===0?6:(eraIdx===1?10:13);
+  c.fillStyle='rgba(90,64,40,.8)';c.fillRect(x-1.5,y-h*.45,3,h*.45);
+  ellipse(c,x,y-h,w,w*.82,eraIdx===0?'rgba(111,154,82,.75)':(eraIdx===1?'rgba(63,145,80,.85)':'rgba(47,138,78,.9)'));
+  if(eraIdx===2)ellipse(c,x+((i%2)?5:-5),y-h+4,2.4,2.4,'rgba(255,202,122,.95)');
+ });
+}
+function drawEraGround(c,eraIdx,t){
+ const R=rnd(555+eraIdx*31);
+ /* 道の縁石と飛び石：時代で素材と光が変わる */
+ for(let i=0;i<9;i++){
+  const y=306+i*16,x=176+Math.sin(i*1.3)*7;
+  ellipse(c,x,y,7,3.4,eraIdx===0?'rgba(150,124,88,.55)':(eraIdx===1?'rgba(190,170,130,.6)':'rgba(255,220,160,.55)'));
+  ellipse(c,x+52,y+6,7,3.4,eraIdx===0?'rgba(150,124,88,.45)':(eraIdx===1?'rgba(190,170,130,.5)':'rgba(255,220,160,.5)'));
+  if(eraIdx===2)ellipse(c,x+26,y+2,2.2,2.2,'rgba(255,217,122,.9)');
+ }
+ /* 草花：昔は控えめ、今は花壇、先は光る石と花。歩く足元で時代が分かる */
+ for(let i=0;i<54;i++){
+  const x=14+R()*362,y=296+R()*138;
+  if(x>158&&x<248)continue;
+  if(eraIdx===0){c.strokeStyle='rgba(140,120,70,.65)';c.lineWidth=1.3;c.beginPath();c.moveTo(x,y);c.lineTo(x-3,y-6-R()*4);c.moveTo(x,y);c.lineTo(x+3,y-7-R()*4);c.stroke()}
+  else{
+   c.strokeStyle=eraIdx===1?'rgba(63,145,80,.8)':'rgba(47,138,78,.85)';c.lineWidth=1.3;
+   c.beginPath();c.moveTo(x,y);c.lineTo(x-2,y-6);c.moveTo(x,y);c.lineTo(x+2,y-7);c.stroke();
+   if(i%(eraIdx===1?2:3)===0){c.fillStyle=['#ff9fb8','#fff3c8','#c9b8ff','#ffffff'][i%4];c.beginPath();c.arc(x,y-8,2.6,0,7);c.fill();
+    c.fillStyle='#ffd97a';c.beginPath();c.arc(x,y-8,1.1,0,7);c.fill()}
+   if(eraIdx===2&&i%5===0)ellipse(c,x+5,y-2,2,2,'rgba(255,217,122,'+(reduced?.8:.55+.35*Math.sin(t/520+i))+')');
+  }
+ }
+ /* 生活の痕跡：昔は空の物干しと水桶、今は植木鉢と配達荷物、先は提灯の足元灯 */
+ if(eraIdx===0){
+  c.fillStyle='#8a6a48';c.fillRect(118,300,16,12);c.strokeStyle='rgba(70,50,30,.7)';c.strokeRect(118,300,16,12);
+  c.beginPath();c.moveTo(118,303);c.quadraticCurveTo(126,294,134,303);c.stroke();
+  ellipse(c,126,301,6,2,'rgba(190,225,235,.9)');
+ }else if(eraIdx===1){
+  [[238,292],[252,296],[128,300]].forEach(([x,y],i)=>{
+   c.fillStyle='#b5543f';c.beginPath();c.moveTo(x-6,y);c.lineTo(x+6,y);c.lineTo(x+4,y+10);c.lineTo(x-4,y+10);c.fill();
+   ellipse(c,x,y-4,7,6,'#3f9150');c.fillStyle=['#ff9fb8','#fff3c8','#c9b8ff'][i];c.beginPath();c.arc(x,y-7,2.4,0,7);c.fill();
+  });
+ }else{
+  [[112,318],[272,322],[96,392],[286,398]].forEach(([x,y],i)=>{
+   ellipse(c,x,y,11,13,'rgba(255,190,90,.24)');ellipse(c,x,y,5.5,8,['#ffca7a','#ffb3c8','#b8e6ff','#c9f0c0'][i]);
+   c.fillStyle='#7a5638';c.fillRect(x-1,y+8,2,10);
+  });
+ }
+ /* 時代の色調：昔は夕方の暖かさ、今は澄んだ昼、先は夕暮れの桃色。強くしすぎない */
+ c.fillStyle=eraIdx===0?'rgba(255,170,90,.07)':(eraIdx===1?'rgba(190,235,255,.045)':'rgba(255,170,170,.06)');
+ c.fillRect(0,0,W,H);
+}
 function drawScene(c,eraIdx,t){
  const e=ERAS[eraIdx],R=rnd(1234+eraIdx*99);
  let g=c.createLinearGradient(0,0,0,190);g.addColorStop(0,e.sky[0]);g.addColorStop(1,e.sky[1]);c.fillStyle=g;c.fillRect(0,0,W,190);
  ellipse(c,e.sunX,e.sunY,26,26,e.sun);ellipse(c,e.sunX,e.sunY,38,38,'rgba(255,240,190,.22)');
+ drawEraSky(c,eraIdx,t);
  if(eraIdx===0){c.strokeStyle='rgba(90,70,50,.55)';c.lineWidth=1.6;for(let i=0;i<4;i++){const bx=60+i*34+((t/60+i*17)%18),by=44+i*9;c.beginPath();c.arc(bx-5,by,5,3.4,5.8);c.arc(bx+5,by,5,3.4,5.8);c.stroke()}}
  c.fillStyle=e.hill;c.beginPath();c.moveTo(0,150);c.quadraticCurveTo(70,92,150,132);c.quadraticCurveTo(235,82,320,126);c.quadraticCurveTo(365,104,390,128);c.lineTo(390,190);c.lineTo(0,190);c.fill();
  c.fillStyle=e.hill2;c.beginPath();c.moveTo(0,176);c.quadraticCurveTo(110,132,210,166);c.quadraticCurveTo(310,134,390,168);c.lineTo(390,210);c.lineTo(0,210);c.fill();
  c.globalAlpha=.5;c.fillStyle=e.roof;[[38,142],[112,128],[286,132],[338,146]].forEach(([x,y])=>{c.beginPath();c.moveTo(x-16,y);c.lineTo(x,y-13);c.lineTo(x+16,y);c.fill();c.fillStyle=e.wall;c.fillRect(x-11,y,22,13);c.fillStyle=e.roof});c.globalAlpha=1;
+ drawHillTrees(c,eraIdx);
  c.fillStyle=e.grass;c.fillRect(0,184,W,H-184);
  for(let y=184;y<H;y+=26)for(let x=0;x<W;x+=26)if(((x+y)/26)%2===0){c.fillStyle=e.grass2;c.globalAlpha=.30;c.fillRect(x,y,26,26);c.globalAlpha=1}
  for(let i=0;i<260;i++){c.fillStyle=R()>.5?'rgba(255,255,255,.10)':'rgba(0,60,20,.10)';c.fillRect(R()*W,190+R()*(H-200),2,2)}
@@ -359,6 +423,7 @@ function drawScene(c,eraIdx,t){
  c.beginPath();c.moveTo(0,318);c.quadraticCurveTo(90,300,176,292);c.lineTo(178,310);c.quadraticCurveTo(88,322,0,340);c.fill();
  c.beginPath();c.moveTo(390,306);c.quadraticCurveTo(310,292,228,290);c.lineTo(230,308);c.quadraticCurveTo(314,314,390,326);c.fill();
  for(let i=0;i<46;i++){const x=150+R()*110,y=292+R()*150;ellipse(c,x,y,5+R()*7,3+R()*3,'rgba(120,95,60,.22)')}
+ drawEraGround(c,eraIdx,t);
  drawTower(c,e,t);
  drawHouse(c,e,20,150,110,92,false,eraIdx);
  drawHouse(c,e,262,142,108,96,true,eraIdx);
@@ -629,8 +694,11 @@ function checkDiscoveries(now){
  if(tg&&m){
    const d=targetDist();
    if(d<=tg.r+76&&!state.flags['found_'+state.phase]){state.flags['found_'+state.phase]=true;showDiscovery('見つけた：'+m.mid,now);save()}
-   /* 音の導線：音ONのとき、近づくほど高い音で次の場所を示す（地図は出さない） */
-   if(soundOn&&d<tg.r+130&&now-lastProxBeep>1100){lastProxBeep=now;beep(520+Math.round(proximity()*520))}
+   /* 周回2：近距離に入った瞬間にも反応する。顔・手紙・光が見える一言を一度だけ */
+   if(d<=tg.r&&!state.flags['near_'+state.phase]){state.flags['near_'+state.phase]=true;toastText='近づいた：'+m.near;toastUntil=now+3000;beep(1040);setTimeout(()=>beep(1318),130);save()}
+   /* 音の導線：音ONのとき、近づくほど高く・間隔短く。遠い間は静かに */
+   const proxNow=proximity();
+   if(soundOn&&d<tg.r+150&&now-lastProxBeep>(1500-900*proxNow)){lastProxBeep=now;beep(500+Math.round(proxNow*640))}
  }
  for(const sp of SPOTS){
    const key='disc_'+sp.id+'_'+state.era+(state.flags.festival?'_f':'');
@@ -643,6 +711,23 @@ function checkDiscoveries(now){
    }
  }
 }
+/* 周回2：寄り道の発見も近づくと光る。歩く理由を道の途中に置く */
+function drawSpotHints(c,t){
+ if(mode!=='walk')return;
+ for(const sp of SPOTS){
+  const key='disc_'+sp.id+'_'+state.era+(state.flags.festival?'_f':'');
+  if(state.flags[key])continue;
+  const d=Math.hypot(state.px-sp.x,state.py-sp.y);
+  if(d>sp.r+70)continue;
+  const prox=Math.max(0,Math.min(1,1-d/(sp.r+70)));
+  c.save();
+  c.strokeStyle='rgba(255,240,190,'+(0.25+0.55*prox)+')';c.lineWidth=1.8;
+  c.beginPath();c.ellipse(sp.x,sp.y+8,(16+8*prox)*(reduced?1:.92+.08*Math.sin(t/460)),6,0,0,7);c.stroke();
+  c.fillStyle='#fff3c8';c.globalAlpha=.35+.6*prox;
+  c.beginPath();c.arc(sp.x,sp.y-16-(reduced?0:Math.sin(t/520)*2.5),2+1.6*prox,0,7);c.fill();
+  c.restore();
+ }
+}
 function drawGuidance(c,t){
  if(mode!=='walk')return;
  const tg=TARGETS[state.phase];if(!tg)return;
@@ -653,41 +738,58 @@ function drawGuidance(c,t){
  let g=c.createLinearGradient(0,tg.y-118,0,tg.y+10);
  g.addColorStop(0,'rgba(255,230,170,0)');g.addColorStop(1,'rgba(255,217,122,'+(0.07+0.20*prox)+')');
  c.fillStyle=g;c.beginPath();c.moveTo(tg.x-15*pulse,tg.y+8);c.lineTo(tg.x-6,tg.y-118);c.lineTo(tg.x+6,tg.y-118);c.lineTo(tg.x+15*pulse,tg.y+8);c.closePath();c.fill();
- c.strokeStyle='rgba(255,217,122,'+(0.45+0.5*prox)+')';c.lineWidth=2.6;
- c.beginPath();c.ellipse(tg.x,tg.y+10,(30+7*Math.sin(t/420))*pulse,10*pulse,0,0,7);c.stroke();
+ c.strokeStyle='rgba(255,217,122,'+(0.45+0.5*prox)+')';c.lineWidth=2.6+1.6*prox;
+ c.beginPath();c.ellipse(tg.x,tg.y+10,(30+10*prox+7*Math.sin(t/420))*pulse,(10+3*prox)*pulse,0,0,7);c.stroke();
+ /* 周回2：近づくほど広がる第二の輪。到達感を足元で伝える */
+ if(prox>.45&&!reduced){const rp=((t/900)%1);c.strokeStyle='rgba(255,240,190,'+(0.55*(1-rp)*prox)+')';c.lineWidth=2;
+  c.beginPath();c.ellipse(tg.x,tg.y+10,24+34*rp,8+11*rp,0,0,7);c.stroke()}
  /* 光る足跡の導線：まるから目的地へ（地図の代わり） */
  if(d>tg.r+8){
    const ux=(tg.x-state.px)/d,uy=(tg.y-state.py)/d,pxn=-uy,pyn=ux;
-   for(let step=34;step<d-16;step+=30){
-     const side=((step/30)%2?1:-1)*5;
+   const gap=34-12*prox; /* 近づくほど足跡が密に・大きく・明るく */
+   for(let step=30;step<d-14;step+=gap){
+     const side=((Math.round(step/gap))%2?1:-1)*5;
      const fx=state.px+ux*step+pxn*side,fy=state.py+uy*step+pyn*side;
-     const a=.28+.55*(step/d)*(.5+.5*prox);
+     const a=Math.min(.95,.30+.65*(step/d)*(.45+.55*prox));
+     const sc=.85+.55*prox;
      c.fillStyle='rgba(255,240,190,'+a+')';
-     c.beginPath();c.ellipse(fx,fy,5,3.4,Math.atan2(uy,ux),0,7);c.fill();
-     c.beginPath();c.ellipse(fx+pxn*6,fy+pyn*6,3.6,2.6,Math.atan2(uy,ux),0,7);c.fill();
+     c.beginPath();c.ellipse(fx,fy,5*sc,3.4*sc,Math.atan2(uy,ux),0,7);c.fill();
+     c.beginPath();c.ellipse(fx+pxn*6,fy+pyn*6,3.6*sc,2.6*sc,Math.atan2(uy,ux),0,7);c.fill();
    }
  }
  /* 近づく距離で強まる星・ガラスのきらめき */
- const n=2+Math.round(prox*6);
+ const n=2+Math.round(prox*9);
  c.fillStyle='#fff3c8';
  for(let i=0;i<n;i++){
-   const a=t/620+i*(6.283/n),rr2=20+12*prox+ (reduced?0:Math.sin(t/380+i)*3);
+   const a=t/620+i*(6.283/n),rr2=20+14*prox+ (reduced?0:Math.sin(t/380+i)*3);
    const sx=tg.x+Math.cos(a)*rr2,sy=tg.y-26+Math.sin(a)*rr2*.55;
-   c.globalAlpha=.35+.6*prox;c.beginPath();c.arc(sx,sy,1.8+1.6*prox,0,7);c.fill();
+   c.globalAlpha=.35+.6*prox;c.beginPath();c.arc(sx,sy,1.8+2*prox,0,7);c.fill();
  }
+ /* 周回2：近距離では光の粒が立ちのぼる。調べる前から「届いた」感触を */
+ if(prox>.55&&!reduced){for(let i=0;i<7;i++){const ph=((t/1300)+(i/7))%1;
+   const sx=tg.x+Math.sin(i*2.4+t/700)*20,sy=tg.y+6-ph*64;
+   c.globalAlpha=(1-ph)*.75*prox;c.beginPath();c.arc(sx,sy,2.2,0,7);c.fill()}}
+ /* まるの周りにも小さな反応。近づくほど星が寄ってくる */
+ if(prox>.6){for(let i=0;i<4;i++){const a=t/520+i*1.57;
+   c.globalAlpha=.5*prox;c.beginPath();c.arc(state.px+Math.cos(a)*24,state.py-14+Math.sin(a)*8,1.9,0,7);c.fill()}}
  c.globalAlpha=1;c.restore();
+ drawSpotHints(c,t);
 }
 function drawTargetMark(c,t){
  if(mode!=='walk')return;
  const tg=TARGETS[state.phase],m=MEANING[state.phase];if(!tg||!m)return;
  const d=targetDist(),nearNow=d<=tg.r,midNow=!nearNow&&d<=tg.r+76;
- const mx=Math.max(26,Math.min(W-26,tg.x+38)),my=Math.max(34,tg.y-58+(reduced?0:Math.sin(t/520)*3));
+ const bounce=reduced?0:Math.sin(t/(nearNow?260:520))*(nearNow?4:3);
+ const mx=Math.max(26,Math.min(W-26,tg.x+38)),my=Math.max(34,tg.y-58+bounce);
+ const mr=nearNow?15.5:(midNow?14:13);
  c.save();
+ if(nearNow){c.strokeStyle='rgba(255,217,122,.55)';c.lineWidth=2.4;
+  c.beginPath();c.arc(mx,my,mr+5+(reduced?0:2*Math.sin(t/300)),0,7);c.stroke()}
  c.fillStyle=nearNow?'rgba(255,217,122,.96)':'rgba(16,22,36,.78)';
  c.strokeStyle='rgba(255,247,232,.9)';c.lineWidth=1.6;
- c.beginPath();c.arc(mx,my,13,0,7);c.fill();c.stroke();
- c.fillStyle=nearNow?'#5b4210':'#fff3c8';c.font='bold 13px sans-serif';c.textAlign='center';
- c.fillText(nearNow?'！':(midNow?'✦':m.icon),mx,my+4.5);
+ c.beginPath();c.arc(mx,my,mr,0,7);c.fill();c.stroke();
+ c.fillStyle=nearNow?'#5b4210':'#fff3c8';c.font='bold '+(nearNow?15:13)+'px sans-serif';c.textAlign='center';
+ c.fillText(nearNow?'！':(midNow?'✦':m.icon),mx,my+5);
  if(nearNow){ /* 近くで見える手紙：小さく添える（顔や場面を隠さない位置） */
    c.fillStyle='#fff7e8';rr(c,mx-13,my+17,26,17,3);c.fill();
    c.strokeStyle='#c95f4a';c.lineWidth=1.6;c.beginPath();c.moveTo(mx-13,my+19);c.lineTo(mx,my+28);c.lineTo(mx+13,my+19);c.stroke();
@@ -769,14 +871,17 @@ function bgmScene(){
  return'now';
 }
 /* 自作コード進行（MIDIノート）。外部素材・既存曲は使わない */
+/* 周回2：同じ核の旋律のまま、テンポ・音色・リズムの密度・和音の色で時代が分かるように。
+   音量の上限は周回1と同程度に抑え、うるさくしない */
 const BGM={
- now:     {bpm:132,wave:'triangle',bassWave:'sine',   chords:[[48,55,59,64],[43,50,55,59],[45,52,57,60],[41,48,53,57]],lead:[76,74,72,74,79,76,74,72]},
- past:    {bpm:126,wave:'triangle',bassWave:'sine',   chords:[[45,52,57,60],[41,48,53,57],[48,55,60,64],[43,50,55,59]],lead:[76,74,72,74,79,76,74,72]},
- future:  {bpm:136,wave:'sine',    bassWave:'triangle',chords:[[50,57,62,66],[47,54,59,62],[43,50,55,59],[45,52,57,64]],lead:[76,74,72,74,79,76,74,72]},
- night:   {bpm:124,wave:'sine',    bassWave:'sine',   chords:[[45,52,57,64],[41,48,53,60],[43,50,55,62],[40,47,52,59]],lead:[76,74,72,74,79,76,74,72]},
- festival:{bpm:140,wave:'triangle',bassWave:'triangle',chords:[[48,55,60,64],[43,50,55,62],[45,52,57,60],[43,50,59,62]],lead:[76,74,72,74,79,76,74,72]},
- battle:  {bpm:146,wave:'square',  bassWave:'triangle',chords:[[45,52,57,60],[45,52,57,60],[41,48,53,57],[43,50,55,59]],lead:[76,74,72,74,79,76,74,71]}
+ now:     {bpm:132,wave:'triangle',bassWave:'sine',   leadWave:'sine',    arp:[1,2,3,2,1,2,3,3],hat:.014,kick:[0,4],    clap:[],    chords:[[48,55,59,64],[43,50,55,59],[45,52,57,60],[41,48,53,57]],lead:[76,74,72,74,79,76,74,72]},
+ past:    {bpm:120,wave:'sine',    bassWave:'sine',   leadWave:'sine',    arp:[1,-1,2,-1,3,-1,2,-1],hat:.005,kick:[0],clap:[],    chords:[[45,52,57,60],[41,48,53,57],[48,55,60,64],[43,50,55,59]],lead:[76,74,72,74,79,76,74,72]},
+ future:  {bpm:138,wave:'triangle',bassWave:'triangle',leadWave:'triangle',arp:[1,2,3,3,2,3,1,3],hat:.017,kick:[0,4,7],clap:[],    chords:[[50,57,62,66],[47,54,59,62],[43,50,55,59],[45,52,57,64]],lead:[76,74,72,74,79,76,74,72]},
+ night:   {bpm:116,wave:'sine',    bassWave:'sine',   leadWave:'sine',    arp:[1,-1,-1,2,-1,-1,3,-1],hat:0,kick:[0],  clap:[],    chords:[[45,52,57,64],[41,48,53,60],[43,50,55,62],[40,47,52,59]],lead:[76,74,72,74,79,76,74,72]},
+ festival:{bpm:142,wave:'triangle',bassWave:'triangle',leadWave:'triangle',arp:[1,2,3,2,3,2,1,3],hat:.015,kick:[0,3,4,6],clap:[2,6],chords:[[48,55,60,64],[43,50,55,62],[45,52,57,60],[43,50,59,62]],lead:[76,74,72,74,79,76,74,72]},
+ battle:  {bpm:148,wave:'square',  bassWave:'triangle',leadWave:'square', arp:[1,1,2,2,3,3,2,1],hat:.018,kick:[0,2,4,6],clap:[2,6],chords:[[45,52,57,60],[45,52,57,60],[41,48,53,57],[43,50,55,59]],lead:[76,74,72,74,79,76,74,71]}
 };
+let lastBgmScene=null;
 function midiHz(m){return 440*Math.pow(2,(m-69)/12)}
 function bgmNote(midi,t,dur,wave,vol){
  const o=audio.createOscillator(),g=audio.createGain();
@@ -803,21 +908,29 @@ function bgmKick(t,vol){
 function bgmSchedule(){
  if(!soundOn||!audio)return;
  while(bgmNextT<audio.currentTime+.14){
-   const cfg=BGM[bgmScene()],stepDur=60/cfg.bpm/2;
+   const scene=bgmScene(),cfg=BGM[scene],stepDur=60/cfg.bpm/2;
    const bar=Math.floor(bgmStep/8)%4,s8=bgmStep%8,chord=cfg.chords[bar],root=chord[0];
    const quiet=(mode==='title'||mode==='end')?.55:1;
-   /* ベース：シンコペーションで前へ進む感じに */
-   if(s8===0||s8===3||s8===6)bgmNote(root,bgmNextT,stepDur*1.7,cfg.bassWave,.11*quiet);
-   if(s8===7)bgmNote(root+7,bgmNextT,stepDur*.9,cfg.bassWave,.07*quiet);
-   /* アルペジオ：コードトーンを駆け上がる */
-   const arp=[1,2,3,2,1,2,3,3][s8];
-   bgmNote(chord[arp]+12,bgmNextT,stepDur*1.25,cfg.wave,.038*quiet);
-   /* メロディ：2小節に一度、短く歌う */
-   if(bar%2===0&&s8%2===0)bgmNote(cfg.lead[(bar/2)*4+s8/2],bgmNextT,stepDur*1.8,'sine',.045*quiet);
-   /* リズム：キックとハットでアップテンポに。音量は控えめ */
-   if(s8===0||s8===4)bgmKick(bgmNextT,.10*quiet);
-   if(s8%2===1)bgmNoise(bgmNextT,.045,.016*quiet,true);
-   if((bgmScene()==='battle'||bgmScene()==='festival')&&(s8===2||s8===6))bgmNoise(bgmNextT,.09,.028*quiet,false);
+   /* 周回2：時代・場面が切り替わった小節頭で、小さな合図の音。変化に気づけるが邪魔しない */
+   if(lastBgmScene!==null&&scene!==lastBgmScene&&s8===0){
+     bgmNote(88,bgmNextT,stepDur*1.6,'sine',.030*quiet);
+     bgmNote(93,bgmNextT+stepDur,stepDur*1.8,'sine',.024*quiet);
+   }
+   if(s8===0)lastBgmScene=scene;
+   /* ベース：シンコペーション。昔・夜は長く柔らかく、今・先・祭りは前へ */
+   const soft=(scene==='past'||scene==='night');
+   if(s8===0||s8===3||s8===6)bgmNote(root,bgmNextT,stepDur*(soft?2.4:1.7),cfg.bassWave,(soft?.085:.11)*quiet);
+   if(s8===7&&!soft)bgmNote(root+7,bgmNextT,stepDur*.9,cfg.bassWave,.07*quiet);
+   /* アルペジオ：時代で密度が変わる（昔・夜は間を空け、先・祭りは駆ける） */
+   const arp=cfg.arp[s8];
+   if(arp>=0)bgmNote(chord[arp]+12,bgmNextT,stepDur*1.25,cfg.wave,.038*quiet);
+   if(scene==='future'&&s8===7)bgmNote(chord[3]+24,bgmNextT,stepDur,'sine',.020*quiet);
+   /* メロディ：同じ核の旋律。音色だけ時代で変わる。昔・夜は少し長く */
+   if(bar%2===0&&s8%2===0)bgmNote(cfg.lead[(bar/2)*4+s8/2],bgmNextT,stepDur*(soft?2.4:1.8),cfg.leadWave,(scene==='battle'?.032:.045)*quiet);
+   /* リズム：場面ごとのキック／ハット／手拍子。音量は控えめ上限を維持 */
+   if(cfg.kick.includes(s8))bgmKick(bgmNextT,(soft?.065:.10)*quiet);
+   if(cfg.hat>0&&s8%2===1)bgmNoise(bgmNextT,.045,cfg.hat*quiet,true);
+   if(cfg.clap.includes(s8))bgmNoise(bgmNextT,.09,.026*quiet,false);
    bgmStep++;bgmNextT+=stepDur;
  }
 }
@@ -829,7 +942,7 @@ $('soundBtn').onclick=e=>{
   if(!audio){audio=new (window.AudioContext||window.webkitAudioContext)();
    masterGain=audio.createGain();masterGain.gain.value=.5;masterGain.connect(audio.destination)}
   audio.resume();
-  bgmStep=0;bgmNextT=audio.currentTime+.06;
+  bgmStep=0;bgmNextT=audio.currentTime+.06;lastBgmScene=null;
   if(bgmTimer)clearInterval(bgmTimer);
   bgmTimer=setInterval(bgmSchedule,27);bgmSchedule();
  }else if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null}
