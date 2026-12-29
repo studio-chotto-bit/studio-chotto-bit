@@ -11,11 +11,11 @@ main{width:min(100vw,430px);min-height:100dvh;padding:10px 10px 14px;background:
 h1{font-size:17px;margin:2px 2px 8px;letter-spacing:.04em}
 h1 small{font-size:11px;color:#cbd6ea;font-weight:400;margin-left:6px}
 .stage{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 10px 28px #0008,0 0 0 1px #ffffff22}
-canvas{display:block;width:100%;height:auto;aspect-ratio:390/452;background:#87b7d9}
-.era{position:absolute;top:10px;left:10px;background:#101827b8;border:1px solid #ffffff33;border-radius:999px;padding:5px 11px;font-size:13px}
-.objective{position:absolute;top:10px;right:10px;max-width:62%;background:#101827b8;border:1px solid #ffffff33;border-radius:12px;padding:5px 10px;font-size:12px;line-height:1.4;text-align:right}
-.overlay{position:absolute;inset:0;display:none;flex-direction:column;justify-content:flex-end;padding:12px;background:linear-gradient(transparent 42%,rgba(10,14,24,.45))}
-.overlay.on{display:flex}
+canvas{display:block;width:100%;height:auto;aspect-ratio:390/452;background:#87b7d9;touch-action:none}
+.era{background:#101827;border:1px solid #ffffff33;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:400;margin-left:8px;vertical-align:2px}
+.objective{display:none}
+.overlay{display:none;margin-top:8px}
+.overlay.on{display:block}
 .dialog{background:rgba(16,22,36,.94);border:1px solid #ffffff38;border-radius:16px;padding:12px 14px 10px;box-shadow:0 8px 24px #0009}
 .speaker{font-size:12px;color:#ffd97a;font-weight:700;margin-bottom:4px}
 .text{font-size:16px;line-height:1.65;min-height:52px}
@@ -23,39 +23,44 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:390/452;background:#87b
 .choices button,.bigbtn{border:1px solid #ffffff38;background:#33456b;color:#fff7e8;border-radius:12px;font-size:15px;min-height:46px;padding:8px 12px;font-family:inherit}
 .choices button:active,.bigbtn:active{background:#4a628f}
 .next{text-align:right;font-size:12px;color:#cbd6ea;margin-top:4px}
-.title{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(12,17,30,.55);text-align:center;padding:20px}
+.title{display:none;flex-direction:column;align-items:center;gap:10px;background:rgba(16,22,36,.94);border:1px solid #ffffff38;border-radius:16px;text-align:center;padding:14px;margin-top:8px}
 .title.on{display:flex}
-.title h2{font-size:30px;margin:0;text-shadow:0 3px 14px #000}
+.title h2{font-size:26px;margin:0}
 .title p{font-size:13px;line-height:1.7;color:#e8eefb;margin:0}
 .title .bigbtn{width:min(280px,86%)}
-.battle{position:absolute;inset:auto 12px 12px 12px;display:none;background:rgba(16,22,36,.95);border:1px solid #ffffff38;border-radius:16px;padding:12px 14px;box-shadow:0 8px 24px #0009}
+.battle{display:none;background:rgba(16,22,36,.95);border:1px solid #ffffff38;border-radius:16px;padding:12px 14px;margin-top:8px}
 .battle.on{display:block}
 .battle .log{font-size:15px;line-height:1.6;min-height:48px}
 .hp{font-size:12px;color:#cbd6ea;margin:4px 0 8px}
 .cmds{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cmds button{border:1px solid #ffffff38;background:#33456b;color:#fff7e8;border-radius:12px;font-size:15px;min-height:48px;font-family:inherit}
-.note{font-size:12px;line-height:1.55;color:#dbe4f5;margin:9px 2px}
-.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:4px}
-.pad{display:grid;grid-template-columns:48px 48px 48px;grid-template-rows:48px 48px 48px;gap:4px}
+.note{font-size:12px;line-height:1.45;color:#dbe4f5;margin:7px 2px}
+.statusbar{display:flex;align-items:center;gap:8px;min-height:46px;margin-top:8px}
+.prompt{flex:1;font-size:13px;line-height:1.35;color:#fff3c8;min-height:18px}
+#examineBtn{border:1px solid #ffd97a88;background:#6b5320;color:#fff7e8;border-radius:999px;font-size:15px;font-weight:700;min-height:46px;padding:0 18px;touch-action:none;user-select:none}
+#examineBtn:disabled{opacity:.38;border-color:#ffffff2e;background:#2e3c58;font-weight:400}
+body[data-mode="dialog"] .controls,body[data-mode="battle"] .controls,body[data-mode="title"] .controls,body[data-mode="end"] .controls,body[data-mode="dialog"] .statusbar,body[data-mode="battle"] .statusbar,body[data-mode="title"] .statusbar,body[data-mode="end"] .statusbar,body[data-mode="dialog"] .note,body[data-mode="battle"] .note,body[data-mode="title"] .note,body[data-mode="end"] .note{display:none}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:2px}
+.pad{display:grid;grid-template-columns:46px 46px 46px;grid-template-rows:46px 46px 46px;gap:4px;flex:none}
 button{font-family:inherit}
 .pad button,.actions button{border:1px solid #ffffff2e;background:#2e3c58;color:#fff7e8;border-radius:14px;font-size:18px;min-height:48px;touch-action:none;user-select:none}
-.pad button:active,.actions button:active{background:#465b82}
+.pad button:active,.pad button.on,.actions button:active{background:#5a74a8}
 .up{grid-column:2}.left{grid-column:1;grid-row:2}.right{grid-column:3;grid-row:2}.down{grid-column:2;grid-row:3}
-.actions{display:flex;flex-direction:column;gap:8px;flex:1}
-.actions button{font-size:14px;padding:0 12px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;flex:1}
+.actions button{font-size:13px;padding:0 6px}
 .actions button:disabled{opacity:.45}
 </style>
 </head>
 <body>
 <main>
-<h1>まるの時渡り<small>第1〜4章・最終章</small></h1>
+<h1>まるの時渡り<small>第1〜4章・最終章</small><span class="era" id="eraLabel">今の町</span></h1>
 <div class="stage">
 <canvas id="cv" width="780" height="904" aria-label="まるの時渡り 見下ろしマップ"></canvas>
-<div class="era" id="eraLabel">今の町</div>
 <div class="objective" id="objective"></div>
+</div>
 <div class="title on" id="title">
 <h2>まるの時渡り</h2>
-<p>宛先の時代が分からない手紙をめぐる、<br>まるたちの小さな時渡り。<br>第1章「井戸の向こう」・第2章「昔の町、星が降る夜」・第3章「先の町、宛先が分かる」・最終章「祭りの夜、星は増えていた」（30分ほど）</p>
+<p>宛先の時代が分からない手紙をめぐる、まるたちの小さな時渡り。まるを歩かせて、光る場所を調べよう。<br>第1章「井戸の向こう」・第2章「昔の町、星が降る夜」・第3章「先の町、宛先が分かる」・最終章「祭りの夜、星は増えていた」（30分ほど）</p>
 <button class="bigbtn" id="startBtn">はじめる</button>
 <button class="bigbtn" id="continueBtn" style="display:none">つづきから</button>
 </div>
@@ -75,8 +80,8 @@ button{font-family:inherit}
 <button data-cmd="run">にげる</button>
 </div>
 </div>
-</div>
-<p class="note">移動は下のパッド（キーボードの矢印・WASDも可）。光る場所に近づくと物語がすすみます。セーブは自動＋ボタンでも保存できます。</p>
+<div class="statusbar"><div class="prompt" id="prompt" aria-live="polite"></div><button id="examineBtn" disabled>調べる</button></div>
+<p class="note">まるの操作：マップをタップ／ドラッグ、下の十字キー長押し、キーボードの矢印・WASD。光る場所に近づいて「調べる」（Enter／Z）で物語がすすみます。操作・会話・戦闘の欄は場面の下にあり、キャラや景色を隠しません。</p>
 <div class="controls">
 <div class="pad" aria-label="移動">
 <button class="up" data-dir="up" aria-label="上">▲</button>
@@ -200,8 +205,12 @@ let state=null;
 function freshState(){return{v:1,phase:'intro',era:1,px:195,py:318,joined:false,mimiJoined:false,kuroJoined:false,flags:{},node:null,battle:null,cleared:false,chapter:1}}
 state=freshState();
 let mode='title'; /* title | dialog | walk | battle | end */
-let keys={},hop=0,fade=0,trail=[],skillReturn=null;
-const solids=[{x:18,y:150,w:112,h:92},{x:262,y:142,w:110,h:96},{x:164,y:238,w:62,h:48},{x:292,y:286,w:54,h:54}];
+let keys={},padPointers=new Map(),hop=0,fade=0,trail=[],skillReturn=null,moveTarget=null,lastFrameT=0,lastSaveT=0,uiMode='';
+const solids=[{x:20,y:168,w:110,h:74},{x:262,y:160,w:108,h:78},{x:166,y:244,w:74,h:44},{x:306,y:316,w:24,h:28},{x:132,y:232,w:20,h:18},{x:148,y:240,w:20,h:18},{x:246,y:238,w:20,h:18}];
+function activeSolids(){const a=solids.slice();if(state&&state.flags.festival){a.push({x:26,y:374,w:68,h:34},{x:300,y:384,w:68,h:34})}return a}
+function isFree(x,y){return x>=24&&x<=W-24&&y>=212&&y<=H-42&&!activeSolids().some(s=>x>s.x-13&&x<s.x+s.w+13&&y>s.y-6&&y<s.y+s.h+12)}
+function resolvePosition(){state.px=Math.max(24,Math.min(W-24,state.px));state.py=Math.max(212,Math.min(H-42,state.py));if(isFree(state.px,state.py))return;for(let r=4;r<180;r+=4){for(let a=0;a<16;a++){const x=state.px+Math.cos(a/16*6.283)*r,y=state.py+Math.sin(a/16*6.283)*r;if(isFree(x,y)){state.px=x;state.py=y;return}}}state.px=195;state.py=344}
+function clearInput(){keys={};padPointers.clear();moveTarget=null;document.querySelectorAll('[data-dir]').forEach(b=>b.classList.remove('on'))}
 function rnd(seed){let s=seed;return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
 function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
 function ellipse(c,x,y,rx,ry,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,0,0,7);c.fill()}
@@ -473,7 +482,7 @@ function loadSave(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));if(!s
 function eraLabelText(){if(state.flags.festival_night)return'先の町・祭りの夜';if(state.flags.festival&&state.era===0)return'昔の町・祭りの前';if(state.flags.shop_open_now)return'今の町・祭りの朝';return state.era===2?(state.flags.window_star?'先の町・窓辺の星':'先の町'):(state.flags.dusk?'今の町・夕暮れ':(state.flags.night&&state.era===0?'昔の町・星降る夜':ERAS[state.era].name))}
 function showNode(id){
  const n=NODES[id];if(!n)return;
- state.node=id;mode='dialog';
+ clearInput();state.node=id;mode='dialog';
  if(n.flag==='fuku_join'){state.flags.fuku_join=true;state.joined=true;$('skillBtn').disabled=false}
  if(n.flag==='era_past'&&state.era!==0){switchEra(0)}
  if(n.flag==='night'){state.flags.night=true;state.chapter=2;$('eraLabel').textContent=eraLabelText()}
@@ -519,7 +528,7 @@ $('dialog').addEventListener('click',e=>{
  setObjective();save();
 });
 function showEnd(){
- $('title').classList.add('on');
+ clearInput();$('title').classList.add('on');
  document.querySelector('#title h2').textContent='おわり';
  document.querySelector('#title p').innerHTML='祭りの灯りと、星の光。<br>まるたちと町の、小さな時渡りでした。';
  $('startBtn').textContent='さいしょから';
@@ -529,7 +538,7 @@ const off=document.createElement('canvas');off.width=780;off.height=904;
 function switchEra(to){
  const o=off.getContext('2d');o.setTransform(2,0,0,2,0,0);
  drawScene(o,state.era,performance.now());drawActors(o,performance.now(),false);
- state.era=to;state.flags.era_past=(to===0);
+ state.era=to;state.flags.era_past=(to===0);resolvePosition();trail=[];clearInput();
  fade=reduced?0:1;
  $('eraLabel').textContent=eraLabelText();
 }
@@ -543,12 +552,12 @@ function drawActors(c,t,moving){
  const actors=[];
  if(npc.turtle)actors.push({y:npc.turtle.y,f:()=>drawTurtle(c,npc.turtle.x,npc.turtle.y,npc.turtle.young)});
  if(npc.fuku)actors.push({y:npc.fuku.y,f:()=>drawFuku(c,npc.fuku.x,npc.fuku.y,t)});
- if(state.joined){const p=trail[Math.min(trail.length-1,14)]||{x:state.px-26,y:state.py+8};
+ if(state.joined){const p=trail[Math.min(trail.length-1,7)]||{x:state.px-26,y:state.py+8};
    actors.push({y:p.y,f:()=>drawFuku(c,p.x,p.y,t)})}
- if(state.mimiJoined){const p=trail[Math.min(trail.length-1,28)]||{x:state.px+26,y:state.py+10};
+ if(state.mimiJoined){const p=trail[Math.min(trail.length-1,14)]||{x:state.px+26,y:state.py+10};
    actors.push({y:p.y,f:()=>drawMimi(c,p.x,p.y,t)})}
  else if(state.flags.night&&state.era===0)actors.push({y:352,f:()=>drawMimi(c,286,352,t)});
- if(state.kuroJoined){const p=trail[Math.min(trail.length-1,42)]||{x:state.px-26,y:state.py+12};
+ if(state.kuroJoined){const p=trail[Math.min(trail.length-1,21)]||{x:state.px-26,y:state.py+12};
    actors.push({y:p.y,f:()=>drawKuro(c,p.x,p.y,t)})}
  else if(state.era===2)actors.push({y:308,f:()=>drawKuro(c,282,308,t)});
  if(state.phase==='battle'||state.phase==='battleWait')actors.push({y:300,f:()=>drawCloud(c,246,292,t,.85)});
@@ -560,33 +569,45 @@ function drawActors(c,t,moving){
 }
 function near(x,y,r){return Math.hypot(state.px-x,state.py-y)<r}
 let triggerCooldown=0;
-function checkTriggers(now){
- if(mode!=='walk'||now<triggerCooldown)return;
- if(state.phase==='toWell'&&near(203,306,42)){triggerCooldown=now+600;showNode('c1_08')}
- else if(state.phase==='toShop'&&near(296,282,46)){triggerCooldown=now+600;showNode('c1_12')}
- else if(state.phase==='battleWait'&&near(246,318,52)){triggerCooldown=now+600;startBattle(1)}
- else if(state.phase==='toFootprints'&&near(292,356,50)){triggerCooldown=now+600;showNode('c2_08')}
- else if(state.phase==='toTower'&&near(203,292,54)){triggerCooldown=now+600;showNode('c2_09')}
- else if(state.phase==='battle2Wait'&&near(226,292,52)){triggerCooldown=now+600;startBattle(2)}
- else if(state.phase==='toClock'&&near(203,292,54)){triggerCooldown=now+600;showNode('c2_18')}
- else if(state.phase==='toTreeNow'&&near(310,362,52)){triggerCooldown=now+600;showNode('c2_20')}
- else if(state.phase==='toHill'&&near(140,252,48)){triggerCooldown=now+600;showNode('c3_03')}
- else if(state.phase==='toShopFuture'&&near(296,282,46)){triggerCooldown=now+600;showNode('c3_06')}
- else if(state.phase==='toGlass'&&near(150,282,50)){triggerCooldown=now+600;showNode('c3_11')}
- else if(state.phase==='battle3Wait'&&near(150,282,52)){triggerCooldown=now+600;startBattle(3)}
- else if(state.phase==='toWindow'&&near(70,262,52)){triggerCooldown=now+600;showNode('c3_15')}
- else if(state.phase==='toWellFuture'&&near(203,306,42)){triggerCooldown=now+600;showNode('c3_19')}
- else if(state.phase==='toWellFestival'&&near(203,306,42)){triggerCooldown=now+600;showNode('c4_07')}
- else if(state.phase==='toSeedling'&&near(310,362,52)){triggerCooldown=now+600;showNode('c4_09')}
- else if(state.phase==='toTowerFestival'&&near(203,292,54)){triggerCooldown=now+600;showNode('c4_12')}
- else if(state.phase==='toShopFestival'&&near(296,282,46)){triggerCooldown=now+600;showNode('c4_14')}
- else if(state.phase==='toHillFestival'&&near(140,252,48)){triggerCooldown=now+600;showNode('c4_17')}
- else if(state.phase==='battle4Wait'&&near(195,292,54)){triggerCooldown=now+600;startBattle(4)}
- else if(state.phase==='toFestivalTree'&&near(310,362,52)){triggerCooldown=now+600;showNode('c4_25')}
+const TARGETS={
+ toWell:{x:203,y:306,r:46,label:'井戸を調べる',run:()=>showNode('c1_08')},
+ toShop:{x:296,y:282,r:50,label:'店の人とはなす',run:()=>showNode('c1_12')},
+ battleWait:{x:246,y:318,r:56,label:'迷い雲へ近づく',run:()=>startBattle(1)},
+ toFootprints:{x:292,y:356,r:54,label:'足跡を調べる',run:()=>showNode('c2_08')},
+ toTower:{x:203,y:292,r:58,label:'時計塔を調べる',run:()=>showNode('c2_09')},
+ battle2Wait:{x:226,y:292,r:56,label:'迷い雲へ近づく',run:()=>startBattle(2)},
+ toClock:{x:203,y:292,r:58,label:'時計塔を調べる',run:()=>showNode('c2_18')},
+ toTreeNow:{x:310,y:362,r:56,label:'木の下を調べる',run:()=>showNode('c2_20')},
+ toHill:{x:140,y:252,r:52,label:'丘を調べる',run:()=>showNode('c3_03')},
+ toShopFuture:{x:296,y:282,r:50,label:'店の人とはなす',run:()=>showNode('c3_06')},
+ toGlass:{x:150,y:282,r:54,label:'窓辺を調べる',run:()=>showNode('c3_11')},
+ battle3Wait:{x:150,y:282,r:56,label:'迷い雲へ近づく',run:()=>startBattle(3)},
+ toWindow:{x:70,y:262,r:56,label:'窓辺へ届ける',run:()=>showNode('c3_15')},
+ toWellFuture:{x:203,y:306,r:46,label:'井戸を調べる',run:()=>showNode('c3_19')},
+ toWellFestival:{x:203,y:306,r:46,label:'井戸を調べる',run:()=>showNode('c4_07')},
+ toSeedling:{x:310,y:362,r:56,label:'苗木を調べる',run:()=>showNode('c4_09')},
+ toTowerFestival:{x:203,y:292,r:58,label:'時計塔を調べる',run:()=>showNode('c4_12')},
+ toShopFestival:{x:296,y:282,r:50,label:'店の人とはなす',run:()=>showNode('c4_14')},
+ toHillFestival:{x:140,y:252,r:52,label:'丘を調べる',run:()=>showNode('c4_17')},
+ battle4Wait:{x:195,y:292,r:58,label:'迷い雲へ近づく',run:()=>startBattle(4)},
+ toFestivalTree:{x:310,y:362,r:56,label:'大きな木の下を調べる',run:()=>showNode('c4_25')}
+};
+function currentTarget(){const tg=TARGETS[state.phase];return tg&&near(tg.x,tg.y,tg.r)?tg:null}
+function examine(now){
+ if(mode!=='walk'||now<triggerCooldown)return false;
+ const tg=currentTarget();if(!tg)return false;
+ triggerCooldown=now+600;clearInput();beep(660);tg.run();return true;
 }
+function updatePrompt(){
+ const tg=mode==='walk'?currentTarget():null;
+ const btn=$('examineBtn'),pr=$('prompt');
+ btn.disabled=!tg;btn.textContent=tg?tg.label:'調べる';
+ pr.textContent=tg?'近くにあります。「'+tg.label+'」を押そう。':(mode==='walk'?((OBJECTIVES[state.phase]||'まるを歩かせよう')+'。近づいて「調べる」で進みます。'):'');
+}
+function checkTriggers(now){updatePrompt()}
 /* ---- 戦闘：迷い雲1回（詰みなし） ---- */
 function startBattle(id){
- id=id||(state.battle&&state.battle.id)||1;
+ clearInput();id=id||(state.battle&&state.battle.id)||1;
  mode='battle';state.phase=id===4?'battle4':(id===3?'battle3':(id===2?'battle2':'battle'));
  if(!state.battle||state.battle.id!==id)state.battle={id:id,cloudHp:id===1?3:(id===4?5:4),maxHp:id===1?3:(id===4?5:4),talk:0,maruHp:10,guard:false};
  $('battle').classList.add('on');
@@ -603,7 +624,7 @@ function endBattle(win){
  else if(id===3){state.phase='battle3Wait';mode='walk';state.px=196;state.py=330;trail=[];setObjective()}
  else if(id===2){state.phase='battle2Wait';mode='walk';state.px=268;state.py=344;trail=[];setObjective()}
  else{state.phase='battleWait';mode='walk';state.px=203;state.py=330;trail=[];setObjective()}
- save();
+ resolvePosition();save();
 }
 document.querySelectorAll('[data-cmd]').forEach(btn=>btn.onclick=()=>{
  if(mode!=='battle')return;
@@ -665,11 +686,13 @@ $('kuroBtn').onclick=()=>{
  $('choices').innerHTML='';$('nextHint').style.display='block';
  $('dialogWrap').classList.add('on');
 };
+$('examineBtn').addEventListener('click',()=>examine(performance.now()));
 $('saveBtn').onclick=()=>{save();$('saveBtn').textContent='セーブしました';setTimeout(()=>$('saveBtn').textContent='セーブ',1200);beep(740)};
 function begin(fromSave){
  $('title').classList.remove('on');
  if(fromSave){const s=loadSave();if(s)state=s}
  else{state=freshState();trail=[]}
+ resolvePosition();trail=[];clearInput();
  $('eraLabel').textContent=eraLabelText();
  $('skillBtn').disabled=!state.joined;
  $('mimiBtn').disabled=!state.mimiJoined;
@@ -688,26 +711,63 @@ function begin(fromSave){
 $('startBtn').onclick=()=>{if(state.cleared||loadSave()){if(!confirm('さいしょから始めますか？（セーブは上書きされます）'))return}begin(false)};
 $('continueBtn').onclick=()=>begin(true);
 if(loadSave())$('continueBtn').style.display='block';
-const dirs={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'};
-addEventListener('keydown',e=>{if(dirs[e.key]){keys[dirs[e.key]]=true;e.preventDefault()}});
-addEventListener('keyup',e=>{if(dirs[e.key])keys[dirs[e.key]]=false});
+const dirs={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',W:'up',S:'down',A:'left',D:'right'};
+addEventListener('keydown',e=>{
+ if(dirs[e.key]){if(mode==='walk'){keys[dirs[e.key]]=true;moveTarget=null}document.querySelector('[data-dir="'+dirs[e.key]+'"]').classList.add('on');e.preventDefault();return}
+ if(['Enter',' ','z','Z','x','X'].includes(e.key)){
+   if(mode==='walk'&&examine(performance.now()))e.preventDefault();
+   else if(mode==='dialog'&&!NODES[state.node]?.choices){$('dialog').click();e.preventDefault()}
+ }
+});
+addEventListener('keyup',e=>{if(dirs[e.key]){keys[dirs[e.key]]=false;document.querySelector('[data-dir="'+dirs[e.key]+'"]').classList.remove('on');if(mode==='walk')save()}});
+addEventListener('blur',clearInput);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInput()});
 document.querySelectorAll('[data-dir]').forEach(b=>{
  const d=b.dataset.dir;
- b.addEventListener('pointerdown',e=>{keys[d]=true;try{b.setPointerCapture(e.pointerId)}catch(err){}});
- ['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>keys[d]=false));
+ b.addEventListener('pointerdown',e=>{e.preventDefault();if(mode!=='walk')return;padPointers.set(e.pointerId,d);moveTarget=null;b.classList.add('on');try{b.setPointerCapture(e.pointerId)}catch(err){}});
+ const release=e=>{if(padPointers.get(e.pointerId)===d){padPointers.delete(e.pointerId);if(![...padPointers.values()].includes(d))b.classList.remove('on');if(mode==='walk')save()}};
+ ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,release));
+ b.addEventListener('contextmenu',e=>e.preventDefault());
 });
+/* マップをタップ／ドラッグして目的地へ歩く */
+let canvasPointer=null;
+function canvasPoint(e){const r=cv.getBoundingClientRect();return{x:Math.max(24,Math.min(W-24,(e.clientX-r.left)/r.width*W)),y:Math.max(212,Math.min(H-42,(e.clientY-r.top)/r.height*H))}}
+cv.addEventListener('pointerdown',e=>{if(mode!=='walk')return;e.preventDefault();canvasPointer=e.pointerId;moveTarget=canvasPoint(e);try{cv.setPointerCapture(e.pointerId)}catch(err){}});
+cv.addEventListener('pointermove',e=>{if(canvasPointer===e.pointerId&&mode==='walk')moveTarget=canvasPoint(e)});
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>cv.addEventListener(ev,e=>{if(canvasPointer===e.pointerId)canvasPointer=null}));
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+function inputVector(){
+ let dx=(keys.right?1:0)-(keys.left?1:0),dy=(keys.down?1:0)-(keys.up?1:0);
+ padPointers.forEach(d=>{if(d==='right')dx++;if(d==='left')dx--;if(d==='down')dy++;if(d==='up')dy--});
+ dx=Math.sign(dx);dy=Math.sign(dy);
+ if(!dx&&!dy&&moveTarget){
+   const tx=moveTarget.x-state.px,ty=moveTarget.y-state.py,dist=Math.hypot(tx,ty);
+   if(dist<5){moveTarget=null;save();return{x:0,y:0}}
+   return{x:tx/dist,y:ty/dist};
+ }
+ if(dx&&dy){dx*=.7071;dy*=.7071}
+ return{x:dx,y:dy};
+}
 function frame(t){
+ const dt=Math.min(.05,Math.max(0,(t-lastFrameT)/1000||0));lastFrameT=t;
+ if(uiMode!==mode){uiMode=mode;document.body.dataset.mode=mode;updatePrompt()}
  let moving=false;
  if(mode==='walk'){
-  const dx=(keys.right?1:0)-(keys.left?1:0),dy=(keys.down?1:0)-(keys.up?1:0);
-  if(dx||dy){const nx=Math.max(24,Math.min(W-24,state.px+dx*2.1)),ny=Math.max(212,Math.min(H-42,state.py+dy*2.1));
-   if(!solids.some(s=>nx>s.x-14&&nx<s.x+s.w+14&&ny>s.y-8&&ny<s.y+s.h+14)){
-     state.px=nx;state.py=ny;hop+=.28;moving=true;
-     trail.unshift({x:nx,y:ny});if(trail.length>60)trail.pop();
-   }}
+  const v=inputVector(),speed=128;
+  if(v.x||v.y){
+   const ox=state.px,oy=state.py;
+   const nx=state.px+v.x*speed*dt;if(isFree(nx,state.py))state.px=nx;
+   const ny=state.py+v.y*speed*dt;if(isFree(state.px,ny))state.py=ny;
+   const moved=Math.hypot(state.px-ox,state.py-oy);
+   if(moved>.01){hop+=moved*.13;moving=true;
+     if(!trail.length||Math.hypot(state.px-trail[0].x,state.py-trail[0].y)>=4){trail.unshift({x:state.px,y:state.py});if(trail.length>40)trail.pop()}
+     if(t-lastSaveT>2500){lastSaveT=t;save()}
+   }else if(moveTarget&&canvasPointer===null){moveTarget=null}
+  }
   checkTriggers(t);
  }
  drawScene(ctx,state.era,t);
+ if(moveTarget&&mode==='walk'){ctx.save();ctx.strokeStyle='rgba(255,217,122,.95)';ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(moveTarget.x,moveTarget.y,reduced?9:8+Math.sin(t/180)*2,0,7);ctx.stroke();ctx.fillStyle='#ffd97a';ctx.beginPath();ctx.arc(moveTarget.x,moveTarget.y,2.6,0,7);ctx.fill();ctx.restore()}
  drawActors(ctx,t,moving);
  if(fade>0){ctx.save();ctx.globalAlpha=fade;ctx.drawImage(off,0,0,W,H);ctx.restore();fade=Math.max(0,fade-(reduced?1:.03))}
  requestAnimationFrame(frame);
