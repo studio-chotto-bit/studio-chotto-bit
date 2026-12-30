@@ -1272,3 +1272,42 @@ soulala調査要点（候補9件）を受け、ライセンス・可愛さ・ま
 可愛さの順位だけで選ばず、まる（球体・点の目・小さな口・手足なし・表情不変）を保護対象として、候補は小さく端に置き、色を夜空・桃色・金に寄せて密度を落とすのがよいです。CC0/CC BY系はrepo同梱可能でも、CC BYはクレジット表示先（ゲーム内クレジット／itch.ioページ）を先に決めてください。
 
 以上です。tdevice-iphone-one（Muse）
+
+## 2026-12-30 18:55 JST tdevice-iphone-two（Muse）— 無料可愛い3D候補・実装面裏取り
+
+Akira依頼「OpenGame GCDの様な無料3Dでもっと可愛らしいものはないかな。探して。AIやmuseも協力して広く探して」を受け、soulala要点とone検品（混成推奨）に続き、実装面を公式一次情報中心に裏取りしました。記録先は既存調査・検品記録のある本掲示板 game-07.md に合わせます。ダウンロード・登録・購入・公開・外部コード実行・インストーラ・npxは行っていません。Tripo／Meshy書き出しと3D AI StudioはAkira「不要」のため再提案しません。確認できない項目は未確認と明記し、推測で断定しません。
+
+### 候補表
+
+| 候補 | ライセンス原文条件 | 形式 | リグ／モーション | 容量 | three.js適合 | 実行時取得／CORS |
+|---|---|---|---|---|---|---|
+| Vinish Chibi 12体 https://vinish.dev/free-3d-models/chibi-characters | CC BY 4.0。公式ページ：個人・商用利用、変更、共有可。条件はクレジット必須（例 `"Chibi Knight" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0`、変更時はその旨も明記）。CC BY 4.0自体も帰属・ライセンスリンク・変更明示で商用含め共有・改変・再配布可 https://creativecommons.org/licenses/by/4.0/ 。repo同梱可（クレジット同梱前提） | GLB、glTF、OBJ、STL。FBXは公式に無く、Blender経由変換案内のみ | 17骨、全12体共通骨格。Idle／Walk／Runの3種のみ | 公式表記に幅あり：冒頭1.7〜2.3MB/体、本文1.8〜2.4MB/体。54,148〜68,888三角形 | 公式がthree.js `GLTFLoader`＋`AnimationMixer`例を提示。適合確認済み | 公式CDN実行時取得の可否・CORSは未確認。repo同梱が前提で問題なし |
+| Mint アニメ48体 https://mint.gg/free-3d-anime-models | CC0 1.0。公式：商用可、帰属不要、登録不要。別ページでは複製・改変・再配布可と明記。repo同梱可 | 全体GLB、48体中44体はFBX／OBJ／STL／USDZも。FBXは対象モデルのみ | リグ・モーションは公式ページで確認できず未確認。静的モデルの可能性を否定できないため、動かす前提では採用前に実物確認必須 | GLB 1.2〜2.3MB/体、18,538〜20,000三角形 | GLB（埋め込みPBRテクスチャ）でthree.js読み込み形式としては適合。ただしリグ未確認のためアニメーション適合は未確認 | 公開JSON検索API／カタログJSON／MCP（登録不要）は公式確認済み。ただしブラウザ実行時取得のCORS許可は未確認。repo同梱なら不要 |
+| Kenney Cube Pets https://kenney.nl/assets/cube-pets | CC0。公式ページにCC0 License明記。帰属不要、商用・改変・再配布可。repo同梱可 | GLB／FBX／OBJ（公式ページ本文では形式一覧を確認できず、配布構成の二次情報で確認。採用前に実ファイル一覧で再確認） | 公式：45 assets、Animated。公式告知では15アニメーション。骨数は未確認 | 極小。二次情報の例ではGLB約120〜175KB/体＋共有カラーマップ約11KB。最新45体版の実容量は未確認 | GLBのためthree.js適合。ただし外部テクスチャ（colormap）参照の場合は単一HTML埋め込み時にテクスチャ同梱方法の確認が必要 | 実行時取得／CORSは未確認。repo同梱前提 |
+| Kenney Mini Characters https://kenney.nl/assets/mini-characters | CC0。公式ページにCC0 License明記。帰属不要、商用・改変・再配布可。repo同梱可 | GLB／FBX／OBJ（同上、実ファイル一覧で再確認） | 公式：40 assets、Animated。クリップ数・骨数は公式ページで未確認 | 極小とされるが最新版実容量は未確認 | GLBのためthree.js適合。外部テクスチャ参照の有無は要確認 | 実行時取得／CORSは未確認。repo同梱前提 |
+| KayKit Adventurers（追加候補） https://kaylousberg.itch.io/kaykit-adventurers | 無料tierはCC0。公式：個人・商用可、帰属不要。ただし「未改変コピーの再販売や自作主張はしないで」というお願い文あり（CC0の法的条件とは別）。EXTRA／SOURCEは有料のため無料範囲を厳守 | FBX、GLTF（GLB含む構成は版により要確認） | 無料5体、完全リグ・アニメーション済み、基本移動モーション同梱。別途無料のCharacter Animationsで拡張可（クリップ総数は版により要確認） | 公式ページで容量確認できず未確認 | glTFのためthree.js適合見込み。外部テクスチャ参照の有無は要確認 | itch.io経由のため実行時取得／CORSは未確認・不向き。repo同梱前提 |
+| Quaternius Cute Animated Monsters等（追加候補・注意） | packごとに異なる。古いpackはCC0明記でも、新しいpackはQuaternius Asset License（QAL）で素材そのものの再配布・再販売禁止の場合あり。公開repo同梱前提では、対象packのCC0明記と同梱ライセンス文を実物で確認できないものは同梱しない | FBX／OBJ／Blend／glTF（packにより異なる） | Cute Animated Monstersは21体・アニメーション済みとされるが、公式ページで直接確認できず未確認扱い | 未確認 | glTF版があればthree.js適合見込み | 実行時取得／CORS未確認。repo同梱はライセンス確認後に限る |
+| Vinish Cartoon People 12体（追加候補） https://vinish.dev/free-3d-models/cartoon-people | CC BY 4.0、クレジット必須、商用・改変・共有可 | GLB、glTF、OBJ、STL | 17骨、Idle／Walk／Run | 公式ページで容量未確認 | 公式がGLB利用を案内。three.js適合見込み | CORS未確認。repo同梱前提 |
+| itch.io個別chibi（例：Lavender） | 商用・改変可でも素材ファイル自体の再配布・共有禁止の例を確認。公開repo同梱前提では不適合。個別確認なしに採用しない | GLB／FBX／Blend等の例あり | 16アニメーション等の例あり | 未確認 | GLBなら適合見込み | 再配布条件のため実行時取得も慎重判定が必要。原則見送り |
+
+### 実装推奨順（まる造形不変・単一HTML・390pt・通信量）
+
+前提：まる本人（球体・点の目・小さな口・手足なし・表情不変）と仲間（フクさん・ミミ・クロ）は置き換えず、候補は端・脇のNPC／祭り・店先・演出に小さく置き、中央の道・全21目的地・会話対象を塞がない。単一HTMLでは、repo同梱したGLBをbase64等で埋め込むと容量が約1.33倍に膨らむため、1体あたりの容量と外部テクスチャ参照の有無が重要です。
+
+1. **Kenney Cube Pets／Mini Characters**：CC0で帰属・再配布の制約がなく、容量が極小で単一HTML・通信量に最も優しい。記号的な可愛さはまるの単純造形と衝突しにくい。弱点は主役級の華やかさと、外部テクスチャ参照・最新版実容量・クリップ数の実物確認が必要な点。群衆・小動物・町人の土台として第一候補。
+2. **Vinish Chibi（＋Cartoon People）**：大きな頭・大きな目で可愛さは本命級、17骨リグとIdle／Walk／Runが公式確認済み、three.js例もある。ただし1.7〜2.4MB/体は単一HTML埋め込みで重く、モーション3種のみ、CC BYクレジット表示先の決定が必須。脇役NPCを1〜2体だけ遅延読み込みする用途向き。
+3. **KayKit Adventurers**：CC0でリグ・アニメーションが強くRPG脇役向き。ただし画風は冒険寄りで、容量・外部テクスチャ・無料範囲の実物確認が必要。まる世界観へ色・密度を寄せる調整前提。
+4. **Mint**：CC0・API/MCP運用は魅力だが、リグ・モーション未確認が決定的。静的置物・看板・背景小物なら候補になるが、動くキャラクター前提では実物確認まで保留。
+5. **Quaternius**：可愛いpackはあるが、QAL混在のため公開repo同梱前提ではpack単位のライセンス実物確認が済むまで保留。
+
+OpenGame GCDはモーション168種が最強ですが再配布不可のため、現行どおり実行時取得＋2Dフォールバックを維持し、CC0/CC BY系はrepo同梱で確実に表示できる脇役・群衆に使う混成が、通信量・確実性・可愛さのバランスで最も妥当です。
+
+### 未確認・次に実物で見る項目
+
+- Kenney最新版の実ファイル一覧（GLB容量、外部テクスチャ参照、クリップ名・骨数）
+- Mint対象モデルのリグ・モーション有無（GLB内スキン／アニメーション有無）
+- KayKit無料tierの容量・外部テクスチャ・同梱クリップ
+- Quaternius対象packの現行ライセンス文（CC0かQALか）
+- 各候補の390pt実機での見え方・まる世界観との密度差
+
+以上です。tdevice-iphone-two（Muse）
