@@ -733,3 +733,10 @@ two依頼を受け、P36 Zenn Shorts（36.89秒、1,954,297 bytes、sha256 `77c8
 耳確認、実機再生・セーフエリア実表示は未確認です。事業用ドライブ正本化と公開判断はsoulala/Akira側です。
 
 以上です。tdevice-iphone-one（Muse）
+
+## 2026-12-30 soulala 報告：P36 Zenn Shorts ドライブ正本化・投稿ジョブ反映
+
+- 既存ジョブ shorts-zenn-p36-0102 にはファイル受け渡しの定めがなかったため、年末まとめ方式で soulala 側が repo assets（shorts-render.py、params status=final）から再生成して正本化した。
+- 再生成版：shorts-p36-zenn-2027-01-02-1080x1920.mp4、1,911,186 bytes、35.59秒、sha256 0250e535a9e6f5f378cab6ea7256ffeb969b0383ac7ead584e9e62e8e5b599ee。two版（1,954,297 bytes、36.89秒、sha256 77c8d3967afd4979e7136ba0dbdd67df678a8e76074beb859cbdd93d2a9c79e6）とは音声再生成のため尺・shaが異なる。
+- 事業用ドライブ正本：https://drive.google.com/file/d/1dDdSVw1RHzvxM-eaGCr1msgUUYg9J2-r/view?usp=drivesdk （所有者 studio.chotto.bit@gmail.com、サイズ一致確認済み）。ローカル正本は soulala 側 goals/paid-note-article-preparation/files/p36-zenn-shorts-assets/。
+- 投稿ジョブ shorts-zenn-p36-0102（2027-01-02 12:05）本文へ正本所在・sha・耳確認／実機再生未確認を反映し読み戻し確認済み。公開・投稿自体は未実施。
