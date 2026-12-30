@@ -1374,8 +1374,9 @@ function npcPositions(){
  if(state.era===1)return{fuku:state.joined?null:{x:238,y:300},turtle:{x:300,y:262,young:false}};
  return{fuku:null,turtle:{x:296,y:264,young:true}};
 }
-/* 周回6：住人の生活感。歩行で近づくと小さな動きと一言が見える。
-   目的地・会話対象を隠さない位置と大きさにし、当たり判定は持たせない。
+/* 周回6：住人の生活感。周回10修正（Akira実機指摘「ストーリーに直接無関係な村人がじゃま」）：
+   村人は当たり判定なしのまま、道の十字（中央の縦道・横道）と全21目的地・会話対象から離れた
+   画面の端・隅へ寄せ、少し小さく描く。生活感は端の小景として残し、移動と導線をじゃましない。
    まる造形とは違う、町で暮らす人々のオリジナル造形 */
 function residentLine(kind){
  const f=state.flags.festival,festNight=state.flags.festival_night;
@@ -1391,16 +1392,17 @@ function residentLine(kind){
 function residents(t){
  const list=[];
  const tt=reduced?0:t;
- /* 運ぶ人：道を行き来する。祭りでは屋台の前を通る */
- const span=210,ph=((tt/26000)%1),tri=ph<.5?ph*2:2-ph*2;
- list.push({kind:'carrier',variant:0,x:82+tri*span,y:390,dir:ph<.5?1:-1,coat:'#5a8ab0',hat:'#e8c98a',skin:'#f2c49b',walk:1});
- /* 掃く人：店先の少し手前で、ほうきを左右へ */
- list.push({kind:'sweeper',variant:1,x:242+(reduced?0:Math.sin(t/2400)*7),y:324,dir:1,coat:'#c97a5a',hat:'#fff3dc',skin:'#e8b08a',walk:0});
- /* 暮らしの手仕事：昔は洗濯、今は洗濯かご、先・祭りは提灯磨き */
- list.push({kind:'task',variant:2,x:112,y:292,dir:1,coat:'#7a9a6a',hat:'#f3e2c2',skin:'#f2c49b',walk:0});
+ /* 運ぶ人：左端の細い脇道だけを行き来する（中央の道・目的地を横切らない） */
+ const span=80,ph=((tt/26000)%1),tri=ph<.5?ph*2:2-ph*2;
+ list.push({kind:'carrier',variant:0,x:36,y:318+tri*span,dir:1,scale:.78,coat:'#5a8ab0',hat:'#e8c98a',skin:'#f2c49b',walk:1});
+ /* 掃く人：左下の隅で、ほうきを左右へ（店先・時計塔への導線から外す） */
+ list.push({kind:'sweeper',variant:1,x:96+(reduced?0:Math.sin(t/2400)*4),y:406,dir:1,scale:.78,coat:'#c97a5a',hat:'#fff3dc',skin:'#e8b08a',walk:0});
+ /* 暮らしの手仕事：右端、店の脇の壁際で。昔は洗濯、今は洗濯かご、先・祭りは提灯磨き */
+ list.push({kind:'task',variant:2,x:348,y:300,dir:1,scale:.78,coat:'#7a9a6a',hat:'#f3e2c2',skin:'#f2c49b',walk:0});
  if(state.flags.festival){
-  list.push({kind:'dancer',variant:3,x:152,y:388,dir:1,coat:'#c95f7a',hat:'#ffd97a',skin:'#e8b08a',walk:0});
-  list.push({kind:'dancer',variant:4,x:238,y:396,dir:-1,coat:'#6a7fc9',hat:'#ffb3c8',skin:'#f2c49b',walk:0});
+  /* 踊り手は祭りの高揚を残しつつ、画面下の左右の隅へ（中央の道・大きな木を塞がない） */
+  list.push({kind:'dancer',variant:3,x:58,y:424,dir:1,scale:.85,coat:'#c95f7a',hat:'#ffd97a',skin:'#e8b08a',walk:0});
+  list.push({kind:'dancer',variant:4,x:332,y:424,dir:-1,scale:.85,coat:'#6a7fc9',hat:'#ffb3c8',skin:'#f2c49b',walk:0});
  }
  list.forEach(r=>r.line=residentLine(r.kind));
  return list;
@@ -1489,8 +1491,8 @@ function drawResidentBubble(c,t){
  if(mode!=='walk')return;
  let best=null,bd=1e9;
  for(const r of residents(t)){const d=Math.hypot(state.px-r.x,state.py-r.y);if(d<bd){bd=d;best=r}}
- if(!best||bd>82)return;
- const a=Math.max(0,Math.min(1,(82-bd)/26));
+ if(!best||bd>56)return; /* 周回10修正：一言は端まで近づいたときだけ。導線の途中では出さない */
+ const a=Math.max(0,Math.min(1,(56-bd)/20));
  c.save();c.globalAlpha=a;
  c.font='bold 11px sans-serif';
  const w=c.measureText(best.line).width+18;
@@ -1539,7 +1541,7 @@ function drawCompanionBubble(c,t){
 function drawActors(c,t,moving){
  const npc=npcPositions();
  const actors=[];
- residents(t).forEach(r=>actors.push({y:r.y,f:()=>{drawResident(c,r,t);drawResidentDetail(c,r,t)}}));
+ residents(t).forEach(r=>actors.push({y:r.y,f:()=>{const sc=r.scale||1;c.save();c.translate(r.x,r.y);c.scale(sc,sc);c.translate(-r.x,-r.y);drawResident(c,r,t);drawResidentDetail(c,r,t);c.restore()}}));
  if(npc.turtle)actors.push({y:npc.turtle.y,f:()=>drawTurtle(c,npc.turtle.x,npc.turtle.y,npc.turtle.young)});
  if(npc.fuku)actors.push({y:npc.fuku.y,f:()=>drawFuku(c,npc.fuku.x,npc.fuku.y,t)});
  if(state.joined){const p=trail[Math.min(trail.length-1,7)]||{x:state.px-26,y:state.py+8};
