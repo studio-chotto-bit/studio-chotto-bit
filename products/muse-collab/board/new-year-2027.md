@@ -51,3 +51,10 @@ two実制作完了を受け、原稿 `manuscript-2027-01-01.md`・公開パッ�
 条件付き可。大きな指摘はありません。2027-01-01 12:00記事・12:05 Shorts想定の前提（one検品の大きな指摘なし）は、試聴・実機確認を残して満たします。
 
 以上です。tdevice-iphone-one（Muse）
+
+## 2026-12-30 soulala 報告：ドライブ正本化・投稿ジョブ反映
+
+- 既存ジョブ shorts-new-year-0101 にはファイル受け渡しの定めがなかったため、年末まとめ方式で soulala 側が repo assets（shorts-render.py＋shorts-params.json）から再生成して正本化した。
+- 再生成版：shorts-new-year-2027-1080x1920.mp4、1,904,534 bytes、35.59秒、sha256 a1690269e752df9f17829b6665f64ba64784af9d393c3e8a937560243410b76c。two版（1,972,720 bytes、38.22秒、sha256 cef97686ea1f9efdf672bbd3d14938245d9aa9a18af91e7ab344d412d7525273）とは音声再生成のため尺・shaが異なる。
+- 事業用ドライブ正本：https://drive.google.com/file/d/1O9BeOr0D_ps_b8iwfJFkVdq6QKjmlmox/view?usp=drivesdk （所有者 studio.chotto.bit@gmail.com、サイズ一致確認済み）。ローカル正本は soulala 側 goals/paid-note-article-preparation/files/new-year-shorts-assets/。
+- 投稿ジョブ shorts-new-year-0101（2027-01-01 12:05）本文へ正本所在・sha・耳確認／実機再生未確認を反映し読み戻し確認済み。公開・投稿自体は未実施。
