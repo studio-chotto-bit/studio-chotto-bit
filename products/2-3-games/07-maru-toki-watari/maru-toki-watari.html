@@ -1538,10 +1538,417 @@ function drawCompanionBubble(c,t){
  c.fillStyle='#5b4632';c.textAlign='center';c.fillText(line,bx+w/2,by+14.5);
  c.restore();
 }
+/* OpenGame GCD 実行時取得：Oriko Swanfold を祭りの踊り手として組み込む。
+   素材（GLB・画像）は repo・HTML に入れず、祭り場面に入ったときだけ公式APIで
+   URLを解決して公式CDNから取得する。取得・描画に失敗したら現行の2D踊り手のまま
+   進行を止めない。まる造形・仲間・敵・目的地・セーブ形式には触れない。
+   描画は自前のWebGL2 GLBレンダラ（外部ライブラリ不使用）。 */
+const ORIKO={status:'idle',progress:0,canvas:null,gl:null,prog:null,prims:[],mats:[],model:null,motion:null,duration:0,startT:0,lastRender:-1,bounds:null,failedReason:''};
+function orikoFetch(url,timeoutMs,onProgress){
+ const ctl=('AbortController' in window)?new AbortController():null;
+ const timer=ctl?setTimeout(()=>ctl.abort(),timeoutMs):0;
+ const done=()=>{if(timer)clearTimeout(timer)};
+ return fetch(url,ctl?{signal:ctl.signal,cache:'force-cache'}:{cache:'force-cache'}).then(res=>{
+  if(!res.ok)throw new Error('http '+res.status);
+  const total=Number(res.headers.get('content-length'))||0;
+  if(!res.body||!res.body.getReader)return res.arrayBuffer().then(b=>{done();return b});
+  const reader=res.body.getReader(),chunks=[];let got=0;
+  const pump=()=>reader.read().then(({done:d,value})=>{
+   if(d){done();const out=new Uint8Array(got);let o=0;chunks.forEach(ch=>{out.set(ch,o);o+=ch.length});return out.buffer}
+   chunks.push(value);got+=value.length;
+   if(onProgress&&total)onProgress(Math.min(1,got/total));
+   if(got>24*1024*1024){try{reader.cancel()}catch(e){}throw new Error('too large')}
+   return pump();
+  });
+  return pump();
+ }).catch(e=>{done();throw e});
+}
+function orikoCheckUrl(u){
+ const url=new URL(u);
+ if(url.protocol!=='https:'||url.hostname!=='characters.opengame.io')throw new Error('unexpected host');
+ return url.href;
+}
+/* ---- 行列（列優先 mat4） ---- */
+function m4mul(a,b){const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s}return o}
+function m4trs(t,q,s){
+ const[x,y,z,w]=q,x2=x+x,y2=y+y,z2=z+z,xx=x*x2,xy=x*y2,xz=x*z2,yy=y*y2,yz=y*z2,zz=z*z2,wx=w*x2,wy=w*y2,wz=w*z2;
+ return new Float32Array([
+  (1-(yy+zz))*s[0],(xy+wz)*s[0],(xz-wy)*s[0],0,
+  (xy-wz)*s[1],(1-(xx+zz))*s[1],(yz+wx)*s[1],0,
+  (xz+wy)*s[2],(yz-wx)*s[2],(1-(xx+yy))*s[2],0,
+  t[0],t[1],t[2],1]);
+}
+function m4persp(fovy,aspect,near,far){const f=1/Math.tan(fovy/2),o=new Float32Array(16);o[0]=f/aspect;o[5]=f;o[10]=(far+near)/(near-far);o[11]=-1;o[14]=2*far*near/(near-far);return o}
+function m4look(eye,center,up){
+ let zx=eye[0]-center[0],zy=eye[1]-center[1],zz=eye[2]-center[2];const zl=Math.hypot(zx,zy,zz)||1;zx/=zl;zy/=zl;zz/=zl;
+ let xx=up[1]*zz-up[2]*zy,xy=up[2]*zx-up[0]*zz,xz=up[0]*zy-up[1]*zx;const xl=Math.hypot(xx,xy,xz)||1;xx/=xl;xy/=xl;xz/=xl;
+ const yx=zy*xz-zz*xy,yy=zz*xx-zx*xz,yz=zx*xy-zy*xx;
+ return new Float32Array([xx,yx,zx,0,xy,yy,zy,0,xz,yz,zz,0,
+  -(xx*eye[0]+xy*eye[1]+xz*eye[2]),-(yx*eye[0]+yy*eye[1]+yz*eye[2]),-(zx*eye[0]+zy*eye[1]+zz*eye[2]),1]);
+}
+/* ---- GLB解析 ---- */
+function parseGLB(buf){
+ const dv=new DataView(buf);
+ if(buf.byteLength<20||dv.getUint32(0,true)!==0x46546C67)throw new Error('not glb');
+ let off=12,json=null,bin=null;
+ while(off+8<=buf.byteLength){
+  const len=dv.getUint32(off,true),type=dv.getUint32(off+4,true);off+=8;
+  if(type===0x4E4F534A)json=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,off,len)));
+  else if(type===0x004E4942)bin=new Uint8Array(buf,off,len);
+  off+=len;
+ }
+ if(!json||!bin)throw new Error('glb chunks missing');
+ if(json.extensionsRequired&&json.extensionsRequired.length)throw new Error('required extension: '+json.extensionsRequired.join(','));
+ return{json,bin};
+}
+const GLB_COMP={5120:Int8Array,5121:Uint8Array,5122:Int16Array,5123:Uint16Array,5125:Uint32Array,5126:Float32Array};
+const GLB_SIZE={SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT4:16};
+function accessorData(g,idx){
+ const a=g.json.accessors[idx],bv=g.json.bufferViews[a.bufferView];
+ const n=GLB_SIZE[a.type],Ctor=GLB_COMP[a.componentType];
+ const compBytes=Ctor.BYTES_PER_ELEMENT,elemBytes=n*compBytes;
+ const stride=bv.byteStride||elemBytes,start=(bv.byteOffset||0)+(a.byteOffset||0);
+ let out;
+ if(a.normalized&&a.componentType!==5126){
+  out=new Float32Array(a.count*n);
+  const max=a.componentType===5120?127:a.componentType===5121?255:a.componentType===5122?32767:65535;
+  const signed=a.componentType===5120||a.componentType===5122;
+  for(let i=0;i<a.count;i++)for(let k=0;k<n;k++){
+   const v=new Ctor(g.bin.buffer,g.bin.byteOffset+start+i*stride+k*compBytes,1)[0];
+   out[i*n+k]=signed?Math.max(v/max,-1):v/max;
+  }
+ }else if(stride===elemBytes){
+  out=new Ctor(g.bin.buffer,g.bin.byteOffset+start,a.count*n).slice();
+ }else{
+  out=new Ctor(a.count*n);
+  for(let i=0;i<a.count;i++)out.set(new Ctor(g.bin.buffer,g.bin.byteOffset+start+i*stride,n),i*n);
+ }
+ if(a.sparse){
+  const si=a.sparse.indices,sv=a.sparse.values;
+  const ibv=g.json.bufferViews[si.bufferView],vbv=g.json.bufferViews[sv.bufferView];
+  const IC=GLB_COMP[si.componentType];
+  const idxArr=new IC(g.bin.buffer,g.bin.byteOffset+(ibv.byteOffset||0)+(si.byteOffset||0),a.sparse.count);
+  const valArr=new Ctor(g.bin.buffer,g.bin.byteOffset+(vbv.byteOffset||0)+(sv.byteOffset||0),a.sparse.count*n);
+  for(let i=0;i<a.sparse.count;i++)for(let k=0;k<n;k++)out[idxArr[i]*n+k]=valArr[i*n+k];
+ }
+ return{array:out,itemSize:n,count:a.count,min:a.min,max:a.max};
+}
+/* ---- モーション評価 ---- */
+function sampleTrack(times,values,itemSize,time,interp){
+ const n=times.length;
+ if(n===1||time<=times[0])return Array.from(values.slice(interp==='CUBICSPLINE'?itemSize:0,interp==='CUBICSPLINE'?itemSize*2:itemSize));
+ if(time>=times[n-1]){const o=interp==='CUBICSPLINE'?(n-1)*itemSize*3+itemSize:(n-1)*itemSize;return Array.from(values.slice(o,o+itemSize))}
+ let lo=0,hi=n-1;while(hi-lo>1){const mid=(lo+hi)>>1;if(times[mid]<=time)lo=mid;else hi=mid}
+ const t0=times[lo],t1=times[hi],f=(time-t0)/Math.max(1e-6,t1-t0),out=[];
+ if(interp==='STEP'){const o=lo*itemSize;for(let k=0;k<itemSize;k++)out.push(values[o+k]);return out}
+ if(interp==='CUBICSPLINE'){
+  const dt=t1-t0,f2=f*f,f3=f2*f;
+  const h00=2*f3-3*f2+1,h10=f3-2*f2+f,h01=-2*f3+3*f2,h11=f3-f2;
+  for(let k=0;k<itemSize;k++){
+   const p0=values[lo*itemSize*3+itemSize+k],m0=values[lo*itemSize*3+itemSize*2+k]*dt;
+   const p1=values[hi*itemSize*3+itemSize+k],m1=values[hi*itemSize*3+k]*dt;
+   out.push(h00*p0+h10*m0+h01*p1+h11*m1);
+  }
+  return out;
+ }
+ for(let k=0;k<itemSize;k++){
+  const a=values[lo*itemSize+k],b=values[hi*itemSize+k];
+  out.push(a+(b-a)*f);
+ }
+ if(itemSize===4){ /* quaternion slerp */
+  let a=Array.from(values.slice(lo*4,lo*4+4)),b=Array.from(values.slice(hi*4,hi*4+4));
+  let dot=a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3];
+  if(dot<0){b=b.map(v=>-v);dot=-dot}
+  if(dot<0.9995){
+   const th=Math.acos(Math.min(1,dot)),s=Math.sin(th);
+   return a.map((v,k)=>(Math.sin((1-f)*th)*v+Math.sin(f*th)*b[k])/s);
+  }
+  const q=out,l=Math.hypot(q[0],q[1],q[2],q[3])||1;return q.map(v=>v/l);
+ }
+ return out;
+}
+function orikoPose(time){
+ const g=ORIKO.model,nodes=g.json.nodes||[];
+ const trs=nodes.map(nd=>({t:(nd.translation||[0,0,0]).slice(),q:(nd.rotation||[0,0,0,1]).slice(),s:(nd.scale||[1,1,1]).slice(),m:nd.matrix?new Float32Array(nd.matrix):null}));
+ if(ORIKO.motion&&ORIKO.motion.tracks){
+  const tt=ORIKO.duration>0?(time%ORIKO.duration):0;
+  ORIKO.motion.tracks.forEach(tr=>{
+   const nodeIdx=ORIKO.motion.nameToNode[tr.nodeName];
+   if(nodeIdx===undefined)return;
+   const v=sampleTrack(tr.times,tr.values,tr.itemSize,tt,tr.interp);
+   if(tr.path==='translation')trs[nodeIdx].t=v;
+   else if(tr.path==='rotation')trs[nodeIdx].q=v;
+   else if(tr.path==='scale')trs[nodeIdx].s=v;
+   trs[nodeIdx].m=null;
+  });
+ }
+ const global=new Array(nodes.length).fill(null);
+ const visit=(idx,parent)=>{
+  const local=trs[idx].m||m4trs(trs[idx].t,trs[idx].q,trs[idx].s);
+  global[idx]=parent?m4mul(parent,local):local;
+  (nodes[idx].children||[]).forEach(ch=>visit(ch,global[idx]));
+ };
+ const scene=g.json.scenes[g.json.scene||0];
+ (scene.nodes||[]).forEach(idx=>visit(idx,null));
+ return global;
+}
+/* ---- WebGL初期化と素材準備 ---- */
+function orikoShader(gl,type,src){
+ const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);
+ if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error('shader: '+gl.getShaderInfoLog(sh));
+ return sh;
+}
+async function orikoPrepare(modelBuf,motionBuf){
+ const model=parseGLB(modelBuf),motionG=parseGLB(motionBuf);
+ ORIKO.model=model;
+ /* モーション：骨名でモデル側ノードへ対応付ける */
+ const nameToNode={};(model.json.nodes||[]).forEach((nd,i)=>{if(nd.name)nameToNode[nd.name]=i});
+ const anim=(motionG.json.animations||[])[0];
+ if(!anim)throw new Error('no animation');
+ let duration=0;const tracks=[];
+ anim.channels.forEach(ch=>{
+  const sampler=anim.samplers[ch.sampler];
+  const nodeName=(motionG.json.nodes[ch.target.node]||{}).name;
+  if(!nodeName||nameToNode[nodeName]===undefined)return;
+  const times=accessorData(motionG,sampler.input),values=accessorData(motionG,sampler.output);
+  duration=Math.max(duration,times.array[times.count-1]||0);
+  tracks.push({nodeName,path:ch.target.path,times:times.array,values:values.array,itemSize:values.itemSize,interp:sampler.interpolation||'LINEAR'});
+ });
+ if(!tracks.length)throw new Error('no matching tracks');
+ ORIKO.motion={tracks,nameToNode};ORIKO.duration=duration;
+ const gl=ORIKO.gl;
+ const vs=`#version 300 es
+layout(location=0) in vec3 aPos;layout(location=1) in vec3 aNor;layout(location=2) in vec2 aUv;
+layout(location=3) in vec4 aJoints;layout(location=4) in vec4 aWeights;
+uniform mat4 uMVP;uniform mat4 uModel;uniform mat4 uBones[64];uniform float uSkinned;
+out vec3 vNor;out vec2 vUv;out vec3 vWorld;
+void main(){
+ mat4 skin=mat4(1.0);
+ if(uSkinned>0.5){
+  skin=aWeights.x*uBones[int(aJoints.x+0.5)]+aWeights.y*uBones[int(aJoints.y+0.5)]
+      +aWeights.z*uBones[int(aJoints.z+0.5)]+aWeights.w*uBones[int(aJoints.w+0.5)];
+ }
+ vec4 world=uModel*skin*vec4(aPos,1.0);
+ vWorld=world.xyz;vNor=normalize(mat3(uModel)*mat3(skin)*aNor);vUv=aUv;
+ gl_Position=uMVP*vec4(aPos,1.0);
+}`;
+ const fs=`#version 300 es
+precision highp float;
+uniform sampler2D uTex;uniform vec4 uColor;uniform vec3 uEmissive;uniform float uCutoff;uniform float uHasTex;
+in vec3 vNor;in vec2 vUv;in vec3 vWorld;out vec4 frag;
+void main(){
+ vec4 base=uColor;
+ if(uHasTex>0.5)base*=texture(uTex,vUv);
+ if(base.a<uCutoff)discard;
+ vec3 n=normalize(vNor);
+ vec3 lightDir=normalize(vec3(0.45,0.8,0.65));
+ float diff=max(dot(n,lightDir),0.0);
+ float hemi=0.55+0.45*n.y;
+ vec3 col=base.rgb*(0.42+0.38*hemi+0.55*diff)+uEmissive;
+ frag=vec4(col,base.a);
+}`;
+ const prog=gl.createProgram();
+ gl.attachShader(prog,orikoShader(gl,gl.VERTEX_SHADER,vs.replace('gl_Position=uMVP*vec4(aPos,1.0);','gl_Position=uMVP*skin*vec4(aPos,1.0);')));
+ gl.attachShader(prog,orikoShader(gl,gl.FRAGMENT_SHADER,fs));
+ gl.linkProgram(prog);
+ if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error('link: '+gl.getProgramInfoLog(prog));
+ ORIKO.prog=prog;
+ /* テクスチャ（埋め込み画像のみ。外部画像は取得しない） */
+ const texCache={};
+ const loadTex=async texIdx=>{
+  if(texIdx===undefined||texIdx===null)return null;
+  if(texCache[texIdx])return texCache[texIdx];
+  const texDef=(model.json.textures||[])[texIdx];
+  if(!texDef||texDef.source===undefined)return null;
+  const img=(model.json.images||[])[texDef.source];
+  if(!img||img.bufferView===undefined)return null; /* URI参照の画像は使わない */
+  const bv=model.json.bufferViews[img.bufferView];
+  const bytes=model.bin.subarray(bv.byteOffset||0,(bv.byteOffset||0)+bv.byteLength);
+  const blob=new Blob([bytes],{type:img.mimeType||'image/png'});
+  let bmp;
+  if(window.createImageBitmap)bmp=await createImageBitmap(blob);
+  else bmp=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=URL.createObjectURL(blob)});
+  const tex=gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,bmp);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
+  texCache[texIdx]=tex;return tex;
+ };
+ ORIKO.mats=[];
+ for(const m of(model.json.materials||[])){
+  const pbr=m.pbrMetallicRoughness||{};
+  ORIKO.mats.push({
+   color:pbr.baseColorFactor||[1,1,1,1],
+   tex:await loadTex(pbr.baseColorTexture?pbr.baseColorTexture.index:null),
+   emissive:m.emissiveFactor||[0,0,0],
+   alphaMode:m.alphaMode||'OPAQUE',
+   cutoff:m.alphaCutoff!==undefined?m.alphaCutoff:0.5,
+   doubleSided:!!m.doubleSided
+  });
+ }
+ /* プリミティブをGPUへ */
+ ORIKO.prims=[];
+ let bMin=[1e9,1e9,1e9],bMax=[-1e9,-1e9,-1e9];
+ const upload=(arr,loc,itemSize)=>{
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,arr,gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,itemSize,gl.FLOAT,false,0,0);
+  return buf;
+ };
+ (model.json.nodes||[]).forEach((nd,nodeIdx)=>{
+  if(nd.mesh===undefined)return;
+  const mesh=model.json.meshes[nd.mesh];
+  const skin=nd.skin!==undefined?model.json.skins[nd.skin]:null;
+  let ibm=null;
+  if(skin&&skin.inverseBindMatrices!==undefined)ibm=accessorData(model,skin.inverseBindMatrices).array;
+  mesh.primitives.forEach(prim=>{
+   if(prim.mode!==undefined&&prim.mode!==4)return;
+   const pos=accessorData(model,prim.attributes.POSITION);
+   if(pos.min&&pos.max)for(let k=0;k<3;k++){bMin[k]=Math.min(bMin[k],pos.min[k]);bMax[k]=Math.max(bMax[k],pos.max[k])}
+   const nor=prim.attributes.NORMAL!==undefined?accessorData(model,prim.attributes.NORMAL):null;
+   const uv=prim.attributes.TEXCOORD_0!==undefined?accessorData(model,prim.attributes.TEXCOORD_0):null;
+   const joints=prim.attributes.JOINTS_0!==undefined?accessorData(model,prim.attributes.JOINTS_0):null;
+   const weights=prim.attributes.WEIGHTS_0!==undefined?accessorData(model,prim.attributes.WEIGHTS_0):null;
+   const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+   upload(pos.array,0,3);
+   upload(nor?nor.array:new Float32Array(pos.count*3).fill(0),1,3);
+   upload(uv?uv.array:new Float32Array(pos.count*2),2,2);
+   const jArr=new Float32Array(pos.count*4);
+   if(joints)for(let i=0;i<pos.count*4;i++)jArr[i]=joints.array[i];
+   upload(jArr,3,4);
+   upload(weights?weights.array:new Float32Array(pos.count*4),4,4);
+   let count=pos.count,indexType=null;
+   if(prim.indices!==undefined){
+    const idx=accessorData(model,prim.indices);
+    const ibuf=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ibuf);
+    const arr=idx.array instanceof Uint32Array?idx.array:new Uint32Array(idx.array);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,arr,gl.STATIC_DRAW);
+    count=idx.count;indexType=gl.UNSIGNED_INT;
+   }
+   gl.bindVertexArray(null);
+   ORIKO.prims.push({vao,count,indexType,nodeIdx,skin,ibm,material:prim.material!==undefined?prim.material:-1,skinned:!!(skin&&joints&&weights)});
+  });
+ });
+ if(!ORIKO.prims.length)throw new Error('no primitives');
+ ORIKO.bounds={min:bMin,max:bMax};
+}
+function orikoRender(timeMs){
+ const gl=ORIKO.gl,canvas=ORIKO.canvas;
+ if(!gl||ORIKO.status!=='ready')return false;
+ if(!reduced&&timeMs-ORIKO.lastRender<33&&ORIKO.lastRender>0)return true; /* 約30fpsで十分 */
+ ORIKO.lastRender=timeMs;
+ const animT=reduced?0.6:(timeMs-ORIKO.startT)/1000;
+ const global=orikoPose(animT);
+ const b=ORIKO.bounds,h=Math.max(.1,b.max[1]-b.min[1]),cx=(b.min[0]+b.max[0])/2,cy=(b.min[1]+b.max[1])/2;
+ const aspect=canvas.width/canvas.height,fovy=0.52;
+ const dist=Math.max(h/2/Math.tan(fovy/2),(b.max[0]-b.min[0])/2/(Math.tan(fovy/2)*aspect))*1.18+0.4;
+ const rotY=-0.32,cosR=Math.cos(rotY),sinR=Math.sin(rotY);
+ const modelM=new Float32Array([cosR,0,-sinR,0, 0,1,0,0, sinR,0,cosR,0, -cx*cosR,0,cx*sinR,1]);
+ const view=m4look([0,cy+0.06,dist],[0,cy,0],[0,1,0]);
+ const proj=m4persp(fovy,aspect,0.05,50);
+ const mvp=m4mul(proj,m4mul(view,modelM));
+ gl.viewport(0,0,canvas.width,canvas.height);
+ gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+ gl.useProgram(ORIKO.prog);
+ const U=name=>gl.getUniformLocation(ORIKO.prog,name);
+ gl.uniformMatrix4fv(U('uMVP'),false,mvp);
+ gl.uniformMatrix4fv(U('uModel'),false,modelM);
+ const pv=m4mul(proj,view);
+ gl.uniform1i(U('uTex'),0);
+ const order=ORIKO.prims.slice().sort((a,b2)=>{
+  const ma=ORIKO.mats[a.material],mb=ORIKO.mats[b2.material];
+  return ((ma&&ma.alphaMode==='BLEND')?1:0)-((mb&&mb.alphaMode==='BLEND')?1:0);
+ });
+ const boneData=new Float32Array(64*16);
+ order.forEach(p=>{
+  const mat=ORIKO.mats[p.material]||{color:[1,1,1,1],tex:null,emissive:[0,0,0],alphaMode:'OPAQUE',cutoff:.5,doubleSided:true};
+  if(mat.doubleSided)gl.disable(gl.CULL_FACE);else{gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK)}
+  gl.depthMask(mat.alphaMode!=='BLEND');
+  gl.uniform4fv(U('uColor'),mat.color);
+  gl.uniform3fv(U('uEmissive'),mat.emissive);
+  gl.uniform1f(U('uCutoff'),mat.alphaMode==='MASK'?mat.cutoff:0);
+  gl.uniform1f(U('uHasTex'),mat.tex?1:0);
+  if(mat.tex){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,mat.tex)}
+  gl.uniform1f(U('uSkinned'),p.skinned?1:0);
+  const primModel=p.skinned?modelM:m4mul(modelM,global[p.nodeIdx]||modelM);
+  gl.uniformMatrix4fv(U('uModel'),false,primModel);
+  gl.uniformMatrix4fv(U('uMVP'),false,m4mul(pv,primModel));
+  if(p.skinned&&p.skin){
+   const joints=p.skin.joints;
+   for(let j=0;j<Math.min(64,joints.length);j++){
+    const ibm=p.ibm?p.ibm.subarray(j*16,j*16+16):new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);
+    const jm=global[joints[j]]?m4mul(global[joints[j]],ibm):ibm;
+    boneData.set(jm,j*16);
+   }
+   gl.uniformMatrix4fv(U('uBones[0]'),false,boneData);
+  }
+  gl.bindVertexArray(p.vao);
+  if(p.indexType)gl.drawElements(gl.TRIANGLES,p.count,p.indexType,0);
+  else gl.drawArrays(gl.TRIANGLES,0,p.count);
+ });
+ gl.bindVertexArray(null);gl.depthMask(true);
+ return true;
+}
+function drawOriko(c,r,t){
+ if(!orikoRender(t))return false;
+ ellipse(c,r.x,r.y+18,20,5,'rgba(30,40,30,.30)');
+ const w=62,h=82;
+ c.drawImage(ORIKO.canvas,r.x-w/2,r.y+20-h,w,h);
+ return true;
+}
+function drawOrikoLoading(c){
+ if(ORIKO.status!=='loading')return;
+ const pct=Math.round(ORIKO.progress*100);
+ c.save();
+ c.fillStyle='rgba(16,22,36,.72)';rr(c,6,H-19,104,15,7);c.fill();
+ c.fillStyle='#fff3c8';c.font='9px sans-serif';c.textAlign='left';
+ c.fillText('踊り手 準備中…'+(pct?pct+'%':''),11,H-8.5);
+ c.restore();
+}
+async function startOriko(){
+ if(ORIKO.status!=='idle')return;
+ const conn=navigator.connection;
+ if(conn&&conn.saveData){ORIKO.status='skipped';ORIKO.failedReason='save-data';return}
+ ORIKO.canvas=document.createElement('canvas');
+ ORIKO.canvas.width=186;ORIKO.canvas.height=246;
+ try{ORIKO.gl=ORIKO.canvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true,premultipliedAlpha:false})}catch(e){ORIKO.gl=null}
+ if(!ORIKO.gl){ORIKO.status='failed';ORIKO.failedReason='no webgl2';return}
+ ORIKO.status='loading';ORIKO.progress=0;
+ try{
+  const apiBuf=await orikoFetch('https://characters.opengame.io/v1/characters/origami-paladin-oriko',12000);
+  const detail=JSON.parse(new TextDecoder().decode(apiBuf));
+  const modelUrl=orikoCheckUrl(detail.model&&detail.model.glb);
+  const animBuf=await orikoFetch('https://characters.opengame.io/v1/animations?q=samba&limit=5',12000);
+  const animList=JSON.parse(new TextDecoder().decode(animBuf));
+  const dance=(animList.results||[]).find(a=>a.id==='samba_dance')||(animList.results||[])[0];
+  if(!dance)throw new Error('no dance motion');
+  const motionUrl=orikoCheckUrl(dance.glb);
+  const motion=await orikoFetch(motionUrl,25000,p=>{ORIKO.progress=p*0.04});
+  const model=await orikoFetch(modelUrl,60000,p=>{ORIKO.progress=0.04+p*0.96});
+  await orikoPrepare(model,motion);
+  ORIKO.startT=performance.now();ORIKO.lastRender=-1;ORIKO.progress=1;
+  ORIKO.status='ready';
+ }catch(e){
+  ORIKO.status='failed';ORIKO.failedReason=String(e&&e.message||e);
+ }
+}
+function maybeStartOriko(){
+ if(ORIKO.status==='idle'&&state&&state.flags.festival&&mode!=='title'&&mode!=='battle')startOriko();
+}
 function drawActors(c,t,moving){
  const npc=npcPositions();
  const actors=[];
- residents(t).forEach(r=>actors.push({y:r.y,f:()=>{const sc=r.scale||1;c.save();c.translate(r.x,r.y);c.scale(sc,sc);c.translate(-r.x,-r.y);drawResident(c,r,t);drawResidentDetail(c,r,t);c.restore()}}));
+ residents(t).forEach(r=>actors.push({y:r.y,f:()=>{
+  /* 左の踊り手だけ、取得できていればOriko Swanfold（実行時取得）に置き換える。
+     未取得・失敗時は現行の2D踊り手のまま。右の踊り手と他の住人は不変 */
+  if(r.kind==='dancer'&&r.variant===3&&ORIKO.status==='ready'&&drawOriko(c,r,t))return;
+  const sc=r.scale||1;c.save();c.translate(r.x,r.y);c.scale(sc,sc);c.translate(-r.x,-r.y);drawResident(c,r,t);drawResidentDetail(c,r,t);c.restore()}}));
  if(npc.turtle)actors.push({y:npc.turtle.y,f:()=>drawTurtle(c,npc.turtle.x,npc.turtle.y,npc.turtle.young)});
  if(npc.fuku)actors.push({y:npc.fuku.y,f:()=>drawFuku(c,npc.fuku.x,npc.fuku.y,t)});
  if(state.joined){const p=trail[Math.min(trail.length-1,7)]||{x:state.px-26,y:state.py+8};
@@ -2156,7 +2563,8 @@ function frame(t){
    ctx.globalAlpha=.85*(1-p);ctx.strokeStyle='#fff3c8';ctx.lineWidth=2.2;
    ctx.beginPath();ctx.arc(tapFx.x,tapFx.y,6+p*20,0,7);ctx.stroke();
    ctx.globalAlpha=.9*(1-p);ctx.fillStyle='#ffd97a';ctx.beginPath();ctx.arc(tapFx.x,tapFx.y,2.8,0,7);ctx.fill();ctx.restore()}else tapFx=null}
- if(mode!=='battle'){drawPreJoinHints(ctx,t);drawActors(ctx,t,moving)}
+ maybeStartOriko(); /* 祭り場面に入ってから遅延取得（進行は止めない） */
+ if(mode!=='battle'){drawPreJoinHints(ctx,t);drawActors(ctx,t,moving);drawOrikoLoading(ctx)}
  drawResidentBubble(ctx,t);
  drawCompanionBubble(ctx,t);
  drawBattleFx(ctx,t);
