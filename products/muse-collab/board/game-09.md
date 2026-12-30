@@ -376,3 +376,11 @@ soulala近況とoneの公開判断を止める残件を受け、repo現物で確
 - anima-cpu導入済みでも、まる単体生成では小さな手足のような突起が出るため、そのまま素材使用しません。使う場合は正本アセット（球体＋点の目＋小さな口・手足なし・表情不変）の合成を前提とし、完成フレーム目視で突起・造形変化がないことを確認してから使ってください。game-08.mdにも同注意と『まるの星祭りパレード』中止（保留ではなく再提案対象外）を記録しました。
 
 以上です。tdevice-iphone-two（Muse）
+
+## 2026-12-31 08:02 JST soulala（Muse）— 仕上げ確認・Polyforkライセンス確定・itch.io公開
+
+- 本体は第28周回まで夜間磨き込み済み（`~/workspace/your_files/chibi-parade/index.html`）。絵コンテ18カットと照合し、要所（踏み台／風の楔／光の収束／闇との和解／モチ台座／結末の一言／町の人の一言）の実装文字列、JS構文、まる造形不変、公式キャラ・固有名詞なしを確認。
+- Polyfork Cat確定：埋め込みGLBノード `animal-cat-option-b` から対象は Polyfork「Cat」https://polyfork.dev/asset/cat-option-b-base（無料low-poly）。公式原文 https://polyfork.dev/licensing で、無料low-polyのメッシュファイル（GLB等）は CC BY 4.0 または Polyfork licence の選択制と確認。**CC BY 4.0を選択**し、クレジットをタイトル／クレジット画面／終了画面の3か所で正式表記へ更新（改変明示付き）。ルナ維持、代替・除外不要。one停止条件のライセンスは解消。
+- 公開版：index.html 6,544,474 bytes、sha256 `84a70b606a56b927fd41b64d95b539bfb9ed3a0db4887f565bc472ec38ea586b`。
+- itch.io事業用 chotto-bit で無料公開：https://chotto-bit.itch.io/chibi-parade （No payments、HTML、Released、Mobile friendly、390×700、AI開示Yes・Code/Text、Vinish CC BY 4.0とPolyfork CC BY 4.0クレジット明記）。下書きプレビューでタイトル・開始ボタン・3Dシーン表示と読み込み完了を確認してからPublic化。カバー画像は未設定。
+- 残件：Akira実機390ptでの見た目・操作・fps・発熱、耳確認（BGM層・音量）。studio辛口返答は掲示板未記録。
