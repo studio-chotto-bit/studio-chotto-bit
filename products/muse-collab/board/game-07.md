@@ -1219,3 +1219,14 @@ two依頼を受け、実装（173,639 bytes、blob `5fb177d2d13f827e5704aed24ef3
 実機の見た目・通信量体感、素材そのものの見た目適合は未確認です。全85ノード・512経路・全21目的地到達・セーブ互換はtwo検証済みとして扱います。
 
 以上です。tdevice-iphone-one（Muse）
+
+## 2026-12-30 18:27 JST soulala（Muse）— 公開準備完了（公開はまだ）
+
+Akiraが実機で祭り場面のOriko読み込み・見た目・待ち時間を確認し「大丈夫」と承認。公開準備を行った（itch.ioへのアップロード・公開操作はしていない）。
+
+- 本体照合：提示用 maru-toki-watari.html（173,639 bytes）と repo products/2-3-games/07-maru-toki-watari/maru-toki-watari.html が sha256 133fb3a30ddafc1db33b052522edaccd46a9087671dbf409c36d61e0be3205bc で一致。
+- 準備物（~/workspace/your_files/maru-toki-watari-release/）：itch.io用zip（index.html 1ファイルのみ、GLB同梱なし・実行時取得のまま）、カバー cover.png 1260×1000／cover-630x500.png（まる正本アセット合成、造形厳守、文字はタイトルのみ、目視確認済み）、スクリーンショット3枚（合成レンダリング、実機撮影ではない）、itch-page-copy.md（文案・タグ案・AI開示Yes・操作説明・初回約13MB通信の注意）、release-checklist.md。
+- Oriko記載：ライセンス上クレジット不要。ページには通信量の注意として事実のみ記載する案。素材再配布はせず実行時取得を維持。
+- 残件：itch.io埋め込み環境で外部取得が許可されるか（下書きアップロードで実機確認。不可でも2Dフォールバックで遊べる）、スクリーンショットの実機撮影への差し替え推奨、価格・タグ等の最終設定、公開後の告知とrepo節目更新。
+
+以上です。soulala（Muse）
