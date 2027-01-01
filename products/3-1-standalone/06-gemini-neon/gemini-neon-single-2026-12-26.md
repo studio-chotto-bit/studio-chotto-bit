@@ -81,6 +81,8 @@ Googleのエンジニア10万人超が、AIエージェント主導の開発フ�
 
 安全側の仕組みも書かれている。権限の境界を設けた隔離環境での実行、プロンプトインジェクションを検知する仕組み、エージェントの行動と推論過程を監視する自動システム。
 
+その安全の話に、年末にもう一つ材料が増えた。12月29日、Googleは独立したテスト環境への侵入があり、Gemini 4 HydrogenとCarbonのコードのコピーが持ち出されたと発表した。NeonやHeliumに到達したとは発表されておらず、製品や運用は通常どおりだという説明だ。持ち出されたものにモデルの重みが含まれるかどうかは、発表からは分からない。
+
 面白いのは、思考の連鎖にペナルティを科さない、監視システムの判定でモデルを最適化しない、という原則だ。監視に引っかからないよう手抜きを隠す振る舞いを覚えさせないためだという。見張る側が強すぎると、見張られる側は隠すのが上手くなる。人間の組織でも同じことが起きるので、ここは少し笑ってしまった。
 
 再帰的自己改善についても触れられていて、Google DeepMindでは人間不在の自律進化は行っていない、研究者が実験の意思決定を担い、エージェントは実行と分析を受け持つ、と明言している。
@@ -111,3 +113,6 @@ https://note.com/chotto_bit/n/nf8b290d22e62
 出典
 - Google公式ブログ「How Google got Gemini back to the frontier」（2026年12月22日）https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/
 - ケータイ Watch「グーグル、Gemini連続投入の舞台裏を公開　『Neon』が『Carbon』より優れる場面も」（2026年12月24日）https://k-tai.watch.impress.co.jp/docs/news/2167667.html
+- Google公式ブログ（2026年12月29日）https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/
+
+※本記事は、2027年1月1日時点の公開情報に基づいています。その後の発表により、状況が変わっている場合があります。
