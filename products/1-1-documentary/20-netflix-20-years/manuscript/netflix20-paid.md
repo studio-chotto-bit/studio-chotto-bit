@@ -28,11 +28,11 @@ Blockbusterの破綻は2010年9月23日でした。店舗最大手が消えた�
 
 ## 台帳3：制作と規模――オリジナル、190カ国・地域、広告
 
-オリジナルは2012年の『Lilyhammer』から始まり、2013年の『House of Cards』で全話一挙配信の形が定まりました。2016年には190カ国・地域を超え、当時の会員は7,000万人超でした。2024年末の有料会員は3億163万人、2025年通年売上は451億8,300万ドルです。
+オリジナルは2012年の『Lilyhammer』から始まり、2013年の『House of Cards』で全話一挙配信の形が定まりました。2016年には190カ国・地域を超え、当時の会員は7,000万人超でした。2024年末の有料会員は3億163万人、2025年通年売上は451億8,300万ドルです。2026年第3四半期の売上は128億7,400万ドル（前年同期比11.8%増）で、2026年通年の売上見通しは約511億ドルです。見通しは実績ではありません。
 
 判定：制作と規模は、互いを強める関係にあったと考えます。オリジナル作品は国ごとの権利交渉を減らし、一斉展開を可能にした面があると考えます。190カ国・地域の会員基盤は、制作費を広い範囲で回収する土台になったと考えます。どちらか一方だけでは、この規模には届かなかったと考えます。これは私の解釈です。
 
-広告プランとパスワード共有対策は、規模の後の収益化であると同時に、入口の価格を下げ、共有利用を有料へ転換する面も持ちます。反発や解約の面もあり、効果を収益化だけに寄せては読めません。広告プランの月間アクティブユーザーは2025年5月時点で9,400万人（視聴者ベースで、有料会員数とは別の単位です）、2025年通年の広告売上は15億ドルを超えました。会員数の公表停止は、1会員の価値が一様でなくなったことの表れです。規模を追う段階から、会員ごとの価値を分ける段階へ移っています。
+広告プランとパスワード共有対策は、規模の後の収益化であると同時に、入口の価格を下げ、共有利用を有料へ転換する面も持ちます。反発や解約の面もあり、効果を収益化だけに寄せては読めません。広告の到達規模は、2025年5月時点でプロフィール単位の月間アクティブユーザー9,400万人でした。その後Netflixは、月1分以上広告を見た会員数に世帯人数の推計を掛ける月間アクティブ視聴者（MAV）へ定義を変え、2025年11月に1億9,000万人超、2026年5月に2億5,000万人超と公表しています。定義変更を含むため、9,400万人からの伸びを単純比較はできません。MAVは推計を含む視聴者ベースで、有料会員数とは別の単位です。2025年通年の広告売上は15億ドルを超え、2026年の広告売上見通しは約27億ドルへ下方修正されています。会員数の公表停止は、1会員の価値が一様でなくなったことの表れです。規模を追う段階から、会員ごとの価値を分ける段階へ移っています。
 
 ## 最終判決：視聴の入口を持った会社
 
@@ -40,23 +40,30 @@ Blockbusterの破綻は2010年9月23日でした。店舗最大手が消えた�
 
 最終判決：Netflixが20年で作ったのは、配信サービスそのものではなく、視聴の入口です。ここでいう入口とは、会員基盤、対応する国と機器、そして自前で用意できるオリジナル作品の供給を合わせたものを指します。2007年に無料で渡した「待たない体験」が入口になり、料金分離で配信が本体になり、オリジナルと190カ国・地域展開で入口の先の品ぞろえを自前で用意できるようになりました。
 
+入口の先を買う試みも、価格の規律で止まりました。2025年12月に合意したWarner Bros.のスタジオとHBO／HBO Maxの取得（企業価値約827億ドル）は、2026年2月に競合提案を受けてNetflixが上積みを見送り、合意解消と28億ドルの解約金支払いで終わっています。買収は成立していません。入口を持つ会社が、入口の先の品ぞろえをどこまで買いに行くのかも、判定材料に残ります。これは私の解釈です。
+
 見通しとして、次に問われるのは入口の維持です。広告と追加メンバーで1会員の価値を分ける段階に入り、会員数という分かりやすい数字は公表されなくなりました。入口を持つ会社が、その入口の価値をどう測るのか。主要な指標が会員数から売上と営業利益率へ移ったことは、その測定方法の変更そのものです。20年の次の判定材料は、そこにあります。
 
 高評価をいただけると、次の連載の励みになります。
 
 固定記事『はじめまして、CHOTTO BITです』はこちらです。https://note.com/chotto_bit/n/nf8b290d22e62
 
-※本記事は、2026年12月23日時点の公開情報に基づいています。公開直前に再確認します。その後の発表により、状況が変わっている場合があります。有料部は¥500です。
+※本記事は、2027年1月1日時点の公開情報に基づいています。公開直前に再確認します。その後の発表により、状況が変わっている場合があります。有料部は¥500です。
 
-## 出典（いずれも2026年12月23日確認）
+## 出典（いずれも2027年1月1日確認）
 - Netflix公式発表（2007年1月16日、Watch Now）https://www.animenewsnetwork.com/press-release/2007-01-16/netflix-offers-subscribers-the-option-of-instantly-watching-movies-on-their-pcs
 - Blockbuster Form 8-K（2010年9月23日、Chapter 11申請）https://www.sec.gov/Archives/edgar/data/1085734/000119312510215765/d8k.htm
 - Netflix発表文（2011年7月12日、料金分離）https://www.engadget.com/2011-07-12-netflix-dvd-only-unlimited-plan-appears-price-for-streaming-and.html
 - Qwikster撤回（2011年10月10日）https://appleinsider.com/articles/11/10/10/netflix_cancels_plans_to_spin_off_disc_mailing_business_as_qwikster
 - Netflix公式ブログ「Netflix DVD: The Final Season」（2023年9月29日最終発送、52億枚超）https://about.netflix.com/en/news/netflix-dvd-the-final-season
-- Netflix株主書簡 Q4 2014（2013年末の世界配信会員、有料4,143万人）https://www.sec.gov/Archives/edgar/data/1065280/000106528015000003/nflx-123114xex991.htm
+- Netflix株主書簡 Q4 2013（2013年末の世界配信会員、有料4,143万人）https://s22.q4cdn.com/959853165/files/doc_financials/quarterly_reports/2013/q4/Q4-13-Letter-to-shareholders.pdf
 - Netflix公式プレスリリース（House of Cards、2013年2月1日配信）https://www.prnewswire.com/news-releases/netflix-original-series-house-of-cards-starring-kevin-spacey-and-robin-wright-available-exclusively-on-february-1-2013-172661431.html
 - Netflix公式プレスリリース（2016年1月6日、190カ国・地域超）https://www.prnewswire.com/news-releases/netflix-is-now-available-around-the-world-300200295.html
-- Netflix公式（広告プラン月間アクティブユーザー9,400万人）https://about.netflix.com/en/news/netflix-upfront-2025-the-center-of-attention
+- Netflix公式（2025年5月、広告プラン月間アクティブユーザー9,400万人）https://about.netflix.com/en/news/netflix-upfront-2025-the-center-of-attention
+- Netflix公式発表の転載（2025年11月5日、MAV導入・定義・1億9,000万人超）https://mediaavataar.com/editors-pick/52978/netflixs-third-season-of-ads-and-a-look-ahead-at-whats-next/
+- TheWrap報道（2026年5月13日、MAV 2億5,000万人超）https://www.thewrap.com/media-platforms/streaming/netflix-ad-tier-monthly-active-viewers-update-upfronts-2026/
 - Netflix株主書簡 Q4 2024（2024年末有料会員3億163万人）https://www.sec.gov/Archives/edgar/data/1065280/000106528025000033/ex991_q424.htm
-- Netflix株主書簡 Q4 2025（2025年売上451億8,300万ドル、広告売上15億ドル超）https://signals.ai/x/0001065280-26-000033/ex991_q425.htm
+- Netflix株主書簡 Q4 2025（2025年売上451億8,300万ドル、広告売上15億ドル超）https://www.sec.gov/Archives/edgar/data/1065280/000106528026000033/ex991_q425.htm
+- Netflix株主書簡 Q3 2026（2026年Q3売上128億7,400万ドル、2026年通年売上見通し約511億ドル、広告売上見通し約27億ドル）https://www.sec.gov/Archives/edgar/data/1065280/000106528026000290/ex991_q326.htm
+- Warner Bros.取得合意発表（2025年12月5日、企業価値約827億ドル、SEC提出Exhibit 99.1）https://www.sec.gov/Archives/edgar/data/1437107/000119312525308759/d16580dex991.htm
+- Netflix Form 8-K（2026年2月27日、Warner Bros.合意解消・解約金28億ドル支払い）https://www.sec.gov/Archives/edgar/data/1065280/000119312526082247/d120618d8k.htm
