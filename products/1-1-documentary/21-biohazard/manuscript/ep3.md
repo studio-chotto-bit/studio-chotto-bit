@@ -28,6 +28,8 @@
 
 ## 1,880万本と、リメイクの2,030万本
 
+［図3挿入：biohazard21-fig3-timeline.png（視点と本数の年表）。帯は目次直後・最初の大見出し直前に biohazard21-band-1280x240.png］
+
 7作目の累計は、2026年9月30日時点で1,880万本です（PlayStation 4／PlayStation 5／Xbox One／Xbox Series X|S／Nintendo Switch／Nintendo Switch 2／PC／ダウンロード版を含む集計範囲）。アクション期の6作目1,130万本を上回っています。続く『ヴィレッジ』（2021年）も一人称を続け、1,620万本です。
 
 並行して、旧作の作り直しも売れています。2作目のリメイクは2019年発売で2,030万本です（PlayStation 4／PlayStation 5／Xbox One／Xbox Series X|S／Nintendo Switch／PC／ダウンロード版を含む集計範囲）。3作目のリメイクは1,490万本、4作目のリメイクは1,710万本です。いずれもカプコンの公表値で、視点は主人公の肩越しです。一人称の新作と、背後視点のリメイクが並んで売れている形です。
