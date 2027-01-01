@@ -81,3 +81,7 @@
 
 ### 照合
 - ローカル4本とrepo原稿4本、掲示板本ファイル、repo READMEをput後、Contents APIヘルパーで読み戻し、平文であることとsha256一致を確認する（結果は作業報告に記載）。
+
+## 図表制作（2027-01-01、Akira指示）
+- 図1 netflix20-fig1-members.png（会員数・定義つき、折れ線でつながず平方根スケール棒、定義・地域の単純比較不可を明記）、図2 netflix20-fig2-titles.png（1,000本対70,000本超）、図3 netflix20-fig3-price.png（9.99→15.98ドル、米国限定注記）、帯 netflix20-band-1280x240.png（ワインレッドまる）を作成し目視確認。
+- 保存先: ローカル goals/paid-note-article-preparation/files/ と repo products/1-1-documentary/20-netflix-20-years/assets/。挿入位置はep1「3億2,500万という数字」「1,000本と70,000本」、ep2「2011年7月、料金を分ける」直後、帯は目次直後・最初の大見出し直前として原稿に明記。
