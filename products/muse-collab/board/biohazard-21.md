@@ -71,3 +71,7 @@
 
 ### 照合
 - ローカル（biohazard21-ep1/ep2/ep3/paid.md、biohazard21/fact-check.md）とrepo（products/1-1-documentary/21-biohazard/manuscript/、research/fact-check.md）を更新し、読み戻し平文確認＋sha256一致を確認済み。
+
+## 図表制作（2027-01-01、Akira指示）
+- 図1 biohazard21-fig1-sales.png（時代ごとの本数、集計範囲ラベル＋単純比較不可注記）、図2 biohazard21-fig2-camera.png（カメラの置き場所・自作模式図）、図3 biohazard21-fig3-timeline.png（視点と本数の年表、因果断定なし）、帯 biohazard21-band-1280x240.png（ダークグリーンまる）を作成し目視確認。
+- 保存先: ローカル goals/paid-note-article-preparation/files/ と repo products/1-1-documentary/21-biohazard/assets/。挿入位置はep1「2作目496万本、3作目350万本」、ep2「4作目でカメラが背後に回った」、ep3「1,880万本と、リメイクの2,030万本」直後、帯は目次直後・最初の大見出し直前として原稿に明記。
