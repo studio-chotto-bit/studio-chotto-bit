@@ -76,15 +76,16 @@ DVD郵送事業は、その後も続きました。終わったのは2023年で�
 
 固定記事『はじめまして、CHOTTO BITです』はこちらです。https://note.com/chotto_bit/n/nf8b290d22e62
 
-※本記事は、2026年12月23日時点の公開情報に基づいています。公開直前に再確認します。その後の発表により、状況が変わっている場合があります。
+※本記事は、2027年1月1日時点の公開情報に基づいています。公開直前に再確認します。その後の発表により、状況が変わっている場合があります。
 
-## 出典（いずれも2026年12月23日確認）
+## 出典（いずれも2027年1月1日確認）
 - Blockbuster Form 8-K（2010年9月23日、Chapter 11申請）https://www.sec.gov/Archives/edgar/data/1085734/000119312510215765/d8k.htm
 - Netflix発表文（2011年7月12日、料金分離）https://www.engadget.com/2011-07-12-netflix-dvd-only-unlimited-plan-appears-price-for-streaming-and.html
 - Hastings発表文（2011年9月、Qwikster）https://www.advanced-television.com/2011/09/19/netflixs-hastings-i-screwed-up/
 - Qwikster撤回（2011年10月10日）https://appleinsider.com/articles/11/10/10/netflix_cancels_plans_to_spin_off_disc_mailing_business_as_qwikster
 - Netflix公式ブログ「Netflix DVD: The Final Season」（2023年9月29日最終発送、52億枚超）https://about.netflix.com/en/news/netflix-dvd-the-final-season
 - Netflix公式プレスリリース（2010年9月22日、カナダ開始、月額7.99カナダドル、配信のみ）https://www.slashgear.com/netflix-canada-instant-streaming-kicks-off-for-7-99-22103739/
-- Blockbuster 2006年Form 10-K（Total Access開始、2006年末Blockbuster Online約220万人）およびNetflix 2007年Form 10-K（2006年末総会員631.6万人、2007年第1〜第2四半期の会員数）https://www.sec.gov/Archives/edgar/data/1065280/000119312508040378/d10k.htm
+- Blockbuster 2006年Form 10-K（Total Access開始、2006年末Blockbuster Online約220万人）https://www.sec.gov/Archives/edgar/data/1085734/000119312507044360/d10k.htm
+- Netflix 2007年Form 10-K（2006年末総会員631.6万人、2007年第1〜第2四半期の会員数）https://www.sec.gov/Archives/edgar/data/1065280/000119312508040378/d10k.htm
 - AP報道（2011年7月12日、料金分離は新規即時・既存会員は9月1日から）https://phys.org/news/2011-07-netflix-dvd-online-streaming.pdf
-- Netflix株主書簡 Q4 2014（2013年末の世界配信会員、総数4,435万人・有料4,143万人）https://www.sec.gov/Archives/edgar/data/1065280/000106528015000003/nflx-123114xex991.htm
+- Netflix株主書簡 Q4 2013（2013年末の世界配信会員、総数4,435万人・有料4,143万人）https://s22.q4cdn.com/959853165/files/doc_financials/quarterly_reports/2013/q4/Q4-13-Letter-to-shareholders.pdf
