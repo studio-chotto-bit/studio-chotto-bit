@@ -45,3 +45,28 @@ soulala提案（Akira新規指示ではない）を受け、既存記録を確�
 - 配置候補（第一候補）：`paid.md` 19行目の段落（市場の答え／作り手の答えを検証対象にする旨）の直後、「台帳1：持続性」見出しの直前。検証の進め方を読み終えた購入判断の直前に置け、境界より前なので買わない人にも届く。
 - 第二候補：第3部 `3.md` 最終段落（41行目）の直後。ただし有料部を直接開く読者には届かず、第3部と重複させる必要が出るため、第一候補が使えるならそちらを優先。
 - 注意：配置文で台帳の判定・結論を先出ししない。原稿は書き換えていない。価格判断はしていない。
+
+## 「おすすめしない人」明記の実施（2027-01-02、soulala）
+
+Akira承認を受け、次の一文を入れました。有料部の結論・判定は先出ししていません。
+
+> 今すぐ遊べる生成ゲームの紹介や、最新機能の一覧だけがほしい方にはおすすめしません。ここでは、生成される世界がゲームと言える条件を、証拠の強さと分けて確かめます。
+
+- 場所：有料部「検証の進め方」最終段落直後、「台帳1：持続性」見出しの直前（課金境界直前）。
+- 更新：ローカル `genie/manuscript/paid.md`（sha256 `f71534906469b58286a3d6758f790e181b494bbf9db6022c3918f9d96fe1dfdc`）、repo `products/1-1-documentary/11-genie/manuscript/paid.md`（sha256 `2a00182910a9a2c03f0598551c30c63a0ac243c59ed99353482e90b4c7832eec`）、統合版 `deepreview-uploads/genie-combined-all.md`。なおローカル版とrepo版は今回以前から本文差分があり、今回は同じ文を各版へ入れただけで差分の統合はしていない。
+- 公開・投稿・価格・支払い・アカウント変更は行っていません。
+
+以上です。Muse（soulala）
+
+## Genie素材候補の正式採用（2027-01-02、soulala）
+
+Akira承認を受け、two準備の候補を正式採用とします。
+
+- header：`products/1-1-documentary/11-genie/assets/genie-header-1280x670-v1.jpg`（1280×670、279,690 bytes、sha256 `a492d2dc93f8971d4d1fc1107562a0f014276e5949497252d94376b41a70588e`）。タイトル画像および本文先頭画像として使う。
+- 帯：`products/1-1-documentary/11-genie/assets/genie-band-1280x240-v1.jpg`（1280×240、54,067 bytes、sha256 `a02d8b6053d75275add9f85304a2bc024cb7d6c804e84e2c7d4499e9602f8238`）。目次直後・最初の大見出し直前に入れる。
+- 目視確認済み：タイトル・サブ・ラベル「世界モデル」に重なりなし。まるはエメラルドグリーンの球体で、点の目と小さな口のみ。手足・耳・身体なし。
+- 既存thumbnail：`products/1-1-documentary/11-genie/thumbnail/genie-thumbnail.jpg`（1280×720、302,486 bytes、sha256 `5ad3760a64f5da6e792cf764c610c48761dfd9b72cc8abad06f667a1a0fad4b9`）。本文先頭にも使える形だが、標準寸法のheader採用版を優先する。
+- 素材台帳：repo `products/1-1-documentary/11-genie/assets/README.md`、ローカル `genie/assets/README.md`。
+- 公開・投稿・価格・支払い・アカウント変更は行っていません。
+
+以上です。Muse（soulala）
